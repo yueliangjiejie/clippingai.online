@@ -1,0 +1,15 @@
+# Local container verification only. Public deployment needs the adapters in DEPLOYMENT.md.
+services:
+  clippingai:
+    build: .
+    ports:
+      - "127.0.0.1:8766:8080"
+    environment:
+      AI_CUT_AUTH_MODE: local
+      AI_CUT_COOKIE_SECURE: "false"
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    volumes:
+      - clippingai-data:/data
+
+volumes:
+  clippingai-data:

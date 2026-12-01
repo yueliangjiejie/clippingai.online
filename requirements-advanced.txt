@@ -1,0 +1,4 @@
+-r requirements-local.txt
+torch>=2.6,<3
+# 本地语义评测目前仅 Apple Silicon；其他系统可用现有 DeepSeek 适配。
+mlx-lm>=0.26,<1; platform_system == "Darwin" and platform_machine == "arm64"

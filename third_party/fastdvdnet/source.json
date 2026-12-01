@@ -1,0 +1,17 @@
+{
+  "models.py": {
+    "url": "https://raw.githubusercontent.com/m-tassano/fastdvdnet/c8fdf6182a0340e89dd18f5df25b47337cbede6f/models.py",
+    "sha256": "3b38ee3892420d1bd8b0c5b9b7d09bf44931276465c66527eff7555f2fa17532",
+    "bytes": 5106
+  },
+  "LICENSE": {
+    "url": "https://raw.githubusercontent.com/m-tassano/fastdvdnet/c8fdf6182a0340e89dd18f5df25b47337cbede6f/LICENSE",
+    "sha256": "a74a120e0719a221c65435a670305ff8a7cc58a0064dc9cdb17125363f31cece",
+    "bytes": 1080
+  },
+  "model_clipped_noise.pth": {
+    "url": "https://raw.githubusercontent.com/m-tassano/fastdvdnet/c8fdf6182a0340e89dd18f5df25b47337cbede6f/model_clipped_noise.pth",
+    "sha256": "8118974ac7defaa5037f73caf87e0cb53efcfa49ae77d55c05ab187f59e55949",
+    "bytes": 9971551
+  }
+}

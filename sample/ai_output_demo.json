@@ -1,0 +1,6 @@
+[
+  {"start": 2.4, "end": 4.2, "category": "restart", "reason": "改口前作废表达"},
+  {"start": 7.1, "end": 11.5, "category": "restart", "reason": "重复开场白"},
+  {"start": 41.2, "end": 48.5, "category": "restart", "reason": "改口+重复（合并两段）"},
+  {"start": 30.8, "end": 33.5, "category": "filler", "reason": "误判：这是正式内容"}
+]

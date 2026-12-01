@@ -1,0 +1,16 @@
+# Only source needed by the Linux runtime enters the image.
+*
+!Dockerfile
+!requirements.txt
+!requirements-local.txt
+!*.py
+!hotwords.txt
+!scripts/
+!scripts/*.py
+!web/
+!web/index.html
+!third_party/
+!third_party/fastdvdnet/
+!third_party/fastdvdnet/*.py
+!third_party/fastdvdnet/LICENSE
+!third_party/fastdvdnet/source.json
