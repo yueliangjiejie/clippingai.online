@@ -12,6 +12,15 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from media_tools import FFMPEG
 from scripts.subtitle import to_srt_time
+from template_packaging import Packaging, validate_captions, write_ass
+
+
+class ClipPresentation(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    preset: Literal["clear", "bright", "vlog"] = "clear"
+    caption_mode: Literal["word", "line", "off"] = "word"
+    framing: Literal["fit", "center"] = "fit"
+    badge: str = Field(default="", max_length=12)
 
 
 class SuggestedSpan(BaseModel):
@@ -138,13 +147,22 @@ def _filter_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
-def render_clip(source: Path, output: Path, subtitle_path: Path, start: float, end: float):
-    vf = "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280"
+def render_clip(source: Path, output: Path, subtitle_path: Path, start: float, end: float,
+                framing: Literal["fit", "center"] = "center"):
+    if framing == "fit":
+        vf = ("scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2,"
+              "pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1")
+    elif framing == "center":
+        vf = "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1"
+    else:
+        raise ValueError("不支持的画面适配方式")
     if subtitle_path.exists() and subtitle_path.stat().st_size:
         fonts = os.environ.get("AI_CUT_FONTS_DIR", "/System/Library/Fonts" if os.sys.platform == "darwin" else "")
         fontname = os.environ.get("AI_CUT_FONT_NAME", "Heiti SC" if os.sys.platform == "darwin" else "Noto Sans CJK SC")
         fontopt = f":fontsdir='{_filter_path(Path(fonts))}'" if fonts else ""
-        vf += f",subtitles='{_filter_path(subtitle_path)}'{fontopt}:force_style='FontName={fontname},FontSize=24,Outline=2,Alignment=2,MarginV=58'"
+        vf += f",subtitles='{_filter_path(subtitle_path)}'{fontopt}"
+        if subtitle_path.suffix.lower() != ".ass":
+            vf += f":force_style='FontName={fontname},FontSize=24,Outline=2,Alignment=2,MarginV=58'"
     command = [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.3f}",
                "-i", str(source), "-t", f"{end-start:.3f}", "-vf", vf,
                "-map", "0:v:0", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
@@ -152,21 +170,47 @@ def render_clip(source: Path, output: Path, subtitle_path: Path, start: float, e
     subprocess.run(command, check=True, capture_output=True, text=True)
 
 
+def clip_captions(transcript: dict, start: float, end: float) -> list[dict]:
+    """Rebase real word intervals onto one clip; unaligned segments remain whole lines."""
+    rows, row, previous_end = [], None, 0.0
+    for segment in transcript.get("segments", []):
+        aligned = bool(segment.get("words"))
+        for unit in segment.get("words") or [segment]:
+            s = max(0.0, float(unit["start"]) - start, previous_end)
+            e = min(end - start, float(unit["end"]) - start)
+            text = str(unit.get("text", ""))
+            if e <= s or not text.strip():
+                continue
+            word = {"start": s, "end": e, "text": text}
+            if (row and aligned and row["words"] and len(row["text"] + text) <= 18
+                    and s - row["end"] < .6 and not row["text"].endswith(tuple("。！？!?"))):
+                row["text"] += text
+                row["end"] = e
+                row["words"].append(word)
+            else:
+                if row:
+                    rows.append(row)
+                row = {**word, "words": [word] if aligned else []}
+            previous_end = e
+    if row:
+        rows.append(row)
+    validate_captions(rows, end - start)
+    return rows
+
+
+def write_clip_ass(path: Path, transcript: dict, start: float, end: float,
+                   presentation: ClipPresentation) -> dict:
+    cues = clip_captions(transcript, start, end)
+    config = Packaging(preset=presentation.preset, caption_mode=presentation.caption_mode,
+                       badge=presentation.badge)
+    if config.caption_mode != "off" and not cues:
+        raise ValueError("此候选没有可对齐的字幕，不能生成字幕成片")
+    fallback = write_ass(path, config, cues, 720, 1280, end - start)
+    return {"caption_mode": config.caption_mode, "caption_lines": len(cues),
+            "unaligned_lines": fallback, "presentation": presentation.model_dump()}
+
+
 def write_clip_srt(path: Path, transcript: dict, start: float, end: float):
-    words = [w for segment in transcript.get("segments", [])
-             for w in (segment.get("words") or [segment])
-             if w.get("start", -1) >= start and w.get("end", end + 1) <= end]
-    rows, current = [], None
-    for word in words:
-        s, e = float(word["start"]) - start, float(word["end"]) - start
-        text = str(word.get("text", ""))
-        if current and len(current[2]) + len(text) <= 18 and s - current[1] < .6:
-            current[1], current[2] = e, current[2] + text
-        else:
-            if current:
-                rows.append(current)
-            current = [s, e, text]
-    if current:
-        rows.append(current)
-    path.write_text("".join(f"{i}\n{to_srt_time(s)} --> {to_srt_time(e)}\n{text.strip()}\n\n"
-                            for i, (s, e, text) in enumerate(rows, 1)), encoding="utf-8")
+    rows = clip_captions(transcript, start, end)
+    path.write_text("".join(f"{i}\n{to_srt_time(cue['start'])} --> {to_srt_time(cue['end'])}\n{cue['text'].strip()}\n\n"
+                            for i, cue in enumerate(rows, 1)), encoding="utf-8")

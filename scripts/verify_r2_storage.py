@@ -95,7 +95,7 @@ def main():
                 assert location.hostname == "a" * 32 + ".r2.cloudflarestorage.com"
                 assert parse_qs(location.query)["X-Amz-Expires"] == ["300"]
 
-            def render_fixture(source, output, subtitles, start, end):
+            def render_fixture(source, output, subtitles, start, end, framing):
                 output.write_bytes(b"offline render fixture")
             measured = {"has_audio": True, "width": 720, "height": 1280, "duration": 1}
             with patch.object(app, "render_clip", side_effect=render_fixture), \
@@ -109,12 +109,14 @@ def main():
                     app._active.add(job_id)
                     app.execute(job_id, app.render_short_clips)
                     assert app.read(job_id)["status"] == "done"
-                    assert [call.args[2].suffix for call in upload.call_args_list] == [".mp4", ".srt"]
+                    assert [call.args[2].suffix for call in upload.call_args_list] == [".mp4", ".srt", ".zip"]
                 response = owner.get(f"/clips/{job_id}/download/clip-01")
                 assert response.status_code == 307
                 query = parse_qs(urlparse(response.headers["location"]).query)
                 assert query["response-content-disposition"][0].startswith("attachment;")
                 assert other.get(f"/clips/{job_id}/download/clip-01").status_code == 404
+                assert owner.get(f"/clips/{job_id}/bundle").status_code == 307
+                assert other.get(f"/clips/{job_id}/bundle").status_code == 404
 
         # Configuration changes fail closed; existing local jobs still use local files.
         with patch.object(app, "get_storage", return_value=None):

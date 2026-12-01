@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 import uuid
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,7 +29,7 @@ from timeline import validate_cuts, local_suggestions, remap_cues, write_srt
 import asr_engine
 from template_packaging import Packaging, apply_packaging, remapped_captions, template_catalog
 from access_control import COOKIE, authenticate, require_access, settings
-from clipper_service import render_clip, suggest as suggest_short_clips, write_clip_srt
+from clipper_service import ClipPresentation, render_clip, suggest as suggest_short_clips, write_clip_srt, write_clip_ass
 from object_storage import get_storage
 
 ROOT = Path(__file__).resolve().parent
@@ -305,6 +306,8 @@ def render_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
     storage = short_clip_storage(job)
+    presentation = ClipPresentation.model_validate(job.get("presentation", {}))
+    update(job_id, status="rendering", progress=60, message="正在生成竖屏字幕短片")
     transcript = json.loads((directory / "source_transcript.json").read_text())
     candidates = {item["id"]: item for item in job["candidates"]}
     results = []
@@ -312,9 +315,11 @@ def render_short_clips(job_id):
         item = candidates[clip_id]
         stem = f"short-{index:02d}"
         srt = directory / f"{stem}.srt"
+        ass = directory / f"{stem}.ass"
         output = directory / f"{stem}.mp4"
         write_clip_srt(srt, transcript, item["start"], item["end"])
-        render_clip(directory / job["filename"], output, srt, item["start"], item["end"])
+        report = write_clip_ass(ass, transcript, item["start"], item["end"], presentation)
+        render_clip(directory / job["filename"], output, ass, item["start"], item["end"], presentation.framing)
         measured = probe(output)
         if not measured["has_audio"] or (measured["width"], measured["height"]) != (720, 1280):
             raise ValueError(f"第 {index} 条短片未通过音轨或 9:16 画幅检查")
@@ -322,16 +327,29 @@ def render_short_clips(job_id):
             storage.upload(job["owner_id"], job_id, output)
             storage.upload(job["owner_id"], job_id, srt)
         results.append({"id": clip_id, "filename": output.name, "duration": measured["duration"],
-                        "width": measured["width"], "height": measured["height"]})
+                        "width": measured["width"], "height": measured["height"],
+                        "source_start": item["start"], "source_end": item["end"],
+                        "caption_report": report})
         update(job_id, progress=60 + int(35 * index / len(job["selected_clip_ids"])),
                message=f"已生成 {index}/{len(job['selected_clip_ids'])} 条短片")
+    bundle = directory / "clippingai-bundle.zip"
+    with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_STORED) as archive:
+        for result in results:
+            path = directory / result["filename"]
+            archive.write(path, path.name)
+            archive.write(path.with_suffix(".srt"), path.with_suffix(".srt").name)
+        archive.writestr("manifest.json", json.dumps({"clips": results,
+                            "presentation": presentation.model_dump()}, ensure_ascii=False, indent=2))
+    if storage:
+        storage.upload(job["owner_id"], job_id, bundle)
     update(job_id, status="done", progress=100, message="短片已生成，请逐条预览检查",
-           clip_outputs=results)
+           clip_outputs=results, bundle_filename=bundle.name)
 
 
 class ShortClipRenderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     candidate_ids: list[str] = Field(min_length=1, max_length=5)
+    presentation: ClipPresentation = Field(default_factory=ClipPresentation)
 
 
 def short_clip_storage(job):
@@ -350,7 +368,8 @@ def short_clip_response(job, filename, *, attachment=False):
         # The existing access guard checks ownership before a signed URL is issued.
         url = storage.download_url(job["owner_id"], job["id"], filename, attachment=attachment)
         return RedirectResponse(url, status_code=307, headers={"Referrer-Policy": "no-referrer"})
-    return FileResponse(folder(job["id"]) / filename, media_type="video/mp4",
+    media_type = "application/zip" if filename.endswith(".zip") else "video/mp4"
+    return FileResponse(folder(job["id"]) / filename, media_type=media_type,
                         filename=f"clippingai-{filename}" if attachment else None)
 
 
@@ -413,7 +432,9 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
         if job_id in _active:
             raise HTTPException(409, "任务处理中，请稍后再操作")
         job["selected_clip_ids"] = request.candidate_ids
+        job["presentation"] = request.presentation.model_dump()
         job["clip_outputs"] = []
+        job.pop("bundle_filename", None)
         job["status"] = "queued"
         job["progress"] = 55
         job["message"] = "准备生成所选短片"
@@ -428,6 +449,14 @@ def short_clip_source(job_id: str):
     if job.get("workflow") != "short_clips":
         raise HTTPException(404, "任务不存在")
     return short_clip_response(job, job["filename"])
+
+
+@app.get("/clips/{job_id}/bundle")
+def download_short_clip_bundle(job_id: str):
+    job = read(job_id)
+    if job.get("workflow") != "short_clips" or job["status"] != "done" or not job.get("bundle_filename"):
+        raise HTTPException(404, "批量成片尚未就绪")
+    return short_clip_response(job, job["bundle_filename"], attachment=True)
 
 
 @app.get("/clips/{job_id}/media/{clip_id}")
