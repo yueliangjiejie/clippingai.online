@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from pydantic import BaseModel, ConfigDict, Field
 from media_tools import FFMPEG
 from batch_mix import make_batch_router, probe, RightsConfirmation, OutputReview
 from processing_api import make_processing_router
@@ -29,6 +29,7 @@ import asr_engine
 from template_packaging import Packaging, apply_packaging, remapped_captions, template_catalog
 from access_control import COOKIE, authenticate, require_access, settings
 from clipper_service import render_clip, suggest as suggest_short_clips, write_clip_srt
+from object_storage import get_storage
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("AI_CUT_DATA_DIR", ROOT / "data")).resolve()
@@ -36,6 +37,7 @@ DATA.mkdir(parents=True, exist_ok=True)
 MAX_UPLOAD_BYTES = int(os.environ.get("AI_CUT_MAX_UPLOAD_BYTES", 1024**3))
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
 settings()  # 配置错误时拒绝启动，不能静默退回匿名模式。
+get_storage()  # 显式启用 R2 时配置不完整必须拒绝启动。
 access_guard = require_access(DATA)
 app = FastAPI(title="AI剪辑工作台（本地验证）", version="0.4.0", dependencies=[Depends(access_guard)])
 
@@ -283,8 +285,15 @@ def analyze_short_clips(job_id):
     info = probe(source)
     if not info["has_audio"]:
         raise ValueError("视频没有音轨，暂时无法生成语音切片")
+    storage = get_storage()
+    if storage:
+        update(job_id, progress=15, message="正在保存源视频到私有存储")
+        storage.upload(job["owner_id"], job_id, source)
+        update(job_id, object_storage={"backend": "r2", "bucket": storage.bucket})
     transcript, cached = asr_engine.transcribe(source, DATA / "cache/asr", job["language"])
     (directory / "source_transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2))
+    if storage:
+        storage.upload(job["owner_id"], job_id, directory / "source_transcript.json")
     update(job_id, progress=55, message="按语义边界挑选短片候选")
     candidates, provider = suggest_short_clips(transcript)
     update(job_id, status="review", progress=100, message="候选已就绪，请预览并选择要导出的短片",
@@ -295,6 +304,7 @@ def analyze_short_clips(job_id):
 def render_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
+    storage = short_clip_storage(job)
     transcript = json.loads((directory / "source_transcript.json").read_text())
     candidates = {item["id"]: item for item in job["candidates"]}
     results = []
@@ -308,6 +318,9 @@ def render_short_clips(job_id):
         measured = probe(output)
         if not measured["has_audio"] or (measured["width"], measured["height"]) != (720, 1280):
             raise ValueError(f"第 {index} 条短片未通过音轨或 9:16 画幅检查")
+        if storage:
+            storage.upload(job["owner_id"], job_id, output)
+            storage.upload(job["owner_id"], job_id, srt)
         results.append({"id": clip_id, "filename": output.name, "duration": measured["duration"],
                         "width": measured["width"], "height": measured["height"]})
         update(job_id, progress=60 + int(35 * index / len(job["selected_clip_ids"])),
@@ -319,6 +332,26 @@ def render_short_clips(job_id):
 class ShortClipRenderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     candidate_ids: list[str] = Field(min_length=1, max_length=5)
+
+
+def short_clip_storage(job):
+    record = job.get("object_storage")
+    if not record:
+        return None
+    storage = get_storage()
+    if not storage or record != {"backend": "r2", "bucket": storage.bucket}:
+        raise HTTPException(503, "此任务使用的私有存储尚未配置")
+    return storage
+
+
+def short_clip_response(job, filename, *, attachment=False):
+    storage = short_clip_storage(job)
+    if storage:
+        # The existing access guard checks ownership before a signed URL is issued.
+        url = storage.download_url(job["owner_id"], job["id"], filename, attachment=attachment)
+        return RedirectResponse(url, status_code=307, headers={"Referrer-Policy": "no-referrer"})
+    return FileResponse(folder(job["id"]) / filename, media_type="video/mp4",
+                        filename=f"clippingai-{filename}" if attachment else None)
 
 
 @app.post("/clips", status_code=202)
@@ -394,7 +427,7 @@ def short_clip_source(job_id: str):
     job = read(job_id)
     if job.get("workflow") != "short_clips":
         raise HTTPException(404, "任务不存在")
-    return FileResponse(folder(job_id) / job["filename"], media_type="video/mp4")
+    return short_clip_response(job, job["filename"])
 
 
 @app.get("/clips/{job_id}/media/{clip_id}")
@@ -403,7 +436,7 @@ def short_clip_media(job_id: str, clip_id: str):
     output = next((item for item in job.get("clip_outputs", []) if item["id"] == clip_id), None)
     if job.get("workflow") != "short_clips" or job["status"] != "done" or not output:
         raise HTTPException(404, "短片不存在")
-    return FileResponse(folder(job_id) / output["filename"], media_type="video/mp4")
+    return short_clip_response(job, output["filename"])
 
 
 @app.get("/clips/{job_id}/download/{clip_id}")
@@ -412,8 +445,7 @@ def download_short_clip(job_id: str, clip_id: str):
     output = next((item for item in job.get("clip_outputs", []) if item["id"] == clip_id), None)
     if job.get("workflow") != "short_clips" or job["status"] != "done" or not output:
         raise HTTPException(404, "短片不存在")
-    return FileResponse(folder(job_id) / output["filename"], media_type="video/mp4",
-                        filename=f"clippingai-{clip_id}.mp4")
+    return short_clip_response(job, output["filename"], attachment=True)
 
 
 @app.get("/jobs/{job_id}")

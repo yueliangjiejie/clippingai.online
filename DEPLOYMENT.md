@@ -3,6 +3,8 @@
 目标仓库：`https://github.com/yueliangjiejie/clippingai.online`，主分支 `main`。
 目标域名：`clippingai.online`。2026-12-02 用户已提交 Cloudflare Nameserver 配置；本次没有确认域名已激活。
 
+2026-12-02 用户截图确认 R2 桶 `clippingai` 已创建，标准存储、公开访问禁用。程序尚未使用真实 R2 凭证联调。
+
 ## 本次交付
 
 - 本地切片服务源码、Web 页面和既有工程文档。
@@ -39,7 +41,7 @@ Dockerfile 默认 token 模式仅提供已有的服务端访问凭证校验，�
 | 项目 | 当前情况 | 完成条件 |
 |---|---|---|
 | Worker 与 Container 入口 | 未实施 | 容器生命周期、健康探测、HTTPS 路由和密钥注入通过实际联调 |
-| R2 素材与成片存储 | 未实施 | 分片上传、结果持久化、下载签名和归属校验实际可用 |
+| R2 素材与成片存储 | 已实现可选 S3 接入及离线 SDK/权限验证；真实 R2 联调未完成 | 浏览器直传/分片、结果持久化、下载签名和归属校验实际可用 |
 | 持久化任务与重试 | 未实施 | 任务状态移出本机 JSON/内存线程池；容器停止后可以恢复或重试 |
 | 线上用户身份 | 未实施 | 登录、会话、任务和文件归属校验形成闭环 |
 | 真实长视频验收 | 未完成 | 上传→ASR→候选预览→确认→切片下载，重启与失败重试通过 |
@@ -57,6 +59,40 @@ Dockerfile 默认 token 模式仅提供已有的服务端访问凭证校验，�
 5. 先验证测试地址，再绑定已激活的 `clippingai.online` 并验收 HTTPS。
 
 当前不要在 Git 导入页面猜填 `npm run build` 或部署命令，也不要仅上传 `web/index.html` 就宣称服务可用。
+
+## 接入已创建的私有 R2 桶
+
+当前实现覆盖 `/clips`：源视频先在服务本地接收并检查音轨，再在后台存入 R2；转写、每条成片和 SRT 也上传。
+SDK 对大文件使用 16 MiB 分片，每次最多两个并发传输。R2 上传失败时不进入可下载的完成状态。
+媒体接口在已有用户归属校验后签发有效期 300 秒的下载链接；桶保持私有。
+
+1. 返回 R2 对象存储的账户概览，在账户详细信息中进入 API 令牌管理。
+2. 创建 R2 API 令牌，权限选 **Object Read & Write（对象读写）**，仅限 `clippingai` 桶。
+3. 将 Access Key ID 与 Secret Access Key 保存在本机项目 `.env` 或部署环境 secrets；不要写进 GitHub、截图或聊天。
+4. 按 `.env.example` 配置以下变量：
+
+```dotenv
+AI_CUT_STORAGE=r2
+R2_ACCOUNT_ID=<Cloudflare账户ID>
+R2_BUCKET=clippingai
+R2_ACCESS_KEY_ID=<Access Key ID>
+R2_SECRET_ACCESS_KEY=<Secret Access Key>
+```
+
+本机安装更新后的 `requirements-local.txt` 并重启服务即可走 R2 路径。容器使用 secrets/env-file 注入变量；镜像不包含 `.env`。
+切换存储配置不会迁移旧任务；旧的本地任务继续用本地文件。R2 任务缺少对应桶配置时拒绝签发下载链接。
+
+**尚未完成**：浏览器直传和前端分片续传、R2 实网读写、任务 JSON/队列持久化、容器重启恢复、文件过期清理。
+当前客户端仍先上传到 FastAPI，不能绕过 Cloudflare 入口的单请求大小限制。即使媒体存在 R2，本机任务索引和中间文件丢失后仍不能恢复编辑任务。
+这一步没有把整个应用变成无状态服务，不能单凭存储接入就上线生产。
+
+离线验证（不连接 R2、不上传用户素材）：
+
+```bash
+.venv/bin/python scripts/verify_r2_storage.py
+```
+
+验证覆盖 SDK 分片传输、私有对象路径、临时下载签名、跨用户/匿名访问拒绝、上传失败状态、配置缺失与本地存储兼容。
 
 官方文档：
 
