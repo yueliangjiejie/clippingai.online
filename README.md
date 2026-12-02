@@ -4,6 +4,8 @@
 
 GitHub 与 Linux 容器准备、Cloudflare 接入前置条件见 [部署进度](DEPLOYMENT.md)。本仓库尚不能直接在 Cloudflare Git 导入后上线。
 
+2026-12-02 已补 Cloudflare CLI/Vite 配置、Worker 网关、单 owner 内测密码登录和 R2 任务恢复/人工重试，本地检查通过。账户未具备 Workers Paid，用户选择暂不开通；完整镜像仍受本机磁盘空间阻塞，因此没有部署或绑定域名。
+
 ## 当前主线：AI 短视频切片
 
 首版对标范围以 [Clipbait 对标与首版验收](Clipbait对标与首版验收.md) 为准：用户确认上传/链接导入、AI 挑片、竖屏动态字幕、批量下载；直播实时切片下一阶段。链接导入与完整线上产品尚未完成。

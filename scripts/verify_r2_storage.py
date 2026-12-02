@@ -77,13 +77,14 @@ def main():
                    {"id": "clip-01", "start": 0, "end": 1}],
                "selected_clip_ids": ["clip-01"],
                "object_storage": {"backend": "r2", "bucket": storage.bucket}}
-        app.save(job)
+        with patch.object(app, "get_storage", return_value=storage), patch.object(storage, "save_job"):
+            app.save(job)
         owner = TestClient(app.app, headers={"Authorization": "Bearer " + issue_token("creator_a")},
                            follow_redirects=False)
         other = TestClient(app.app, headers={"Authorization": "Bearer " + issue_token("creator_b")},
                            follow_redirects=False)
         anonymous = TestClient(app.app, follow_redirects=False)
-        with patch.object(app, "get_storage", return_value=storage):
+        with patch.object(app, "get_storage", return_value=storage), patch.object(storage, "save_job"):
             with patch.object(storage, "download_url", wraps=storage.download_url) as signing:
                 assert other.get(f"/clips/{job_id}/source").status_code == 404
                 assert anonymous.get(f"/clips/{job_id}/source").status_code == 401

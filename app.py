@@ -18,7 +18,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
 from media_tools import FFMPEG
 from batch_mix import make_batch_router, probe, RightsConfirmation, OutputReview
@@ -31,6 +32,7 @@ from template_packaging import Packaging, apply_packaging, remapped_captions, te
 from access_control import COOKIE, authenticate, require_access, settings
 from clipper_service import ClipPresentation, render_clip, suggest as suggest_short_clips, write_clip_srt, write_clip_ass
 from object_storage import get_storage
+from web_login import make_login_router
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("AI_CUT_DATA_DIR", ROOT / "data")).resolve()
@@ -39,7 +41,7 @@ MAX_UPLOAD_BYTES = int(os.environ.get("AI_CUT_MAX_UPLOAD_BYTES", 1024**3))
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
 settings()  # 配置错误时拒绝启动，不能静默退回匿名模式。
 get_storage()  # 显式启用 R2 时配置不完整必须拒绝启动。
-access_guard = require_access(DATA)
+access_guard = require_access(DATA, recover_clip=lambda owner, job_id: recover_short_clip(owner, job_id))
 app = FastAPI(title="AI剪辑工作台（本地验证）", version="0.4.0", dependencies=[Depends(access_guard)])
 
 
@@ -76,6 +78,7 @@ def clear_web_session():
     return response
 
 
+app.include_router(make_login_router())
 app.include_router(make_batch_router(DATA, MAX_UPLOAD_BYTES))
 app.include_router(make_processing_router(DATA, MAX_UPLOAD_BYTES))
 _lock = threading.RLock()
@@ -108,6 +111,36 @@ def save(job):
     pending = path.with_suffix(".tmp")
     pending.write_text(json.dumps(job, ensure_ascii=False, indent=2))
     pending.replace(path)
+    if job.get("workflow") == "short_clips" and job.get("object_storage"):
+        storage = short_clip_storage(job)
+        storage.save_job(job)
+
+
+def recover_short_clip(owner, job_id):
+    storage = get_storage()
+    if not storage:
+        return None
+    with _lock:
+        path = folder(job_id) / "job.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        job = storage.load_job(owner, job_id)
+        if job is None:
+            return None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(job, ensure_ascii=False))
+        return job
+
+
+def restore_short_clip_inputs(job):
+    storage = short_clip_storage(job)
+    for name in (job["filename"], "source_transcript.json"):
+        path = folder(job["id"]) / name
+        if path.exists():
+            continue
+        if not storage:
+            raise ValueError("缺少处理素材，请重新上传")
+        storage.restore_file(job["owner_id"], job["id"], name, path)
 
 
 def update(job_id, **values):
@@ -219,7 +252,10 @@ class ReviewRequest(BaseModel):
 
 
 @app.get("/")
-def index(): return FileResponse(ROOT / "web/index.html")
+def index():
+    if os.environ.get("AI_CUT_PUBLIC_ORIGIN"):
+        return HTMLResponse((ROOT / "web/index.html").read_text().replace("本地验证版", "内测版"))
+    return FileResponse(ROOT / "web/index.html")
 
 
 @app.get("/health")
@@ -227,7 +263,8 @@ def health():
     from semantic_edit import available as semantic_available
     from temporal_video import available as temporal_available
     return {"ok": True, "deepseek_configured": bool(os.environ.get("DEEPSEEK_API_KEY")), "asr_available": asr_engine.available(),
-            "ffmpeg_available": Path(FFMPEG).exists(), "local_only": True,
+            "ffmpeg_available": Path(FFMPEG).exists(), "local_only": not bool(os.environ.get("AI_CUT_PUBLIC_ORIGIN")),
+            "active_jobs": len(_active),
             "local_semantic_available":semantic_available(),"temporal_denoise_available":temporal_available(),
             "short_clip_ai_available":bool(os.environ.get("DEEPSEEK_API_KEY"))}
 
@@ -282,12 +319,17 @@ def analyze_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
     source = directory / job["filename"]
+    if not source.exists():
+        storage = short_clip_storage(job)
+        if not storage:
+            raise ValueError("源视频缺失，请重新上传")
+        storage.restore_file(job["owner_id"], job_id, job["filename"], source)
     update(job_id, status="analyzing", progress=10, message="检查视频并识别语音")
     info = probe(source)
     if not info["has_audio"]:
         raise ValueError("视频没有音轨，暂时无法生成语音切片")
     storage = get_storage()
-    if storage:
+    if storage and not job.get("object_storage"):
         update(job_id, progress=15, message="正在保存源视频到私有存储")
         storage.upload(job["owner_id"], job_id, source)
         update(job_id, object_storage={"backend": "r2", "bucket": storage.bucket})
@@ -306,6 +348,7 @@ def render_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
     storage = short_clip_storage(job)
+    restore_short_clip_inputs(job)
     presentation = ClipPresentation.model_validate(job.get("presentation", {}))
     update(job_id, status="rendering", progress=60, message="正在生成竖屏字幕短片")
     transcript = json.loads((directory / "source_transcript.json").read_text())
@@ -398,7 +441,11 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
             raise HTTPException(422, "文件为空")
         job = {"id": job_id, "workflow": "short_clips", "owner_id": authenticate(request),
                "filename": f"source{ext}", "status": "queued", "progress": 0, "created_at": now(),
-               "language": language, "rights": rights_data, "selected_clip_ids": []}
+               "language": language, "rights": rights_data, "selected_clip_ids": [], "operation": "analyze"}
+        storage = get_storage()
+        if storage:
+            await run_in_threadpool(storage.upload, job["owner_id"], job_id, directory / job["filename"])
+            job["object_storage"] = {"backend": "r2", "bucket": storage.bucket}
         with _lock:
             save(job)
             enqueue(job_id, analyze_short_clips)
@@ -436,6 +483,7 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
         job["clip_outputs"] = []
         job.pop("bundle_filename", None)
         job["status"] = "queued"
+        job["operation"] = "render"
         job["progress"] = 55
         job["message"] = "准备生成所选短片"
         save(job)
@@ -449,6 +497,19 @@ def short_clip_source(job_id: str):
     if job.get("workflow") != "short_clips":
         raise HTTPException(404, "任务不存在")
     return short_clip_response(job, job["filename"])
+
+
+@app.post("/clips/{job_id}/retry", status_code=202)
+def retry_short_clip(job_id: str):
+    with _lock:
+        job = read(job_id)
+        if job.get("workflow") != "short_clips" or job["status"] not in {"failed", "interrupted"} or job_id in _active:
+            raise HTTPException(409, "只能重试失败或中断的切片任务")
+        operation = render_short_clips if job.get("operation") == "render" else analyze_short_clips
+        job.update(status="queued", progress=0, error="", detail="", message="准备恢复任务")
+        save(job)
+        enqueue(job_id, operation)
+        return {"id": job_id, "status": "queued"}
 
 
 @app.get("/clips/{job_id}/bundle")

@@ -12,7 +12,7 @@ from fastapi import HTTPException, Request, Security
 from fastapi.security import HTTPBearer
 
 COOKIE = "ai_cut_session"
-PUBLIC = {"/", "/health", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
+PUBLIC = {"/", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
 BEARER = HTTPBearer(auto_error=False, description="token 模式由可信身份网关签发；local 模式仅供本机单用户")
 
 
@@ -78,7 +78,8 @@ def authenticate(request: Request):
         request.state.token_expires = claims["exp"]
         # Cookie 媒体访问只用于同源 Web；跨站写入必须拒绝。
         origin = request.headers.get("origin")
-        if not authorization and origin and origin != str(request.base_url).rstrip("/"):
+        expected_origin = os.environ.get("AI_CUT_PUBLIC_ORIGIN", "").rstrip("/") or str(request.base_url).rstrip("/")
+        if not authorization and origin and origin != expected_origin:
             raise HTTPException(403, "Cookie 会话只允许同源访问")
     request.state.principal = principal
     return principal
@@ -88,7 +89,7 @@ def belongs_to(record, principal):
     return record.get("owner_id", "local") == principal
 
 
-def require_access(data: Path):
+def require_access(data: Path, recover_clip=None):
     def guard(request: Request, _credential=Security(BEARER)):
         if request.url.path in PUBLIC:
             return
@@ -104,7 +105,11 @@ def require_access(data: Path):
         try:
             record = json.loads(path.read_text())
         except FileNotFoundError:
-            raise HTTPException(404, "任务不存在")
+            if kind != "clips" or recover_clip is None:
+                raise HTTPException(404, "任务不存在")
+            record = recover_clip(principal, resource_id)
+            if record is None:
+                raise HTTPException(404, "任务不存在")
         if not belongs_to(record, principal):
             raise HTTPException(404, "任务不存在")
     return guard

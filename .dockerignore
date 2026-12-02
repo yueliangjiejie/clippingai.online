@@ -14,3 +14,9 @@
 !third_party/fastdvdnet/*.py
 !third_party/fastdvdnet/LICENSE
 !third_party/fastdvdnet/source.json
+!models/
+!models/faster-whisper-base/
+!models/faster-whisper-base/model.bin
+!models/faster-whisper-base/config.json
+!models/faster-whisper-base/tokenizer.json
+!models/faster-whisper-base/vocabulary.txt

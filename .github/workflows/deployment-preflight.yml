@@ -1,0 +1,38 @@
+name: Deployment preflight (manual only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AI_CUT_STORAGE: local
+      AI_CUT_AUTH_MODE: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.0"
+          cache: npm
+      - name: Prepare Python dependencies and public ASR weights
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-local.txt
+          .venv/bin/python scripts/setup_models.py
+      - name: Check login, recovery and delivery locally
+        run: |
+          .venv/bin/python scripts/verify_deployment_readiness.py
+          .venv/bin/python scripts/verify_r2_storage.py
+          .venv/bin/python scripts/verify_short_clip_delivery.py
+      - name: Build Worker and Linux container without deploying
+        run: |
+          npm ci
+          npm run build

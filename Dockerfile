@@ -21,11 +21,10 @@ WORKDIR /app
 COPY requirements.txt requirements-local.txt ./
 RUN pip install --no-cache-dir -r requirements-local.txt
 
-COPY --chown=app:app scripts/setup_models.py ./scripts/setup_models.py
 USER app
-# Public ASR weights are fetched at build time, not committed to GitHub.
-RUN python scripts/setup_models.py
+# Prepare public weights with scripts/setup_models.py before building; never commit weights.
 COPY --chown=app:app . .
+RUN test -s /app/models/faster-whisper-base/model.bin
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s \

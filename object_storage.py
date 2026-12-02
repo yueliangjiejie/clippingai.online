@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import mimetypes
 import os
 import re
@@ -51,6 +52,33 @@ class R2Storage:
         if attachment:
             params["ResponseContentDisposition"] = f'attachment; filename="clippingai-{filename}"'
         return self.client.generate_presigned_url("get_object", Params=params, ExpiresIn=300)
+
+    def save_job(self, job):
+        self.client.put_object(Bucket=self.bucket,
+            Key=self.key(job["owner_id"], job["id"], "job.json"),
+            Body=json.dumps(job, ensure_ascii=False).encode(), ContentType="application/json")
+
+    def load_job(self, owner_id, job_id):
+        from botocore.exceptions import ClientError
+        try:
+            response = self.client.get_object(Bucket=self.bucket, Key=self.key(owner_id, job_id, "job.json"))
+        except ClientError as exc:
+            if exc.response["Error"]["Code"] in {"NoSuchKey", "404"}:
+                return None
+            raise
+        with response["Body"] as body:
+            record = json.loads(body.read(2 * 1024**2))
+        if record.get("id") != job_id or record.get("owner_id") != owner_id or record.get("workflow") != "short_clips":
+            raise ValueError("云端任务记录校验失败")
+        return record
+
+    def restore_file(self, owner_id, job_id, filename, destination: Path):
+        pending = destination.with_suffix(destination.suffix + ".download")
+        try:
+            self.client.download_file(self.bucket, self.key(owner_id, job_id, filename), str(pending), Config=self.transfer)
+            pending.replace(destination)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 @lru_cache(maxsize=1)
