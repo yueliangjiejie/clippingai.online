@@ -32,6 +32,7 @@ from template_packaging import Packaging, apply_packaging, remapped_captions, te
 from access_control import COOKIE, authenticate, require_access, settings
 from clipper_service import ClipPresentation, render_clip, suggest as suggest_short_clips, write_clip_srt, write_clip_ass
 from object_storage import get_storage
+from link_import import direct_media_url, download_direct_media
 from web_login import make_login_router
 
 ROOT = Path(__file__).resolve().parent
@@ -253,6 +254,58 @@ class ReviewRequest(BaseModel):
 
 @app.get("/")
 def index():
+    return FileResponse(ROOT / "web/landing.html")
+
+
+@app.get("/site.css")
+def site_css():
+    return FileResponse(ROOT / "web/site.css", media_type="text/css")
+
+
+@app.get("/tools/ai-video-clipper/")
+def clipper_page():
+    return FileResponse(ROOT / "web/tool-clipper.html")
+
+
+@app.get("/tools/auto-captions/")
+def captions_page():
+    return FileResponse(ROOT / "web/tool-captions.html")
+
+
+@app.get("/tools/video-trim/")
+@app.get("/tools/remove-silence/")
+@app.get("/tools/video-converter/")
+@app.get("/tools/video-compressor/")
+def media_tool_page():
+    return FileResponse(ROOT / "web/media-tool.html")
+
+
+@app.get("/tools/filler-word-cut/")
+@app.get("/tools/video-templates/")
+def talk_tool_page():
+    return FileResponse(ROOT / "web/talk-tool.html")
+
+
+@app.get("/tools/image-upscaler/")
+@app.get("/tools/image-enhancer/")
+@app.get("/tools/image-repair/")
+def image_tool_page():
+    return FileResponse(ROOT / "web/image-tool.html")
+
+
+@app.get("/tools/video-enhancer/")
+@app.get("/tools/video-temporal-denoise/")
+@app.get("/tools/video-subtitle-repair/")
+@app.get("/tools/video-mark-repair/")
+def video_enhancer_page():
+    return FileResponse(ROOT / "web/video-enhancer.html")
+
+
+@app.get("/app")
+@app.get("/app/captions")
+@app.get("/app/quick-cut")
+@app.get("/app/templates")
+def workbench():
     if os.environ.get("AI_CUT_PUBLIC_ORIGIN"):
         return HTMLResponse((ROOT / "web/index.html").read_text().replace("本地验证版", "内测版"))
     return FileResponse(ROOT / "web/index.html")
@@ -267,6 +320,31 @@ def health():
             "active_jobs": len(_active),
             "local_semantic_available":semantic_available(),"temporal_denoise_available":temporal_available(),
             "short_clip_ai_available":bool(os.environ.get("DEEPSEEK_API_KEY"))}
+
+
+@app.get("/usage")
+def local_usage(request: Request):
+    owner = authenticate(request)
+    totals = {"tasks": 0, "source_seconds": 0.0, "output_seconds": 0.0,
+              "input_bytes": 0, "output_bytes": 0, "by_tool": {}}
+    for path in DATA.glob("*/job.json"):
+        try:
+            job = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if job.get("owner_id") != owner or job.get("workflow") not in {"short_clips", "media_tool", None}:
+            continue
+        tool = job.get("tool") or ("short_clips" if job.get("workflow") == "short_clips" else job.get("mode", "quick_cut"))
+        totals["tasks"] += 1
+        totals["by_tool"][tool] = totals["by_tool"].get(tool, 0) + 1
+        totals["source_seconds"] += float(job.get("source_info", {}).get("duration", 0))
+        totals["output_seconds"] += sum(float(item.get("duration", 0)) for item in job.get("clip_outputs", [])) if tool == "short_clips" else float((job.get("output_info") or job.get("quality", {}).get("measured") or {}).get("duration", 0))
+        source = path.parent / job.get("filename", "")
+        totals["input_bytes"] += int(job.get("input_bytes") or (source.stat().st_size if source.is_file() else 0))
+        totals["output_bytes"] += int(job.get("output_bytes") or job.get("output_size") or sum((path.parent / item["filename"]).stat().st_size for item in job.get("clip_outputs", []) if (path.parent / item["filename"]).is_file()))
+    totals["source_seconds"] = round(totals["source_seconds"], 3)
+    totals["output_seconds"] = round(totals["output_seconds"], 3)
+    return {"scope": "local_jobs_only", "billing": False, **totals}
 
 
 @app.get('/templates')
@@ -352,10 +430,13 @@ def render_short_clips(job_id):
     presentation = ClipPresentation.model_validate(job.get("presentation", {}))
     update(job_id, status="rendering", progress=60, message="正在生成竖屏字幕短片")
     transcript = json.loads((directory / "source_transcript.json").read_text())
+    words = [word for segment in transcript.get("segments", []) for word in segment.get("words", [])]
+    for index, text in job.get("word_edits", {}).items():
+        words[int(index)]["text"] = text
     candidates = {item["id"]: item for item in job["candidates"]}
     results = []
     for index, clip_id in enumerate(job["selected_clip_ids"], 1):
-        item = candidates[clip_id]
+        item = {**candidates[clip_id], **job.get("clip_bounds", {}).get(clip_id, {})}
         stem = f"short-{index:02d}"
         srt = directory / f"{stem}.srt"
         ass = directory / f"{stem}.ass"
@@ -389,10 +470,18 @@ def render_short_clips(job_id):
            clip_outputs=results, bundle_filename=bundle.name)
 
 
+class ClipBounds(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    start: float = Field(ge=0)
+    end: float = Field(gt=0)
+
+
 class ShortClipRenderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     candidate_ids: list[str] = Field(min_length=1, max_length=5)
     presentation: ClipPresentation = Field(default_factory=ClipPresentation)
+    clip_bounds: dict[str, ClipBounds] = Field(default_factory=dict, max_length=5)
+    word_edits: dict[int, str] = Field(default_factory=dict, max_length=500)
 
 
 def short_clip_storage(job):
@@ -458,6 +547,60 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
     return {"id": job_id, "status": "queued", "status_url": f"/clips/{job_id}"}
 
 
+class DirectClipImport(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    url: str = Field(min_length=1, max_length=2048)
+    language: Literal["zh", "en"] = "zh"
+    rights: RightsConfirmation
+
+
+def download_and_analyze_short_clip(job_id):
+    directory = folder(job_id)
+    job = read(job_id)
+    url_file = directory / "import-url.txt"
+    if url_file.exists():
+        update(job_id, status="analyzing", progress=2, message="正在下载公开视频文件")
+        download_direct_media(url_file.read_text(), directory / job["filename"], min(MAX_UPLOAD_BYTES, 80 * 1024 * 1024))
+        try:
+            media = probe(directory / job["filename"])
+            if media["duration"] <= 0:
+                raise ValueError("视频没有可用时长")
+        except ValueError as exc:
+            (directory / job["filename"]).unlink(missing_ok=True)
+            raise ValueError("链接内容不是可解码的视频文件") from exc
+        url_file.unlink()
+    analyze_short_clips(job_id)
+
+
+@app.post("/clips/import-url", status_code=202)
+def import_short_clip_url(request: Request, payload: DirectClipImport):
+    try:
+        _, ext = direct_media_url(payload.url)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    job_id = uuid.uuid4().hex
+    directory = folder(job_id)
+    directory.mkdir()
+    try:
+        source = directory / f"source{ext}"
+        fd = os.open(directory / "import-url.txt", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as url_file:
+            url_file.write(payload.url)
+        job = {"id": job_id, "workflow": "short_clips", "owner_id": authenticate(request),
+               "filename": source.name, "status": "queued", "progress": 0, "created_at": now(),
+               "language": payload.language, "rights": payload.rights.model_dump(),
+               "selected_clip_ids": [], "operation": "analyze", "input_method": "direct_https",
+               "message": "等待下载公开视频文件"}
+        with _lock:
+            save(job)
+            enqueue(job_id, download_and_analyze_short_clip)
+    except Exception:
+        import shutil
+        shutil.rmtree(directory, ignore_errors=True)
+        raise
+    return {"id": job_id, "status": "queued", "status_url": f"/clips/{job_id}"}
+
+
 @app.get("/clips/{job_id}")
 def get_short_clip_job(job_id: str):
     with _lock:
@@ -476,10 +619,23 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
         available = {item["id"] for item in job.get("candidates", [])}
         if len(set(request.candidate_ids)) != len(request.candidate_ids) or not set(request.candidate_ids) <= available:
             raise HTTPException(422, "只能选择候选清单中的不同短片")
+        if not set(request.clip_bounds) <= set(request.candidate_ids):
+            raise HTTPException(422, "只能调整本次选中的片段")
+        duration = float(job.get("source_info", {}).get("duration", 0))
+        for bounds in request.clip_bounds.values():
+            if bounds.end <= bounds.start or bounds.end - bounds.start > 90 or bounds.end > duration:
+                raise HTTPException(422, "调整后的片段必须位于原片内，且不超过90秒")
+        source_transcript = short_clip_transcript(job_id)
+        word_count = sum(len(segment.get("words", [])) for segment in source_transcript.get("segments", []))
+        if any(index < 0 or index >= word_count or not text.strip() or len(text) > 32
+               for index, text in request.word_edits.items()):
+            raise HTTPException(422, "字幕纠字只能修改已有的词，单词不超过32字")
         if job_id in _active:
             raise HTTPException(409, "任务处理中，请稍后再操作")
         job["selected_clip_ids"] = request.candidate_ids
         job["presentation"] = request.presentation.model_dump()
+        job["clip_bounds"] = {key: value.model_dump() for key, value in request.clip_bounds.items()}
+        job["word_edits"] = request.word_edits
         job["clip_outputs"] = []
         job.pop("bundle_filename", None)
         job["status"] = "queued"
@@ -499,13 +655,215 @@ def short_clip_source(job_id: str):
     return short_clip_response(job, job["filename"])
 
 
+@app.get("/clips/{job_id}/transcript")
+def short_clip_transcript(job_id: str):
+    job = read(job_id)
+    if job.get("workflow") != "short_clips" or job["status"] not in {"review", "queued", "rendering", "done", "failed"}:
+        raise HTTPException(404, "转写尚未就绪")
+    path = folder(job_id) / "source_transcript.json"
+    if not path.exists():
+        storage = short_clip_storage(job)
+        if not storage:
+            raise HTTPException(404, "转写不存在")
+        storage.restore_file(job["owner_id"], job_id, path.name, path)
+    return json.loads(path.read_text())
+
+
+def process_media_tool(job_id: str):
+    job = read(job_id)
+    directory = folder(job_id)
+    source = directory / job["filename"]
+    update(job_id, status="analyzing", progress=15, message="检查视频")
+    info = probe(source)
+    if info["duration"] <= 0 or not info["width"] or not info["height"]:
+        raise ValueError("文件不含可解码的视频画面")
+    start, end = job.get("start_seconds", 0), job.get("end_seconds", 0)
+    if job["tool"] == "trim_mp4" and not (0 <= start < end <= info["duration"] + .02):
+        raise ValueError("裁剪起止时间必须位于原片内，且终点晚于起点")
+    output = directory / "output.mp4"
+    command = [FFMPEG, "-hide_banner", "-loglevel", "error", "-y"]
+    if job["tool"] == "trim_mp4":
+        command += ["-ss", f"{start:.3f}"]
+    command += ["-i", str(source)]
+    if job["tool"] == "trim_mp4":
+        command += ["-t", f"{end - start:.3f}"]
+    command += [
+               "-map", "0:v:0", "-map", "0:a?", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+               "-preset", "medium", "-crf", "30" if job["tool"] == "compress_mp4" else "20",
+               "-c:a", "aac", "-b:a", "96k" if job["tool"] == "compress_mp4" else "160k",
+               "-movflags", "+faststart", str(output)]
+    update(job_id, status="rendering", progress=40, message="转换并检查 MP4")
+    subprocess.run(command, check=True, capture_output=True, text=True)
+    subprocess.run([FFMPEG, "-v", "error", "-xerror", "-i", str(output), "-f", "null", "-"],
+                   check=True, capture_output=True)
+    measured = probe(output)
+    expected_duration = end - start if job["tool"] == "trim_mp4" else info["duration"]
+    if (abs(measured["duration"] - expected_duration) > .3 or
+            measured["width"] != info["width"] or measured["height"] != info["height"] or
+            measured["has_audio"] != info["has_audio"]):
+        raise ValueError("输出的时长、画面尺寸或音轨与原片不一致")
+    update(job_id, status="done", progress=100, message="已生成 MP4，请预览后下载",
+           source_info=info, output_info=measured, input_bytes=source.stat().st_size,
+           output_bytes=output.stat().st_size)
+
+
+def analyze_silence(job_id: str):
+    job = read(job_id)
+    source = folder(job_id) / job["filename"]
+    update(job_id, status="analyzing", progress=20, message="检测可审核的静音区间")
+    info = probe(source)
+    if not info["has_audio"]:
+        raise ValueError("视频没有音轨，无法检测静音")
+    result = subprocess.run([FFMPEG, "-hide_banner", "-i", str(source), "-vn", "-af",
+                             "silencedetect=noise=-35dB:d=0.6", "-f", "null", "-"],
+                            capture_output=True, text=True, check=True)
+    candidates, start = [], None
+    for line in result.stderr.splitlines():
+        match = re.search(r"silence_start:\s*([0-9.]+)", line)
+        if match:
+            start = float(match.group(1))
+        match = re.search(r"silence_end:\s*([0-9.]+)", line)
+        if match and start is not None:
+            end = min(float(match.group(1)), info["duration"])
+            if end - start > .6:
+                candidates.append({"id": f"silence-{len(candidates)+1:03d}",
+                                   "start": round(start + .08, 3), "end": round(end - .08, 3)})
+            start = None
+    if start is not None and info["duration"] - start > .6:
+        candidates.append({"id": f"silence-{len(candidates)+1:03d}",
+                           "start": round(start + .08, 3), "end": round(info["duration"] - .08, 3)})
+    update(job_id, status="review", progress=100, message="请试听并选择要删除的静音区间",
+           source_info=info, candidates=candidates, selected_ids=[])
+
+
+def render_silence(job_id: str):
+    job = read(job_id)
+    directory = folder(job_id)
+    source = directory / job["filename"]
+    cuts = [item for item in job["candidates"] if item["id"] in job["selected_ids"]]
+    expected = sum(end - start for start, end in keep_segments(job["source_info"]["duration"], cuts))
+    (directory / "cuts.json").write_text(json.dumps(cuts))
+    update(job_id, status="rendering", progress=40, message="按确认的静音区间裁切")
+    output = directory / "output.mp4"
+    subprocess.run([sys.executable, str(ROOT / "scripts/cut.py"), str(source),
+                    str(directory / "cuts.json"), str(output)], check=True, capture_output=True, text=True)
+    subprocess.run([FFMPEG, "-v", "error", "-xerror", "-i", str(output), "-f", "null", "-"],
+                   check=True, capture_output=True)
+    measured = probe(output)
+    original = job["source_info"]
+    if (abs(measured["duration"] - expected) > .3 or not measured["has_audio"] or
+            (measured["width"], measured["height"]) != (original["width"], original["height"])):
+        raise ValueError("去静音输出未通过时长、音轨或画面检查")
+    update(job_id, status="done", progress=100, message="已生成去静音视频，请试听切点",
+           output_info=measured, input_bytes=source.stat().st_size, output_bytes=output.stat().st_size)
+
+
+class SilenceRenderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    candidate_ids: list[str] = Field(min_length=1, max_length=300)
+
+
+@app.post("/media-tools", status_code=202)
+async def create_media_tool(request: Request, video: UploadFile = File(...),
+                            tool: Literal["trim_mp4", "convert_mp4", "compress_mp4", "remove_silence"] = Form(...), rights: str = Form(...),
+                            start_seconds: float = Form(0), end_seconds: float = Form(0)):
+    try:
+        rights_data = RightsConfirmation.model_validate_json(rights).model_dump()
+    except ValueError:
+        raise HTTPException(422, "请确认素材、肖像和音轨处理权利")
+    ext = Path(video.filename or "").suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(415, "请选择 mp4/mov/m4v/mkv/webm")
+    job_id = uuid.uuid4().hex
+    directory = folder(job_id)
+    directory.mkdir()
+    try:
+        size = 0
+        with (directory / f"source{ext}").open("wb") as destination:
+            while chunk := await video.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_UPLOAD_BYTES:
+                    raise HTTPException(413, "素材超过上传限制")
+                destination.write(chunk)
+        if not size:
+            raise HTTPException(422, "文件为空")
+        job = {"id": job_id, "workflow": "media_tool", "tool": tool, "owner_id": authenticate(request),
+               "filename": f"source{ext}", "rights": rights_data, "status": "queued", "progress": 0,
+               "created_at": now(), "message": "任务已排队", "start_seconds": start_seconds, "end_seconds": end_seconds}
+        with _lock:
+            save(job)
+            enqueue(job_id, analyze_silence if tool == "remove_silence" else process_media_tool)
+    except Exception:
+        import shutil
+        shutil.rmtree(directory, ignore_errors=True)
+        raise
+    finally:
+        await video.close()
+    return {"id": job_id, "status": "queued", "status_url": f"/media-tools/{job_id}"}
+
+
+@app.get("/media-tools/{job_id}")
+def get_media_tool(job_id: str):
+    job = read(job_id)
+    if job.get("workflow") != "media_tool":
+        raise HTTPException(404, "任务不存在")
+    return {key: value for key, value in job.items() if key != "rights"}
+
+
+@app.post("/media-tools/{job_id}/render", status_code=202)
+def confirm_silence_removal(job_id: str, request: SilenceRenderRequest):
+    with _lock:
+        job = read(job_id)
+        if job.get("tool") != "remove_silence" or job["status"] not in {"review", "done"} or job_id in _active:
+            raise HTTPException(409, "请先完成静音检测")
+        available = {item["id"] for item in job.get("candidates", [])}
+        if len(set(request.candidate_ids)) != len(request.candidate_ids) or not set(request.candidate_ids) <= available:
+            raise HTTPException(422, "只能选择检测结果中的不同区间")
+        job.update(selected_ids=request.candidate_ids, status="queued", progress=10, message="准备裁切")
+        save(job)
+        enqueue(job_id, render_silence)
+    return {"id": job_id, "status": "queued"}
+
+
+@app.post("/media-tools/{job_id}/retry", status_code=202)
+def retry_media_tool(job_id: str):
+    with _lock:
+        job = read(job_id)
+        if job.get("workflow") != "media_tool" or job["status"] not in {"failed", "interrupted"} or job_id in _active:
+            raise HTTPException(409, "只能重试失败或中断的任务")
+        job.update(status="queued", progress=0, error="", detail="", message="准备重试")
+        save(job)
+        operation = (render_silence if job.get("selected_ids") else analyze_silence) if job["tool"] == "remove_silence" else process_media_tool
+        enqueue(job_id, operation)
+    return {"id": job_id, "status": "queued"}
+
+
+@app.get("/media-tools/{job_id}/source")
+def media_tool_source(job_id: str):
+    job = read(job_id)
+    if job.get("workflow") != "media_tool":
+        raise HTTPException(404, "任务不存在")
+    return FileResponse(folder(job_id) / job["filename"])
+
+
+@app.get("/media-tools/{job_id}/output")
+def media_tool_output(job_id: str, download: bool = False):
+    job = read(job_id)
+    if job.get("workflow") != "media_tool" or job["status"] != "done":
+        raise HTTPException(409, "成片尚未生成")
+    return FileResponse(folder(job_id) / "output.mp4", media_type="video/mp4",
+                        filename="clippingai-output.mp4" if download else None)
+
+
 @app.post("/clips/{job_id}/retry", status_code=202)
 def retry_short_clip(job_id: str):
     with _lock:
         job = read(job_id)
         if job.get("workflow") != "short_clips" or job["status"] not in {"failed", "interrupted"} or job_id in _active:
             raise HTTPException(409, "只能重试失败或中断的切片任务")
-        operation = render_short_clips if job.get("operation") == "render" else analyze_short_clips
+        operation = (render_short_clips if job.get("operation") == "render" else
+                     download_and_analyze_short_clip if (folder(job_id) / "import-url.txt").exists() else
+                     analyze_short_clips)
         job.update(status="queued", progress=0, error="", detail="", message="准备恢复任务")
         save(job)
         enqueue(job_id, operation)

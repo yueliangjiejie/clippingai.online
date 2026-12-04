@@ -1,6 +1,8 @@
-# 本地 AI 剪辑工作台
+# ClippingAI 本地多工具工作台
 
 开发起点与后续排程见 [开发计划](开发计划.md)。当前是可操作的本地 Web 原型，不是已部署的商业产品，小程序仍需走线上管线。
+
+多工具入口、各批次的实际完成状态和开放门槛见 [多工具开发与验收](多工具开发计划.md)。首页只展示切片和自动加字幕；时间裁剪、审核式去静音、转 MP4、压缩、规则去水词、模板包装、三项图片处理及四项视频质量实验已有本地独立页，但真实素材质量验收前不加入首页目录或公网 Worker。
 
 GitHub 与 Linux 容器准备、Cloudflare 接入前置条件见 [部署进度](DEPLOYMENT.md)。本仓库尚不能直接在 Cloudflare Git 导入后上线。
 
@@ -8,11 +10,11 @@ GitHub 与 Linux 容器准备、Cloudflare 接入前置条件见 [部署进度](
 
 ## 当前主线：AI 短视频切片
 
-首版对标范围以 [Clipbait 对标与首版验收](Clipbait对标与首版验收.md) 为准：用户确认上传/链接导入、AI 挑片、竖屏动态字幕、批量下载；直播实时切片下一阶段。链接导入与完整线上产品尚未完成。
+首版对标范围以 [Clipbait 对标与首版验收](Clipbait对标与首版验收.md) 为准：用户确认上传/链接导入、AI 挑片、竖屏动态字幕、批量下载；直播实时切片下一阶段。当前只实现公开 HTTPS 视频文件直链导入（80 MB 内），受控下载/任务交接测试已通过，外网真实链接尚未跑通；视频平台网页、私有链接和完整线上产品尚未完成。
 
 切片渲染现在支持三套共享字幕样式、真实词级高亮（缺词时间则整行）、文字品牌角标、完整画面留边/居中裁切。所选最多五条短片可经 `/clips/{id}/bundle` 一次下载 ZIP，包含 MP4、SRT 和源区间/样式配置清单。技术验证见 `scripts/verify_short_clip_delivery.py`；不等于真实口播、ASR 或智能选片质量已合格。
 
-首页主入口现为长视频切片：上传授权视频→本地语音识别→生成候选片段→人工预览选择（最多5条）→导出 9:16、720×1280、烧录字幕的 MP4。配置 `DEEPSEEK_API_KEY` 时，转写文本会发给 DeepSeek 进行语义候选推荐；未配置时只按完整句和时间窗提出候选，并在页面明确标注，不宣称语义 AI 已生效。每条成片由用户挑选后才渲染，没有自动发布。
+首页提供两个独立入口。切片页 `/tools/ai-video-clipper/` 进入 `/app`：上传授权视频或输入公开视频文件 HTTPS 直链→本地语音识别→候选片段试听与起止点微调→字幕纠字→人工挑选（最多5条）→9:16、720×1280 的 MP4/SRT/ZIP。直链导入在后台任务中下载，拒绝内网地址、跳转和超过 80 MB 的文件；当前环境未完成外网真链路验收。字幕页 `/tools/auto-captions/` 进入 `/app/captions`：识别→纠字与选样式→预览审核→MP4/SRT。配置 `DEEPSEEK_API_KEY` 时，切片转写文本会发给 DeepSeek 进行语义候选推荐；未配置时只按完整句和时间窗提出候选，并在页面明确标注。没有自动发布。
 
 旧口播精剪、画面修补与摄像头入口暂列实验区，不作为首发产品范围。候选切片闭环已接入代码，尚待授权真实长视频端到端验收；不能视为已上线服务。
 
@@ -29,11 +31,12 @@ cd AI快剪验证
 
 打开 <http://127.0.0.1:8765>，API 文档在 `/docs`。若服务已经在运行，直接打开页面。
 
-页面有三个入口：
+首页只有两个内测工具入口：
 
-- **口播与字幕**：上传视频→本地 Whisper 词级识别→试听/逐词纠字→确认删减→真实剪辑与字幕烧录→人工验收→下载。原片不变，历史决策可重新套用，失败/重启后可重试。
-- **美颜与修补**：图片或视频人脸局部处理、指定小区域修补、基础去噪；学习型图片超分限制2x。新增FastDVDnet五帧学习型视频去噪（需高级模型），可调强度/噪声参数。先前后对照，再确认下载。没有检出正面人脸会明确报错，不把未处理原片当美颜结果。
-- **摄像头实验**：浏览器采集→本机逐帧处理→预览/录制WebM；帧不落盘。会申请相机和话筒权限，只有用户点击才启用。只完成合成摄像头及帧接口技术测试，真实设备延迟、肤质和音画同步待验收。
+- **AI 短视频切片**：候选试听、选择、微调、纠字、竖屏成片与批量下载。
+- **自动加字幕**：只识别和包装字幕，不给出删除建议；成片需人工核对后下载。
+
+本地实验页可直接打开 `/tools/video-trim/`、`/tools/remove-silence/`、`/tools/video-converter/`、`/tools/video-compressor/`、`/tools/filler-word-cut/`、`/tools/video-templates/`、`/tools/image-upscaler/`、`/tools/image-enhancer/`、`/tools/image-repair/`、`/tools/video-enhancer/`、`/tools/video-temporal-denoise/`、`/tools/video-subtitle-repair/`、`/tools/video-mark-repair/`。其中视频字幕／标记修补只支持人工选定固定小区域，不具备自动定位或动态跟踪；五帧时序去噪不承担超分、去模糊任务。摄像头入口仍在本地实验代码中，未作为公开工具入口。
 
 语音识别、图像处理和模型推理在本机。**只有主动选择 DeepSeek 时会把转写文稿发往云端**；当前未配置密钥，页面禁用该选项。本地默认是保守的停顿/口头音规则，不是完整语义推理，所有删除建议必须人工确认。
 
@@ -67,13 +70,14 @@ python3.11 -m venv .venv
 ## API 与组合能力
 
 - `/jobs`：口播/字幕。创建时提交 `video`、`mode=quick_cut|caption`、`language=zh|en`、`suggestion_provider=local_rules|deepseek`、`burn_subtitles` 和 JSON 字符串 `rights`。可选 `transcript` 手工文本只有片段估算时间。先进入 `review`，提交 `/jobs/{id}/render` 的 `cuts` 和 `word_edits`；成片预览后 `/review` 才能正式下载。
+- `/media-tools`：本地第二批接口，支持 `trim_mp4`（按秒数裁剪）、`remove_silence`（先检测，须从候选中确认再裁切）、`convert_mp4`（常见输入转 MP4）和 `compress_mp4`。输出前检查时长、画面与音轨；压缩结果不保证一定小于原片。尚无独立工具页和真实素材质量验收。
 - `/process`：画面处理，`operation=beauty|inpaint|enhance|super_res`、强度、ROI、权利确认。`super_res` 限图片；其余可处理视频。产物需 `/process/{id}/review` 后下载。
 - `/batches`：实际图片/视频混剪、五打法人工方案、Vlog叙事方案、口播辅助多画面、批次质量闸门和反馈接口。详见各专题文档。
 - 小程序逐文件上传：`POST /batches/sessions`→`POST /batches/{id}/materials`（单文件file及upload_id）→`POST /batches/{id}/complete`。文件级续传、并发重试去重、总额度校验；适配器与身份接入见 [集成说明](集成/小程序逐文件接入.md)。
 - `/templates`：三套共享包装参数；`/jobs/{id}/render` 可携带 `packaging`，配乐首次渲染前用 `/jobs/{id}/music` 单文件上传；批次可共用包装配置。
 - `/realtime/beauty`：仅供本机浏览器实验的逐帧JPEG接口，无持久化，不是生产实时服务。
 
-启动脚本仅监听本机。默认 `AI_CUT_AUTH_MODE=local` 为匿名单用户；托管环境须设 token 模式和服务端签名密钥，所有业务接口校验 Bearer 与资源归属，旧匿名数据仍属于local。令牌由可信身份网关签发，当前没有微信登录网关或Web登录页；详见集成说明。授权声明与人工复核不等于自动证明事实或素材权利。源素材/产物保存在 `data/`，暂未自动清理；目前仅支持单服务进程，生产队列/预算/托管仍待实施。
+启动脚本仅监听本机。默认 `AI_CUT_AUTH_MODE=local` 为匿名单用户；托管环境须设 token 模式和服务端签名密钥，所有业务接口校验 Bearer 与资源归属，旧匿名数据仍属于local。当前有单 owner 内测密码页，没有微信登录或完整账号系统；详见集成说明。授权声明与人工复核不等于自动证明事实或素材权利。源素材/产物保存在 `data/`，暂未自动清理；目前仅支持单服务进程，生产队列/预算/托管仍待实施。
 
 ## 验证与证据
 
@@ -90,6 +94,11 @@ node scripts/verify_miniprogram_client.js
 .venv/bin/python scripts/verify_semantic_contract.py
 .venv/bin/python scripts/verify_temporal_video.py
 .venv/bin/python scripts/verify_packaging.py
+.venv/bin/python scripts/verify_short_clip_delivery.py
+.venv/bin/python scripts/verify_tool_pages.py
+.venv/bin/python scripts/verify_media_tools.py
+.venv/bin/python scripts/verify_media_tool_pages.py
+.venv/bin/python scripts/verify_talk_tool_pages.py
 # 本机服务启动后，独立Chrome端到端测试（使用合成摄像头，不开真实相机）
 .venv/bin/python scripts/verify_web_live.py
 ```

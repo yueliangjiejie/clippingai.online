@@ -108,6 +108,15 @@ def make_processing_router(data:Path,max_bytes:int):
     @router.get('/process/{task_id}')
     def status(task_id):
         with lock: return read(task_id)
+    @router.post('/process/{task_id}/retry',status_code=202)
+    def retry(task_id):
+        with lock:
+            job=read(task_id)
+            if job['status'] not in {'failed','interrupted'} or task_id in active:
+                raise HTTPException(409,'只能重试失败或中断的处理任务')
+            job.update(status='processing',error='',approved=False); save(job)
+            active.add(task_id); pool.submit(process,task_id)
+            return {'id':task_id,'status':'processing'}
     @router.get('/process/{task_id}/source')
     def source(task_id):
         job=read(task_id); return FileResponse(directory(task_id)/job['source'])

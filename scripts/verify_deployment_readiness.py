@@ -28,7 +28,8 @@ def main():
         client = TestClient(app.app, base_url="https://clippingai.online", follow_redirects=False)
         assert client.get('/auth/status').json()['authenticated'] is False
         assert client.get('/').status_code == 200
-        assert '内测版' in client.get('/').text
+        assert '本地内测' in client.get('/').text
+        assert '内测版' in client.get('/app').text
         assert client.post('/auth/login', json={'password': password},
                            headers={'Origin': 'https://other.invalid'}).status_code == 403
         assert client.post('/auth/login', json={'password': 'invalid'}).status_code == 401

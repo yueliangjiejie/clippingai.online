@@ -12,7 +12,7 @@ from fastapi import HTTPException, Request, Security
 from fastapi.security import HTTPBearer
 
 COOKIE = "ai_cut_session"
-PUBLIC = {"/", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
+PUBLIC = {"/", "/site.css", "/tools/ai-video-clipper/", "/tools/auto-captions/", "/tools/video-trim/", "/tools/remove-silence/", "/tools/video-converter/", "/tools/video-compressor/", "/tools/filler-word-cut/", "/tools/video-templates/", "/tools/image-upscaler/", "/tools/image-enhancer/", "/tools/image-repair/", "/tools/video-enhancer/", "/tools/video-temporal-denoise/", "/tools/video-subtitle-repair/", "/tools/video-mark-repair/", "/app", "/app/captions", "/app/quick-cut", "/app/templates", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
 BEARER = HTTPBearer(auto_error=False, description="token 模式由可信身份网关签发；local 模式仅供本机单用户")
 
 
@@ -94,12 +94,13 @@ def require_access(data: Path, recover_clip=None):
         if request.url.path in PUBLIC:
             return
         principal = authenticate(request)
-        match = re.match(r"^/(jobs|clips|batches|process)/([0-9a-f]{32})(?:/|$)", request.url.path)
+        match = re.match(r"^/(jobs|clips|media-tools|batches|process)/([0-9a-f]{32})(?:/|$)", request.url.path)
         if not match:
             return
         kind, resource_id = match.groups()
         path = {"jobs": data / resource_id / "job.json",
                 "clips": data / resource_id / "job.json",
+                "media-tools": data / resource_id / "job.json",
                 "batches": data / "batches" / resource_id / "batch.json",
                 "process": data / "processing" / resource_id / "task.json"}[kind]
         try:

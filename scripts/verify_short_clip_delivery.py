@@ -57,21 +57,29 @@ def main():
         (job_dir / "source_transcript.json").write_text(json.dumps(transcript))
         app.save({"id": job_id, "workflow": "short_clips", "owner_id": "creator_a",
                   "filename": "source.mp4", "status": "review", "progress": 100,
+                  "source_info": app.probe(source),
                   "candidates": [{"id": "clip-01", "start": 0, "end": 3.5},
                                  {"id": "clip-02", "start": .5, "end": 4}],
                   "selected_clip_ids": []})
         owner = TestClient(app.app, headers={"Authorization": "Bearer " + issue_token("creator_a")})
         other = TestClient(app.app, headers={"Authorization": "Bearer " + issue_token("creator_b")})
         url = f"/clips/{job_id}"
+        assert owner.get(url + "/transcript").json()["segments"][0]["words"][0]["text"] == "这是"
+        assert other.get(url + "/transcript").status_code == 404
         assert owner.get(url + "/bundle").status_code == 404
         for bad in ({"candidate_ids": ["clip-01", "clip-01"]},
                     {"candidate_ids": ["unknown"]},
                     {"candidate_ids": ["clip-01"], "presentation": {"framing": "automatic"}},
-                    {"candidate_ids": ["clip-01"], "presentation": {"badge": "x" * 13}}):
+                    {"candidate_ids": ["clip-01"], "presentation": {"badge": "x" * 13}},
+                    {"candidate_ids": ["clip-01"], "clip_bounds": {"clip-01": {"start": 1, "end": 5}}},
+                    {"candidate_ids": ["clip-01"], "word_edits": {"99": "错误"}},
+                    {"candidate_ids": ["clip-01"], "word_edits": {"0": " "}}):
             assert owner.post(url + "/render", json=bad).status_code == 422
         presentation = {"preset": "clear", "caption_mode": "word", "framing": "fit", "badge": "技术样片"}
         response = owner.post(url + "/render", json={"candidate_ids": ["clip-01", "clip-02"],
-                                                       "presentation": presentation})
+                                                       "presentation": presentation,
+                                                       "clip_bounds": {"clip-02": {"start": .75, "end": 3.75}},
+                                                       "word_edits": {"0": "我们"}})
         assert response.status_code == 202, response.text
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
@@ -82,9 +90,9 @@ def main():
         assert job["status"] == "done", job
         assert job["presentation"] == presentation
         assert len(job["clip_outputs"]) == 2
-        for output in job["clip_outputs"]:
+        for index, output in enumerate(job["clip_outputs"]):
             assert (output["width"], output["height"]) == (720, 1280)
-            assert abs(output["duration"] - 3.5) < .12
+            assert abs(output["duration"] - (3.5 if index == 0 else 3.0)) < .12
             assert output["caption_report"]["unaligned_lines"] == 0
             assert app.probe(job_dir / output["filename"])["has_audio"]
         bundle = owner.get(url + "/bundle")
@@ -94,8 +102,23 @@ def main():
             assert archive.testzip() is None
             manifest = json.loads(archive.read("manifest.json"))
             assert manifest["presentation"] == presentation
-            assert manifest["clips"][1]["source_start"] == .5
+            assert manifest["clips"][1]["source_start"] == .75
+            assert "我们" in archive.read("short-01.srt").decode()
         assert other.get(url + "/bundle").status_code == 404
+
+        interrupted = app.read(job_id)
+        interrupted["status"] = "queued"
+        interrupted["operation"] = "render"
+        app.save(interrupted)
+        assert owner.get(url).json()["status"] == "interrupted"
+        assert owner.post(url + "/retry").status_code == 202
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            resumed = owner.get(url).json()
+            if resumed["status"] in {"done", "failed"}:
+                break
+            time.sleep(.1)
+        assert resumed["status"] == "done", resumed
 
         result = job_dir / "short-01.mp4"
         capture = cv2.VideoCapture(str(result))
