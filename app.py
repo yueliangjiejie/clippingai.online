@@ -393,6 +393,25 @@ async def create_job(request: Request, video: UploadFile = File(...), transcript
     return {"id": job_id, "status": "queued", "status_url": f"/jobs/{job_id}"}
 
 
+@app.get("/jobs")
+def recent_talk_jobs(request: Request):
+    owner = authenticate(request)
+    jobs = []
+    with _lock:
+        for path in DATA.glob("*/job.json"):
+            try:
+                job = read(path.parent.name)
+            except (HTTPException, OSError, ValueError, KeyError):
+                continue
+            if job.get("workflow") or job.get("owner_id", "local") != owner or job.get("mode") not in {"caption", "quick_cut"}:
+                continue
+            jobs.append({"id": job["id"], "mode": job["mode"], "status": job["status"],
+                         "created_at": job.get("created_at", ""), "updated_at": job.get("updated_at", ""),
+                         "progress": job.get("progress", 0), "release_status": job.get("release_status", "")})
+    jobs.sort(key=lambda item: (item["updated_at"], item["id"]), reverse=True)
+    return {"scope": "local_jobs_only", "jobs": jobs[:20]}
+
+
 def analyze_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
@@ -545,6 +564,26 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
     finally:
         await video.close()
     return {"id": job_id, "status": "queued", "status_url": f"/clips/{job_id}"}
+
+
+@app.get("/clips")
+def recent_short_clip_jobs(request: Request):
+    owner = authenticate(request)
+    jobs = []
+    with _lock:
+        for path in DATA.glob("*/job.json"):
+            try:
+                job = read(path.parent.name)
+            except (HTTPException, OSError, ValueError, KeyError):
+                continue
+            if job.get("workflow") != "short_clips" or job.get("owner_id", "local") != owner:
+                continue
+            jobs.append({"id": job["id"], "status": job["status"],
+                         "created_at": job.get("created_at", ""), "updated_at": job.get("updated_at", ""),
+                         "progress": job.get("progress", 0), "output_count": len(job.get("clip_outputs", [])),
+                         "source_seconds": (job.get("source_info") or {}).get("duration")})
+    jobs.sort(key=lambda item: (item["updated_at"], item["id"]), reverse=True)
+    return {"scope": "local_jobs_only", "jobs": jobs[:20]}
 
 
 class DirectClipImport(BaseModel):
