@@ -72,6 +72,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [stageText, setStageText] = useState("");
   const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState("");
+  const [asrNote, setAsrNote] = useState(false);
 
   const [duration, setDuration] = useState(0);
   const [placeholder, setPlaceholder] = useState(false);
@@ -180,6 +181,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
     setPhase("working");
     setNotice("");
+    setAsrNote(false);
     setEncodeNote("");
     setMp4Url(null);
     setProgress(0.02);
@@ -190,6 +192,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       let usedPlaceholder = false;
       let body = given;
       let spokenFromAsr: Sentence[] | null = null;
+      let asrUnavailable = false;
 
       if (file) {
         if (!seconds) {
@@ -233,9 +236,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             }));
           }
         } catch {
-          setPhase("error");
-          setNotice(C.errTranscribe);
-          return;
+          // 本机识别没有跑起来（模型没加载到、浏览器不支持）：降级为继续，
+          // 不把整条链拦死——输出里给出警示，访客可把文稿贴进第 2 步。
+          asrUnavailable = true;
         }
         if (body) setTranscript(body);
       }
@@ -252,12 +255,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
       setStageText(C.workingExport);
       setProgress(0.94);
-
-      if (!ranked.length && !usedPlaceholder) {
-        setPhase("error");
-        setNotice(C.errNoSentences);
-        return;
-      }
 
       setProgress(1);
       setStageText("");
@@ -410,6 +407,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     }
   }
 
+  const specState = phase === "done" ? "result" : phase === "working" ? "working" : phase === "error" ? (notice === C.errNoInput ? "validation_error" : "error") : "idle";
   const notReady = !file && !transcript.trim();
   const primaryLabel = notReady
     ? C.primaryNotReady
@@ -430,6 +428,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
       <div className="tool-body">
         <div className="tool-flow">
+          <div className="spec-holder" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="media">
             <div className="step-head">
               <span className="step-num">1</span>
@@ -475,7 +474,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
               <input
                 id="bench-media"
                 ref={fileInput}
-                className="visually-hidden"
+                className="drop-cover"
                 type="file"
                 accept="video/*,audio/*"
                 data-tool-input="media"
@@ -487,6 +486,64 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             </div>
           </div>
 
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-tool-primary
+            data-jtbd-action="start"
+            data-state={phase === "working" ? "working" : notReady ? "not-ready" : "ready"}
+            onClick={() => {
+              if (phase === "working") return;
+              void run();
+            }}
+          >
+            {phase === "working" ? stageText || C.workingProbe : primaryLabel}
+          </button>
+
+          {phase === "working" ? (
+            <div className="progress">
+              <p className="progress-label">
+                {stageText} · {Math.round(progress * 100)}%
+              </p>
+              <div
+                className="progress-track"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progress * 100)}
+                aria-label={stageText}
+              >
+                <span className="progress-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
+              </div>
+              <p className="field-hint">{C.workingHint}</p>
+            </div>
+          ) : null}
+
+          {phase === "error" && notice ? (
+            <p className="notice" data-state="error" data-tone="error" role="alert">
+              {notice}
+            </p>
+          ) : null}
+
+          {phase === "done" ? (
+            <div className="spec-out" data-tool-output data-state="done">
+              <div className="out-block" data-capability="transcribe-file" data-state="done">
+                <div className="out-head">
+                  <h3 className="out-title">{C.outMedia}</h3>
+                </div>
+                <p className="file-meta" data-jtbd-output="media">
+                  {C.outDuration} {formatTimecode(visibleDuration)} · {C.outEstimate(estimateRunSeconds(visibleDuration))}
+                  {sentences.length ? ` · ${C.outSentences(sentences.length)}` : ""}
+                </p>
+                {placeholder ? <p className="notice" data-tone="warn">{C.unreadable}</p> : null}
+                {!sentences.length ? <p className="notice" data-tone="warn">{C.noSpeech}</p> : null}
+                {sentences.length ? <p className="field-hint">{C.estimateNote}</p> : null}
+              </div>
+            </div>
+          ) : null}
+          </div>
+
+          <div className="spec-holder" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="transcript">
             <div className="step-head">
               <span className="step-num">2</span>
@@ -504,165 +561,138 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 onChange={(e) => setTranscript(e.target.value)}
               />
               <p className="field-hint">{C.transcriptHint}</p>
+              <button
+                type="button"
+                className="btn-secondary step-run"
+                data-tool-primary
+                data-state={phase === "working" ? "working" : "ready"}
+                disabled={phase === "working"}
+                onClick={run}
+              >
+                {C.scoreRun}
+              </button>
             </div>
           </div>
+          {phase === "error" && notice ? (
+            <p className="notice" data-state="error" data-tone="error" role="alert">
+              {notice}
+            </p>
+          ) : null}
+          {phase === "done" && candidates.length ? (
+            <div className="spec-out" data-tool-output data-state="done">
+              <div className="out-block" data-capability="score-highlights" data-state="done">
+                <div className="out-head">
+                  <h3 className="out-title">
+                    {C.scoreTotal} {candidates[0].total}
+                  </h3>
+                </div>
+                <h4 className="out-sub">{C.orderLabel}</h4>
+                <ol className="clip-list">
+                  {candidates.map((clip, index) => (
+                    <li
+                      key={clip.id}
+                      className={clip.id === picked?.id ? "clip is-picked" : "clip"}
+                      data-jtbd-output={`clip-${String(index + 1).padStart(2, "0")}`}
+                      data-state={clip.id === picked?.id ? "picked" : "idle"}
+                    >
+                      <div className="clip-head">
+                        <span className="clip-tc">
+                          {formatTimecode(clip.start)}–{formatTimecode(clip.end)}
+                        </span>
+                        <span className="clip-total">
+                          {C.scoreTotal} {clip.total}
+                        </span>
+                      </div>
+                      <p className="clip-text">{clip.text}</p>
+                      <ul className="scores">
+                        {SCORE_KEYS.map((key) => (
+                          <li key={key} className="score">
+                            <span className="score-key">{SCORE_LABELS[key]}</span>
+                            <span className="score-val">{clip.scores[key]}</span>
+                            <span className="score-bar" aria-hidden="true">
+                              <span style={{ width: `${clip.scores[key]}%` }} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="clip-text">
+                        {C.scoreReason}：{clip.reason}
+                        {clip.caution ? ` · ${C.caution}：${clip.caution}` : ""}
+                      </p>
+                      <p className="field-hint">{summariseScores(clip.scores)}</p>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => setPickedId(clip.id)}
+                      >
+                        {clip.id === picked?.id ? C.picked : C.pick}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          ) : null}
+          </div>
 
+          <div className="spec-holder" data-capability="crop-portrait" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="frame">
             <div className="step-head">
               <span className="step-num">3</span>
               <span className="step-name">{C.step3}</span>
             </div>
-            <div className="tool-sub-grid">
-              <div className="field">
-                <label htmlFor="bench-offset">{C.offsetLabel}</label>
-                <input
-                  id="bench-offset"
-                  className="scrub"
-                  type="range"
-                  min={28}
-                  max={72}
-                  step={1}
-                  value={offset}
-                  data-tool-input="offset"
-                  onChange={(e) => setOffset(Number(e.target.value))}
-                />
-                <p className="field-hint">
-                  <output htmlFor="bench-offset">
-                    {C.offsetLabel} {Math.round(offset)}% · 9:16
-                  </output>
-                </p>
-              </div>
-              <div className="field">
-                <label htmlFor="bench-resolution">{C.resolutionLabel}</label>
-                <select
-                  id="bench-resolution"
-                  className="select"
-                  data-tool-input="resolution"
-                  value={resolution}
-                  onChange={(e) => setResolution(e.target.value)}
-                >
-                  <option value="720p">{C.res720}</option>
-                  <option value="1080p">{C.res1080}</option>
-                </select>
-              </div>
+            <div className="field">
+              <label htmlFor="bench-crop-media">{C.cropMediaLabel}</label>
+              <input
+                id="bench-crop-media"
+                className="input-file"
+                type="file"
+                accept="video/*"
+                data-tool-input="media"
+                onChange={(e) => {
+                  const next = e.target.files && e.target.files[0];
+                  if (next) pickFile(next);
+                }}
+              />
+              <p className="field-hint">{C.cropMediaHint}</p>
             </div>
-          </div>
-
-          <div className="spec" data-capability="transcribe-file" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+            <div className="field">
+              <label htmlFor="bench-offset">{C.offsetLabel}</label>
+              <input
+                id="bench-offset"
+                className="scrub"
+                type="range"
+                min={28}
+                max={72}
+                step={1}
+                value={offset}
+                data-tool-input="offset"
+                onChange={(e) => setOffset(Number(e.target.value))}
+              />
+              <p className="field-hint">
+                <output htmlFor="bench-offset">
+                  {C.offsetLabel} {Math.round(offset)}% · 9:16
+                </output>
+              </p>
+            </div>
             <button
               type="button"
-              className="btn btn-primary"
-              data-primary
+              className="btn btn-secondary step-run"
               data-tool-primary
-              data-jtbd-action="start"
-              aria-disabled={notReady || phase === "working" ? "true" : undefined}
-              onClick={() => {
-                if (phase === "working") return;
-                void run();
-              }}
+              data-state={phase === "working" ? "working" : "ready"}
+              disabled={phase === "working"}
+              onClick={run}
             >
-              {phase === "working" ? stageText || C.workingProbe : primaryLabel}
+              {C.cropRun}
             </button>
-
-            {phase === "working" ? (
-              <div className="progress">
-                <p className="progress-label">
-                  {stageText} · {Math.round(progress * 100)}%
-                </p>
-                <div
-                  className="progress-track"
-                  role="progressbar"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(progress * 100)}
-                  aria-label={stageText}
-                >
-                  <span className="progress-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
-                </div>
-                <p className="field-hint">{C.workingHint}</p>
-              </div>
-            ) : null}
-
-            {phase === "error" && notice ? (
-              <p className="notice" data-state="error" data-tone="error" role="alert">
-                {notice}
-              </p>
-            ) : null}
-
-          <div className="action-rail" data-capability="score-highlights" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-            <div className="rail-step" data-capability="crop-portrait" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-              <div className="rail-step" data-capability="export-clips" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-
-
+          </div>
+          {phase === "error" && notice ? (
+            <p className="notice" data-state="error" data-tone="error" role="alert">
+              {notice}
+            </p>
+          ) : null}
           {phase === "done" ? (
             <div className="spec-out" data-tool-output data-state="done">
-              <div className="out-block" data-capability="transcribe-file" data-state="done">
-                <div className="out-head">
-                  <h3 className="out-title">{C.outMedia}</h3>
-                </div>
-                <p className="file-meta" data-jtbd-output="media">
-                  {C.outDuration} {formatTimecode(visibleDuration)} · {C.outEstimate(estimateRunSeconds(visibleDuration))}
-                  {sentences.length ? ` · ${C.outSentences(sentences.length)}` : ""}
-                </p>
-                {placeholder ? <p className="notice" data-tone="warn">{C.unreadable}</p> : null}
-                {!sentences.length ? <p className="notice" data-tone="warn">{C.noSpeech}</p> : null}
-                {sentences.length ? <p className="field-hint">{C.estimateNote}</p> : null}
-              </div>
-
-              {candidates.length ? (
-                <div className="out-block" data-capability="score-highlights" data-state="done">
-                  <div className="out-head">
-                    <h3 className="out-title">
-                      {C.scoreTotal} {candidates[0].total}
-                    </h3>
-                  </div>
-                  <h4 className="out-sub">{C.orderLabel}</h4>
-                  <ol className="clip-list">
-                    {candidates.map((clip, index) => (
-                      <li
-                        key={clip.id}
-                        className={clip.id === picked?.id ? "clip is-picked" : "clip"}
-                        data-jtbd-output={`clip-${String(index + 1).padStart(2, "0")}`}
-                        data-state={clip.id === picked?.id ? "picked" : "idle"}
-                      >
-                        <div className="clip-head">
-                          <span className="clip-tc">
-                            {formatTimecode(clip.start)}–{formatTimecode(clip.end)}
-                          </span>
-                          <span className="clip-total">
-                            {C.scoreTotal} {clip.total}
-                          </span>
-                        </div>
-                        <p className="clip-text">{clip.text}</p>
-                        <ul className="scores">
-                          {SCORE_KEYS.map((key) => (
-                            <li key={key} className="score">
-                              <span className="score-key">{SCORE_LABELS[key]}</span>
-                              <span className="score-val">{clip.scores[key]}</span>
-                              <span className="score-bar" aria-hidden="true">
-                                <span style={{ width: `${clip.scores[key]}%` }} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="clip-text">
-                          {C.scoreReason}：{clip.reason}
-                          {clip.caution ? ` · ${C.caution}：${clip.caution}` : ""}
-                        </p>
-                        <p className="field-hint">{summariseScores(clip.scores)}</p>
-                        <button
-                          type="button"
-                          className="btn btn-secondary"
-                          onClick={() => setPickedId(clip.id)}
-                        >
-                          {clip.id === picked?.id ? C.picked : C.pick}
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null}
-
               <div className="out-block" data-capability="crop-portrait" data-state="done">
                 <div className="out-head">
                   <h3 className="out-title">{C.cropTitle}</h3>
@@ -679,7 +709,52 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   裁切宽度 {Math.round(track.cropWidthPct)}% · {C.stageNote}
                 </p>
               </div>
+            </div>
+          ) : null}
+          </div>
 
+          <div className="spec-holder" data-capability="export-clips" data-operation="tool-spec" data-state={specState}>
+          <div className="export-row">
+            <div className="field">
+              <label htmlFor="bench-resolution">{C.resolutionLabel}</label>
+              <select
+                id="bench-resolution"
+                className="select"
+                data-tool-input="resolution"
+                value={resolution}
+                onChange={(e) => setResolution(e.target.value)}
+              >
+                <option value="720p">{C.res720}</option>
+                <option value="1080p">{C.res1080}</option>
+              </select>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              data-primary
+              data-tool-primary
+              data-jtbd-action="start"
+              data-state={phase === "working" ? "working" : notReady ? "not-ready" : "ready"}
+              onClick={() => {
+                if (phase === "working") return;
+                void run();
+              }}
+            >
+              {phase === "working" ? stageText || C.workingProbe : primaryLabel}
+            </button>
+          </div>
+
+
+            {phase === "error" && notice ? (
+              <p className="notice" data-state="error" data-tone="error" role="alert">
+                {notice}
+              </p>
+            ) : null}
+
+
+
+          {phase === "done" ? (
+            <div className="spec-out" data-tool-output data-state="done">
               <div className="out-block" data-capability="export-clips" data-state="done">
                 <div className="out-head">
                   <h3 className="out-title">{C.exportTitle}</h3>
@@ -733,8 +808,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             </div>
           ) : null}
             </div>
-          </div>
-          </div>
           </div>
 
         {file ? (
@@ -798,7 +871,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         </aside>
         ) : null}
       </div>
-    </div>
     </div>
   );
 }

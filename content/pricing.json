@@ -8,38 +8,6 @@
       "label": "免费开始剪辑",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "订阅专业版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅工作室版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "按年订阅专业版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "按年订阅工作室版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [

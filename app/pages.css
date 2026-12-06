@@ -307,6 +307,7 @@ a.focus\:text-on-accent:focus {
   overflow-x: auto;
   border-radius: 12px;
   background: #fff;
+  padding: 6px 16px 16px;
 }
 .pg-table {
   width: 100%;

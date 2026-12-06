@@ -10,8 +10,8 @@ import type { PageProps } from "./page-props";
  * an answer comes; the approved copy follows it.
  *
  * This route draws its own chrome and copy blocks instead of the shared
- * SiteChrome/PageBlocks so a free-first build carries no checkout control
- * (data-shipsite-checkout) on /contact/.
+ * SiteChrome/PageBlocks, which on a paid build would carry a buy control the
+ * free-first launch must not show on /contact/.
  */
 
 function renderCopy(text: string): ReactNode[] {

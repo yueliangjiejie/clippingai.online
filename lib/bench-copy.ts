@@ -20,6 +20,8 @@ export const BENCH_COPY = {
   transcriptHint: "一行一句。工具按句子切段，再给每段打分。",
 
   step3: "竖屏取景",
+  cropMediaLabel: "取景素材（默认用第 1 步选入的视频）",
+  cropMediaHint: "想单独取景另一段视频时在这里另选，否则留空。",
   offsetLabel: "主体中心位置",
   resolutionLabel: "导出分辨率",
   res720: "720p · 免费",
@@ -29,6 +31,8 @@ export const BENCH_COPY = {
   primaryFromFile: "开始转写并拆段",
   primaryFromText: "按文稿挑高光",
   primaryRerun: "重新拆一遍",
+  scoreRun: "按这篇文稿挑高光",
+  cropRun: "开始取景",
 
   stageEmpty: "选入素材后，这里显示 9:16 竖屏取景",
   stageTag: "9:16",

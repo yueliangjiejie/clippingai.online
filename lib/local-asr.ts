@@ -15,7 +15,7 @@ export type AsrResult = {
 
 export type AsrProgress = (stage: string, ratio: number, detail: string) => void;
 
-const CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm";
+const CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm";
 const MODEL = "Xenova/whisper-base";
 
 type Pipeline = (audio: Float32Array, options: Record<string, unknown>) => Promise<unknown>;

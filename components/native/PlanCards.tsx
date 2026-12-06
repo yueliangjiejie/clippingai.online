@@ -5,9 +5,11 @@ import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-
 
 /**
  * The three plan cards with the monthly/annual billing toggle. Both periods'
- * prices and checkout links are always in the HTML (shown or hidden by
- * data-billing / data-period rules in app/pages.css), so the page carries the
- * full price set without JavaScript too.
+ * prices are always in the HTML (shown or hidden by data-billing / data-period
+ * rules in app/pages.css), so the page carries the full price set without
+ * JavaScript too. The site launches free first: the paid tiers show their
+ * prices as "coming soon" and carry nothing to buy today — no checkout control
+ * until the owner turns payments on.
  */
 
 function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" | "year" }) {
@@ -21,17 +23,18 @@ function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" 
   );
 }
 
-function Cta({ href, label, period, productId }: { href: string; label: string; period: "month" | "year"; productId: string }) {
-  const checkout = href.startsWith("/api/");
+function SoonCta({ period }: { period: "month" | "year" }) {
   return (
-    <a
+    <button
+      type="button"
       className="btn btn-primary plan-cta"
       data-period={period}
-      href={href}
-      {...(checkout ? { "data-shipsite-checkout": "", "data-product": productId } : {})}
+      data-state="soon"
+      aria-disabled="true"
+      title={PRICING_COPY.soonHint}
     >
-      {label}
-    </a>
+      {PRICING_COPY.soonCta}
+    </button>
   );
 }
 
@@ -53,8 +56,8 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
         </div>
       ) : (
         <div className="plan-buys">
-          <Cta href={plan.ctas.month.href} label={plan.ctas.month.label} period="month" productId={plan.id} />
-          <Cta href={plan.ctas.year.href} label={plan.ctas.year.label} period="year" productId={`${plan.id}-annual`} />
+          <SoonCta period="month" />
+          <SoonCta period="year" />
         </div>
       )}
     </li>

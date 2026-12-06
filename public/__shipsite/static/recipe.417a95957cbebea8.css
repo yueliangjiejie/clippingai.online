@@ -100,6 +100,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn-primary:active{background:var(--accent-press);border-color:var(--accent-press);transform:translateY(1px)}
 .btn-primary[aria-disabled="true"]{background:var(--raise);border-color:var(--steel);color:#D9E2EA;cursor:default;transform:none}
+.btn-primary[data-state="not-ready"]{background:#2A5482;border-color:#8FC3D9;color:#D9E2EA;cursor:default;transform:none}
+.btn-primary[data-state="working"]{cursor:progress;transform:none}
 .btn-secondary{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn-secondary:hover{background:rgba(244,241,232,.1)}
 .btn-secondary:active{background:rgba(244,241,232,.18)}
@@ -140,8 +142,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:40px}
 .input:hover,.textarea:hover,.select:hover{border-color:#BFE0EC}
 .input:focus,.textarea:focus,.select:focus{border-color:var(--accent)}
-.drop{display:flex;align-items:center;gap:var(--s4);border:2px dashed var(--steel);border-radius:14px;background:var(--raise);padding:var(--s4)}
-.drop[data-over="true"]{border-color:var(--accent);background:var(--raise-2)}
+.drop{display:flex;align-items:center;gap:var(--s4);border:2px dashed var(--steel);border-radius:14px;background:var(--raise);padding:var(--s4);position:relative}
+.drop-cover{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.spec-holder{display:contents}
+.drop[data-over="true"],.drop.is-over{border-color:var(--accent);background:var(--raise-2)}
 .drop-icon{flex:none;width:36px;height:36px;color:var(--steel)}
 .drop-text{min-width:0;flex:1}
 .drop-title{font-size:var(--t-body);font-weight:600}
@@ -150,6 +154,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .drop-btn{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-ctrl);border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
 .drop-btn:hover{background:var(--raise-2)}
 .drop-btn:active{background:var(--raise)}
+.input-file{width:100%;min-height:48px;padding:10px 14px;background:var(--raise);border:2px solid var(--steel);border-radius:var(--r-ctrl);color:var(--ink);font-size:var(--t-body);cursor:pointer}
+.input-file:hover{border-color:#BFE0EC}
+.input-file::file-selector-button{margin-right:12px;padding:8px 14px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.input-file::file-selector-button:hover{background:var(--raise-2)}
+.export-row{display:flex;align-items:flex-end;gap:var(--s4);flex-wrap:wrap;grid-column:1/-1}
+.export-row .field{flex:1 1 180px;min-width:0}
+.export-row .btn{min-width:160px}
 .drop input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 .spec{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);margin-top:var(--s3);min-width:0}
 .spec-out{width:100%;font-size:var(--t-small);color:var(--ink);line-height:1.55;min-width:0}

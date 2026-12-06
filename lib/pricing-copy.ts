@@ -8,7 +8,9 @@ export const PRICING_COPY = {
   toggleLabel: "计费周期",
   monthly: "按月",
   yearly: "按年",
-  yearlySaving: "省 17%",
+  yearlySaving: "按年付比月付省约 17%",
+  soonCta: "购买即将开放",
+  soonHint: "付费档定价已定，购买通道即将开放；今天先用免费版。",
   freeCta: "免费开始剪辑",
   comingSoon: "即将开通",
   terms:
