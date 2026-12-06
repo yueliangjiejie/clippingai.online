@@ -1,0 +1,187 @@
+{
+  "title": "ClippingAI Pricing — Free & Starter Plans",
+  "description": "Start free on your own device, or buy Starter for 120 cloud minutes a month: faster processing, 90-minute inputs and batch export. $12 monthly or $120 a year.",
+  "h1": "ClippingAI pricing: start free, upgrade when you need speed",
+  "heroText": "Every plan includes watermark-free 9:16 clips. The free plan runs entirely on your device; Starter runs the same job on our cloud engine, for creators who process 30-to-90-minute episodes every week and would rather buy minutes than wait for a local render.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us about billing",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "ClippingAI is built for creators and small marketing teams whose video repurposing means turning one long recording into a week of shorts. Pick the plan that matches your footage; you can switch at any time.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For trying the tool and for footage that fits your machine. $0. Runs on your own device with no sign-in and no count: inputs up to 30 minutes, highlight ranking, 9:16 reframing with speaker tracking, burned auto captions, watermark-free MP4 export, one clip at a time."
+        },
+        {
+          "title": "Starter",
+          "body": "Recommended for weekly podcasters, coaches and marketers. $12 a month for 120 cloud minutes a month. Processes on our cloud engine in minutes instead of a local render, accepts inputs up to 90 minutes, and exports every ranked clip in one batch — with cloud processing under a no-training, no-retention commitment. Sign-in comes with your purchase."
+        },
+        {
+          "title": "Starter annual",
+          "body": "The same Starter plan for people who know they will clip every month. $120 a year — $10 a month, 17% saved against monthly billing, billed $120 once a year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "One sentence per row; everything both plans share (highlight detection, auto captions, 9:16 with speaker tracking, watermark-free MP4) is not listed again here.",
+      "items": [
+        {
+          "title": "Why there is no free cloud trial",
+          "body": "Cloud minutes are bought in advance, not sampled: the free plan already covers the whole job within 30-minute inputs, so Starter exists for length and speed, not for locked features."
+        }
+      ],
+      "table": {
+        "caption": "Free vs Starter",
+        "columns": [
+          "Free",
+          "Starter"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Where processing runs",
+              "Your device"
+            ],
+            "status": "working",
+            "recordKey": "processing-place",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Input length",
+              "Up to 30 minutes"
+            ],
+            "status": "working",
+            "recordKey": "input",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Cloud minutes",
+              "None — the device path costs nothing"
+            ],
+            "status": "working",
+            "recordKey": "minutes",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Batch export of all ranked clips",
+              "Clip by clip"
+            ],
+            "status": "working",
+            "recordKey": "batch",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed"
+            ],
+            "status": "working",
+            "recordKey": "signin",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as a cloud minute?",
+      "answer": "One minute of input video processed on Starter. A 45-minute episode uses 45 of your 120 monthly minutes, however many clips it produces. Minutes reset with each monthly billing period. The free plan runs on your own device with no sign-in and no count, so it stays available whatever your Starter balance is."
+    },
+    {
+      "question": "Can I cancel Starter?",
+      "answer": "Yes, any time, from your account. Cancelling stops the next charge; you keep access and any remaining minutes to the end of the period you have paid for, and after that you fall back to the free plan, which does not expire."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "Refunds and cancellations follow the refund and cancellation policy linked in the footer: [read it before you buy](/refund-policy/). If a charge went through in error, or the cloud processing failed on a file it should have handled, [contact us](/contact/) with the date and amount and we will sort it out."
+    },
+    {
+      "question": "What happens to my footage in cloud processing?",
+      "answer": "Starter sends your input to our server to process. That processing runs under a no-training and no-retention commitment: your video is not used to train any model and is not kept after processing. The details, including your rights under GDPR and CCPA, are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Is checkout secure?",
+      "answer": "Yes. Payment runs on a standard hosted checkout over an encrypted connection — ClippingAI never sees or stores your card details. Cancel anytime from your account; the refund terms are the FAQ above."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "ClippingAI Starter",
+        "description": "Cloud processing plan for ClippingAI: 120 cloud minutes a month, inputs up to 90 minutes, batch export of ranked 9:16 clips.",
+        "brand": {
+          "@type": "Brand",
+          "name": "ClippingAI"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter monthly",
+            "price": "12.00",
+            "priceCurrency": "USD",
+            "category": "Subscription"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter annual",
+            "price": "120.00",
+            "priceCurrency": "USD",
+            "category": "Subscription"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What counts as a cloud minute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One minute of input video processed on Starter. Minutes reset with each monthly billing period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel Starter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, any time. Cancelling stops the next charge; you keep access to the end of the paid period and fall back to the free plan."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

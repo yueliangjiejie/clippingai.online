@@ -1,0 +1,75 @@
+{
+  "title": "Contact ClippingAI",
+  "description": "Write to the person who runs ClippingAI about a wrong result, a missing feature, a billing question or a privacy request. Messages are answered by email.",
+  "h1": "Contact ClippingAI",
+  "heroText": "ClippingAI is an independent site run by its owner, and this form reaches the owner directly. Tell us what you need and you will get a real answer, usually within two business days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One subject per message keeps the answer fast. These are the four kinds of messages this form is for.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A clip cut mid-sentence, a caption error, a 9:16 vertical clips reframe that loses the speaker, or a highlight ranking that misses the best moment. Tell us what you put in and what came out."
+        },
+        {
+          "title": "A missing feature or a bug",
+          "body": "Something the tool should do but does not, or a page that misbehaves in your browser. Say which browser and device you used."
+        },
+        {
+          "title": "Billing or a plan question",
+          "body": "Questions about the Starter plan, a renewal, a charge or an allowance that does not match what you used."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Requests about your data, your footage privacy, or deleting your account and its records. See the [Privacy Policy](/privacy/) first, then write here."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A message we can act on saves a round trip. The details below are what we need for each kind of request.",
+      "items": [
+        {
+          "title": "For a wrong result",
+          "body": "The video's length and type (for example a podcast to shorts job or a talking-head recording), the settings you picked, and the result you expected instead."
+        },
+        {
+          "title": "For a billing question",
+          "body": "The email address on the account, the date and amount of the charge, and what you expected to be charged."
+        },
+        {
+          "title": "For a privacy request",
+          "body": "The email address on the account and what you want done: a copy of your data, a correction, or deletion."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Said once, so no one waits on an answer that will not come.",
+      "items": [
+        {
+          "title": "Copyright clearance",
+          "body": "We cannot tell you whether you may clip someone else's stream, podcast or recording. Rights belong to whoever holds them; only clip material you own or have permission to use."
+        },
+        {
+          "title": "Content strategy and growth",
+          "body": "We build the clipper, not your channel. Questions about going viral, posting schedules or platform algorithms are outside what we do."
+        },
+        {
+          "title": "Other people's accounts",
+          "body": "For security, account and billing details go only to the email address on the account."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact ClippingAI"
+  }
+}

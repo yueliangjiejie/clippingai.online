@@ -1,0 +1,76 @@
+{
+  "title": "ClippingAI Privacy Policy",
+  "description": "How ClippingAI handles your footage: free clipping runs on your device and nothing is uploaded, cloud processing is no-training and no-retention, with GDPR and CCPA rights.",
+  "h1": "ClippingAI Privacy Policy",
+  "heroText": "This policy states how ClippingAI handles your data. It is written for visitors in the United States and the European Economic Area, and it follows the California Consumer Privacy Act (CCPA) and the EU General Data Protection Regulation (GDPR).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-process",
+      "title": "What we process",
+      "body": "The two ways to use ClippingAI handle your video differently, and the difference is the whole policy.",
+      "items": [
+        {
+          "title": "Free, browser-based clipping",
+          "body": "When you clip on the free path, transcription, highlight detection, reframing and clip export all happen in your browser. Your file never leaves your device, so there is no upload to protect."
+        },
+        {
+          "title": "Cloud processing minutes",
+          "body": "A paid plan adds cloud minutes for long files. When you use them, the video you submit is sent to our server, processed, and the finished clips are returned to you. Payment details are handled by our payment provider and never reach our servers in full."
+        },
+        {
+          "title": "Account records",
+          "body": "If you buy a plan, we keep the email address on the account, the plan, the minutes used and the payment status, so the service works and your invoice is correct."
+        }
+      ]
+    },
+    {
+      "id": "no-training-no-retention",
+      "title": "No training, no retention",
+      "body": "These are contractual commitments about every data layer, not marketing language.",
+      "items": [
+        {
+          "title": "No-training",
+          "body": "Your video, its transcript and its captions are never used to train any machine learning model, ours or anyone else's."
+        },
+        {
+          "title": "No-retention",
+          "body": "Footage and transcripts submitted for cloud processing are deleted once your job finishes and the clips are delivered. We do not keep a copy for later use."
+        },
+        {
+          "title": "No selling or sharing",
+          "body": "We do not sell, rent or share your personal information or your footage with advertisers or data brokers. Under the CCPA, this is a commitment that we have not sold or shared personal information in the preceding twelve months."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "Wherever you live in the EEA or California, the same practical route exists: write through the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "GDPR",
+          "body": "You can ask for a copy of your personal data, correct it, have it erased, object to or restrict processing, and withdraw consent. Our legal basis for account records is contract performance; for the email you send us, it is legitimate interest."
+        },
+        {
+          "title": "CCPA",
+          "body": "You can ask what personal information we collect, request deletion, and correct inaccurate information. You will not be discriminated against for making a request."
+        },
+        {
+          "title": "How fast we answer",
+          "body": "We verify you by the email address on the account and answer within 30 days, the deadline GDPR sets and the one we hold ourselves to everywhere."
+        }
+      ]
+    },
+    {
+      "id": "children-and-changes",
+      "title": "Children and changes",
+      "body": "ClippingAI is not directed at children under 16, and we do not knowingly collect their data. If this policy changes, the new version is dated on this page, and material changes are announced on the site before they take effect. The rest of how the site works is set out in the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "ClippingAI Privacy Policy"
+  }
+}

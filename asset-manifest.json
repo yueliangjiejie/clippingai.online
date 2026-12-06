@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/clips-editing-timeline.png",
+    "/images/contact-studio.png",
+    "/images/home-workbench-hero.png",
+    "/images/lane-local-laptop.png",
+    "/images/moment-recording.png",
+    "/images/portrait-preview-phone.png",
+    "/images/pricing-laptop-review.png",
+    "/images/vision-manifest.json",
+    "/images/entities/device-file.svg",
+    "/images/entities/device-length.svg",
+    "/images/entities/device-speed.svg",
+    "/images/entities/device-batch.svg",
+    "/images/entities/price.svg",
+    "/images/entities/processing-place.svg",
+    "/images/entities/input.svg",
+    "/images/entities/minutes.svg",
+    "/images/entities/batch.svg",
+    "/images/entities/signin.svg"
+  ],
+  "missing": []
+}

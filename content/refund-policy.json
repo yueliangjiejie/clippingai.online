@@ -1,0 +1,53 @@
+{
+  "title": "Refund & Cancellation Policy — ClippingAI",
+  "description": "Cancel Starter any time from your account and keep your cloud minutes to the end of the paid period. How refunds are handled, and how to request one.",
+  "h1": "Refunds and cancelling Starter",
+  "heroText": "You can cancel your Starter plan at any time, and cancelling stops all future charges. This page states when money comes back and how to ask for it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "Cancelling takes effect immediately and stops the next renewal charge.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "Your monthly cloud-minute allowance stays usable until the last day of the period you have already paid for. Cancelling does not claw back unused minutes."
+        },
+        {
+          "title": "What stops",
+          "body": "No further charges, and no new cloud minutes are added when the period ends. The free, browser-based clipping path keeps working without an account."
+        }
+      ]
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When a refund is due",
+      "body": "We refund in the situations below, decided case by case and without a runaround.",
+      "items": [
+        {
+          "title": "A charge you did not expect",
+          "body": "If you were charged after cancelling, or charged twice, the duplicate or mistaken charge is refunded in full."
+        },
+        {
+          "title": "The service failed you",
+          "body": "If cloud processing could not deliver your clips, the minutes for that job are returned to your allowance or, if you prefer, the payment is refunded."
+        },
+        {
+          "title": "A billing mistake on our side",
+          "body": "Wrong amount, wrong currency conversion applied by us, or a plan switch that did not take effect: corrected and refunded."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through the [contact form](/contact/) with the email on the account, the charge date and amount, and one line on what went wrong. We answer within two business days and, when a refund is due, it goes back to the original payment method within the timelines our payment provider sets. If you are in the EU and cancel within the first 14 days of a new subscription during which you used none of its cloud minutes, you may withdraw under the EU consumer withdrawal right and receive a full refund. Money questions are covered by the [Terms of Service](/terms/); your data rights by the [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy"
+  }
+}

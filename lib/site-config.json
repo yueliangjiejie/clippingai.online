@@ -1,0 +1,1305 @@
+{
+  "title": "ClippingAI — AI Video Clipper, Free & No Watermark",
+  "description": "Turn a long video into captioned 9:16 vertical shorts right in your browser. Free, watermark-free, your footage never uploads. Paid cloud lane when you need it fast.",
+  "brandName": "ClippingAI",
+  "domain": "ai.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "ClippingAI — Free AI Video Clipper, No Watermark, No Upload",
+    "description": "Turn a long video to shorts right in your browser. This free AI video clipper finds highlights, adds captions and exports 9:16 clips with no watermark and no upload.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Clipper",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "f50ee334af610a946fb6584f77c3ae44f6d23c2c33165022d43b645aa5695736",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:86c419767bdb4beda4aea1810fd8c0e73197a57b67687bcf2c9e114065da6129",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "ClippingAI Pricing — Free & Starter Plans",
+    "description": "Start free on your own device, or buy Starter for 120 cloud minutes a month: faster processing, 90-minute inputs and batch export. $12 monthly or $120 a year.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0bcb45439c3f187c787e814f226be4b53a5f86c3fb0865d14f21668cc0053e9f",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:7b28f97a09869f7eac6c88958efe6dfeb40ad6476c40910b101667bf849817eb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact ClippingAI",
+    "description": "Write to the person who runs ClippingAI about a wrong result, a missing feature, a billing question or a privacy request. Messages are answered by email.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fbead7e7cc2ed833d0dd73ae0fe56cec08014da186439665b151fc9819e653e5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4cfe0f35fd8c07d5ee4fabf7933e06aaa0ef92301af5446740b086acbda02044",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "ClippingAI Privacy Policy",
+    "description": "How ClippingAI handles your footage: free clipping runs on your device and nothing is uploaded, cloud processing is no-training and no-retention, with GDPR and CCPA rights.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c0bf4a71781ca7e5f82d088367131a280e7553e4a02fd825238820f804284e02",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:689ce6390a3e2d78ef37f12b64ed9bb2b53566ded0ce303aa43ed82e739cbaa7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "ClippingAI Terms of Service",
+    "description": "The agreement for using ClippingAI: what the tool does, free browser-based clipping, the Starter plan, acceptable use, your content and our limits of liability.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9bd89a6c9c33a64de31b30b42ec6585fad3d45d212347291fce8d77381c511ba",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5c48ec8ecd1be2004efacf933e221348e2d4178852e47203ceb52790aea60562",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund & Cancellation Policy — ClippingAI",
+    "description": "Cancel Starter any time from your account and keep your cloud minutes to the end of the paid period. How refunds are handled, and how to request one.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "dc0ec1420ce498dca0ac8251433f2d0ee88484101ab30fce84191260c246e8b7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:29cd15a2cd40a556b118f85159db579883d749377ce5b5319be82df654ff3e07",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "ClippingAI Cookie Policy",
+    "description": "ClippingAI sets only the cookies needed for sign-in and checkout. No advertising or cross-site tracking cookies, and free clipping runs without any cookie at all.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9853a40af7a99906cea02b60fdba205b42b4529ce76585a3ae40f2cc717eb8b1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0772b19e57c34ba604c778dd58c7804b5ab8631d146bd30acc02b2ad96fc1fc2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/checkout/",
+    "contentKey": "checkout",
+    "title": "Checkout — ClippingAI Starter",
+    "description": "Buy Starter: cloud clipping minutes for long videos, $12 a month or $120 a year. Secure checkout, cancel any time, your clips stay watermark-free.",
+    "index": false,
+    "canonical": "/checkout/",
+    "navLabel": "Checkout",
+    "role": "detail",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/checkout/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1f9a72e227fd1ad53264a216c53158143083b787aeab7eb88ab6b1ed94d23af4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:834e99e67c3dbc2a979234c00f8973425d1d4dbe8170427cce238596f81045a3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  }
+],
+  "nav": [
+  {
+    "label": "Clipper",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#0c1f1b",
+  "surface": "#14332b",
+  "text": "#eaf3ec",
+  "accent": "#f5b841",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A dark edit bay: one container edge, the tool as the stage o",
+  "navigationModel": "Header with wordmark left, three links grouped beside it, on",
+  "heroComposition": "Two-line display headline and one-sentence lede in the left",
+  "radiusFamily": "One family: cards 14px, controls and buttons 8px, figures 10",
+  "buttonGeometry": "Filled rectangles, 48px minimum height, 8px radius, 24px sid",
+  "surfaceTreatment": "Panels are tone steps of the ground (#14332B over #0C1F1B, l",
+  "backgroundTexture": "None: the ground stays flat; the only texture is the code-dr",
+  "dataDisplay": "True tables with a row-label column and right-aligned values",
+  "iconLanguage": "1.75px-stroke line glyphs (24 grid) only where a control nee",
+  "sectionSequence": [
+    "opening-hero-tool",
+    "status-line",
+    "how-it-works",
+    "free-vs-cloud",
+    "faq",
+    "back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "the amber playhead sweeps the stage progress bar; stages tic",
+    "ranked clip cards enter with a short stagger when their data",
+    "the primary button deepens its fill on press"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#0c1f1b",
+    "surface": "#14332b",
+    "text": "#eaf3ec",
+    "accent": "#f5b841",
+    "secondary": "#8fd3b5",
+    "gradient": {
+      "angle": 150,
+      "from": "#283120",
+      "to": "#524d26"
+    },
+    "font": "'Source Sans 3',system-ui,sans-serif",
+    "headingFont": "'Archivo','Source Sans 3',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "Archivo 600, clamp(34px,4.2vw,58px), two lines max, left-ali",
+    "tool": "One panel card, 14px radius, #14332B fill; inside it the loo",
+    "cards": "Fill tone-step cards, 24px padding, no outline, no shadow at",
+    "media": "Photographs dimmed toward the ground (brightness .9), 10px r",
+    "faq": "Single column, question at heading weight 600 in body-plus s",
+    "table": "True table: label column left, values right-aligned with tab",
+    "button": "primary: amber fill, dark ink, 48px, 8px radius, hover light",
+    "upload": "Dropzone: 2px dashed border with a visible edge on the card",
+    "statusStrip": "One quiet line, muted text colour, directly under the tool c",
+    "input": "Text inputs: 48px tall, 1.5px #4E6B60 border, 8px radius, #1",
+    "select": "Styled dropdown: appearance:none, same family as input, a ha",
+    "slider": "If a slider ever appears: 4px visible track, amber thumb, an"
+  },
+  "aestheticDirection": "cut-marker edit bay",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.2,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your footage never uploads.",
+    "lede": "Drop a long video and get ranked, captioned 9:16 clips, exported watermark-free on your own device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "two-line display headline over the dark ground, lede at read",
+                "source": "opening",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one dark panel card, the whole loop inside it: dropzone with",
+                "source": "tool",
+                "capability": "clipper",
+                "motion": "the amber playhead line sweeps the progress bar during each"
+              },
+              {
+                "type": "statusStrip",
+                "source": "why-free",
+                "label": "One quiet line under the tool card: runs on your device, nothing uploads, no wat",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "variant": "four moves numbered in plain text size, no badges",
+            "source": "how-it-works",
+            "span": 7
+          },
+          {
+            "type": "aside",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "a dimmed documentary still of a recording moment, figure wit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "table",
+                "variant": "true table, row-label column left, values right, tone-step r",
+                "source": "free-vs-cloud"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "the who-the-cloud-is-for paragraph plus its links, set as a",
+                "source": "free-vs-cloud"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "single column, question and answer in body sizes, spacing on",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "opening",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "three plan cards side by side at 1440px — Free, Starter, Sta",
+              "source": "plans",
+              "span": 8
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "one dimmed figure of a creator's laptop at night with a one-"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "two-column comparison table with a row-label column",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-to-write",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-include"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "plan-status",
+          "emphasis": "lead"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "the plan's key facts (plan, minutes left, renewal) set as da",
+          "source": "plan-status"
+        },
+        {
+          "type": "prose",
+          "source": "manage-plan"
+        },
+        {
+          "type": "prose",
+          "source": "your-data"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/checkout/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-you-get",
+          "emphasis": "lead"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "the Starter facts (price, period, monthly cloud minutes) as",
+          "source": "what-you-get"
+        },
+        {
+          "type": "prose",
+          "source": "billing-terms"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-process"
+        },
+        {
+          "type": "prose",
+          "source": "no-training-no-retention"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "prose",
+          "source": "children-and-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "your-content"
+        },
+        {
+          "type": "prose",
+          "source": "payment-and-plans"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "liability-and-law"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-request"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "table",
+          "variant": "the two functional cookies as a true table",
+          "source": "cookies-we-set"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-do-not-set"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "two-line display headline over the dark ground, lede at read",
+                  "source": "opening",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one dark panel card, the whole loop inside it: dropzone with",
+                  "source": "tool",
+                  "capability": "clipper",
+                  "motion": "the amber playhead line sweeps the progress bar during each"
+                },
+                {
+                  "type": "statusStrip",
+                  "source": "why-free",
+                  "label": "One quiet line under the tool card: runs on your device, nothing uploads, no wat",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "four moves numbered in plain text size, no badges",
+              "source": "how-it-works",
+              "span": 7
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "a dimmed documentary still of a recording moment, figure wit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "true table, row-label column left, values right, tone-step r",
+                  "source": "free-vs-cloud"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "the who-the-cloud-is-for paragraph plus its links, set as a",
+                  "source": "free-vs-cloud"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single column, question and answer in body sizes, spacing on",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "clipper",
+    "title": "ClippingAI clipper",
+    "jtbd": "Transcribes a visitor's own video file in-browser, ranks highlight moments, reframes to 9:16 with speaker tracking, burns captions and exports a watermark-free MP4 on device.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Choose a video",
+        "required": true,
+        "typical": {
+          "kind": "video",
+          "profile": "a 10–30 minute MP4 or WebM podcast, webinar or stream recording, 100 MB–2 GB"
+        }
+      },
+      {
+        "id": "clip-length",
+        "kind": "select",
+        "label": "Clip length",
+        "options": [
+          {
+            "value": "30",
+            "label": "30 seconds"
+          },
+          {
+            "value": "60",
+            "label": "60 seconds"
+          },
+          {
+            "value": "90",
+            "label": "90 seconds"
+          },
+          {
+            "value": "auto",
+            "label": "Let AI decide"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Ranked clips",
+      "description": "A list of clips sorted by viral score, each with its timecode, score, the reason it was picked and a 9:16 preview; each clip exports as a watermark-free MP4, with a batch export for all ranked clips."
+    },
+    "acceptance": [
+      {
+        "id": "short-file",
+        "given": {
+          "clip-length": "30"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0:02"
+          },
+          {
+            "kind": "contains",
+            "value": "160"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-video.mp4",
+            "mimeType": "video/mp4",
+            "base64": "AAAAGGZ0eXBpc29t"
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "export-mp4",
+        "given": {
+          "clip-length": "30"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "video-mp4"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "download",
+            "target": "Export MP4",
+            "minBytes": 10000,
+            "type": "mp4",
+            "minSeconds": 1
+          }
+        ],
+        "expectedState": "success"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The Whisper model weights are downloaded from a public CDN to the browser on first use and cached; the visitor's video file is read and processed entirely on their device and never transmitted."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Transcribes a visitor's own video file in-browser, ranks highlight moments, reframes to 9:16 with speaker tracking, burns captions and exports a watermark-free MP4 on device."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "8a63553c6f33d4ab2f15a90bc740be78234a9730f0aa6012d395757a36719029",
+  "assetPlan": [
+  {
+    "path": "/images/home-workbench-hero.png",
+    "subject": "A person at a dark desk facing a monitor showing a video editing timeline, late-night light",
+    "purpose": "",
+    "alt": "A video editor working at night at a dark desk, a timeline visible on the monitor",
+    "source": "https://images.pexels.com/photos/17147713/pexels-photo-17147713.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/video-editor-working-in-dark-17147713/",
+    "license": "pexels-license",
+    "attribution": "Cemrecan Yurtman via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set behind the hero text column only, dimmed to near-silhouette (a dark scrim, no gradient fill on text) so the edit bay is felt, not looked at; it never enters"
+  },
+  {
+    "path": "/images/moment-recording.png",
+    "subject": "A person recording with a mounted microphone in a studio setting",
+    "purpose": "",
+    "alt": "A creator recording an episode beside a mounted studio microphone",
+    "source": "https://images.pexels.com/photos/33923596/pexels-photo-33923596.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/podcast-recording-with-microphone-in-studio-setting-33923596/",
+    "license": "pexels-license",
+    "attribution": "Abdellah Benziane via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A dimmed 4:5 figure in the how-it-works aside, one caption line; treated like every photo on the site, never a bare stock frame.",
+    "caption": "The long recording ClippingAI works on starts as a session like this one."
+  },
+  {
+    "path": "/images/lane-local-laptop.png",
+    "subject": "An open laptop on a table by a window showing a video editing interface with a timeline",
+    "purpose": "",
+    "alt": "An open laptop by a window showing a video editing timeline",
+    "source": "https://images.pexels.com/photos/7485213/pexels-photo-7485213.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/open-laptop-placed-on-table-near-window-7485213/",
+    "license": "pexels-license",
+    "attribution": "Erik Mclean via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "why-free",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A daylight counterpoint to the dark ground: dimmed toward the palette, figure beside the why-free prose.",
+    "caption": "A machine like this one does all the free-path work, right where the file sits."
+  },
+  {
+    "path": "/images/portrait-preview-phone.png",
+    "subject": "A person holds a smartphone showing a video while seated by a train window",
+    "purpose": "",
+    "alt": "A traveller watches a vertical video on a phone by a train window",
+    "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
+    "license": "pexels-license",
+    "attribution": "GURYAN via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "free-vs-cloud",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A vertical-friendly figure beside the comparison table, dimmed to the palette.",
+    "caption": "The 9:16 clips are made to be watched on a phone, anywhere."
+  },
+  {
+    "path": "/images/pricing-laptop-review.png",
+    "subject": "A sticker-covered laptop on a dark wooden desk at night under an angled desk lamp",
+    "purpose": "",
+    "alt": "A creator's sticker-covered laptop glowing under a desk lamp at night",
+    "source": "https://images.pexels.com/photos/11148009/pexels-photo-11148009.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/stickers-on-the-laptop-11148009/",
+    "license": "pexels-license",
+    "attribution": "Svetlana Tumina via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A warm night figure beside the plan cards, dimmed so the amber accent stays the strongest colour.",
+    "caption": "For weekly clippers, the laptop that groans at local rendering is who Starter is for."
+  },
+  {
+    "path": "/images/clips-editing-timeline.png",
+    "subject": "A close-up of video editing software's timeline interface",
+    "purpose": "",
+    "alt": "Close-up of a video editing timeline with clips laid out",
+    "source": "https://images.pexels.com/photos/29505140/pexels-photo-29505140.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/video-editing-software-interface-close-up-29505140/",
+    "license": "pexels-license",
+    "attribution": "Abdulkadir Emiroğlu via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "comparison",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A wide low figure under the comparison table, dimmed to the ground tone.",
+    "caption": "The cutting work both plans automate, shown as an editor's timeline."
+  },
+  {
+    "path": "/images/contact-studio.png",
+    "subject": "Several black podcast microphones on desk stands and boom arms on a light wooden table",
+    "purpose": "",
+    "alt": "Studio microphones arranged on stands on a wooden table",
+    "source": "https://images.pexels.com/photos/38493054/pexels-photo-38493054.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/professional-podcast-studio-with-modern-microphones-38493054/",
+    "license": "pexels-license",
+    "attribution": "Jakub Zerdzicki via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A quiet still-life figure giving the contact page one breath of the studio world; dimmed to palette.",
+    "caption": "Write about a recording, a result or a bill — the person who runs the tool reads it."
+  },
+  {
+    "path": "/images/entities/device-file.svg",
+    "subject": "Where the file goes",
+    "purpose": "",
+    "alt": "Where the file goes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "device-file",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/device-length.svg",
+    "subject": "Input length",
+    "purpose": "",
+    "alt": "Input length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "device-length",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/device-speed.svg",
+    "subject": "Wait for the result",
+    "purpose": "",
+    "alt": "Wait for the result",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "device-speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/device-batch.svg",
+    "subject": "Batch export of all ranked clips",
+    "purpose": "",
+    "alt": "Batch export of all ranked clips",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "device-batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/processing-place.svg",
+    "subject": "Where processing runs",
+    "purpose": "",
+    "alt": "Where processing runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "processing-place",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/input.svg",
+    "subject": "Input length",
+    "purpose": "",
+    "alt": "Input length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "input",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/minutes.svg",
+    "subject": "Cloud minutes",
+    "purpose": "",
+    "alt": "Cloud minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "minutes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch.svg",
+    "subject": "Batch export of all ranked clips",
+    "purpose": "",
+    "alt": "Batch export of all ranked clips",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/signin.svg",
+    "subject": "Sign-in",
+    "purpose": "",
+    "alt": "Sign-in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "signin",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0C1F1B;--surface:#14332B;--surface-raised:#1B4034;--text:#EAF3EC;--text-muted:#9DB8AC;--accent:#F5B841;--accent-ink:#231A05;--secondary:#8FD3B5;--radius-card:14px;--radius-control:8px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--container:1200px;--measure:72ch}html{background:var(--background);color:var(--text);font-family:'Source Sans 3',system-ui,sans-serif;font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:'Archivo','Source Sans 3',sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.container{max-width:var(--container);margin-inline:auto;padding-inline:var(--space-3)}a{color:var(--secondary)}.button-primary{background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:var(--radius-control);min-height:48px;padding:12px 24px;border:none;cursor:pointer}.button-primary:hover{background:#FFC65C}.button-primary:active{background:#E0A631}.button-primary:disabled,.button-primary[aria-disabled='true']{background:#3A5A50;color:#B9CCC2;cursor:not-allowed}.button-secondary{background:transparent;color:var(--text);border:2px solid var(--secondary);border-radius:var(--radius-control);min-height:48px;padding:12px 22px;cursor:pointer}.button-secondary:hover{border-color:var(--accent);color:var(--accent)}.button-secondary:active{border-color:#E0A631;background:#1B4034}:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}@media (max-width:900px){.header-cta{display:none}.hero .inner{grid-template-columns:1fr}.hero .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}html[data-state='results'] .dropzone,html[data-state='results'] .preset-row{display:none}html[data-state='results'] .clip{animation:clip-in .3s cubic-bezier(.3,0,.2,1) both}}@keyframes clip-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.clip{animation:none;opacity:1;transform:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "clipper"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
+  "ogImage": "/images/home-workbench-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Clipper",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Checkout",
+        "href": "/checkout/"
+      }
+    ]
+  },
+  {
+    "title": "Trust & legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  }
+],
+  "footerNote": "ClippingAI is an independent tool run by its owner, not affiliated with TikTok, YouTube, OpusClip or any platform named on this site. Free clipping runs on your own device; Starter cloud minutes are sold under a no-training, no-retention commitment with your GDPR and CCPA rights. Questions go throug"
+}

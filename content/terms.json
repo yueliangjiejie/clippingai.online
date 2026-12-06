@@ -1,0 +1,81 @@
+{
+  "title": "ClippingAI Terms of Service",
+  "description": "The agreement for using ClippingAI: what the tool does, free browser-based clipping, the Starter plan, acceptable use, your content and our limits of liability.",
+  "h1": "ClippingAI Terms of Service",
+  "heroText": "These terms govern your use of ClippingAI. By using the site you agree to them. Plain language throughout: if a clause is unclear, write to us before you rely on it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "ClippingAI turns your own long video into short clips.",
+      "items": [
+        {
+          "title": "Free path",
+          "body": "Browser-based clipping on your own device: transcription, highlight ranking, reframing to vertical, burned-in captions and a watermark-free MP4 export of the clips you choose."
+        },
+        {
+          "title": "Paid cloud minutes",
+          "body": "The Starter plan adds cloud processing minutes for longer files, with the same output: 9:16 vertical clips, auto captions and clip export you can batch."
+        },
+        {
+          "title": "No promise of perfection",
+          "body": "Automatic transcription, highlight ranking and reframing are probabilistic. We aim for a tool that saves you hours, not one that never needs a second look."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your content and rights",
+      "body": "You keep everything you own. We claim no license over your footage.",
+      "items": [
+        {
+          "title": "You must have the rights",
+          "body": "Only submit video you own or have permission to clip. Uploading someone else's stream, podcast or recording without permission is a breach of these terms."
+        },
+        {
+          "title": "No training on your content",
+          "body": "Your footage is never used to train models and is deleted after cloud processing, as set out in the [Privacy Policy](/privacy/)."
+        },
+        {
+          "title": "Our name and site",
+          "body": "ClippingAI is an independent site, not affiliated with any video platform or clipper brand. The site's design and code belong to its owner; your clips belong to you."
+        }
+      ]
+    },
+    {
+      "id": "payment-and-plans",
+      "title": "Plans, payment and cancellation",
+      "body": "Paid terms in one place, with the details of refunds on their own page.",
+      "items": [
+        {
+          "title": "Starter plan",
+          "body": "Starter is a month-to-month subscription priced in US dollars; its current price and monthly cloud-minute allowance are shown at [checkout](/checkout/) before you pay, and yearly billing is available on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Cancelling",
+          "body": "Cancel any time from your account. Your allowance stays live to the end of the period you paid for; the rules and timelines for money back are in the [Refund & Cancellation Policy](/refund-policy/)."
+        },
+        {
+          "title": "Price changes",
+          "body": "If the Starter price changes, existing subscribers keep their current price for the remainder of the billing period and are told before the next renewal."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use ClippingAI to process material you have no right to, to produce content that breaks the law, or to attack the service itself: no scraping the site, no circumventing the allowance, no reselling access. We may suspend an account that does any of these, with a note explaining why."
+    },
+    {
+      "id": "liability-and-law",
+      "title": "Liability and governing law",
+      "body": "The service is provided as is. To the fullest extent the law allows, ClippingAI's total liability for any claim is limited to the amount you paid in the twelve months before it. Nothing in these terms removes rights you have as a consumer that law cannot take away. Questions about these terms go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "ClippingAI Terms of Service"
+  }
+}

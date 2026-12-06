@@ -1,0 +1,199 @@
+{
+  "title": "ClippingAI — Free AI Video Clipper, No Watermark, No Upload",
+  "description": "Turn a long video to shorts right in your browser. This free AI video clipper finds highlights, adds captions and exports 9:16 clips with no watermark and no upload.",
+  "h1": "AI video clipper: long video to shorts, free in your browser",
+  "heroText": "Drop in a long video and ClippingAI picks the moments worth posting. Each one becomes a 9:16 vertical clip that follows the speaker, with captions burned in. It runs on your device: your file is never uploaded. The export carries no watermark, and nothing is signed up for or counted.",
+  "ctas": [
+    {
+      "label": "Clip my video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Starter plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Clip it here",
+      "body": "Paste or pick a video file from your own library: a podcast episode, a webinar, a stream recording. The clip maker gets to work below. Everything it produces is made on your machine, from the highlight ranking to the finished MP4s.",
+      "items": [
+        {
+          "title": "Highlight detection",
+          "body": "The transcript is scanned to rank stretches that carry a complete idea, a strong claim or a payoff. You review a shortlist instead of scrubbing an hour of footage."
+        },
+        {
+          "title": "9:16 with speaker tracking",
+          "body": "Each moment is reframed to a vertical frame that keeps the person talking centered. That is the shape TikTok, Reels and Shorts expect."
+        },
+        {
+          "title": "Auto captions, burned in",
+          "body": "The transcript becomes timed captions rendered onto the picture itself. The clip reads with sound off and needs no caption pass in another app."
+        },
+        {
+          "title": "Watermark-free export",
+          "body": "Every finished clip saves as an MP4 with nothing stamped on it and no export time limit. Post or schedule it as is."
+        }
+      ]
+    },
+    {
+      "id": "why-free",
+      "title": "Why it is free",
+      "body": "The free path runs on your device, so it costs us nothing to serve and you nothing to use. Free online clipping, no sign-in, no daily count, no expiry. The trade is honesty about speed: your computer does the transcription and rendering. A 30-minute input takes as long as your hardware needs, and inputs above 30 minutes are what Starter is for. Your footage never leaves your machine on this path; the [privacy policy](/privacy/) spells out what that means. If you would rather pay for minutes than wait, the [Starter plan](/pricing/) runs the same job in the cloud."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "One pass turns one long video into a batch of postable shorts. Each step finishes on your machine before the next one starts.",
+      "steps": [
+        {
+          "title": "Add your file",
+          "body": "Pick a video from your device. Nothing uploads; the file is read where it sits."
+        },
+        {
+          "title": "Transcribe and rank",
+          "body": "The audio is transcribed on your device. Highlight detection scores the moments worth cutting."
+        },
+        {
+          "title": "Reframe and caption",
+          "body": "Each pick is cropped to 9:16 with speaker tracking. Auto captions are burned onto the frame."
+        },
+        {
+          "title": "Review and export",
+          "body": "Preview each clip, then save the watermark-free MP4s to your device in a batch."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-cloud",
+      "title": "Free on your device, or in the cloud",
+      "body": "Both options produce the same thing: ranked moments, 9:16 reframes with speaker tracking, burned auto captions, watermark-free MP4s. They differ in where the work runs and what they accept.",
+      "items": [
+        {
+          "title": "Who the cloud option is for",
+          "body": "Some creators cut a 60-to-90-minute episode on a laptop that groans at local rendering. They buy cloud minutes to skip the wait. Starter sells 120 cloud minutes a month; the [pricing page](/pricing/) has the numbers."
+        }
+      ],
+      "table": {
+        "caption": "Free vs Starter",
+        "columns": [
+          "Free (your device)",
+          "Starter (cloud)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where the file goes",
+              "Never uploaded"
+            ],
+            "status": "working",
+            "recordKey": "device-file",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Input length",
+              "Up to 30 minutes"
+            ],
+            "status": "working",
+            "recordKey": "device-length",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Wait for the result",
+              "Your hardware's pace"
+            ],
+            "status": "working",
+            "recordKey": "device-speed",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Batch export of all ranked clips",
+              "Clip by clip"
+            ],
+            "status": "working",
+            "recordKey": "device-batch",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use it on videos I did not film myself?",
+      "answer": "No. ClippingAI works on video files you own or have the right to edit: your podcast, your stream recording, your course footage. It does not download or clip from YouTube or other platforms. Publishing someone else's material as your own shorts is your responsibility, not something the tool is built for. The [terms of service](/terms/) set this out."
+    },
+    {
+      "question": "What happens to a video longer than 30 minutes on the free path?",
+      "answer": "The free, on-device path is built around inputs of up to 30 minutes. Longer episodes are what the Starter plan accepts. A 60-minute podcast or 90-minute webinar is processed on our server, returning the same ranked, captioned 9:16 clips. See [pricing](/pricing/) for the monthly minutes."
+    },
+    {
+      "question": "Does the free export really have no watermark?",
+      "answer": "Yes. Clips you export from the free path are plain MP4 files with nothing stamped on them and no time limit on the download. Watermarking free exports is common in this market — OpusClip's free tier adds watermarked captions [as of 6 Dec 2026](https://www.opus.pro/pricing) — and it is the main reason ClippingAI exists."
+    },
+    {
+      "question": "Something looks wrong in a clip. What should I check?",
+      "answer": "Start with the audio. Captions and the highlight ranking are built from the transcript, so heavy background music or overlapping speakers can pull a cut off target. A clip that centers the wrong person usually means several people were talking at once. If the result still looks wrong, [write to us](/contact/) with the input length and what you expected, and we will look at it."
+    },
+    {
+      "question": "Is my video ever uploaded or used to train anything?",
+      "answer": "On the free path, no: the file is read and processed on your device and never transmitted. Starter sends your input to our server to process. That processing runs under a no-training, no-retention commitment, so your footage is not used to train models and is deleted after processing. The [privacy policy](/privacy/) has the full terms, written to GDPR and CCPA standards."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ClippingAI",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "A free browser-based AI video clipper that turns long videos into 9:16 short clips with highlight detection, speaker tracking and burned-in captions, with no watermark and no upload.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the free export really have no watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clips you export from the free path are plain MP4 files with nothing stamped on them and no time limit on the download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my video ever uploaded or used to train anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the free path, no: the file is read and processed on your device and never transmitted. The Starter plan sends your input to our server and runs under a no-training, no-retention commitment."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/home-workbench-hero.png",
+    "alt": "A video editor working at a dark desk",
+    "caption": "Made for creators who publish clips every week.",
+    "credit": "Cemrecan Yurtman via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/video-editor-working-in-dark-17147713/"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ClippingAI",
+  "short_name": "ClippingAI",
+  "description": "Turn a long video into captioned 9:16 vertical shorts right in your browser. Free, watermark-free, your footage never uploads. Paid cloud lane when you need it fast.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c1f1b",
+  "theme_color": "#0c1f1b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

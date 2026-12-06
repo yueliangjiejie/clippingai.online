@@ -1,0 +1,50 @@
+{
+  "title": "Your Account — ClippingAI",
+  "description": "See your Starter plan status, the cloud minutes left this month, your invoices, and cancel or switch billing whenever you want.",
+  "h1": "Your account",
+  "heroText": "One screen for everything your subscription does. Sign in with the email you bought Starter with to see plan status, remaining cloud minutes and your invoices.",
+  "ctas": [
+    {
+      "label": "Sign in to view my account",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan-status",
+      "title": "What this page shows",
+      "body": "The facts about your one plan, at a glance.",
+      "items": [
+        {
+          "title": "Plan and billing",
+          "body": "Your current Starter plan, monthly or yearly billing, the renewal date and the amount of the next charge."
+        },
+        {
+          "title": "Minutes this month",
+          "body": "The cloud processing minutes left in the current period. Each long-video job spends minutes on the files you send to the cloud; free browser-based clipping never touches them."
+        },
+        {
+          "title": "Invoices",
+          "body": "Every charge, downloadable, with the date and the amount."
+        }
+      ]
+    },
+    {
+      "id": "manage-plan",
+      "title": "Change or cancel",
+      "body": "Switch between monthly and yearly billing, update the payment method, or cancel from here. Cancelling stops future charges and keeps your allowance to the end of the paid period, as the [Refund & Cancellation Policy](/refund-policy/) states. If something on this page looks wrong, the [contact form](/contact/) reaches the owner directly."
+    },
+    {
+      "id": "your-data",
+      "title": "Your data",
+      "body": "Your footage is never retained after processing and never used for training. To get a copy of your account records or have the account deleted, write to us; the details are in the [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Checkout — ClippingAI Starter",
+  "description": "Buy Starter: cloud clipping minutes for long videos, $12 a month or $120 a year. Secure checkout, cancel any time, your clips stay watermark-free.",
+  "h1": "Checkout",
+  "heroText": "You are buying the Starter plan, which adds cloud processing minutes for long videos on top of the free, browser-based clipping this site gives everyone.",
+  "ctas": [
+    {
+      "label": "Buy Starter",
+      "href": "/checkout/",
+      "primary": true,
+      "action": "checkout",
+      "product": "starter",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What Starter includes",
+      "body": "The plan in the terms you pay with: minutes, not features you already have.",
+      "items": [
+        {
+          "title": "120 cloud minutes a month",
+          "body": "Enough for several long videos a month. A minute counts the source footage you send to the cloud, and unused minutes do not roll over."
+        },
+        {
+          "title": "The same output, on longer files",
+          "body": "Highlights ranked with a viral score, reframed to 9:16 vertical clips with speaker tracking, auto captions burned in, and watermark-free batch export."
+        },
+        {
+          "title": "No watermark, on any plan",
+          "body": "Every clip ClippingAI produces, free or paid, is exported without a watermark. Starter buys processing time, not a clean output the free path withholds."
+        }
+      ]
+    },
+    {
+      "id": "billing-terms",
+      "title": "How billing works",
+      "body": "Paid in US dollars by card through Stripe's secure checkout. Monthly Starter is $12 a month; yearly is $120 a year, the same 120 minutes a month for the price of ten. Renewal recharges automatically on the same date each period until you cancel, and cancelling keeps your allowance to the end of the paid period. The full terms are in the [Refund & Cancellation Policy](/refund-policy/) and the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Checkout"
+  }
+}
