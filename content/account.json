@@ -2,13 +2,12 @@
   "title": "Your Account — ClippingAI",
   "description": "See your Starter plan status, the cloud minutes left this month, your invoices, and cancel or switch billing whenever you want.",
   "h1": "Your account",
-  "heroText": "One screen for everything your subscription does. Sign in with the email you bought Starter with to see plan status, remaining cloud minutes and your invoices.",
+  "heroText": "One screen for everything your subscription will do. When sign-in opens, this page will show plan status, remaining cloud minutes and your invoices.",
   "ctas": [
     {
-      "label": "Sign in to view my account",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
+      "label": "Start clipping free",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

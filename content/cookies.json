@@ -1,61 +1,30 @@
 {
-  "title": "ClippingAI Cookie Policy",
-  "description": "ClippingAI sets only the cookies needed for sign-in and checkout. No advertising or cross-site tracking cookies, and free clipping runs without any cookie at all.",
-  "h1": "Cookie policy",
-  "heroText": "This site sets as few cookies as it can get away with. Free clipping in the browser uses no cookies at all; the cookies below exist only for a signed-in, paying visitor.",
+  "title": "Cookie Policy — ClippingAI",
+  "description": "Cookie Policy for ClippingAI: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for ClippingAI. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-set",
-      "title": "The cookies we set",
-      "body": "Two purposes, both functional. Nothing here follows you across other sites.",
-      "table": {
-        "caption": "Cookies ClippingAI sets",
-        "columns": [
-          "Cookie",
-          "Purpose",
-          "Duration"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "session",
-              "Keeps you signed in to your account after you buy a plan",
-              "Until you sign out"
-            ],
-            "status": "working",
-            "recordKey": "cookie-session",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "checkout",
-              "Remembers your checkout between the pricing page and payment so the right plan is charged",
-              "One visit"
-            ],
-            "status": "working",
-            "recordKey": "cookie-checkout",
-            "observedAt": "2026-12-08"
-          }
-        ],
-        "lastCheckedAt": "2026-12-08"
-      }
+      "id": "no-tracking-cookies-no-device-storage-on-free-ti",
+      "title": "No Tracking Cookies, No Device Storage On Free Tier",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-do-not-set",
-      "title": "What we do not set",
-      "body": "No advertising cookies, no cross-site trackers, no fingerprinting. If you only use free clipping, no cookie is set and none is needed: the tool runs on your device and your file is never uploaded.",
-      "items": [
-        {
-          "title": "Your browser controls",
-          "body": "Every browser lets you block or delete cookies in its settings. Blocking the two above only means signing in again on each visit; free clipping is unaffected."
-        }
-      ]
+      "id": "functional-session-cookie-disclosure-if-paid-tie",
+      "title": "Functional Session Cookie Disclosure If Paid-Tier Sign-In Ships",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "ClippingAI Cookie Policy"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-06"
   }
 }

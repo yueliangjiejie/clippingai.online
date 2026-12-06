@@ -66,6 +66,11 @@
       "id": "children-and-changes",
       "title": "Children and changes",
       "body": "ClippingAI is not directed at children under 16, and we do not knowingly collect their data. If this policy changes, the new version is dated on this page, and material changes are announced on the site before they take effect. The rest of how the site works is set out in the [Terms of Service](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is the only thing that sends a file off your device; with it off, the file never leaves the browser. Cloud copies are kept for 7 days and you can delete them yourself from the account page at any time. Nothing is used to train models."
     }
   ],
   "schema": {

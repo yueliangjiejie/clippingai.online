@@ -5,12 +5,9 @@
   "heroText": "You are buying the Starter plan, which adds cloud processing minutes for long videos on top of the free, browser-based clipping this site gives everyone.",
   "ctas": [
     {
-      "label": "Buy Starter",
-      "href": "/checkout/",
-      "primary": true,
-      "action": "checkout",
-      "product": "starter",
-      "provider": "stripe"
+      "label": "See the Starter plan",
+      "href": "/pricing/",
+      "primary": true
     }
   ],
   "sections": [

@@ -10,96 +10,72 @@
 //
 // Anything else under /api answers 404 as JSON, never as a page's HTML.
 
-/** The tiers the pricing page sells, with the allowances its copy states. */
+/** The tiers the pricing page states, with the allowances its copy states.
+ *  The site launches free first: Starter exists as a plan but sign-in is not
+ *  connected, so nothing on the site links into checkout. */
+const PAID_ENTITLEMENTS = {
+  local_pipeline: "unlimited",
+  cloud_transcribe_minutes: 120,
+  input_limit_minutes: 90,
+  concurrency: 1,
+  export_resolution: "720p",
+  export_watermark: false,
+  srt_export: true,
+  clips_json_export: true,
+  batch_export: true,
+  account_required: true,
+};
+
 export const PLANS = [
   {
     id: "free",
-    name: "免费版",
+    name: "Free",
     price_usd: 0,
-    period: "month",
+    period: "none",
     billing: "none",
     entitlements: {
       local_pipeline: "unlimited",
       cloud_transcribe_minutes: 0,
+      input_limit_minutes: 30,
       concurrency: 1,
       export_resolution: "720p",
       export_watermark: false,
       srt_export: true,
       clips_json_export: true,
+      batch_export: true,
       account_required: false,
     },
   },
   {
-    id: "pro-monthly",
-    name: "专业版（月付）",
-    price_usd: 9,
+    id: "starter",
+    name: "Starter (monthly)",
+    price_usd: 12,
     period: "month",
     billing: "monthly",
-    entitlements: {
-      local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 300,
-      concurrency: 2,
-      export_resolution: "1080p",
-      export_watermark: false,
-      srt_export: true,
-      clips_json_export: true,
-      account_required: true,
-    },
+    entitlements: PAID_ENTITLEMENTS,
   },
   {
-    id: "pro-yearly",
-    name: "专业版（年付）",
-    price_usd: 90,
+    id: "starter-annual",
+    name: "Starter (annual)",
+    price_usd: 120,
     period: "year",
-    monthly_usd: 7.5,
+    monthly_usd: 10,
     billing: "yearly",
-    entitlements: {
-      local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 300,
-      concurrency: 2,
-      export_resolution: "1080p",
-      export_watermark: false,
-      srt_export: true,
-      clips_json_export: true,
-      account_required: true,
-    },
-  },
-  {
-    id: "studio-monthly",
-    name: "工作室版（月付）",
-    price_usd: 19,
-    period: "month",
-    billing: "monthly",
-    entitlements: {
-      local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 900,
-      concurrency: 4,
-      export_resolution: "1080p",
-      export_watermark: false,
-      srt_export: true,
-      clips_json_export: true,
-      account_required: true,
-    },
-  },
-  {
-    id: "studio-yearly",
-    name: "工作室版（年付）",
-    price_usd: 190,
-    period: "year",
-    monthly_usd: 15.83,
-    billing: "yearly",
-    entitlements: {
-      local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 900,
-      concurrency: 4,
-      export_resolution: "1080p",
-      export_watermark: false,
-      srt_export: true,
-      clips_json_export: true,
-      account_required: true,
-    },
+    entitlements: PAID_ENTITLEMENTS,
   },
 ];
+
+/** Whether the payment keys the Worker charges with are in place. */
+function payStatus(env) {
+  const bound = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+  const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
+  const live = String(env.PAYMENT_PRIVATE_KEY || "").startsWith("live");
+  return {
+    keysBound: bound || test,
+    mode: live ? "live" : "test",
+    salesOpen: false,
+  };
+}
 
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
@@ -201,11 +177,11 @@ async function transcribe(request, env) {
   // signed in on this build (sign-in is not connected yet), so an anonymous
   // call is refused after the key check: 401, not a silent local fallback.
   if (!env.OPENAI_API_KEY) {
-    return json({ ok: false, error: "api_key_missing", message: "云端转写尚未接通" }, 503);
+    return json({ ok: false, error: "api_key_missing", message: "Cloud transcription is not connected yet." }, 503);
   }
   const body = await readBody(request);
   if (!body) return json({ ok: false, error: "invalid_request" }, 400);
-  return json({ ok: false, error: "sign_in_required", message: "云端转写需要登录付费档账户" }, 401);
+  return json({ ok: false, error: "sign_in_required", message: "Cloud transcription needs a signed-in Starter account." }, 401);
 }
 
 export async function apiResponse(request, env, url) {
@@ -218,9 +194,14 @@ export async function apiResponse(request, env, url) {
       ok: true,
       currency: "USD",
       sales_open: false,
-      sales_note: "云端转写的结账尚未接通；本机流程免费，不需要账户。",
+      sales_note: "Checkout for the cloud lane is not connected yet. The local pipeline is free and needs no account.",
       plans: PLANS,
     });
+  }
+
+  if (path === "/api/pay/status") {
+    if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
+    return json({ ok: true, ...payStatus(env) });
   }
 
   if (path === "/api/pay/checkout") {

@@ -1,1 +1,8 @@
-{}
+{
+  "/images/home-workbench-hero.png": {
+    "src": "/images/derived/share/home-workbench-hero.effb6bc0.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "effb6bc0d4ed64be1e81ac74eecad87e244694c0dc3a9a9c83e6bdc4b61c46a2"
+  }
+}
