@@ -1,0 +1,827 @@
+"use client";
+
+/**
+ * The workbench: one file (or one transcript) in, a 9:16 clip out.
+ *
+ * One main path — the visitor gives the material, presses the one primary, and
+ * every later step (转写 → 打分 → 取景 → 导出) fills in below it. Nothing here
+ * asks how it runs: the model and the lane are the product's business.
+ */
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  SCORE_KEYS,
+  SCORE_LABELS,
+  buildCandidates,
+  buildCropTrack,
+  buildSrt,
+  estimateRunSeconds,
+  formatTimecode,
+  publishOrder,
+  sentencesFromText,
+  summariseScores,
+  type Candidate,
+  type Sentence,
+} from "../../lib/clip-core";
+import { decodeAudio, probeMedia } from "../../lib/media-probe";
+import { transcribeOnDevice } from "../../lib/local-asr";
+import { BENCH_COPY as C } from "../../lib/bench-copy";
+
+type Phase = "empty" | "working" | "done" | "error";
+
+/** A file no browser decoder can read still gets a timeline to work on. */
+const PLACEHOLDER_SECONDS = 2;
+
+function fitToMedia(list: Sentence[], totalSeconds: number): Sentence[] {
+  const last = list[list.length - 1];
+  const end = last ? last.end : 0;
+  if (!totalSeconds || !end || end <= totalSeconds) return list;
+  const k = totalSeconds / end;
+  return list.map((s) => ({ ...s, start: s.start * k, end: s.end * k }));
+}
+
+function emptySrt(): string {
+  return `1\n00:00:00,000 --> 00:00:02,000\n${C.noSpeech}\n`;
+}
+
+function fileSizeText(bytes: number): string {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export default function StudioBench({ strings }: { strings?: unknown }) {
+  void strings; // the page hands uiStringsFor(language) down; the bench's own words are keyed in lib/bench-copy
+
+  const fileInput = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const audioCtx = useRef<AudioContext | null>(null);
+  const audioSource = useRef<MediaElementAudioSourceNode | null>(null);
+
+  const [file, setFile] = useState<File | null>(null);
+  const [mediaUrl, setMediaUrl] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("");
+  const [fileSize, setFileSize] = useState(0);
+  const [dragOver, setDragOver] = useState(false);
+
+  const [transcript, setTranscript] = useState("");
+  const [offset, setOffset] = useState(50);
+  const [resolution, setResolution] = useState("720p");
+
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [stageText, setStageText] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [notice, setNotice] = useState("");
+
+  const [duration, setDuration] = useState(0);
+  const [placeholder, setPlaceholder] = useState(false);
+  const [sentences, setSentences] = useState<Sentence[]>([]);
+  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [pickedId, setPickedId] = useState<string>("");
+
+  const [mp4Url, setMp4Url] = useState<string | null>(null);
+  const [mp4Ext, setMp4Ext] = useState("mp4");
+  const [encoding, setEncoding] = useState(false);
+  const [encodePct, setEncodePct] = useState(0);
+  const [encodeNote, setEncodeNote] = useState("");
+
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+    };
+  }, [mediaUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (mp4Url) URL.revokeObjectURL(mp4Url);
+    };
+  }, [mp4Url]);
+
+  const visibleDuration = duration > 0 ? duration : PLACEHOLDER_SECONDS;
+  const track = useMemo(() => buildCropTrack(offset, visibleDuration), [offset, visibleDuration]);
+  const picked = useMemo(
+    () => candidates.find((c) => c.id === pickedId) ?? candidates[0] ?? null,
+    [candidates, pickedId],
+  );
+
+  const srtText = useMemo(() => {
+    if (phase !== "done") return "";
+    if (!picked) return emptySrt();
+    return buildSrt([picked], picked.text || transcript);
+  }, [phase, picked, transcript]);
+
+  const manifestText = useMemo(() => {
+    if (phase !== "done") return "";
+    const manifest = {
+      tool: "ai-video-clip",
+      source: fileName || "transcript-only",
+      durationSeconds: Number(visibleDuration.toFixed(2)),
+      resolution,
+      aspect: "9:16",
+      crop: {
+        centerPct: Math.round(track.centerPct),
+        widthPct: Number(track.cropWidthPct.toFixed(2)),
+        keyframes: track.keyframes.map((k) => ({
+          time: Number(k.time.toFixed(2)),
+          centerPct: Math.round(k.centerPct),
+        })),
+      },
+      order: candidates.map((c, i) => ({
+        order: i + 1,
+        start: Number(c.start.toFixed(2)),
+        end: Number(c.end.toFixed(2)),
+        timecode: `${formatTimecode(c.start)}–${formatTimecode(c.end)}`,
+        scores: c.scores,
+        total: c.total,
+        reason: c.reason,
+        caution: c.caution,
+        text: c.text,
+      })),
+      picked: picked ? picked.id : null,
+      transcript: transcript || null,
+    };
+    return JSON.stringify(manifest, null, 2);
+  }, [phase, fileName, visibleDuration, resolution, track, candidates, picked, transcript]);
+
+  const srtUrl = useBlobUrl(srtText, "application/x-subrip");
+  const jsonUrl = useBlobUrl(manifestText, "application/json");
+
+  function pickFile(next: File | null) {
+    if (!next) return;
+    setFile(next);
+    setFileName(next.name);
+    setFileSize(next.size);
+    setMediaUrl(URL.createObjectURL(next));
+    setDuration(0);
+    setPlaceholder(false);
+    setSentences([]);
+    setCandidates([]);
+    setPickedId("");
+    setMp4Url(null);
+    setEncodeNote("");
+    setPhase("empty");
+    setNotice("");
+    setProgress(0);
+    setStageText("");
+    setCurrentTime(0);
+  }
+
+  async function run() {
+    const given = transcript.trim();
+    if (!file && !given) {
+      setPhase("error");
+      setNotice(C.errNoInput);
+      fileInput.current?.focus();
+      return;
+    }
+
+    setPhase("working");
+    setNotice("");
+    setEncodeNote("");
+    setMp4Url(null);
+    setProgress(0.02);
+    setStageText(C.workingProbe);
+
+    try {
+      let seconds = duration;
+      let usedPlaceholder = false;
+      let body = given;
+      let spokenFromAsr: Sentence[] | null = null;
+
+      if (file) {
+        if (!seconds) {
+          let info: { duration?: number } | null = null;
+          try {
+            info = (await (probeMedia as unknown as (f: File) => Promise<{ duration?: number }>)(file)) ?? null;
+          } catch {
+            info = null;
+          }
+          seconds = Number(info?.duration) || 0;
+        }
+        if (!seconds || !Number.isFinite(seconds) || seconds <= 0) {
+          seconds = PLACEHOLDER_SECONDS;
+          usedPlaceholder = true;
+        } else if (seconds > 0) {
+          setStageText(C.workingDecode);
+          setProgress(0.1);
+        }
+        setDuration(seconds);
+        setPlaceholder(usedPlaceholder);
+      }
+
+      if (!body && file && !usedPlaceholder) {
+        setStageText(C.workingModel);
+        setProgress(0.16);
+        try {
+          const decoded = await decodeAudio(file);
+          const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
+            const p = Math.max(0, Math.min(1, Number(ratio) || 0));
+            setProgress(0.16 + p * 0.58);
+            if (stage) setStageText(C.workingModel);
+          });
+          const segments = (heard.segments || []).filter((s) => s.text && s.text.trim());
+          body = segments.map((s) => s.text.trim()).join(" ").trim();
+          if (segments.length) {
+            spokenFromAsr = segments.map((s, i: number) => ({
+              id: `asr-${i}`,
+              start: Math.max(0, s.start),
+              end: Math.max(s.start + 0.2, s.end),
+              text: s.text.trim(),
+            }));
+          }
+        } catch {
+          setPhase("error");
+          setNotice(C.errTranscribe);
+          return;
+        }
+        if (body) setTranscript(body);
+      }
+
+      setStageText(C.workingScore);
+      setProgress(0.8);
+      const spoken = body
+        ? spokenFromAsr ?? fitToMedia(sentencesFromText(body, 0), seconds || 0)
+        : [];
+      const ranked = spoken.length ? publishOrder(buildCandidates(spoken)) : [];
+      setSentences(spoken);
+      setCandidates(ranked);
+      setPickedId(ranked[0] ? ranked[0].id : "");
+
+      setStageText(C.workingExport);
+      setProgress(0.94);
+
+      if (!ranked.length && !usedPlaceholder) {
+        setPhase("error");
+        setNotice(C.errNoSentences);
+        return;
+      }
+
+      setProgress(1);
+      setStageText("");
+      setPhase("done");
+    } catch {
+      setPhase("error");
+      setNotice(C.errTranscribe);
+    }
+  }
+
+  function togglePlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      const attempt = v.play();
+      if (attempt && typeof attempt.catch === "function") attempt.catch(() => setPlaying(false));
+    } else {
+      v.pause();
+    }
+  }
+
+  function seekTo(seconds: number) {
+    const v = videoRef.current;
+    setCurrentTime(seconds);
+    if (v && Number.isFinite(seconds)) v.currentTime = seconds;
+  }
+
+  async function exportMp4() {
+    const v = videoRef.current;
+    if (!v || !picked || encoding) return;
+    if (typeof MediaRecorder === "undefined" || !("captureStream" in HTMLCanvasElement.prototype)) {
+      setEncodeNote(C.noCodec);
+      return;
+    }
+    const height = resolution === "1080p" ? 1920 : 1280;
+    const width = Math.round((height * 9) / 16);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      setEncodeNote(C.noCodec);
+      return;
+    }
+
+    setEncoding(true);
+    setEncodePct(0);
+    setEncodeNote("");
+    setMp4Url(null);
+
+    const clipLength = Math.max(0.5, picked.end - picked.start);
+    const stream = canvas.captureStream(30);
+    let audio: MediaStreamTrack | null = null;
+    try {
+      const Ctor = window.AudioContext;
+      if (!audioCtx.current) audioCtx.current = new Ctor();
+      const ac = audioCtx.current;
+      if (!audioSource.current) audioSource.current = ac.createMediaElementSource(v);
+      const dest = ac.createMediaStreamDestination();
+      audioSource.current.connect(dest);
+      audioSource.current.connect(ac.destination);
+      if (ac.state === "suspended") void ac.resume();
+      audio = dest.stream.getAudioTracks()[0] ?? null;
+      if (audio) stream.addTrack(audio);
+    } catch {
+      audio = null;
+    }
+
+    const types = [
+      'video/mp4;codecs="avc1.42E01E"',
+      "video/mp4",
+      'video/webm;codecs="vp9"',
+      "video/webm",
+    ];
+    const mimeType = types.find((t) => MediaRecorder.isTypeSupported(t)) ?? "";
+    if (!mimeType) {
+      setEncoding(false);
+      setEncodeNote(C.noCodec);
+      return;
+    }
+
+    let recorder: MediaRecorder;
+    try {
+      recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: resolution === "1080p" ? 6_000_000 : 3_000_000,
+      });
+    } catch {
+      setEncoding(false);
+      setEncodeNote(C.noCodec);
+      return;
+    }
+
+    const chunks: BlobPart[] = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size) chunks.push(e.data);
+    };
+    const finished = new Promise<Blob>((resolve) => {
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType.split(";")[0] }));
+    });
+
+    try {
+      v.pause();
+      v.currentTime = picked.start;
+      await new Promise<void>((resolve) => {
+        const done = () => resolve();
+        v.addEventListener("seeked", done, { once: true });
+        window.setTimeout(done, 600);
+      });
+      recorder.start(200);
+      await v.play();
+      const started = performance.now();
+      await new Promise<void>((resolve) => {
+        const tick = () => {
+          const now = performance.now();
+          const elapsed = (now - started) / 1000;
+          setEncodePct(Math.min(1, elapsed / clipLength));
+          if (elapsed >= clipLength || v.currentTime >= picked.end || v.ended) {
+            resolve();
+            return;
+          }
+          const source = v;
+          const sx = (source.videoWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
+          const sw = (source.videoWidth * track.cropWidthPct) / 100;
+          const sh = source.videoHeight;
+          if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(source, sx, 0, sw, sh, 0, 0, width, height);
+          window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+      recorder.stop();
+      v.pause();
+      const blob = await finished;
+      setMp4Ext(mimeType.indexOf("mp4") >= 0 ? "mp4" : "webm");
+      setMp4Url(URL.createObjectURL(blob));
+      setEncodePct(1);
+    } catch {
+      try {
+        recorder.stop();
+      } catch {
+        /* already stopped */
+      }
+      setEncodeNote(C.noCodec);
+    } finally {
+      stream.getTracks().forEach((t) => {
+        if (t !== audio) t.stop();
+      });
+      if (audio) audio.stop();
+      setEncoding(false);
+    }
+  }
+
+  const notReady = !file && !transcript.trim();
+  const primaryLabel = notReady
+    ? C.primaryNotReady
+    : phase === "done"
+      ? C.primaryRerun
+      : file
+        ? C.primaryFromFile
+        : C.primaryFromText;
+
+  const totalSeconds = picked ? picked.end - picked.start : visibleDuration;
+
+  return (
+    <div className="tool-card" data-tool="ai-video-clip" data-state={phase}>
+      <div className="tool-head">
+        <p className="tool-title">{C.toolTitle}</p>
+        <p className="tool-sub">{C.toolSub}</p>
+      </div>
+
+      <div className="tool-body">
+        <div className="tool-flow">
+          <div className="step-block" data-tool-step="media">
+            <div className="step-head">
+              <span className="step-num">1</span>
+              <span className="step-name">{C.step1}</span>
+            </div>
+            <div
+              className={dragOver ? "drop is-over" : "drop"}
+              data-state={file ? "ready" : "empty"}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragOver(true);
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                const dropped = e.dataTransfer.files && e.dataTransfer.files[0];
+                if (dropped) pickFile(dropped);
+              }}
+            >
+              <svg className="drop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <div className="drop-text">
+                <p className="drop-title">{C.dropTitle}</p>
+                <p className="drop-hint">{C.dropHint}</p>
+                {file ? (
+                  <p className="drop-file">
+                    {C.filePicked}：{fileName} · {fileSizeText(fileSize)}
+                  </p>
+                ) : null}
+              </div>
+              <label className="drop-btn" htmlFor="bench-media">
+                {C.chooseFile}
+              </label>
+              <input
+                id="bench-media"
+                ref={fileInput}
+                className="visually-hidden"
+                type="file"
+                accept="video/*,audio/*"
+                data-tool-input="media"
+                onChange={(e) => {
+                  const next = e.target.files && e.target.files[0];
+                  if (next) pickFile(next);
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="step-block" data-tool-step="transcript">
+            <div className="step-head">
+              <span className="step-num">2</span>
+              <span className="step-name">{C.step2}</span>
+            </div>
+            <div className="field">
+              <label htmlFor="bench-transcript">{C.transcriptLabel}</label>
+              <textarea
+                id="bench-transcript"
+                className="textarea"
+                rows={4}
+                data-tool-input="transcript"
+                value={transcript}
+                placeholder={C.transcriptPlaceholder}
+                onChange={(e) => setTranscript(e.target.value)}
+              />
+              <p className="field-hint">{C.transcriptHint}</p>
+            </div>
+          </div>
+
+          <div className="step-block" data-tool-step="frame">
+            <div className="step-head">
+              <span className="step-num">3</span>
+              <span className="step-name">{C.step3}</span>
+            </div>
+            <div className="tool-sub-grid">
+              <div className="field">
+                <label htmlFor="bench-offset">{C.offsetLabel}</label>
+                <input
+                  id="bench-offset"
+                  className="scrub"
+                  type="range"
+                  min={28}
+                  max={72}
+                  step={1}
+                  value={offset}
+                  data-tool-input="offset"
+                  onChange={(e) => setOffset(Number(e.target.value))}
+                />
+                <p className="field-hint">
+                  <output htmlFor="bench-offset">
+                    {C.offsetLabel} {Math.round(offset)}% · 9:16
+                  </output>
+                </p>
+              </div>
+              <div className="field">
+                <label htmlFor="bench-resolution">{C.resolutionLabel}</label>
+                <select
+                  id="bench-resolution"
+                  className="select"
+                  data-tool-input="resolution"
+                  value={resolution}
+                  onChange={(e) => setResolution(e.target.value)}
+                >
+                  <option value="720p">{C.res720}</option>
+                  <option value="1080p">{C.res1080}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="spec" data-capability="transcribe-file" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              data-primary
+              data-tool-primary
+              data-jtbd-action="start"
+              aria-disabled={notReady || phase === "working" ? "true" : undefined}
+              onClick={() => {
+                if (phase === "working") return;
+                void run();
+              }}
+            >
+              {phase === "working" ? stageText || C.workingProbe : primaryLabel}
+            </button>
+
+            {phase === "working" ? (
+              <div className="progress">
+                <p className="progress-label">
+                  {stageText} · {Math.round(progress * 100)}%
+                </p>
+                <div
+                  className="progress-track"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress * 100)}
+                  aria-label={stageText}
+                >
+                  <span className="progress-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
+                </div>
+                <p className="field-hint">{C.workingHint}</p>
+              </div>
+            ) : null}
+
+            {phase === "error" && notice ? (
+              <p className="notice" data-state="error" data-tone="error" role="alert">
+                {notice}
+              </p>
+            ) : null}
+
+          <div className="action-rail" data-capability="score-highlights" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+            <button type="button" className="link-action" data-jtbd-action="score"
+              aria-disabled={phase === "working" ? "true" : undefined}
+              onClick={() => { if (phase !== "working") void run(); }}>{C.scoreAction}</button>
+            <div className="rail-step" data-capability="crop-portrait" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+              <button type="button" className="link-action" data-jtbd-action="crop"
+                aria-disabled={phase === "working" ? "true" : undefined}
+                onClick={() => { if (phase !== "working") void run(); }}>{C.cropAction}</button>
+              <div className="rail-step" data-capability="export-clips" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
+                <button type="button" className="link-action" data-jtbd-action="export"
+                  aria-disabled={phase === "working" ? "true" : undefined}
+                  onClick={() => { if (phase !== "working") void run(); }}>{C.exportAction}</button>
+
+
+          {phase === "done" ? (
+            <div className="spec-out" data-tool-output data-state="done">
+              <div className="out-block" data-capability="transcribe-file" data-state="done">
+                <div className="out-head">
+                  <h3 className="out-title">{C.outMedia}</h3>
+                </div>
+                <p className="file-meta" data-jtbd-output="media">
+                  {C.outDuration} {formatTimecode(visibleDuration)} · {C.outEstimate(estimateRunSeconds(visibleDuration))}
+                  {sentences.length ? ` · ${C.outSentences(sentences.length)}` : ""}
+                </p>
+                {placeholder ? <p className="notice" data-tone="warn">{C.unreadable}</p> : null}
+                {!sentences.length ? <p className="notice" data-tone="warn">{C.noSpeech}</p> : null}
+                {sentences.length ? <p className="field-hint">{C.estimateNote}</p> : null}
+              </div>
+
+              {candidates.length ? (
+                <div className="out-block" data-capability="score-highlights" data-state="done">
+                  <div className="out-head">
+                    <h3 className="out-title">
+                      {C.scoreTotal} {candidates[0].total}
+                    </h3>
+                  </div>
+                  <h4 className="out-sub">{C.orderLabel}</h4>
+                  <ol className="clip-list">
+                    {candidates.map((clip, index) => (
+                      <li
+                        key={clip.id}
+                        className={clip.id === picked?.id ? "clip is-picked" : "clip"}
+                        data-jtbd-output={`clip-${String(index + 1).padStart(2, "0")}`}
+                        data-state={clip.id === picked?.id ? "picked" : "idle"}
+                      >
+                        <div className="clip-head">
+                          <span className="clip-tc">
+                            {formatTimecode(clip.start)}–{formatTimecode(clip.end)}
+                          </span>
+                          <span className="clip-total">
+                            {C.scoreTotal} {clip.total}
+                          </span>
+                        </div>
+                        <p className="clip-text">{clip.text}</p>
+                        <ul className="scores">
+                          {SCORE_KEYS.map((key) => (
+                            <li key={key} className="score">
+                              <span className="score-key">{SCORE_LABELS[key]}</span>
+                              <span className="score-val">{clip.scores[key]}</span>
+                              <span className="score-bar" aria-hidden="true">
+                                <span style={{ width: `${clip.scores[key]}%` }} />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="clip-text">
+                          {C.scoreReason}：{clip.reason}
+                          {clip.caution ? ` · ${C.caution}：${clip.caution}` : ""}
+                        </p>
+                        <p className="field-hint">{summariseScores(clip.scores)}</p>
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          onClick={() => setPickedId(clip.id)}
+                        >
+                          {clip.id === picked?.id ? C.picked : C.pick}
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+
+              <div className="out-block" data-capability="crop-portrait" data-state="done">
+                <div className="out-head">
+                  <h3 className="out-title">{C.cropTitle}</h3>
+                </div>
+                <p className="file-meta" data-jtbd-output="crop-track">
+                  {track.keyframes.map((k) => (
+                    <span key={k.time}>
+                      {formatTimecode(k.time)} 主体中心 {Math.round(k.centerPct)}% · 9:16
+                      {"　"}
+                    </span>
+                  ))}
+                </p>
+                <p className="field-hint">
+                  裁切宽度 {Math.round(track.cropWidthPct)}% · {C.stageNote}
+                </p>
+              </div>
+
+              <div className="out-block" data-capability="export-clips" data-state="done">
+                <div className="out-head">
+                  <h3 className="out-title">{C.exportTitle}</h3>
+                </div>
+                <p className="file-meta" data-jtbd-output="export-files" hidden={false}>
+                  <span>{picked ? `片段 ${formatTimecode(picked.start)}–${formatTimecode(picked.end)}` : ""}</span>
+                </p>
+                <ul className="files">
+                  <li className="file-row">
+                    <span className="file-name">clip-01.srt</span>
+                    <span className="file-meta">
+                      {C.fileSrt} · {srtText ? `${srtText.length} 字符` : C.noCues}
+                    </span>
+                    {srtUrl ? (
+                      <a className="btn btn-secondary" href={srtUrl} download="clip-01.srt">
+                        下载
+                      </a>
+                    ) : null}
+                  </li>
+                  <li className="file-row">
+                    <span className="file-name">clip-01.json</span>
+                    <span className="file-meta">{C.fileJson}</span>
+                    {jsonUrl ? (
+                      <a className="btn btn-secondary" href={jsonUrl} download="clip-01.json">
+                        下载
+                      </a>
+                    ) : null}
+                  </li>
+                  <li className="file-row">
+                    <span className="file-name">
+                      clip-01.{mp4Url ? mp4Ext : resolution === "1080p" ? "mp4" : "mp4"}
+                    </span>
+                    <span className="file-meta">
+                      {C.fileMp4} · {resolution} · 无水印
+                      {encoding ? ` · ${C.encoding} ${Math.round(encodePct * 100)}%` : ""}
+                    </span>
+                    {mp4Url ? (
+                      <a className="btn btn-secondary" href={mp4Url} download={`clip-01.${mp4Ext}`}>
+                        下载
+                      </a>
+                    ) : encoding ? null : (
+                      <button type="button" className="btn btn-secondary" onClick={() => void exportMp4()}>
+                        {C.exportMp4(resolution)}
+                      </button>
+                    )}
+                  </li>
+                </ul>
+                {encoding ? <p className="field-hint">{C.encodingHint}</p> : null}
+                {encodeNote ? <p className="notice" data-tone="warn">{encodeNote}</p> : null}
+              </div>
+            </div>
+          ) : null}
+            </div>
+          </div>
+          </div>
+          </div>
+
+        {file ? (
+        <aside className="stage" aria-label={C.stageTag}>
+          <div className="stage-frame" data-state={mediaUrl ? "ready" : "empty"}>
+            {mediaUrl ? (
+              <video
+                ref={videoRef}
+                src={mediaUrl}
+                playsInline
+                preload="metadata"
+                style={{
+                  objectFit: "cover",
+                  objectPosition: `${Math.round(offset)}% 50%`,
+                  width: "100%",
+                  height: "100%",
+                }}
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onEnded={() => setPlaying(false)}
+              />
+            ) : (
+              <p className="stage-empty">{C.stageEmpty}</p>
+            )}
+            <span className="stage-tag">{C.stageTag}</span>
+          </div>
+
+          {mediaUrl ? (
+            <div className="stage-bar">
+              <button
+                type="button"
+                className="play"
+                onClick={togglePlay}
+                aria-label={playing ? C.pauseLabel : C.playLabel}
+                aria-pressed={playing}
+              >
+                {playing ? C.pauseLabel : C.playLabel}
+              </button>
+              <input
+                className="scrub"
+                type="range"
+                min={0}
+                max={Math.max(1, Math.round(visibleDuration))}
+                step={1}
+                value={Math.min(currentTime, Math.max(1, Math.round(visibleDuration)))}
+                aria-label={C.seekLabel}
+                onChange={(e) => seekTo(Number(e.target.value))}
+              />
+              <span className="file-meta tab">
+                {formatTimecode(currentTime)} / {formatTimecode(visibleDuration)}
+              </span>
+            </div>
+          ) : null}
+
+          <p className="stage-note">
+            {picked
+              ? `片段 ${formatTimecode(picked.start)}–${formatTimecode(picked.end)} · ${Math.round(totalSeconds)} 秒 · ${resolution}`
+              : C.stageNote}
+          </p>
+        </aside>
+        ) : null}
+      </div>
+    </div>
+    </div>
+  );
+}
+
+function useBlobUrl(text: string, type: string): string | null {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!text) {
+      setUrl(null);
+      return;
+    }
+    const next = URL.createObjectURL(new Blob([text], { type }));
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [text, type]);
+  return url;
+}

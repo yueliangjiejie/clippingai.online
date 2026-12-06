@@ -1,0 +1,132 @@
+{
+  "title": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
+  "description": "AI 视频剪辑工具只用少量必要存储：设置、登录会话与防护凭据；不投放广告追踪。本页列明名称、用途、期限与清理方法。",
+  "h1": "AI 视频剪辑工具 Cookie 说明",
+  "heroText": "本站不用 Cookie 追踪你的浏览，也不做跨站广告投放。下表列出浏览器里会出现的每一项本地存储、它的用途和保存期限，以及怎么清掉。",
+  "ctas": [
+    {
+      "label": "回到 AI 视频剪辑工具",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "查看隐私政策",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "storage-table",
+      "title": "本站写入的存储项",
+      "body": "下面每一项都只为本站自己的功能服务。除登录会话与防护凭据外，其余只在你主动操作时才写入。",
+      "table": {
+        "caption": "AI 视频剪辑工具写入的 Cookie 与本地存储",
+        "columns": [
+          "名称",
+          "类型",
+          "用途",
+          "期限"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "aive-settings",
+              "本地存储",
+              "记住界面语言与深色或浅色主题的选择",
+              "直到你清除浏览器数据"
+            ],
+            "status": "working",
+            "recordKey": "cookie-settings",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "aive-session",
+              "必要 Cookie",
+              "登录付费档账户后的会话凭据，用于确认订阅状态与剩余云端转写额度",
+              "退出登录即失效"
+            ],
+            "status": "working",
+            "recordKey": "cookie-session",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "aive-protect",
+              "必要 Cookie",
+              "把连续多次提交与留言表单的请求关联到同一访客，用于拦截滥用并保护工具与支付入口",
+              "会话结束时清除"
+            ],
+            "status": "working",
+            "recordKey": "cookie-protect",
+            "observedAt": "2026-11-30"
+          },
+          {
+            "cells": [
+              "本机转写进度缓存",
+              "浏览器内存",
+              "转写过程中的分段结果，只在本页刷新或关闭前有效",
+              "关闭页面即清除"
+            ],
+            "status": "working",
+            "recordKey": "cookie-memory",
+            "observedAt": "2026-11-30"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "no-tracking",
+      "title": "没有广告与追踪脚本",
+      "body": "本站不嵌入广告网络、社交插件或第三方统计脚本，也不会通过 Cookie 把你和其他网站上的浏览串起来。付费档的收款在支付服务商的页面上完成，那一步适用它自己的 Cookie 说明。"
+    },
+    {
+      "id": "staying-signed-in",
+      "title": "为什么登录会话关不掉",
+      "body": "会话 Cookie 用来确认订阅状态与剩余额度，关掉后付费档账户就没法保持登录，所以它属于必要项，无法通过偏好设置关闭。"
+    },
+    {
+      "id": "clear",
+      "title": "怎么清掉这些存储",
+      "body": "浏览器设置里删除本站的 Cookie 与站点数据即可，清除后设置恢复默认、需要重新登录，但不会影响你账户里的订阅与额度。",
+      "steps": [
+        {
+          "title": "桌面浏览器",
+          "body": "在地址栏左侧的站点信息菜单里找到 Cookie 与站点数据，选择删除本站数据，再刷新页面即可。"
+        },
+        {
+          "title": "手机浏览器",
+          "body": "在浏览器设置里清除本站的网站数据；不同浏览器的入口名称略有差异，都在「隐私」或「网站设置」下。"
+        },
+        {
+          "title": "想只删一部分",
+          "body": "只清 aive-settings 会保留登录状态；只清 aive-session 则相当于退出登录。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "拒绝 Cookie 还能使用本机处理功能吗？",
+      "answer": "可以。本机处理的转写、打分与导出不依赖 Cookie，只在清掉站点数据后会丢失语言与主题偏好；登录付费档才需要会话 Cookie。"
+    },
+    {
+      "question": "改版后存储项会变吗？",
+      "answer": "如果新增或更换储存的条目，本页表格会随之更新并标注重检日期，旧条目会写明何时停用。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "AI 视频剪辑工具 Cookie 说明",
+        "description": "AI 视频剪辑工具只用少量必要存储：设置、登录会话与防护凭据；不投放广告追踪。本页列明名称、用途、期限与清理方法。",
+        "inLanguage": "zh-CN",
+        "url": "https://site.example/cookies/"
+      }
+    ]
+  }
+}

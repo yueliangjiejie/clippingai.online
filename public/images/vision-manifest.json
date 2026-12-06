@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T11:16:23.693Z",
+  "assets": {
+    "/images/home-workbench-hero.png": {
+      "path": "/images/home-workbench-hero.png",
+      "width": 1880,
+      "height": 1106,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person at a dark desk faces a monitor showing a video editing timeline and a laptop showing an interior scene; a desk lamp illuminates the setup.",
+      "subjectTags": [
+        "video-editing",
+        "creator",
+        "desk",
+        "night",
+        "monitor",
+        "laptop"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T11:16:23.693Z",
+      "sourceEtag": "f05d5a8ec46358140aec0c4fad45681b"
+    },
+    "/images/lane-local-laptop.png": {
+      "path": "/images/lane-local-laptop.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An open laptop on a table displays a video editing interface with a timeline and a red title card; a window is behind it.",
+      "subjectTags": [
+        "laptop",
+        "video-editing",
+        "timeline",
+        "desk",
+        "interface",
+        "indoor"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T11:16:23.693Z",
+      "sourceEtag": "7f99ddf5dccc7b015fd55ab40ae24a04"
+    },
+    "/images/moment-recording.png": {
+      "path": "/images/moment-recording.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person in a green shirt sits at a table with hands clasped beside a mounted microphone; cables and a watch are visible.",
+      "subjectTags": [
+        "recording",
+        "microphone",
+        "person",
+        "table",
+        "indoor",
+        "watch"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T11:16:23.693Z",
+      "sourceEtag": "8e7a7b41bfd46e4654b54c9135d87f86"
+    },
+    "/images/portrait-preview-phone.png": {
+      "path": "/images/portrait-preview-phone.png",
+      "width": 979,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person holds a smartphone showing a video while seated by a train window with passing blurred scenery outside.",
+      "subjectTags": [
+        "smartphone",
+        "video",
+        "train",
+        "window",
+        "hands",
+        "travel"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T11:16:23.693Z",
+      "sourceEtag": "cf76d7d48d67c2c4a183569bd12d8661"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-30T11:16:23.693Z"
+  }
+}

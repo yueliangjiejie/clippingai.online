@@ -1,0 +1,1568 @@
+{
+  "title": "AI 视频剪辑工具：长视频免费拆成竖屏片段",
+  "description": "把 20 分钟以上的口播、访谈、播客放进浏览器，本机转写、逐段打分、出 5–10 条带字幕的 9:16 片段；原片不上传，免费档 720p 无水印。",
+  "brandName": "AI 视频剪辑工具",
+  "domain": "ai.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI 视频剪辑工具：长视频免费拆成竖屏片段",
+      "description": "把 20 分钟以上的中文长视频放进浏览器：本机转写带时间码、逐段打分，出 5–10 条 9:16 片段与发布顺序；原片不上传，免费档 720p 无水印。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6c558b1a4eab9c33e38b7284b010b0e62b483b4cfddbdb270b5ea0194adc5751",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:2acfe3375eff14472996c1415a6d6987e9d6ba4187d50ba26050372f9bca6e58",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI 视频剪辑工具 价格：免费本机跑，云端转写 $9/月起",
+      "description": "免费版本机转写、打分与 720p 无水印导出；专业版 $9/月含 300 分钟云端转写与 1080p，工作室版 $19/月含 900 分钟。与 OpusClip、VIDIO 的价格差别看得见。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a8a357a68cbaae6454354456757556856c3113bd2a461b84bb67f301e806db48",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eb8ae7cbc40910843f4bf6d4e5d62cd51e1011675172ea1649539e2f8d8ec697",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系 AI 视频剪辑工具：反馈、计费与数据请求",
+      "description": "AI 视频剪辑工具的联系页：结果异常、批量导出、计费与数据删除请求分别怎么写、该附上什么、多久回复。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系 AI 视频剪辑工具：反馈、计费与数据请求",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d2b00096ca088d9221b43e4b101ef482c3046a6835286d3bba022041657b4ed6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8cc2056a9afda00026679bcdf919ca55e538c5589c2114ac341b082a198e242d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI 视频剪辑工具的隐私政策：素材不上传与云端转写",
+      "description": "AI 视频剪辑工具怎么处理你的文件与账户信息：本机处理时素材不上传，云端转写时上传什么、保存什么，以及你的删除与导出权利。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "AI 视频剪辑工具的隐私政策：素材不上传与云端转写",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:13263ca500eb2b200fd8b78219b5bf502097aa048869e1d27d6cae7b7aece68a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI 视频剪辑工具使用条款：账户、素材与导出",
+      "description": "AI 视频剪辑工具的使用条款：账户与付费档、你上传素材的责任、导出文件的 AI 生成标识、禁止用途，以及免费在本机跑的范围。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "AI 视频剪辑工具使用条款：账户、素材与导出",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:932b53e7ca7187924f7f04767aca34327c533b2c93c487e123d165874aeff1ff",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
+      "description": "AI 视频剪辑工具只用少量必要存储：设置、登录会话与防护凭据；不投放广告追踪。本页列明名称、用途、期限与清理方法。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b458e92ff9718ea9504327b1e6b3e9a9ea2f3184a471982a13cf5425c7cd98bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI 视频剪辑工具退款与取消：订阅、首月优惠与云端分钟",
+      "description": "AI 视频剪辑工具退款与取消怎么走：取消订阅在哪一步生效、首月优惠为什么不能重复、已用云端分钟怎么算，以及隐私删除怎么申请。",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "AI 视频剪辑工具退款与取消：订阅、首月优惠与云端分钟",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8186a9b25c7563a8eb310f6200fa38ce7ed8c86722f488117ef9f05170f23366",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    }
+  ],
+  "nav": [
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#1b3b5f",
+    "surface": "#234a74",
+    "text": "#f4f1e8",
+    "accent": "#f5c84b",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "首屏是一行两条：左支（七栏）是标题、品牌自述句、导语与两个文字链接，右支（五栏）是一张 21:9 横带照片；工作台卡横贯",
+    "navigationModel": "页眉：左侧品牌字标，三个链接成组靠左，右侧一个描边次按钮『开始剪辑』回到工作台——它不用实心黄，首屏唯一的实心强调按钮留",
+    "heroComposition": "标题左支压普鲁士蓝地面；右支一张 21:9 圆角横带与标题同一顶线；工作台卡横贯整幅在其下，卡顶边的时间码标尺是首屏唯一",
+    "radiusFamily": "一个圆角族：卡片 18px、控件 10px、图片 16px，不做胶囊。",
+    "buttonGeometry": "实心矩形，48px 高、10px 圆角；主按钮唯一高光笔黄填充、深墨字；次按钮透明底 + 2px 纸白描边；未就绪保持同",
+    "surfaceTreatment": "面板是地面的一个明度台阶（#234A74 浮在 #1B3B5F 上），卡内活区再上一阶为 #2A5482；不描边、不投影",
+    "backgroundTexture": "无纹理：地面是平的普鲁士蓝；唯一的『质地』是代码画出来的时间码标尺与进度条。",
+    "dataDisplay": "数字一律 tabular-nums：时间码写成 M:SS.s，分数写成 0–100 的整数，分项分挂在综合分下方一行；候",
+    "iconLanguage": "2px 描边线性图标（24 栅格）：上传、文件、播放、暂停、下载、微调、导出；没有色块底托，也不给每张卡配图标。",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "标尺上的黄条在阶段推进时滑到当前刻度（240ms，缓出）",
+      "文稿逐句浮现：位移 6px、透明度 0→1，句间 12ms 递增",
+      "进度条随实际速度填充，预计剩余时间以数字跳变，不做脉冲"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1b3b5f",
+      "surface": "#234a74",
+      "text": "#f4f1e8",
+      "accent": "#f5c84b",
+      "secondary": "#8fc3d9",
+      "gradient": {
+        "angle": 150,
+        "from": "#354c5d",
+        "to": "#5c6559"
+      },
+      "font": "'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif",
+      "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC','PingFang SC',sans-serif"
+    },
+    "variantDefaults": {
+      "cards": "面板卡：24px 内边距、无描边无阴影、标题 20px、正文 17px、行高 1.75；一组卡等高。",
+      "hero": "站酷庆科黄油体 500，clamp(32px,3.5vw,52px)，行高 1.22，左对齐，两行以内；h1 用冻结稿标",
+      "tool": "工作台卡：卡面 #234A74、18px 圆角、24px 内边距；顶边一条时间码标尺（五格刻度，当前格压黄条）；四舱并排",
+      "media": "照片一律圆角 16px、饱和度降到 .82、亮度压到 .94；图注 14px 次级色，单行限 34 字。",
+      "table": "真表格：首列行标签，其余列等宽；行间靠明度交替分层，只有表头下一条 1px；≤900px 转成带 data-label",
+      "faq": "单列问答，问句 17px 加粗同字号，答句正文色；问答之间 24px 间距，不画线不折叠。",
+      "steps": "步骤编号用正文同字号的普通数字，不做徽章；每步 h3 + 一段说明，步骤之间 32px。",
+      "button": "主按钮唯一实心高光笔黄 #F5C84B、深墨字 #14263C、48px 高、10px 圆角、左右 22px 内边距；悬",
+      "upload": "Upload area 上传区：卡内一整块 2px 虚线投放区（描边用钢青 #8FC3D9，对卡面 #234A74 约",
+      "input": "Text input 输入框：最小高 48px、2px 钢青 #8FC3D9 边框、10px 圆角、#2A5482 底、",
+      "select": "Select 下拉：与输入同族，48px 高、2px 钢青边框、appearance:none、右侧自绘双线段箭头；ho",
+      "slider": "Slider 滑轨：4px 轨道 rgba(244,241,232,.32)、自绘 20px 圆形 thumb（黄底 +"
+    },
+    "aestheticDirection": "普鲁士蓝工作台上的高光笔",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.25
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0,0.1,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "一条长片，值得发出去的只有几段。",
+      "lede": "把一条 20 分钟以上的中文长视频选进浏览器，本机转写、逐段打分、竖屏裁剪，拿走 5–10 条带字幕的片段。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "普鲁士蓝地面上的两行庆科黄油体标题（32–52px），其下一行高光笔黄的品牌自述句，再下一句导语 17px 限 30 字",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "首屏右支的 21:9 圆角横带照片（hero-subject，锚在 /），与标题同一顶线；不压标题、不与工具卡相接",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "工作台卡左舱：卡顶边横贯整张卡的是代码绘制的 00:00→成片 时间码标尺（五格刻度，当前格压黄条）；空状态只有虚线投放",
+                  "emphasis": "lead",
+                  "capability": "transcribe-file"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "工作台卡中舱：未输入时不绘制；有文稿后长出 5–10 条候选行，每行左侧综合分（30px 数字）、中间一行中文理由与起止",
+                  "capability": "score-highlights"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 2,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "工作台卡第三舱：9:16 取景示意图与原画面对照（代码绘制，不摆空框），下方逐段时间码与主体中心百分比；一条微调滑轨（自",
+                  "capability": "crop-portrait"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "工作台卡第四舱：清晰度一个自绘下拉（720p / 1080p）、一个黄色主按钮『导出片段』；导出后同一位置列出三个文件（",
+                  "capability": "export-clips"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "四步竖排：编号用正文同字号普通数字，每步 h3 + 一段说明；步骤之间靠 22px 留白分开，不画线不做卡",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "figure 4:3 圆角 16px，图注 14px 单行限 30 字，压在图片下方左对齐"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "真表格：首列行标签左对齐，另两列等宽；行间靠明度交替分层，只有表头下一条 1px 分隔；窄屏转成带行标签的行卡",
+                  "source": "free-vs-cloud",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "五条无图标横条卡：标题 19px、正文 16px，卡面无描边无阴影，只比地面亮一级；每条之间 14px",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "竖长 figure，圆角 16px，图下一行图注"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "单列问答：问句 17px 加粗同字号、答句正文色；问答之间只靠 22px 间距分隔，不画线不做折叠面板"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "安静的侧栏：回工具的链接 + 一行套餐提示（免费本机跑，云端转写 $9/月起）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "与首页同一套标题字，两行以内，价格数字用 tabular-nums",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "一段导语与价格页的入口链接行",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张方案卡并排；卡上方一个自绘的月付/年付切换（默认月付）；专业版卡比另两张亮一级并带一枚非胶囊的高光笔黄短条；每张卡：",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "真表格，四列；行间明度交替，只用表头下一条分隔线",
+                    "source": "comparison",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "账单与取消这一段导语，接问答"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "信任行：安全结账、随时取消、退款说明的链接"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "与首页同标题字，两行内",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "留言表单的入口（写留言表单）与价格页链接，一个是次按钮、一个是文字链接"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "四类来信的导语与列表，单列 36em 行宽",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四张无图标横条卡，标题 20px、正文 17px",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "两段时间线：提交后会发生什么、处理结果怎么回来；外加一句回复时长",
+                    "source": "response-time"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三张横条卡，安静一级，不用警示色",
+                    "source": "not-here"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三条并列的写法建议，编号用正文同字号普通数字",
+                    "source": "how-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "一行小字：表单内容只保存在本站后台，站长处理时能看到"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "普鲁士蓝地面上的两行庆科黄油体标题（32–52px），其下一行高光笔黄的品牌自述句，再下一句导语 17px 限 30 字",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "首屏右支的 21:9 圆角横带照片（hero-subject，锚在 /），与标题同一顶线；不压标题、不与工具卡相接",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "工作台卡左舱：卡顶边横贯整张卡的是代码绘制的 00:00→成片 时间码标尺（五格刻度，当前格压黄条）；空状态只有虚线投放",
+                    "emphasis": "lead",
+                    "capability": "transcribe-file"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "工作台卡中舱：未输入时不绘制；有文稿后长出 5–10 条候选行，每行左侧综合分（30px 数字）、中间一行中文理由与起止",
+                    "capability": "score-highlights"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 2,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "工作台卡第三舱：9:16 取景示意图与原画面对照（代码绘制，不摆空框），下方逐段时间码与主体中心百分比；一条微调滑轨（自",
+                    "capability": "crop-portrait"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "工作台卡第四舱：清晰度一个自绘下拉（720p / 1080p）、一个黄色主按钮『导出片段』；导出后同一位置列出三个文件（",
+                    "capability": "export-clips"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "四步竖排：编号用正文同字号普通数字，每步 h3 + 一段说明；步骤之间靠 22px 留白分开，不画线不做卡",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "figure 4:3 圆角 16px，图注 14px 单行限 30 字，压在图片下方左对齐"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "真表格：首列行标签左对齐，另两列等宽；行间靠明度交替分层，只有表头下一条 1px 分隔；窄屏转成带行标签的行卡",
+                    "source": "free-vs-cloud",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "五条无图标横条卡：标题 19px、正文 16px，卡面无描边无阴影，只比地面亮一级；每条之间 14px",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖长 figure，圆角 16px，图下一行图注"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "单列问答：问句 17px 加粗同字号、答句正文色；问答之间只靠 22px 间距分隔，不画线不做折叠面板"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "安静的侧栏：回工具的链接 + 一行套餐提示（免费本机跑，云端转写 $9/月起）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "transcribe-file",
+      "title": "本机转写长视频",
+      "jtbd": "读取访客在本机选择的视频或音频文件，用浏览器内的语音识别模型转写为逐句中文文稿，每句带起始与结束时间码（秒，精确到 0.1 秒），并显示已完成百分比与随实际速度修正的预计剩余时间。",
+      "inputs": [
+        {
+          "id": "media",
+          "kind": "file",
+          "label": "选入视频或音频",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "一条 20 分钟以上的中文口播或访谈，1080p MP4/MOV，200 MB–2 GB"
+          }
+        }
+      ],
+      "output": {
+        "label": "逐句文稿与进度",
+        "description": "第一行是读取到的素材时长与预估耗时，时长写成 M:SS.s（例如 0:02.0）这种一位小数的形式；下面是逐句列表，每行左端一个同格式的起始时间码，右侧是该句中文。运行中同一位置显示当前阶段、已完成百分比和按实际速度修正后的预计剩余时间。"
+      },
+      "acceptance": [
+        {
+          "id": "silent-test-clip",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:02.0"
+            },
+            {
+              "kind": "contains",
+              "value": "未检测到语音"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        },
+        {
+          "id": "no-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "先选入一个视频或音频文件"
+            }
+          ],
+          "files": {
+            "media": null
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "语音识别用浏览器内的开源 Whisper 类模型在本机运行；模型文件在按下开始之后才下载并缓存，选入的视频与音频字节不出设备。"
+    },
+    {
+      "id": "score-highlights",
+      "title": "四维打分与候选排序",
+      "jtbd": "把文稿拆成语句后按开场钩子、信息密度、完整表达、情绪峰值四项各 0–25 分打分，输出 0–100 综合分、每条候选的中文选段理由与起止时间码，并按分数从高到低给出 5–10 条候选与发布顺序建议。",
+      "inputs": [
+        {
+          "id": "transcript",
+          "kind": "text",
+          "label": "逐句文稿",
+          "placeholder": "每行一句，句首带起始时间码，例如：00:12.4 我第一年做账号只有三十八个粉丝。",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "一条 20 分钟长片的逐句文稿，约 300–400 句、6000–9000 字，每句句首带起始时间码"
+          }
+        }
+      ],
+      "output": {
+        "label": "候选清单与发布顺序",
+        "description": "按综合分从高到低排列的候选行：综合分（0–100）、四项分项分（各 0–25）、一行中文选段理由、起止时间码（M:SS.s）；末尾一行写出发布顺序建议。"
+      },
+      "acceptance": [
+        {
+          "id": "three-sentences",
+          "given": {
+            "transcript": "00:00.0 我第一年做账号只有三十八个粉丝。\n00:03.5 后来我发现爆款都只做一件事：把结论放在前三秒。\n00:08.2 所以我把这套方法拆成了三步。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "综合分"
+            },
+            {
+              "kind": "contains",
+              "value": "开场钩子"
+            },
+            {
+              "kind": "contains",
+              "value": "发布顺序"
+            }
+          ]
+        },
+        {
+          "id": "empty-transcript",
+          "given": {
+            "transcript": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "先放入逐句文稿"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "打分在访客的浏览器里按四项规则计算，文稿不上传。"
+    },
+    {
+      "id": "crop-portrait",
+      "title": "9:16 裁剪轨迹",
+      "jtbd": "对选定片段按人脸或画面主体的位置生成 9:16 竖屏裁剪轨迹，逐段时间码给出主体中心横坐标百分比，同屏显示原画面与竖屏预览，并允许手动微调后重排。",
+      "inputs": [
+        {
+          "id": "media",
+          "kind": "file",
+          "label": "选入视频",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "从上面选中的那一段候选，横屏 1080p，通常 20–60 秒"
+          }
+        },
+        {
+          "id": "offset",
+          "kind": "number",
+          "label": "主体中心横坐标（%，50 为画面正中）"
+        }
+      ],
+      "output": {
+        "label": "裁剪轨迹与竖屏预览",
+        "description": "一张标注了 9:16 的竖屏预览与原画面对照；下方逐段时间码一行，写明该段主体中心横坐标百分比（例如 0.0–2.0s 主体中心 50%）；改过微调值后按『重排裁剪轨迹』即按新值重算。"
+      },
+      "acceptance": [
+        {
+          "id": "centered-50",
+          "given": {
+            "offset": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "50%"
+            },
+            {
+              "kind": "contains",
+              "value": "9:16"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        },
+        {
+          "id": "offset-35",
+          "given": {
+            "offset": "35"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "35%"
+            },
+            {
+              "kind": "contains",
+              "value": "0.0"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "画面分析与预览都在浏览器内完成，片段不上传。"
+    },
+    {
+      "id": "export-clips",
+      "title": "导出成片、字幕与剪辑清单",
+      "jtbd": "为选定片段生成逐句字幕时间轴，导出所选清晰度的无水印 MP4（免费档 720p、付费档 1080p，起始 2 秒含「AI 生成」显式标识、元数据含隐式标识）、同名 .srt 字幕与含分数、理由、时间码的剪辑清单 JSON。",
+      "inputs": [
+        {
+          "id": "resolution",
+          "kind": "select",
+          "label": "导出清晰度",
+          "required": true,
+          "options": [
+            {
+              "value": "720p",
+              "label": "720p（免费版）"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p（付费档）"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "三个导出文件",
+        "description": "同一位置列出三个文件：片段 MP4（所选清晰度、无水印）、同名 .srt 字幕、剪辑清单 JSON（含分数、理由、时间码），并有一行小字说明起始 2 秒带「AI 生成」显式标识、元数据带隐式标识。"
+      },
+      "acceptance": [
+        {
+          "id": "export-720",
+          "given": {
+            "resolution": "720p"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": ".srt"
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "crop-portrait",
+              "acceptanceId": "centered-50"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "编码、字幕与清单都在浏览器内生成，成片不上传。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "toolPromises": [
+      "读取访客在本机选择的视频或音频文件，用浏览器内的语音识别模型转写为逐句中文文稿，每句带起始与结束时间码（秒，精确到 0.1 秒），并显示已完成百分比与随实际速度修正的预计剩余时间。",
+      "把文稿拆成语句后按开场钩子、信息密度、完整表达、情绪峰值四项各 0–25 分打分，输出 0–100 综合分、每条候选的中文选段理由与起止时间码，并按分数从高到低给出 5–10 条候选与发布顺序建议。",
+      "对选定片段按人脸或画面主体的位置生成 9:16 竖屏裁剪轨迹，逐段时间码给出主体中心横坐标百分比，同屏显示原画面与竖屏预览，并允许手动微调后重排。",
+      "为选定片段生成逐句字幕时间轴，导出所选清晰度的无水印 MP4（免费档 720p、付费档 1080p，起始 2 秒含「AI 生成」显式标识、元数据含隐式标识）、同名 .srt 字幕与含分数、理由、时间码的剪辑清单 JSON。"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "1be807f86e536467dea4ba107690d80e0878a5aa69dc69d0403958300b1c16f5",
+  "assetPlan": [
+    {
+      "path": "/images/home-workbench-hero.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/17147713/pexels-photo-17147713.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/video-editor-working-in-dark-17147713/",
+      "license": "pexels-license",
+      "attribution": "Cemrecan Yurtman via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "首屏第一行右支的一张横带：21:9、圆角 16px、overflow 裁切、object-fit cover，饱和度压到 .82、亮度 .94，与标题支同一顶线、宽五栏；它不压在标题背后，也不与工作台卡相接；≤900px 时移到工具卡之上，裁成 3:1。",
+      "shape": "21:9 圆角横带，占首屏右支五栏"
+    },
+    {
+      "path": "/images/moment-recording.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/33923596/pexels-photo-33923596.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/podcast-recording-with-microphone-in-studio-setting-33923596/",
+      "license": "pexels-license",
+      "attribution": "Abdellah Benziane via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "4:3 裁切、圆角 16px，饱和度压到 .82，放在四步文字的右侧；图注在下、左对齐，14px 次级色。",
+      "shape": "4:3 圆角矩形"
+    },
+    {
+      "path": "/images/lane-local-laptop.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7485213/pexels-photo-7485213.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/open-laptop-placed-on-table-near-window-7485213/",
+      "license": "pexels-license",
+      "attribution": "Erik Mclean via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-cloud",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "放在对照表下方：最大宽 720px、21:9 裁切、圆角 16px、饱和度 .82，图注在下；不用通栏，避免与表格争注意力。",
+      "shape": "21:9 圆角矩形，最大宽 720px"
+    },
+    {
+      "path": "/images/portrait-preview-phone.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
+      "license": "pexels-license",
+      "attribution": "GURYAN via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖长 4:5 裁切、圆角 16px，放在五条横条卡的右侧；图注两行以内，14px 次级色。",
+      "shape": "竖长 4:5 圆角矩形"
+    },
+    {
+      "path": "/images/entities/upload.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "upload",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/model.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "model",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/billing.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/when.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "when",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-minutes.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/resolution.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/concurrency.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "concurrency",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/annual-saving.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "annual-saving",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-settings.svg",
+      "subject": "aive-settings",
+      "purpose": "",
+      "alt": "aive-settings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-settings",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-session.svg",
+      "subject": "aive-session",
+      "purpose": "",
+      "alt": "aive-session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-protect.svg",
+      "subject": "aive-protect",
+      "purpose": "",
+      "alt": "aive-protect",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-protect",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-memory.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-memory",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#1B3B5F;--surface:#234A74;--surface-soft:#2A5482;--text:#F4F1E8;--muted:#C9D8E6;--accent:#F5C84B;--accent-ink:#14263C;--secondary:#8FC3D9;--line:rgba(244,241,232,.22);--radius-card:18px;--radius-control:10px;--space-related:8px;--space-group:20px;--space-section:64px;--container:1200px;--step-small:14px;--step-body:17px;--step-sub:22px;--step-title:30px;--step-display:clamp(32px,3.5vw,52px);--font-display:'ZCOOL QingKe HuangYou','Noto Sans SC','PingFang SC',sans-serif;--font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;--ease:cubic-bezier(0.2,0,0.1,1)}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--step-body);line-height:1.8;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\nh1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:0;line-height:1.2;margin:0 0 var(--space-group);text-wrap:balance}\nh1{font-size:var(--step-display);line-height:1.18}\nh2{font-size:var(--step-title)}\nh3{font-size:var(--step-sub)}\np,li{text-wrap:pretty;margin:0 0 var(--space-group)}\n.tagline{font-family:var(--font-display);font-size:clamp(20px,1.9vw,26px);line-height:1.35;color:var(--accent);margin:0 0 var(--space-group);text-wrap:balance}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.prose{max-width:36em}\n.num,.tc{font-variant-numeric:tabular-nums}\n.skip{position:absolute;left:-9999px}\n.skip:focus{left:16px;top:16px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:var(--radius-control)}\na{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-control);font:inherit;font-weight:700;cursor:pointer;border:2px solid transparent;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 120ms var(--ease)}\n.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}\n.btn-primary:hover{background:#FFD966;border-color:#FFD966}\n.btn-primary:active{background:#E0B23C;border-color:#E0B23C;transform:translateY(1px)}\n.btn-primary[aria-disabled=\"true\"]{background:var(--surface-soft);color:#D9E2EA;border-color:var(--secondary);cursor:not-allowed}\n.btn-primary[aria-disabled=\"true\"]:hover{background:#335E90;border-color:var(--text)}\n.btn-secondary{background:transparent;color:var(--text);border-color:var(--text)}\n.btn-secondary:hover{background:rgba(244,241,232,.12)}\n.btn-secondary:active{background:rgba(244,241,232,.2);transform:translateY(1px)}\n.card{background:var(--surface);border-radius:var(--radius-card);padding:24px}\n.drop{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px;border:2px dashed var(--secondary);border-radius:var(--radius-card);background:var(--surface-soft);text-align:center;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}\n.drop:hover{border-color:var(--text)}\n.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}\n.drop.is-over{border-color:var(--accent);background:rgba(245,200,75,.1)}\n.drop input[type=file]{position:absolute;width:1px;height:1px;padding:0;opacity:0;overflow:hidden}\n.ruler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0 0 var(--space-group);padding:0;gap:0 8px}\n.ruler .tick{padding-top:6px;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums}\n.ruler .tick::before{content:\"\";display:block;height:3px;border-radius:2px;background:var(--line);margin-bottom:8px}\n.ruler .tick[aria-current=\"step\"]{color:var(--text);font-weight:700}\n.ruler .tick[aria-current=\"step\"]::before{background:var(--accent)}\n.progress{height:10px;border-radius:5px;background:rgba(244,241,232,.22);overflow:hidden}\n.progress>span{display:block;height:100%;background:var(--accent);transition:width 300ms var(--ease)}\n.cand{display:grid;grid-template-columns:1fr auto;gap:var(--space-related) var(--space-group);align-items:center;padding:14px 0;background:transparent;border:0;text-align:left;color:inherit;width:100%;cursor:pointer;font:inherit;border-radius:var(--radius-control)}\n.cand:hover{background:rgba(244,241,232,.08)}\n.cand:active{background:rgba(244,241,232,.14)}\n.cand[aria-pressed=\"true\"]{background:rgba(245,200,75,.12)}\n.cand .score{font-size:30px;font-family:var(--font-display)}\n.ruler-score{width:64px;height:4px;background:rgba(244,241,232,.25);position:relative;border-radius:2px}\n.ruler-score>i{position:absolute;top:-2px;width:8px;height:8px;background:var(--accent);border-radius:1px}\n.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}\n.table caption{text-align:left;color:var(--muted);font-size:var(--step-small);padding-bottom:12px}\n.table th,.table td{text-align:left;padding:14px 16px;vertical-align:top}\n.table thead th{border-bottom:1px solid var(--line);font-weight:700}\n.table tbody tr:nth-child(odd){background:rgba(244,241,232,.05)}\n.field{min-height:48px;padding:0 14px;border-radius:var(--radius-control);border:2px solid var(--secondary);background:var(--surface-soft);color:var(--text);font:inherit;width:100%}\n.field:hover{border-color:var(--text)}\n.field:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.select-wrap{position:relative;display:block}\n.select-wrap::after{content:\"\";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\nselect.field{appearance:none;padding-right:44px;cursor:pointer}\n.slider{appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(244,241,232,.3)}\n.slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);cursor:pointer}\n.slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);cursor:pointer}\n.slider:hover{background:rgba(244,241,232,.5)}\n.media img{display:block;width:100%;height:auto;border-radius:16px;filter:saturate(.82) brightness(.94)}\nfigcaption{font-size:var(--step-small);color:var(--muted);margin-top:10px;max-width:34em}\n.nav{display:flex;align-items:center;gap:24px;min-height:72px}\n.nav .links{display:flex;gap:24px;margin-left:auto}\n.nav a{text-decoration:none}\n.nav .btn{padding:0 16px}\n@media (max-width:900px){h1{font-size:clamp(28px,7vw,34px)}.table thead{display:none}.table tbody tr{display:block;background:transparent;padding:14px 0}.table tbody td{display:flex;gap:12px;padding:2px 0}.table tbody td::before{content:attr(data-label);color:var(--muted);flex:0 0 6.5em;font-size:var(--step-small)}}\n@media (max-width:760px){.card{padding:16px}.ruler{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.ruler .tick:nth-child(5){grid-column:1/-1}.nav{flex-wrap:wrap;gap:12px}.nav .links{gap:16px;font-size:15px;margin-left:0;width:100%}.nav .btn{margin-left:auto}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}.ruler .tick::before,.progress>span{transition:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "transcribe-file",
+      "score-highlights",
+      "crop-portrait",
+      "export-clips"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap"
+  ],
+  "ogImage": "/images/home-workbench-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "首页",
+          "href": "/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        },
+        {
+          "label": "联系",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款与数据",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 说明",
+          "href": "/cookies/"
+        },
+        {
+          "label": "退款与取消",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "「AI 视频剪辑工具」是站长独立运营的网站，与 OpusClip、VIDIO、Vizard、剪映等产品没有隶属或合作关系，产品名只用于识别与比较；分数、时间码与清晰度是工具按你的输入与本机算力给出的结果，不承诺平台流量或收益。"
+}

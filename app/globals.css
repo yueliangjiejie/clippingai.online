@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   design system here (the :root values, the base styles, anything else).
+   The platform ships no values and no base styles. The block below only
+   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …) so the site's own markup has
+   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --spacing-related: var(--space-related);
+  --spacing-group: var(--space-group);
+  --spacing-section: var(--space-section);
+
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-lead: var(--type-lead);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* ── The site's page system ────────────────────────────────────────────────
+   One paper band for the reading part of every page, one deck band for the
+   tool, five type steps, three surfaces. Written with literal values of the
+   palette the design settled (deck #1B3B5F, card #234A74, paper #F4F7FA,
+   paper-alt #E4EBF2, accent #F2B33D) so a band reads the same whichever
+   ground the page sits on. Prefix pg-: the workbench owns the tool classes. */
+
+.pg-paper {
+  background: #f4f7fa;
+  color: #0e2033;
+  padding-block: clamp(40px, 6vw, 72px);
+}
+.pg-paper + .pg-paper {
+  padding-top: 0;
+}
+.pg-paper .wrap {
+  display: block;
+}
+
+/* Reading column: a paragraph is set at 72ch and centred with its heading, or
+   sits beside real content. */
+.pg-lede,
+.pg-section > p,
+.pg-sec-lede {
+  max-width: 72ch;
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: #24405c;
+}
+
+.pg-sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+}
+.pg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pg-sec-head h2,
+.pg-section > h2,
+.pg-faq > h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #0e2033;
+}
+.pg-sec-head h2 + .pg-sec-lede {
+  margin-top: 10px;
+}
+
+/* Items: what the page argues, as parallel cards on one tone step of paper. */
+.pg-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.pg-cards li {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px 20px 20px;
+}
+.pg-cards h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #0e2033;
+}
+.pg-cards p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #24405c;
+  text-wrap: pretty;
+}
+
+/* A real sequence numbers plainly, at the size of its own text. */
+.pg-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pgstep;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.pg-steps li {
+  counter-increment: pgstep;
+  position: relative;
+  padding-left: 38px;
+}
+.pg-steps li::before {
+  content: counter(pgstep);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1b3b5f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pg-steps h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #0e2033;
+}
+.pg-steps p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #24405c;
+  text-wrap: pretty;
+}
+
+/* A table is a table: rules only here, figures aligned. */
+.pg-tablewrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg-tablebox {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 12px;
+}
+.pg-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.pg-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 14px 16px 10px;
+  font-weight: 600;
+  color: #0e2033;
+  font-size: 16px;
+}
+.pg-table thead th {
+  background: #e4ebf2;
+  color: #0e2033;
+  text-align: left;
+  font-weight: 600;
+  padding: 11px 16px;
+  white-space: nowrap;
+}
+.pg-table tbody th,
+.pg-table tbody td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  color: #24405c;
+  border-bottom: 1px solid #dce5ee;
+}
+.pg-table tbody th {
+  color: #0e2033;
+  font-weight: 600;
+}
+.pg-table tbody tr:last-child th,
+.pg-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pg-table a {
+  color: #1b3b5f;
+  text-underline-offset: 3px;
+}
+.pg-checked {
+  font-size: 13.5px;
+  color: #4a6076;
+}
+
+.pg-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #e4ebf2;
+}
+.pg-figure figcaption {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4a6076;
+  max-width: 72ch;
+}
+.pg-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #10263c;
+}
+
+/* Questions: one disclosure per question, one look. */
+.pg-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 880px;
+}
+.pg-faq-item {
+  background: #ffffff;
+  border-radius: 12px;
+}
+.pg-faq-item summary {
+  cursor: pointer;
+  padding: 16px 20px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #0e2033;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  min-height: 24px;
+}
+.pg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.pg-faq-item summary::before {
+  content: "+";
+  color: #1b3b5f;
+  font-weight: 700;
+  flex: none;
+}
+.pg-faq-item[open] summary::before {
+  content: "–";
+}
+.pg-faq-item summary:focus-visible {
+  outline: 3px solid #1b3b5f;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.pg-faq-item p {
+  margin: 0;
+  padding: 0 20px 18px 44px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #24405c;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.pg-faq-item p a {
+  color: #1b3b5f;
+}
+
+/* The first screen of a page that carries the tool: the title column and the
+   21:9 band of the design share one top edge, the workbench card runs the
+   full width under them. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero-copy .hero-lede {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  font-size: 17.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.hero-shot {
+  margin: 0;
+}
+.hero-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #234a74;
+}
+.hero-shot figcaption {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* Page heads for the pages that are read, not run. */
+.page-head-copy {
+  max-width: 60ch;
+}
+.page-head-copy h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.page-head-copy .pg-lede {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-shot {
+    display: none;
+  }
+  .pg-section,
+  .pg-sections {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pg-table {
+    min-width: 520px;
+    font-size: 15px;
+  }
+  .pg-faq-item p {
+    padding-left: 20px;
+  }
+}

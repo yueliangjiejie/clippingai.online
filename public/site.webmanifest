@@ -1,0 +1,16 @@
+{
+  "name": "AI 视频剪辑工具",
+  "short_name": "AI 视频剪辑工具",
+  "description": "把 20 分钟以上的口播、访谈、播客放进浏览器，本机转写、逐段打分、出 5–10 条带字幕的 9:16 片段；原片不上传，免费档 720p 无水印。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1b3b5f",
+  "theme_color": "#1b3b5f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

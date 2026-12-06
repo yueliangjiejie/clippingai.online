@@ -1,0 +1,411 @@
+/* Page-level styles for this site: what the pages below the tool need — the
+   paper band that carries the approved copy, the numbered sequence, the table,
+   the questions, and the contact form. Loaded after globals.css. The tool's own
+   controls are styled in components/native/recipe-styles.ts. */
+
+.pg-band {
+  background: #f4f7fa;
+  color: #0e2033;
+  padding-block: clamp(44px, 5.5vw, 76px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.pg-band a {
+  color: #0f4c7e;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pg-band a:hover {
+  color: #0a3357;
+}
+
+.pg-doc {
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+.pg-doc .page-head {
+  padding-top: clamp(28px, 4vw, 52px);
+}
+.pg-doc-foot {
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* the approved copy, section by section ---------------------------------- */
+.pg-sections {
+  display: grid;
+  gap: clamp(36px, 4.5vw, 60px);
+}
+.pg-section {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 48px);
+  align-items: start;
+}
+.pg-section > :not(.pg-section-head) {
+  grid-column: 2;
+}
+.pg-section-head h2,
+.pg-section-head h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.28;
+  margin: 0;
+  text-wrap: balance;
+}
+.pg-section-body {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.pg-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.pg-items li {
+  background: #fff;
+  color: #0e2033;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.pg-items a {
+  color: #0f4c7e;
+}
+.pg-item-title {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pg-item-body {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.pg-steps {
+  list-style: none;
+  counter-reset: pgstep;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.pg-steps li {
+  counter-increment: pgstep;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 2px 12px;
+}
+.pg-steps li::before {
+  content: counter(pgstep);
+  grid-column: 1;
+  grid-row: 1;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #0e2033;
+}
+.pg-step-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pg-step-body {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.pg-figure {
+  margin: 0;
+}
+.pg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.pg-figure figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3f5468;
+}
+
+/* the one table ---------------------------------------------------------- */
+.pg-tableblock {
+  margin: 0;
+}
+.pg-tablescroll {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+.pg-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  background: #fff;
+  color: #0e2033;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.pg-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 10px;
+  font-weight: 600;
+  color: #0e2033;
+}
+.pg-table thead th {
+  background: #e4ebf2;
+  color: #0e2033;
+  text-align: left;
+  font-weight: 600;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+.pg-table tbody th,
+.pg-table tbody td {
+  text-align: left;
+  padding: 13px 16px;
+  vertical-align: top;
+  line-height: 1.6;
+  border-top: 1px solid #d7e1eb;
+}
+.pg-table tbody th {
+  font-weight: 600;
+}
+.pg-checked {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3f5468;
+}
+
+/* questions -------------------------------------------------------------- */
+.pg-faq {
+  margin-top: clamp(40px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 48px);
+  align-items: start;
+}
+.pg-faq h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.28;
+  margin: 0;
+  text-wrap: balance;
+}
+.pg-faq-list {
+  display: grid;
+  gap: 10px;
+}
+.pg-faq-item {
+  background: #fff;
+  color: #0e2033;
+  border-radius: 12px;
+  padding: 2px 18px;
+}
+.pg-faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+}
+.pg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.pg-faq-item summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  color: #1b3b5f;
+}
+.pg-faq-item[open] summary::after {
+  content: "–";
+}
+.pg-faq-item p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 44em;
+}
+.pg-faq-item a {
+  color: #0f4c7e;
+}
+
+/* contact ---------------------------------------------------------------- */
+.pg-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+  padding-top: clamp(24px, 3vw, 40px);
+}
+.pg-form {
+  background: #fff;
+  color: #0e2033;
+  border-radius: 14px;
+  padding: clamp(20px, 2.4vw, 28px);
+  display: grid;
+  gap: 16px;
+}
+.pg-form-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.pg-field {
+  display: block;
+}
+.pg-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #0e2033;
+}
+.pg-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1.5px solid #6b8095;
+  border-radius: 10px;
+  background: #fff;
+  color: #0e2033;
+  font: inherit;
+  line-height: 1.5;
+}
+.pg-input:hover {
+  border-color: #3f5468;
+}
+.pg-input:focus-visible {
+  outline: 3px solid #1b3b5f;
+  outline-offset: 1px;
+}
+.pg-textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.pg-status {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #0e2033;
+}
+.pg-status[data-state="error"] {
+  color: #8a1c12;
+  font-weight: 600;
+}
+.pg-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3f5468;
+}
+
+/* the header's nav on a narrow bar: one row that scrolls, never wider than
+   the screen ------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .pg-section,
+  .pg-faq,
+  .pg-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-section > :not(.pg-section-head) {
+    grid-column: auto;
+  }
+  .pg-faq h2 {
+    margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pg-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-table {
+    min-width: 440px;
+  }
+}
+
+/* pricing: three plans side by side, the billing toggle, the small print ----- */
+.plan-buy{display:grid;gap:18px;margin-top:26px}
+.plan-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#e2eaf2;width:max-content;max-width:100%}
+.plan-switch{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#2c4258;font-size:15px;font-weight:600;cursor:pointer}
+.plan-switch:hover{background:#d3dfeb;color:#0e2033}
+.plan-switch[aria-pressed="true"]{background:#12395c;color:#fff}
+.plan-switch[aria-pressed="true"]:hover{background:#0e2c48}
+.plan-switch-note{font-size:13px;font-weight:600;opacity:.9}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.plan-card{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px;background:#fff;color:#0e2033;min-width:0}
+.plan-card-lead{background:#fffdf6;box-shadow:inset 0 4px 0 #f5c84b}
+.plan-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan-name{font-size:19px;font-weight:700;color:#0e2033}
+.plan-badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f5c84b;color:#14263c}
+.plan-figure{display:flex;align-items:baseline;gap:6px}
+.plan-amount{font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.plan-per{font-size:15px;font-weight:600;color:#3f566d}
+.plan-note{margin-top:6px;font-size:14px;color:#4a6076;line-height:1.5}
+.plan-was{color:#5c7186;text-decoration:line-through}
+.plan-desc{font-size:15px;line-height:1.6;color:#33475c}
+.plan-desc a{color:#0f4c7e}
+.plan-buy .btn{width:100%;min-height:46px;text-align:center}
+.plan-cta-soon{border:2px dashed #4a6b8a;background:#eef3f8;color:#2a5482;cursor:default}
+.plan-buy .band-btn{border:2px solid #12395c;background:transparent;color:#12395c}
+.plan-buy .band-btn:hover{background:#e6eef5}
+.plan-terms{font-size:14px;line-height:1.6;color:#4a6076;max-width:70ch}
+.plan-buy[data-billing="month"] .plan-price[data-period="year"],
+.plan-buy[data-billing="year"] .plan-price[data-period="month"],
+.plan-buy[data-billing="month"] .plan-cta[data-period="year"],
+.plan-buy[data-billing="year"] .plan-cta[data-period="month"]{display:none}
+.pg-questions{display:grid;gap:2px;margin-top:8px}
+.pg-questions details{padding:14px 0;border-bottom:1px solid rgba(14,32,51,.12)}
+.pg-questions summary{cursor:pointer;font-size:17px;font-weight:600;color:#0e2033;list-style:none}
+.pg-questions summary::-webkit-details-marker{display:none}
+.pg-questions summary::after{content:"+";float:right;font-weight:600;color:#0f4c7e}
+.pg-questions details[open] summary::after{content:"–"}
+.pg-questions details p{margin-top:8px;max-width:66ch;color:#33475c}
+.pg-end{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-block:clamp(32px,4vw,56px)}
+.pg-end-title{font-size:clamp(20px,2vw,26px);color:var(--ink)}
+.pg-end-body{margin-top:6px;max-width:56ch;color:var(--ink-dim);font-size:16px}
+@media (max-width:900px){
+  .plan-grid{grid-template-columns:minmax(0,1fr)}
+  .plan-amount{font-size:36px}
+}

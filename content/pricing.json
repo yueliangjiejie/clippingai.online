@@ -1,0 +1,233 @@
+{
+  "title": "AI 视频剪辑工具 价格：免费本机跑，云端转写 $9/月起",
+  "description": "免费版本机转写、打分与 720p 无水印导出；专业版 $9/月含 300 分钟云端转写与 1080p，工作室版 $19/月含 900 分钟。与 OpusClip、VIDIO 的价格差别看得见。",
+  "h1": "价格：免费在本机跑，云端转写 $9/月起",
+  "heroText": "给每周要把一条 20 分钟以上的中文长视频拆成竖屏片段的人：免费版本机跑完整条流程，需要更快更准的转写、更多并发和 1080p 成片时，再按月买云端转写的分钟数。",
+  "ctas": [
+    {
+      "label": "免费开始剪辑",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "订阅专业版",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅工作室版",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "按年订阅专业版",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "按年订阅工作室版",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "三个方案",
+      "body": "按你每周要拆的长视频数量挑一个；云端分钟按月发放，当月用完即停，下月自动恢复。",
+      "items": [
+        {
+          "title": "免费版 · $0",
+          "body": "本机转写、打分、竖屏裁剪与字幕全流程，720p 无水印导出；不注册，不扣云端分钟。"
+        },
+        {
+          "title": "专业版 · 最多人选",
+          "body": "新客户首月 $4，之后 $9/月（每位客户仅限一次）；年付 $90/年，折合 $7.50/月。每月 300 分钟云端转写、2 个任务并发、1080p 导出与同名.srt。"
+        },
+        {
+          "title": "工作室版",
+          "body": "$19/月；年付 $190/年，折合 $15.83/月。每月 900 分钟云端转写、4 个任务并发、1080p 导出与同名.srt，适合每周拆四条以上长视频的团队。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "差别在哪",
+      "body": "下面每一行就是三个方案之间真正不同的地方。同行比价可参考 [OpusClip 的价格页](https://www.opus.pro/pricing)与 [VIDIO 的价格页](https://vidio.ai/pricing)，两者均于 2026 年 11 月 30 日读取。本站与 OpusClip、VIDIO 等产品无隶属或合作关系，产品名仅用于识别与比较。",
+      "table": {
+        "caption": "免费版、专业版与工作室版的核心差别",
+        "columns": [
+          "项目",
+          "免费版",
+          "专业版",
+          "工作室版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "每月云端转写音频分钟",
+              "0",
+              "300",
+              "900"
+            ],
+            "recordKey": "cloud-minutes",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "导出清晰度",
+              "720p",
+              "1080p",
+              "1080p"
+            ],
+            "recordKey": "resolution",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "任务并发",
+              "1",
+              "2",
+              "4"
+            ],
+            "recordKey": "concurrency",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "年付相对月付省下",
+              "—",
+              "17%",
+              "17%"
+            ],
+            "recordKey": "annual-saving",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30T07:03:43.428Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "账单与取消",
+      "body": "下面几条是购买前最常被问到的账单问题，条款细节在[退款说明](/refund/)与[服务条款](/terms/)里写得更完整，数据与应用自身的处理要求见[隐私政策](/privacy/)。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "云端转写的分钟怎么算？",
+      "answer": "按送进云端转写的音频时长计算，素材多长就扣多长，约 20 分钟的素材用 20 分钟。本机转写不占额度，也不会被计数。"
+    },
+    {
+      "question": "这个月额度用完了怎么办？",
+      "answer": "云端通道在本月内停止接新任务，本机转写、打分与 720p 导出照常可用。额度在下个计费周期自动恢复，急用时可升级到工作室版。"
+    },
+    {
+      "question": "首月 $4 是什么规则？",
+      "answer": "专业版新客户第一个月付 $4，从第二个月起按 $9/月续费。每位客户仅限一次，中途取消再订阅不再享受；工作室版没有首月优惠。"
+    },
+    {
+      "question": "可以随时取消吗？",
+      "answer": "可以。在账户设置里一键取消，取消后当期剩余时间仍可使用，到期不再扣费，之后可以随时重新订阅。"
+    },
+    {
+      "question": "怎么退款？",
+      "answer": "数字服务一经开始消耗云端分钟即无法整单退回；未消耗的部分与取消后的结算按[退款说明](/refund/)处理，有疑问可通过[联系页](/contact/)留言，附上订单号与订阅的档位。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI 视频剪辑工具",
+        "description": "在浏览器里把中文长视频拆成带字幕的 9:16 竖屏片段；免费版本机运行，付费档提供云端转写分钟。",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI 视频剪辑工具"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "免费版",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版",
+            "price": "9",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "工作室版",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "云端转写的分钟怎么算？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按送进云端转写的音频时长计算，素材多长就扣多长，约 20 分钟的素材用 20 分钟。本机转写不占额度。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "这个月额度用完了怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "云端通道本月停止接新任务，本机流程照常；额度下个计费周期自动恢复，急用可升级到工作室版。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以随时取消吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。账户里随时取消，当期剩余时间仍可用，到期不再扣费。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "价格",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}
