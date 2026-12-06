@@ -69,7 +69,7 @@ class R2Storage:
         with response["Body"] as body:
             record = json.loads(body.read(2 * 1024**2))
         if record.get("id") != job_id or record.get("owner_id") != owner_id or record.get("workflow") != "short_clips":
-            raise ValueError("云端任务记录校验失败")
+            raise ValueError("Cloud job record verification failed")
         return record
 
     def restore_file(self, owner_id, job_id, filename, destination: Path):
@@ -87,14 +87,14 @@ def get_storage() -> R2Storage | None:
     if backend == "local":
         return None
     if backend != "r2":
-        raise RuntimeError("AI_CUT_STORAGE 必须为 local 或 r2")
+        raise RuntimeError("AI_CUT_STORAGE must be local or r2")
     names = ("R2_ACCOUNT_ID", "R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
     values = [os.environ.get(name, "").strip() for name in names]
     missing = [name for name, value in zip(names, values) if not value]
     if missing:
-        raise RuntimeError("R2 模式缺少配置：" + ", ".join(missing))
+        raise RuntimeError("R2 mode is missing configuration: " + ", ".join(missing))
     if not re.fullmatch(r"[a-f0-9]{32}", values[0]):
-        raise RuntimeError("R2_ACCOUNT_ID 必须为 Cloudflare 账户 ID")
+        raise RuntimeError("R2_ACCOUNT_ID must be a Cloudflare account ID")
     if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]", values[1]):
-        raise RuntimeError("R2_BUCKET 格式无效")
+        raise RuntimeError("R2_BUCKET format is invalid")
     return R2Storage(*values)

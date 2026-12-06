@@ -40,27 +40,28 @@ def make_login_router():
     @router.post("/auth/login")
     def login(request: Request, body: LoginRequest):
         if settings()[0] != "token":
-            raise HTTPException(409, "本机模式无需登录")
+            raise HTTPException(409, "Local mode does not require a login")
         public_origin = os.environ.get("AI_CUT_PUBLIC_ORIGIN", "").rstrip("/")
         origin = request.headers.get("origin")
         if origin and origin != (public_origin or str(request.base_url).rstrip("/")):
-            raise HTTPException(403, "登录请求来源无效")
+            raise HTTPException(403, "Login request origin is not allowed")
         encoded = os.environ.get("AI_CUT_LOGIN_PASSWORD_HASH", "")
         if not encoded:
-            raise HTTPException(503, "登录尚未配置")
+            raise HTTPException(503, "Login is not configured yet")
         with lock:
             now = time.monotonic()
             attempts[:] = [stamp for stamp in attempts if stamp > now - 60]
             if len(attempts) >= 5:
-                raise HTTPException(429, "尝试次数过多，请一分钟后重试", headers={"Retry-After": "60"})
+                raise HTTPException(429, "Too many attempts. Please try again in a minute.",
+                                    headers={"Retry-After": "60"})
             try:
                 salt, expected = encoded.split(":", 1)
                 actual = password_hash(body.password, salt)
             except ValueError:
-                raise HTTPException(503, "登录配置无效")
+                raise HTTPException(503, "Login configuration is invalid")
             if not hmac.compare_digest(actual, expected):
                 attempts.append(now)
-                raise HTTPException(401, "密码不正确")
+                raise HTTPException(401, "Incorrect password")
             attempts.clear()
         token = issue_token(os.environ.get("AI_CUT_LOGIN_USER_ID", "owner"), ttl=86400)
         response = JSONResponse({"ok": True})

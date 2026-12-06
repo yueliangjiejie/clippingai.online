@@ -1,4 +1,4 @@
-"""可信网关签发的短期访问令牌；不代替微信登录或账号系统。"""
+"""Short-lived access token issued by a trusted gateway; not a replacement for full accounts."""
 import base64
 import hashlib
 import hmac
@@ -12,17 +12,17 @@ from fastapi import HTTPException, Request, Security
 from fastapi.security import HTTPBearer
 
 COOKIE = "ai_cut_session"
-PUBLIC = {"/", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
-BEARER = HTTPBearer(auto_error=False, description="token 模式由可信身份网关签发；local 模式仅供本机单用户")
+PUBLIC = {"/", "/health", "/privacy", "/terms", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
+BEARER = HTTPBearer(auto_error=False, description="token mode is issued by a trusted gateway; local mode is single-user on this machine")
 
 
 def settings():
     mode = os.environ.get("AI_CUT_AUTH_MODE", "local")
     secret = os.environ.get("AI_CUT_TOKEN_SECRET", "")
     if mode not in {"local", "token"}:
-        raise RuntimeError("AI_CUT_AUTH_MODE 必须为 local 或 token")
+        raise RuntimeError("AI_CUT_AUTH_MODE must be local or token")
     if mode == "token" and len(secret.encode()) < 32:
-        raise RuntimeError("token 模式需要至少 32 字节的 AI_CUT_TOKEN_SECRET")
+        raise RuntimeError("token mode requires an AI_CUT_TOKEN_SECRET of at least 32 bytes")
     return mode, secret
 
 
@@ -33,9 +33,9 @@ def encode(raw):
 def issue_token(user_id: str, ttl: int = 3600):
     mode, secret = settings()
     if mode != "token" or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", user_id) or user_id == "local":
-        raise ValueError("只能由可信服务为非 local 的内部用户签发 token")
+        raise ValueError("Only a trusted service can issue a token for an internal non-local user")
     if not 1 <= ttl <= 86400:
-        raise ValueError("令牌有效期必须为 1–86400 秒")
+        raise ValueError("Token lifetime must be between 1 and 86400 seconds")
     issued = int(time.time())
     payload = encode(json.dumps({"v": 1, "sub": user_id, "iat": issued, "exp": issued + ttl}, separators=(",", ":")).encode())
     signature = encode(hmac.new(secret.encode(), payload.encode(), hashlib.sha256).digest())
@@ -60,7 +60,7 @@ def verify_token(token):
             raise ValueError()
         return claims
     except (ValueError, KeyError, TypeError, UnicodeError):
-        raise HTTPException(401, "访问凭证无效或已过期", headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(401, "Access credential is invalid or expired", headers={"WWW-Authenticate": "Bearer"})
 
 
 def authenticate(request: Request):
@@ -71,7 +71,7 @@ def authenticate(request: Request):
     else:
         authorization = request.headers.get("authorization", "")
         if authorization and not authorization.startswith("Bearer "):
-            raise HTTPException(401, "需要 Bearer 访问凭证")
+            raise HTTPException(401, "A Bearer credential is required")
         token = authorization[7:] if authorization.startswith("Bearer ") else request.cookies.get(COOKIE, "")
         claims = verify_token(token)
         principal = claims["sub"]
@@ -80,7 +80,7 @@ def authenticate(request: Request):
         origin = request.headers.get("origin")
         expected_origin = os.environ.get("AI_CUT_PUBLIC_ORIGIN", "").rstrip("/") or str(request.base_url).rstrip("/")
         if not authorization and origin and origin != expected_origin:
-            raise HTTPException(403, "Cookie 会话只允许同源访问")
+            raise HTTPException(403, "Cookie sessions are only allowed from the same origin")
     request.state.principal = principal
     return principal
 
@@ -106,10 +106,10 @@ def require_access(data: Path, recover_clip=None):
             record = json.loads(path.read_text())
         except FileNotFoundError:
             if kind != "clips" or recover_clip is None:
-                raise HTTPException(404, "任务不存在")
+                raise HTTPException(404, "Task not found")
             record = recover_clip(principal, resource_id)
             if record is None:
-                raise HTTPException(404, "任务不存在")
+                raise HTTPException(404, "Task not found")
         if not belongs_to(record, principal):
-            raise HTTPException(404, "任务不存在")
+            raise HTTPException(404, "Task not found")
     return guard

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""本地创作工作台：实际识别、可撤销决策、FFmpeg导出和人工出库。"""
+"""Local creation workspace: real transcription, reversible decisions, FFmpeg export and human-approved release."""
 from __future__ import annotations
 import copy
 import hashlib
@@ -39,16 +39,16 @@ DATA = Path(os.environ.get("AI_CUT_DATA_DIR", ROOT / "data")).resolve()
 DATA.mkdir(parents=True, exist_ok=True)
 MAX_UPLOAD_BYTES = int(os.environ.get("AI_CUT_MAX_UPLOAD_BYTES", 1024**3))
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
-settings()  # 配置错误时拒绝启动，不能静默退回匿名模式。
-get_storage()  # 显式启用 R2 时配置不完整必须拒绝启动。
+settings()  # Refuse to start on configuration errors; never silently fall back to anonymous mode.
+get_storage()  # Refuse to start when R2 is explicitly enabled but configuration is incomplete.
 access_guard = require_access(DATA, recover_clip=lambda owner, job_id: recover_short_clip(owner, job_id))
-app = FastAPI(title="AI剪辑工作台（本地验证）", version="0.4.0", dependencies=[Depends(access_guard)])
+app = FastAPI(title="ClippingAI Editing Workspace", version="0.4.0", dependencies=[Depends(access_guard)])
 
 
 @app.middleware("http")
 async def access_before_upload(request: Request, call_next):
     try:
-        access_guard(request)  # 在 multipart 解析/落盘之前验证身份。
+        access_guard(request)  # Authenticate before multipart parsing or writing anything to disk.
     except HTTPException as exc:
         return JSONResponse({"detail": exc.detail}, status_code=exc.status_code,
                             headers={**(exc.headers or {}), "Cache-Control": "no-store"})
@@ -64,7 +64,7 @@ def web_session(request: Request):
     response = JSONResponse({"user_id": principal})
     if settings()[0] == "token":
         if not request.headers.get("authorization", "").startswith("Bearer "):
-            raise HTTPException(401, "建立 Web 会话需由可信服务提供 Bearer 凭证")
+            raise HTTPException(401, "A Bearer credential from a trusted service is required to create a web session")
         response.set_cookie(COOKIE, request.headers["authorization"][7:], httponly=True,
                             secure=os.environ.get("AI_CUT_COOKIE_SECURE", "true").lower() != "false",
                             samesite="strict", max_age=max(0, int(request.state.token_expires - time.time())))
@@ -91,7 +91,7 @@ def now(): return datetime.now(timezone.utc).isoformat()
 
 def folder(job_id):
     if not re.fullmatch(r"[a-f0-9]{32}", job_id):
-        raise HTTPException(404, "任务不存在")
+        raise HTTPException(404, "Job not found")
     return DATA / job_id
 
 
@@ -99,7 +99,7 @@ def read(job_id):
     try:
         job = json.loads((folder(job_id) / "job.json").read_text())
     except FileNotFoundError:
-        raise HTTPException(404, "任务不存在")
+        raise HTTPException(404, "Job not found")
     if job["status"] in {"queued", "analyzing", "rendering"} and job_id not in _active:
         job["status"] = "interrupted"
     return job
@@ -139,7 +139,7 @@ def restore_short_clip_inputs(job):
         if path.exists():
             continue
         if not storage:
-            raise ValueError("缺少处理素材，请重新上传")
+            raise ValueError("No source media found. Please upload again.")
         storage.restore_file(job["owner_id"], job["id"], name, path)
 
 
@@ -170,15 +170,15 @@ def analyze(job_id):
     job = read(job_id)
     directory = folder(job_id)
     source = directory / job["filename"]
-    update(job_id, status="analyzing", progress=10, message="检查素材并本地识别语音")
+    update(job_id, status="analyzing", progress=10, message="Checking media and transcribing speech locally")
     info = probe(source)
-    if not info["has_audio"]: raise ValueError("视频没有音轨，不能识别口播")
+    if not info["has_audio"]: raise ValueError("This video has no audio track, so speech cannot be transcribed")
     if job["transcript"].strip():
         text_path = directory / "provided.txt"
         text_path.write_text(job["transcript"])
         lines = parse_transcript(str(text_path))
         if not lines or any(s < 0 or s >= info["duration"] for s, _ in lines) or any(a[0] >= b[0] for a, b in zip(lines, lines[1:])):
-            raise ValueError("手工转写时间必须递增并位于视频内")
+            raise ValueError("Manual transcript timestamps must be increasing and within the video duration")
         transcript = {"source": "manual", "precision": "segment_estimate", "segments": [
             {"start": s, "end": lines[i+1][0] if i+1 < len(lines) else info["duration"], "text": text, "words": []}
             for i, (s, text) in enumerate(lines)]}
@@ -186,7 +186,7 @@ def analyze(job_id):
     else:
         transcript, cached = asr_engine.transcribe(source, DATA / "cache/asr", job["language"])
     (directory / "source_transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2))
-    update(job_id, progress=40, message="生成候选（需人工确认）", asr_source=transcript["source"],
+    update(job_id, progress=40, message="Generating clip candidates (human confirmation required)", asr_source=transcript["source"],
            timing_precision=transcript["precision"], asr_cache_hit=cached, source_info=info)
     if job["dry_run"] or job["mode"] == "caption":
         cuts, provider = [], "none"
@@ -199,7 +199,7 @@ def analyze(job_id):
         cuts, provider = local_suggestions(transcript, info["duration"]), "local_rules"
     (directory / "subtitles.srt").write_text("")
     write_srt(directory / "subtitles.srt", remap_cues(transcript, [], info["duration"]))
-    update(job_id, status="review", progress=50, message="识别完成，请试听、纠字并确认删除建议", cuts=cuts, suggestion_source=provider,
+    update(job_id, status="review", progress=50, message="Transcription complete. Preview, correct captions and confirm cut suggestions.", cuts=cuts, suggestion_source=provider,
            prompt_version=result["version"] if provider in {"deepseek","local_semantic"} else "conservative-local-rules-v1")
     if job["dry_run"]:
         update(job_id, decision={"cuts": [], "word_edits": {}}, decision_hash="dry-run")
@@ -216,7 +216,7 @@ def render(job_id):
     srt = directory / "subtitles.srt"
     write_srt(srt, remap_cues(transcript, cuts, job["source_info"]["duration"]))
     (directory / "cuts.json").write_text(json.dumps(cuts, ensure_ascii=False))
-    update(job_id, status="rendering", progress=60, message="渲染真实视频与口播字幕", release_status="pending_review", quality_reviews=[])
+    update(job_id, status="rendering", progress=60, message="Rendering the real video with speech captions", release_status="pending_review", quality_reviews=[])
     pending = directory / "pending.mp4"
     cmd = [sys.executable, str(ROOT / "scripts/cut.py"), str(directory / job["filename"]), str(directory / "cuts.json"), str(pending)]
     packaging = job['decision'].get('packaging')
@@ -241,7 +241,7 @@ def render(job_id):
               "dimensions": (measured["width"], measured["height"]) == (job["source_info"]["width"], job["source_info"]["height"])}
     subprocess.run([FFMPEG, "-v", "error", "-xerror", "-i", str(pending), "-f", "null", "-"], check=True, capture_output=True)
     pending.replace(directory / "edited.mp4")
-    update(job_id, status="done", progress=100, message="成片已生成，请完成出库检查", quality={"checks": checks, "passed": all(checks.values()), "measured": measured},
+    update(job_id, status="done", progress=100, message="Export ready. Complete the release review.", quality={"checks": checks, "passed": all(checks.values()), "measured": measured},
            release_status="pending_review" if all(checks.values()) else "blocked", output_size=(directory/"edited.mp4").stat().st_size)
 
 
@@ -254,8 +254,18 @@ class ReviewRequest(BaseModel):
 @app.get("/")
 def index():
     if os.environ.get("AI_CUT_PUBLIC_ORIGIN"):
-        return HTMLResponse((ROOT / "web/index.html").read_text().replace("本地验证版", "内测版"))
+        return HTMLResponse((ROOT / "web/index.html").read_text().replace("Beta", "Private beta"))
     return FileResponse(ROOT / "web/index.html")
+
+
+@app.get("/privacy")
+def privacy_page():
+    return FileResponse(ROOT / "web/privacy.html", media_type="text/html")
+
+
+@app.get("/terms")
+def terms_page():
+    return FileResponse(ROOT / "web/terms.html", media_type="text/html")
 
 
 @app.get("/health")
@@ -277,19 +287,19 @@ def templates(): return template_catalog()
 async def create_job(request: Request, video: UploadFile = File(...), transcript: str = Form(""), dry_run: bool = Form(False),
                      burn_subtitles: bool = Form(False), mode: Literal["quick_cut", "caption"] = Form("quick_cut"),
                      suggestion_provider: Literal["local_rules", "deepseek", "local_semantic"] = Form("local_rules"),
-                     language: Literal["zh", "en"] = Form("zh"), rights: str = Form(...),
+                     language: Literal["zh", "en"] = Form("en"), rights: str = Form(...),
                      allow_experimental_semantic: bool = Form(False)):
     try: rights_data = RightsConfirmation.model_validate_json(rights).model_dump()
-    except ValueError: raise HTTPException(422, "请确认素材、肖像和音乐权利，并注明依据")
+    except ValueError: raise HTTPException(422, "Confirm the rights to the media, people and music, and state your basis")
     ext = Path(video.filename or "").suffix.lower()
-    if ext not in ALLOWED_EXTENSIONS: raise HTTPException(415, "请选择 mp4/mov/m4v/mkv/webm")
+    if ext not in ALLOWED_EXTENSIONS: raise HTTPException(415, "Choose an mp4/mov/m4v/mkv/webm file")
     if suggestion_provider == "deepseek" and not os.environ.get("DEEPSEEK_API_KEY"):
-        raise HTTPException(422, "尚未配置 DeepSeek，可使用本地规则（无语义判断）")
+        raise HTTPException(422, "DeepSeek is not configured. Local rules are available (no semantic judgment).")
     if suggestion_provider == "local_semantic":
         if not allow_experimental_semantic:
-            raise HTTPException(422,'本地语义模型评测未过，仅实验联调可显式设置 allow_experimental_semantic=true；正式路径请用规则+人工审核')
+            raise HTTPException(422,'The local semantic model did not pass evaluation. For experiments only, set allow_experimental_semantic=true; for production use rules plus human review.')
         from semantic_edit import available
-        if not available(): raise HTTPException(422,"请先安装高级依赖和本地Qwen语义模型")
+        if not available(): raise HTTPException(422,"Install the advanced dependencies and the local Qwen semantic model first")
     job_id = uuid.uuid4().hex
     directory = folder(job_id)
     directory.mkdir()
@@ -298,9 +308,9 @@ async def create_job(request: Request, video: UploadFile = File(...), transcript
         with (directory / f"source{ext}").open("wb") as dest:
             while chunk := await video.read(1024*1024):
                 size += len(chunk)
-                if size > MAX_UPLOAD_BYTES: raise HTTPException(413, "素材超过上传限制")
+                if size > MAX_UPLOAD_BYTES: raise HTTPException(413, "File exceeds the upload limit")
                 dest.write(chunk)
-        if not size: raise HTTPException(422, "文件为空")
+        if not size: raise HTTPException(422, "File is empty")
         job = {"id": job_id, "owner_id": authenticate(request), "filename": f"source{ext}", "status": "queued", "progress": 0, "created_at": now(),
                "transcript": transcript, "dry_run": dry_run, "burn_subtitles": burn_subtitles, "rights": rights_data,
                "mode": mode, "suggestion_provider": suggestion_provider, "language": language, "history": []}
@@ -322,24 +332,24 @@ def analyze_short_clips(job_id):
     if not source.exists():
         storage = short_clip_storage(job)
         if not storage:
-            raise ValueError("源视频缺失，请重新上传")
+            raise ValueError("Source video is missing. Please upload again.")
         storage.restore_file(job["owner_id"], job_id, job["filename"], source)
-    update(job_id, status="analyzing", progress=10, message="检查视频并识别语音")
+    update(job_id, status="analyzing", progress=10, message="Checking video and transcribing speech")
     info = probe(source)
     if not info["has_audio"]:
-        raise ValueError("视频没有音轨，暂时无法生成语音切片")
+        raise ValueError("This video has no audio track, so speech-based clips cannot be generated")
     storage = get_storage()
     if storage and not job.get("object_storage"):
-        update(job_id, progress=15, message="正在保存源视频到私有存储")
+        update(job_id, progress=15, message="Saving source video to private storage")
         storage.upload(job["owner_id"], job_id, source)
         update(job_id, object_storage={"backend": "r2", "bucket": storage.bucket})
     transcript, cached = asr_engine.transcribe(source, DATA / "cache/asr", job["language"])
     (directory / "source_transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2))
     if storage:
         storage.upload(job["owner_id"], job_id, directory / "source_transcript.json")
-    update(job_id, progress=55, message="按语义边界挑选短片候选")
+    update(job_id, progress=55, message="Selecting clip candidates at semantic boundaries")
     candidates, provider = suggest_short_clips(transcript)
-    update(job_id, status="review", progress=100, message="候选已就绪，请预览并选择要导出的短片",
+    update(job_id, status="review", progress=100, message="Candidates are ready. Preview and choose the clips to export.",
            source_info=info, asr_cache_hit=cached, timing_precision=transcript["precision"],
            candidates=candidates, candidate_provider=provider, selected_clip_ids=[])
 
@@ -350,7 +360,7 @@ def render_short_clips(job_id):
     storage = short_clip_storage(job)
     restore_short_clip_inputs(job)
     presentation = ClipPresentation.model_validate(job.get("presentation", {}))
-    update(job_id, status="rendering", progress=60, message="正在生成竖屏字幕短片")
+    update(job_id, status="rendering", progress=60, message="Generating vertical clips with captions")
     transcript = json.loads((directory / "source_transcript.json").read_text())
     candidates = {item["id"]: item for item in job["candidates"]}
     results = []
@@ -365,7 +375,7 @@ def render_short_clips(job_id):
         render_clip(directory / job["filename"], output, ass, item["start"], item["end"], presentation.framing)
         measured = probe(output)
         if not measured["has_audio"] or (measured["width"], measured["height"]) != (720, 1280):
-            raise ValueError(f"第 {index} 条短片未通过音轨或 9:16 画幅检查")
+            raise ValueError(f"Clip {index} failed the audio or 9:16 aspect-ratio check")
         if storage:
             storage.upload(job["owner_id"], job_id, output)
             storage.upload(job["owner_id"], job_id, srt)
@@ -374,7 +384,7 @@ def render_short_clips(job_id):
                         "source_start": item["start"], "source_end": item["end"],
                         "caption_report": report})
         update(job_id, progress=60 + int(35 * index / len(job["selected_clip_ids"])),
-               message=f"已生成 {index}/{len(job['selected_clip_ids'])} 条短片")
+               message=f"Generated {index}/{len(job['selected_clip_ids'])} clips")
     bundle = directory / "clippingai-bundle.zip"
     with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_STORED) as archive:
         for result in results:
@@ -385,7 +395,7 @@ def render_short_clips(job_id):
                             "presentation": presentation.model_dump()}, ensure_ascii=False, indent=2))
     if storage:
         storage.upload(job["owner_id"], job_id, bundle)
-    update(job_id, status="done", progress=100, message="短片已生成，请逐条预览检查",
+    update(job_id, status="done", progress=100, message="Clips generated. Preview and check each one.",
            clip_outputs=results, bundle_filename=bundle.name)
 
 
@@ -401,7 +411,7 @@ def short_clip_storage(job):
         return None
     storage = get_storage()
     if not storage or record != {"backend": "r2", "bucket": storage.bucket}:
-        raise HTTPException(503, "此任务使用的私有存储尚未配置")
+        raise HTTPException(503, "Private storage for this job is not configured")
     return storage
 
 
@@ -418,14 +428,14 @@ def short_clip_response(job, filename, *, attachment=False):
 
 @app.post("/clips", status_code=202)
 async def create_short_clip_job(request: Request, video: UploadFile = File(...),
-                                language: Literal["zh", "en"] = Form("zh"), rights: str = Form(...)):
+                                language: Literal["zh", "en"] = Form("en"), rights: str = Form(...)):
     try:
         rights_data = RightsConfirmation.model_validate_json(rights).model_dump()
     except ValueError:
-        raise HTTPException(422, "请确认视频、肖像及音轨的处理权利")
+        raise HTTPException(422, "Confirm the rights to process this video, the people and the audio track")
     ext = Path(video.filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise HTTPException(415, "请选择 mp4/mov/m4v/mkv/webm")
+        raise HTTPException(415, "Choose an mp4/mov/m4v/mkv/webm file")
     job_id = uuid.uuid4().hex
     directory = folder(job_id)
     directory.mkdir()
@@ -435,10 +445,10 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
             while chunk := await video.read(1024 * 1024):
                 size += len(chunk)
                 if size > MAX_UPLOAD_BYTES:
-                    raise HTTPException(413, "素材超过上传限制")
+                    raise HTTPException(413, "File exceeds the upload limit")
                 destination.write(chunk)
         if not size:
-            raise HTTPException(422, "文件为空")
+            raise HTTPException(422, "File is empty")
         job = {"id": job_id, "workflow": "short_clips", "owner_id": authenticate(request),
                "filename": f"source{ext}", "status": "queued", "progress": 0, "created_at": now(),
                "language": language, "rights": rights_data, "selected_clip_ids": [], "operation": "analyze"}
@@ -463,7 +473,7 @@ def get_short_clip_job(job_id: str):
     with _lock:
         job = read(job_id)
         if job.get("workflow") != "short_clips":
-            raise HTTPException(404, "任务不存在")
+            raise HTTPException(404, "Job not found")
         return {k: v for k, v in job.items() if k not in {"rights"}}
 
 
@@ -472,12 +482,12 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
     with _lock:
         job = read(job_id)
         if job.get("workflow") != "short_clips" or job["status"] not in {"review", "done", "failed"} or not job.get("candidates"):
-            raise HTTPException(409, "请等候选生成完成后再导出")
+            raise HTTPException(409, "Wait until candidate generation finishes before exporting")
         available = {item["id"] for item in job.get("candidates", [])}
         if len(set(request.candidate_ids)) != len(request.candidate_ids) or not set(request.candidate_ids) <= available:
-            raise HTTPException(422, "只能选择候选清单中的不同短片")
+            raise HTTPException(422, "Select distinct clips from the candidate list only")
         if job_id in _active:
-            raise HTTPException(409, "任务处理中，请稍后再操作")
+            raise HTTPException(409, "Job is processing. Try again shortly.")
         job["selected_clip_ids"] = request.candidate_ids
         job["presentation"] = request.presentation.model_dump()
         job["clip_outputs"] = []
@@ -485,7 +495,7 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
         job["status"] = "queued"
         job["operation"] = "render"
         job["progress"] = 55
-        job["message"] = "准备生成所选短片"
+        job["message"] = "Preparing the selected clips"
         save(job)
         enqueue(job_id, render_short_clips)
         return get_short_clip_job(job_id)
@@ -495,7 +505,7 @@ def render_selected_short_clips(job_id: str, request: ShortClipRenderRequest):
 def short_clip_source(job_id: str):
     job = read(job_id)
     if job.get("workflow") != "short_clips":
-        raise HTTPException(404, "任务不存在")
+        raise HTTPException(404, "Job not found")
     return short_clip_response(job, job["filename"])
 
 
@@ -504,9 +514,9 @@ def retry_short_clip(job_id: str):
     with _lock:
         job = read(job_id)
         if job.get("workflow") != "short_clips" or job["status"] not in {"failed", "interrupted"} or job_id in _active:
-            raise HTTPException(409, "只能重试失败或中断的切片任务")
+            raise HTTPException(409, "Only failed or interrupted clip jobs can be retried")
         operation = render_short_clips if job.get("operation") == "render" else analyze_short_clips
-        job.update(status="queued", progress=0, error="", detail="", message="准备恢复任务")
+        job.update(status="queued", progress=0, error="", detail="", message="Preparing to resume the job")
         save(job)
         enqueue(job_id, operation)
         return {"id": job_id, "status": "queued"}
@@ -516,7 +526,7 @@ def retry_short_clip(job_id: str):
 def download_short_clip_bundle(job_id: str):
     job = read(job_id)
     if job.get("workflow") != "short_clips" or job["status"] != "done" or not job.get("bundle_filename"):
-        raise HTTPException(404, "批量成片尚未就绪")
+        raise HTTPException(404, "Batch export is not ready")
     return short_clip_response(job, job["bundle_filename"], attachment=True)
 
 
@@ -525,7 +535,7 @@ def short_clip_media(job_id: str, clip_id: str):
     job = read(job_id)
     output = next((item for item in job.get("clip_outputs", []) if item["id"] == clip_id), None)
     if job.get("workflow") != "short_clips" or job["status"] != "done" or not output:
-        raise HTTPException(404, "短片不存在")
+        raise HTTPException(404, "Clip not found")
     return short_clip_response(job, output["filename"])
 
 
@@ -534,7 +544,7 @@ def download_short_clip(job_id: str, clip_id: str):
     job = read(job_id)
     output = next((item for item in job.get("clip_outputs", []) if item["id"] == clip_id), None)
     if job.get("workflow") != "short_clips" or job["status"] != "done" or not output:
-        raise HTTPException(404, "短片不存在")
+        raise HTTPException(404, "Clip not found")
     return short_clip_response(job, output["filename"], attachment=True)
 
 
@@ -548,7 +558,7 @@ def get_job(job_id: str):
 @app.get("/jobs/{job_id}/transcript")
 def transcript_file(job_id: str):
     path = folder(job_id) / "source_transcript.json"
-    if not path.exists(): raise HTTPException(409, "识别尚未完成")
+    if not path.exists(): raise HTTPException(409, "Transcription is not finished")
     return json.loads(path.read_text())
 
 
@@ -556,22 +566,22 @@ def transcript_file(job_id: str):
 def confirm(job_id: str, request: ReviewRequest):
     with _lock:
         job = read(job_id)
-        if not (folder(job_id)/"source_transcript.json").exists(): raise HTTPException(409, "尚未识别完成")
+        if not (folder(job_id)/"source_transcript.json").exists(): raise HTTPException(409, "Transcription is not finished")
         try:
             cuts = validate_cuts(request.cuts, job["source_info"]["duration"])
             transcript = json.loads((folder(job_id)/"source_transcript.json").read_text())
             count = sum(len(s.get("words", [])) for s in transcript["segments"])
             if any(i < 0 or i >= count or not text.strip() or len(text) > 80 for i,text in request.word_edits.items()):
-                raise ValueError("字词修改索引或内容无效")
+                raise ValueError("Invalid word edit index or content")
         except (ValueError, KeyError, TypeError) as exc: raise HTTPException(422, str(exc))
         if request.packaging and request.packaging.music_material_id:
-            raise HTTPException(422,'单视频配乐请使用本任务的独立配乐上传接口')
+            raise HTTPException(422, "For single-video music, use this job's dedicated music upload endpoint")
         decision = {"cuts": cuts, "word_edits": request.word_edits}
         if request.packaging:
             decision['packaging'] = request.packaging.model_dump()
         fingerprint = hashlib.sha256(json.dumps(decision, sort_keys=True).encode()).hexdigest()
         if job.get("decision_hash") == fingerprint and job["status"] in {"queued", "rendering", "done"}: return get_job(job_id)
-        if job_id in _active: raise HTTPException(409, "任务处理中，请稍后再修改")
+        if job_id in _active: raise HTTPException(409, "Job is processing. Try again shortly.")
         job["history"].append({"decision": copy.deepcopy(decision), "time": now()})
         job.update(decision=decision, decision_hash=fingerprint, status="queued", release_status="pending_review")
         save(job)
@@ -581,38 +591,38 @@ def confirm(job_id: str, request: ReviewRequest):
 
 @app.post('/jobs/{job_id}/music',status_code=201)
 def upload_music(job_id:str,file:UploadFile=File(...),rights_confirmed:bool=Form(False),rights_note:str=Form(...,min_length=1,max_length=1000)):
-    if not rights_confirmed or not rights_note.strip(): raise HTTPException(422,'请确认配乐处理授权并说明依据')
+    if not rights_confirmed or not rights_note.strip(): raise HTTPException(422, 'Confirm the music processing rights and state your basis')
     ext = Path(file.filename or '').suffix.lower()
-    if ext not in {'.mp3','.wav','.m4a','.aac','.flac','.ogg','.mp4','.mov'}: raise HTTPException(415,'请选择授权的音频或含音轨视频')
+    if ext not in {'.mp3','.wav','.m4a','.aac','.flac','.ogg','.mp4','.mov'}: raise HTTPException(415,'Choose licensed audio or a video with an audio track')
     directory = folder(job_id); temporary = directory/('music-upload-'+uuid.uuid4().hex+ext)
     try:
         with _lock:
             job = read(job_id)
             if job_id in _active or job['status']!='review' or job.get('decision'):
-                raise HTTPException(409,'配乐须在首次确认渲染前上传；更换素材组合请创建新任务')
+                raise HTTPException(409,'Upload music before the first render is confirmed. Create a new job to change the media combination.')
         size,digest = 0,hashlib.sha256()
         with temporary.open('wb') as destination:
             while chunk:=file.file.read(1024*1024):
                 size += len(chunk)
-                if size+(directory/job['filename']).stat().st_size > MAX_UPLOAD_BYTES: raise HTTPException(413,'素材与配乐总大小超过限制')
+                if size+(directory/job['filename']).stat().st_size > MAX_UPLOAD_BYTES: raise HTTPException(413,'Media plus music exceeds the size limit')
                 digest.update(chunk); destination.write(chunk)
-        if not size: raise HTTPException(422,'配乐为空')
+        if not size: raise HTTPException(422,'Music file is empty')
         from batch_mix import PROBE,run
         info = json.loads(run([PROBE,'-v','error','-show_streams','-of','json',str(temporary)]))
-        if not any(s['codec_type']=='audio' for s in info['streams']): raise HTTPException(422,'配乐文件没有音轨')
+        if not any(s['codec_type']=='audio' for s in info['streams']): raise HTTPException(422,'Music file has no audio track')
         with _lock:
             job = read(job_id)
-            if job_id in _active or job.get('decision'): raise HTTPException(409,'任务已经开始渲染')
+            if job_id in _active or job.get('decision'): raise HTTPException(409,'Rendering has already started')
             if job.get('music'):
                 if job['music']['sha256'] == digest.hexdigest(): return job['music']
-                raise HTTPException(409,'配乐已绑定，请创建新任务更换')
+                raise HTTPException(409,'Music is already bound. Create a new job to change it.')
             filename = 'music'+ext
             temporary.replace(directory/filename)
             job['music'] = {'filename':filename,'sha256':digest.hexdigest(),'rights_note':rights_note,'size_bytes':size}
             save(job)
             return job['music']
     except (ValueError,KeyError) as exc:
-        raise HTTPException(422,'配乐无法解码：'+str(exc))
+        raise HTTPException(422,'Music could not be decoded: '+str(exc))
     finally:
         temporary.unlink(missing_ok=True);file.file.close()
 
@@ -622,7 +632,7 @@ def retry(job_id: str):
     with _lock:
         job = read(job_id)
         if job_id in _active: return get_job(job_id)
-        if job["status"] not in {"failed", "interrupted"}: raise HTTPException(409, "只有失败或中断任务可重试")
+        if job["status"] not in {"failed", "interrupted"}: raise HTTPException(409, "Only failed or interrupted jobs can be retried")
         operation = render if job.get("decision") and (folder(job_id)/"source_transcript.json").exists() else analyze
         job.update(status="queued", error="", detail="")
         save(job)
@@ -634,7 +644,7 @@ def retry(job_id: str):
 def review(job_id: str, request: OutputReview):
     with _lock:
         job = read(job_id)
-        if job["status"] != "done": raise HTTPException(409, "请先生成真实成片")
+        if job["status"] != "done": raise HTTPException(409, "Generate a real export first")
         approved = job["quality"]["passed"] and "fail" not in [request.caption_text, request.av_sync, request.caption_dwell, request.claims]
         job["release_status"] = "approved" if approved else "blocked"
         job.setdefault("quality_reviews", []).append({**request.model_dump(), "time": now(), "result": job["release_status"]})
@@ -651,19 +661,19 @@ def source(job_id: str):
 @app.get("/jobs/{job_id}/preview")
 def preview(job_id: str):
     job = read(job_id)
-    if job["status"] != "done": raise HTTPException(409, "成片尚未完成")
+    if job["status"] != "done": raise HTTPException(409, "Export is not finished")
     return FileResponse(folder(job_id)/"edited.mp4", media_type="video/mp4")
 
 
 @app.get("/jobs/{job_id}/download")
 def download(job_id: str):
     job = read(job_id)
-    if job["status"] != "done" or job.get("release_status") != "approved": raise HTTPException(409, "请先预览并通过出库检查")
+    if job["status"] != "done" or job.get("release_status") != "approved": raise HTTPException(409, "Preview and pass the release review first")
     return FileResponse(folder(job_id)/"edited.mp4", media_type="video/mp4", filename=f"{job_id}.mp4")
 
 
 @app.get("/jobs/{job_id}/subtitles")
 def subtitles(job_id: str):
     path = folder(job_id)/"subtitles.srt"
-    if not path.exists(): raise HTTPException(409, "字幕尚未生成")
+    if not path.exists(): raise HTTPException(409, "Captions have not been generated")
     return FileResponse(path, media_type="application/x-subrip", filename=f"{job_id}.srt")

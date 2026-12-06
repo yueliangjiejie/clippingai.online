@@ -36,13 +36,13 @@ class SuggestedSpans(BaseModel):
     clips: list[SuggestedSpan] = Field(default_factory=list, max_length=12)
 
 
-PROMPT = """你是短视频切片助理。请从转写句子中挑选最多3段可独立理解的短视频内容。
-目标时长15–60秒；优先选开头有问题/观点/故事钩子、内容完整、有明确收束的连续句子。
-必须只用给定句子编号，区间连续；不能改写事实，不能虚构商品信息、人物、事件或效果；拿不准就不选。
-输出JSON对象，clips数组的每项只含 first_id、last_id、hook、rationale。
-hook只能为question、tip、story、opinion、result、other；rationale只简述为何这段值得用户预览，不评价或保证流量。
-无合适内容时返回 {\"clips\":[]}。
-素材：\n"""
+PROMPT = """You are a short-video clip assistant. Select up to 3 self-contained segments from the transcribed sentences.
+Target length: 15–60 seconds. Prefer consecutive sentences that open with a question, opinion or story hook, form a complete thought and reach a clear conclusion.
+Use only the given sentence IDs and keep each range continuous. Never rewrite facts or invent product details, people, events or results. If unsure, skip it.
+Return a JSON object; each item in "clips" has only first_id, last_id, hook and rationale.
+hook must be one of question, tip, story, opinion, result, other. rationale should briefly say why the segment is worth previewing, without predicting or promising performance.
+Return {"clips":[]} when nothing is suitable.
+Source:\n"""
 
 
 def transcript_sentences(transcript: dict) -> list[dict]:
@@ -83,7 +83,7 @@ def _fallback(sentences: list[dict]) -> list[dict]:
         if end - start >= 12:
             candidates.append({"id": f"clip-{len(candidates)+1:02d}", "start": round(start, 3),
                                "end": round(end, 3), "hook": "other",
-                               "rationale": "按完整句边界生成的本地时间候选，尚未做语义优选。",
+                               "rationale": "Local time-window candidate from full-sentence boundaries; no semantic ranking applied.",
                                "excerpt": "".join(s["text"] for s in sentences[first:last+1])[:360],
                                "source": "sentence_windows"})
         if last == first and last + 1 >= len(sentences):
@@ -107,7 +107,7 @@ def _chunks(sentences: list[dict], max_chars: int = 7000):
 def suggest(transcript: dict) -> tuple[list[dict], str]:
     sentences = transcript_sentences(transcript)
     if not sentences:
-        raise ValueError("没有可用的带时间戳转写，无法生成短片候选")
+        raise ValueError("No timestamped transcript is available; clip candidates cannot be generated")
     if not os.environ.get("DEEPSEEK_API_KEY", "").strip():
         return _fallback(sentences), "sentence_windows"
 
@@ -155,7 +155,7 @@ def render_clip(source: Path, output: Path, subtitle_path: Path, start: float, e
     elif framing == "center":
         vf = "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,setsar=1"
     else:
-        raise ValueError("不支持的画面适配方式")
+        raise ValueError("Unsupported framing mode")
     if subtitle_path.exists() and subtitle_path.stat().st_size:
         fonts = os.environ.get("AI_CUT_FONTS_DIR", "/System/Library/Fonts" if os.sys.platform == "darwin" else "")
         fontname = os.environ.get("AI_CUT_FONT_NAME", "Heiti SC" if os.sys.platform == "darwin" else "Noto Sans CJK SC")
@@ -204,7 +204,7 @@ def write_clip_ass(path: Path, transcript: dict, start: float, end: float,
     config = Packaging(preset=presentation.preset, caption_mode=presentation.caption_mode,
                        badge=presentation.badge)
     if config.caption_mode != "off" and not cues:
-        raise ValueError("此候选没有可对齐的字幕，不能生成字幕成片")
+        raise ValueError("This candidate has no alignable captions; a captioned export cannot be generated")
     fallback = write_ass(path, config, cues, 720, 1280, end - start)
     return {"caption_mode": config.caption_mode, "caption_lines": len(cues),
             "unaligned_lines": fallback, "presentation": presentation.model_dump()}

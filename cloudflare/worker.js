@@ -80,16 +80,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/favicon.ico") return new Response(null, { status: 204 });
-    if (!["/", "/health"].includes(url.pathname) && !/^\/(auth|clips)(?:\/|$)/.test(url.pathname)) {
-      return Response.json({ detail: "页面不存在" }, { status: 404 });
+    if (!["/", "/health", "/privacy", "/terms"].includes(url.pathname) && !/^\/(auth|clips)(?:\/|$)/.test(url.pathname)) {
+      return Response.json({ detail: "Page not found" }, { status: 404 });
     }
     if (Number(request.headers.get("content-length")) > 85 * 1024 * 1024) {
-      return Response.json({ detail: "当前内测上传上限为 80 MB" }, { status: 413 });
+      return Response.json({ detail: "Uploads are limited to 80 MB during the private beta" }, { status: 413 });
     }
     try {
       return await env.RENDERER.getByName("primary").fetch(request);
     } catch {
-      return Response.json({ detail: "服务暂不可用，请稍后重试" }, {
+      return Response.json({ detail: "Service temporarily unavailable. Please try again shortly." }, {
         status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" },
       });
     }

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — AI Short Clips</title>
+<meta name="description" content="How ClippingAI handles the videos you upload, the clips it generates, and the choices you have.">
+<style>
+:root{--background:#F7F8FA;--card:#fff;--border:#E7EAF0;--foreground:#171A21;--muted:#687386;--accent:#5B6CF0;font:15px/1.72 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;color:var(--foreground);background:var(--background)}
+*{box-sizing:border-box}body{margin:0}
+.page{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#4F5ED8;font-weight:750;font-size:17px;letter-spacing:.02em}
+.brand i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6A7BFF,#4FB0FF);display:block}
+.back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--card);padding:7px 14px;border-radius:99px}
+.back:hover{color:var(--accent);border-color:#C9D0F5}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.updated{color:var(--muted);font-size:13px;margin:0 0 28px}
+h2{font-size:17px;margin:34px 0 10px;letter-spacing:-.005em}
+p,li{color:#2B303B}
+ul{padding-left:20px;margin:10px 0}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:18px 0}
+.card strong{color:#111}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+a{color:var(--accent)}
+footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+</style>
+<div class="page">
+<div class="top"><a class="brand" href="/"><i></i>AI Short Clips</a><a class="back" href="/">Back to workspace</a></div>
+
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: December 7, 2026</p>
+
+<p>This policy explains what happens to the videos you upload to <a href="https://clippingai.online">clippingai.online</a>, the clips and captions we produce, and the control you have over both. It describes the service as it actually runs today.</p>
+
+<div class="card">
+<strong>Three commitments, in plain terms:</strong>
+<ul>
+<li><strong>We do not train models on your media.</strong> Your videos, audio, transcripts and clips are never used as training data — not by us and not by any model provider we call.</li>
+<li><strong>We keep processing in private storage.</strong> Uploads and rendered clips live in a private object-storage bucket, reachable only through your authenticated session.</li>
+<li><strong>You can ask us to delete everything.</strong> Email us and we remove your uploads, transcripts and clips from storage within 7 days, and confirm when it is done.</li>
+</ul>
+</div>
+
+<h2>1. What we collect</h2>
+<table>
+<tr><th>Data</th><th>Why</th></tr>
+<tr><td><strong>Videos you upload</strong> (MP4, MOV, M4V, MKV, WEBM — up to 80 MB per file in the private beta)</td><td>To transcribe speech and cut vertical clips from them.</td></tr>
+<tr><td><strong>Derived files</strong> — audio track, word-level transcript, candidate clip ranges, rendered MP4 clips, SRT subtitle files</td><td>So you can review, adjust wording, and download results.</td></tr>
+<tr><td><strong>Your login secret</strong> — we store only a salted SCrypt hash, never the password itself</td><td>To keep the workspace private.</td></tr>
+<tr><td><strong>Basic technical logs</strong> — request paths, timestamps, HTTP status, coarse device and country information</td><td>Security, abuse prevention, and fixing failures.</td></tr>
+<tr><td><strong>Privacy-friendly page analytics</strong> — aggregate page views, no cookies and no cross-site identifiers</td><td>To understand which pages are used.</td></tr>
+</table>
+<p>We do not ask for your name, address, phone number, or payment details during this beta. We do not use advertising trackers, and we do not sell or rent personal data to anyone.</p>
+
+<h2>2. How the processing works</h2>
+<ul>
+<li><strong>Transcription</strong> runs on a self-hosted speech model inside our own container. Audio does not leave that container for this step.</li>
+<li><strong>Clip selection</strong> may optionally call a third-party language model to score candidate moments. When this is enabled, only the <em>text transcript</em> of candidate segments is sent — never the video, audio, or your files. If the feature is switched off, the service falls back to a purely local rule-based selection and sends nothing externally.</li>
+<li><strong>Rendering</strong> happens in the same container. Finished clips are written to private storage for your download.</li>
+</ul>
+
+<h2>3. Who processes data on our behalf</h2>
+<table>
+<tr><th>Provider</th><th>Role</th><th>Data involved</th></tr>
+<tr><td>Cloudflare</td><td>Hosting: Workers, Containers, R2 object storage, DNS and CDN</td><td>All uploaded and generated files while stored; request metadata</td></tr>
+<tr><td>DeepSeek</td><td>Optional language-model scoring for clip selection</td><td>Transcript text of candidate segments only, and only when the feature is enabled</td></tr>
+<tr><td>Plausible (self-hosted by a third party)</td><td>Aggregate, cookieless page analytics</td><td>Page URL, referrer, coarse device type, country</td></tr>
+</table>
+<p>These providers are bound to process data only for the purposes above. We do not permit any of them to use your content to train their models, and we do not grant them rights beyond delivering the service.</p>
+
+<h2>4. How long we keep it</h2>
+<ul>
+<li><strong>Uploads, transcripts and clips</strong> are kept so your workspace keeps working. They are not published, indexed, or shared.</li>
+<li><strong>Deletion on request</strong>: email <a href="mailto:privacy@clippingai.online">privacy@clippingai.online</a> from any address and tell us which files or which job to remove. We delete them from storage within 7 days and reply to confirm.</li>
+<li><strong>Technical logs</strong> are retained for a short operational window for security and debugging, then discarded.</li>
+<li><strong>Analytics</strong> are aggregate only; there is no per-person profile to delete.</li>
+</ul>
+
+<h2>5. Your rights</h2>
+<p>Depending on where you live — including under the GDPR and the CCPA/CPRA — you may have the right to access, correct, export, or delete the personal data we hold, to object to or restrict certain processing, and to lodge a complaint with your local data-protection authority. To exercise any of these, email <a href="mailto:privacy@clippingai.online">privacy@clippingai.online</a>. We respond within 30 days. We will not charge you or degrade your service for exercising a privacy right.</p>
+
+<h2>6. Security</h2>
+<p>Traffic is served over HTTPS. The workspace is password-protected, sessions are signed and expire, and stored files sit in a private bucket without public read access. Access to the underlying storage credentials is limited to the operator of the service. No system is perfectly secure; if we become aware of a breach affecting your data, we will notify affected users without undue delay.</p>
+
+<h2>7. International transfers</h2>
+<p>Our hosting and storage run on Cloudflare's global network, and optional model scoring may be handled outside your country. Where data leaves your region, it is protected by the contractual and technical safeguards of the providers listed above.</p>
+
+<h2>8. Children</h2>
+<p>The service is not directed at children under 16, and we do not knowingly collect their data. If you believe a child has uploaded content, contact us and we will remove it.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>If this policy changes in a way that affects your rights, we will update the date at the top and, for material changes, note it in the workspace before the change takes effect.</p>
+
+<h2>10. Contact</h2>
+<p>Privacy questions and deletion requests: <a href="mailto:privacy@clippingai.online">privacy@clippingai.online</a><br>
+General support: <a href="mailto:hello@clippingai.online">hello@clippingai.online</a></p>
+
+<footer><span>© 2026 ClippingAI</span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/">Workspace</a></footer>
+</div>
+</html>
