@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Service — ClippingAI",
+  "description": "The terms for using ClippingAI: what the AI clip maker does, the rules for using it, subscription terms, disclaimers, and what happens on misuse.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of ClippingAI, an AI video clipper that turns long videos into short vertical clips. By using the site or buying a plan, you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service-description",
+      "title": "What the service is",
+      "body": "ClippingAI is an independent web tool, run by its owner and not affiliated with any video platform. The free tool transcribes your video on your own device, suggests clips with a transparent 0–100 viral score based on the transcript, and renders each one as a 9:16 vertical clip with speaker tracking and animated captions. Finished clips are ready for a no watermark export as MP4 files downloaded straight to your device. Paid plans add cloud scoring runs, useful when you repurpose a whole podcast to shorts in one batch, with batch export of every suggested clip."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Rules for using the tool",
+      "body": "Only upload or process videos you own or have permission to use. Do not use the service to produce content that is unlawful, harassing, or infringing, and do not attempt to disrupt, reverse-engineer for resale, or automate access to the site beyond normal use. We may suspend accounts that break these rules."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "Your videos and the clips you export remain yours. We claim no ownership of them. When you use the tool without paying, we never receive them at all; a paid scoring run sends the input only to produce your clip list."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and allowances",
+      "body": "Pro costs $12 a month and Studio costs $24 a month; yearly billing is $120 and $240 respectively. A month of Pro includes 30 scoring runs and a month of Studio includes 120. Unused runs do not carry into the next period. You can cancel at any time under the refund and cancellation policy."
+    },
+    {
+      "id": "disclaimers",
+      "title": "Disclaimers",
+      "body": "The service is provided as is. Clip suggestions are automated and may miss the mark; you review and choose what to publish. We do not guarantee any particular reach, engagement, or outcome on any platform, and we are not responsible for how you use the clips you make."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the fullest extent the law allows, ClippingAI is not liable for indirect or consequential damages, and our total liability for any claim is limited to the amount you paid us in the twelve months before it. Some jurisdictions do not allow some of these limits; where the law says otherwise, the law applies."
+    },
+    {
+      "id": "violations",
+      "title": "If these terms are broken",
+      "body": "We may suspend or end an account that violates these terms, with or without notice where the misuse is serious. If your plan has time remaining when we end it for your violation, no refund is owed for that period."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service"
+  }
+}

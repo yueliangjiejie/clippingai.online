@@ -1,0 +1,29 @@
+{
+  "title": "Refund & Cancellation Policy — ClippingAI",
+  "description": "How to cancel a ClippingAI Pro or Studio plan and when a refund may apply. Cancel anytime; your allowance lasts to the end of the paid period.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "You can cancel a ClippingAI subscription at any time, and cancellation takes effect at the end of the period you have already paid for. This page explains exactly what that means for your allowance and your money.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "Cancelling stops the next charge. Your plan keeps working until the end of the period you paid for, and any scoring runs left in that month stay usable until that date. After it, the plan ends and nothing further is charged."
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund may apply",
+      "body": "Subscriptions are charged in advance, so a cancelled month is normally not refunded: you keep the allowance you paid for instead. If a charge was made in error, you were charged after cancelling, or the service did not work for you in a way we could not fix, write to us through the form on the contact page with the plan and the date, and we will review it and refund where it is fair."
+    },
+    {
+      "id": "yearly-plans",
+      "title": "Yearly plans",
+      "body": "Yearly billing works the same way with a longer period: cancelling stops the next yearly charge and the plan runs to the end of the year you paid for. A refund request for a partly used year is reviewed the same way, case by case."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy"
+  }
+}

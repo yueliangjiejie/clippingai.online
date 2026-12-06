@@ -1,0 +1,16 @@
+{
+  "name": "ClippingAI",
+  "short_name": "ClippingAI",
+  "description": "Turn long videos into publish-ready 9:16 vertical shorts in your browser. No upload, no sign-up, no watermark. Free AI clipper for podcasters and creators.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#161b22",
+  "theme_color": "#161b22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

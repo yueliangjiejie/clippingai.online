@@ -1,0 +1,248 @@
+{
+  "title": "AI Video Clipper — Free, No Upload, No Watermark | ClippingAI",
+  "description": "ClippingAI is a free AI video clipper in your browser: long video to 9:16 shorts with auto captions, speaker tracking and watermark-free MP4 export. Nothing uploads.",
+  "h1": "AI video clipper",
+  "heroText": "ClippingAI is a browser-based AI video clipper that turns a long video into ready-to-post vertical shorts. Choose a file on your device: the tool transcribes it, suggests the strongest moments, reframes each clip to 9:16 with speaker tracking and burns in auto captions. Every clip exports as a watermark-free MP4 saved straight to your machine, and no account is needed to start.",
+  "ctas": [
+    {
+      "label": "Clip my video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "One long video in, several finished shorts out. Each part of the result is something you can publish as it is.",
+      "items": [
+        {
+          "title": "9:16 vertical clips",
+          "body": "Every suggested moment is cropped to a full-height vertical frame, the format Shorts, Reels and TikTok expect. Speaker tracking keeps the person talking centered as the shot moves."
+        },
+        {
+          "title": "Auto captions burned in",
+          "body": "The transcription becomes animated captions on the clip itself, so the short reads clearly with the sound off."
+        },
+        {
+          "title": "Watermark-free MP4 files",
+          "body": "Each finished clip downloads as a plain MP4 with no tag, no logo and no expiry date on the file."
+        },
+        {
+          "title": "Clip scores you can read",
+          "body": "Each suggestion carries a 0–100 score with the reasons next to it: hook words, question density and pacing in the transcript. You judge the picks, not a black box."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "From long video to shorts in 4 steps",
+      "body": "The whole pipeline runs in your browser. You only touch two things: the file you pick and the clips you export.",
+      "steps": [
+        {
+          "title": "Choose your video file",
+          "body": "Pick an MP4, WebM or MOV from your device. The file opens locally; the video never uploads to a server, so a 2 GB recording works as well as a 200 MB one."
+        },
+        {
+          "title": "On-device transcription",
+          "body": "A speech-recognition model downloaded once and cached in your browser transcribes the spoken audio on your own machine. English speech works best."
+        },
+        {
+          "title": "Review the scored clip list",
+          "body": "The tool reads the transcript and proposes candidate clips with 0–100 scores and their reasons. Accept the ones you want, skip the rest."
+        },
+        {
+          "title": "Export finished shorts",
+          "body": "Each chosen clip renders as a 9:16 crop with speaker tracking and burned-in captions, then saves as a watermark-free MP4 to your device. Export as many as you like."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your video never leaves your device",
+      "body": "ClippingAI was built around one rule: your media bytes stay in your browser.",
+      "items": [
+        {
+          "title": "No upload, ever, on the free path",
+          "body": "Decoding, transcription, clipping, reframing and export all run locally. Nothing is stored on a server, and there is no account to create, because there is nothing to attach one to."
+        },
+        {
+          "title": "One clear exception, spelled out",
+          "body": "The paid cloud review sends only the transcript text to ClippingAI's server for a deeper read by a stronger cloud model — never the video itself. Details in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "What the site itself collects",
+          "body": "The [cookie policy](/cookies/) lists the small set of functional data the site keeps. It is separate from your media, which stays on your machine."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "How the free path compares",
+      "body": "Popular AI clipping services put real limits on their free tiers. ClippingAI's local path gives the full job away — no credit count, no watermark and no expiring exports — because it runs on your hardware, not the site's.",
+      "table": {
+        "caption": "Free tiers of well-known AI video clippers, as their own pages described them on 6 December 2026",
+        "columns": [
+          "Service",
+          "Free tier limit",
+          "Watermark on free clips",
+          "Video uploaded to their server"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "OpusClip",
+              "Monthly credit allowance; exports expire after 3 days",
+              "Yes",
+              "Yes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "opusclip-free",
+            "evidenceRefs": [
+              "ev_118"
+            ],
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://www.opus.pro/pricing"
+          },
+          {
+            "cells": [
+              "Vizard.ai",
+              "60 upload minutes a month, 720p export",
+              "Yes",
+              "Yes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vizard-free",
+            "evidenceRefs": [
+              "ev_086"
+            ],
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://vizard.ai/"
+          },
+          {
+            "cells": [
+              "Ssemble",
+              "Metered monthly allowance",
+              "Yes",
+              "Yes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "ssemble-free",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://www.ssemble.com/tools/ai-video-clipper"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "who-its-for",
+      "title": "Built for weekly video repurposing",
+      "body": "ClippingAI fits anyone who publishes a long recording regularly and needs short cuts from it the same week.",
+      "items": [
+        {
+          "title": "Podcasters",
+          "body": "Cut a 90-minute episode into five vertical shorts with captions before the next one is recorded. As an ai shorts generator for audio-first shows, it finds the quotable stretches in the transcript."
+        },
+        {
+          "title": "Streamers",
+          "body": "Pull highlights out of a multi-hour replay without scrubbing through the whole thing by hand."
+        },
+        {
+          "title": "Course and tutorial creators",
+          "body": "Turn one lesson into teaser clips for social, with the spoken steps already captioned."
+        },
+        {
+          "title": "Small teams",
+          "body": "One editor's export folder becomes the team's content queue; video repurposing stops being a separate editing job."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Clip your first video now",
+      "body": "The tool is on this page, and the free path needs no account."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is ClippingAI really free to use?",
+      "answer": "Yes. The full local path — transcription, clip suggestions, 9:16 reframing with captions and watermark-free export — runs in your browser with no sign-in and no usage count, because it uses your machine's power instead of a server. The only paid item is the optional cloud review of the transcript, described on the pricing page."
+    },
+    {
+      "question": "How long a video can it handle?",
+      "answer": "On the free local path the practical limit is your device's memory and speed, not a quota — recordings of two hours or more work on a normal laptop. A paid cloud review of the transcript currently accepts videos up to 2 hours; see the pricing page for the numbers."
+    },
+    {
+      "question": "Does it work with languages other than English?",
+      "answer": "The on-device speech recognition model is English-focused, so transcription and captions are strongest with English speech. If your video has little spoken audio, clip suggestions will be thin — the tool reads the transcript to find moments."
+    },
+    {
+      "question": "Which browsers work?",
+      "answer": "A recent desktop Chrome or Edge gives the best result, because the rendering and export steps use newer browser video features. Firefox and Safari may run the early steps but can fail at export."
+    },
+    {
+      "question": "Can I edit the clips it suggests?",
+      "answer": "You choose which suggested clips to keep and export; adjusting the cut points frame by frame is not part of the tool. The clip list with scores and reasons helps you pick the moments worth keeping."
+    },
+    {
+      "question": "Do I need an account, and what about refunds?",
+      "answer": "No account for the free tool. Buying the cloud review is the only thing that creates one, and the refund and cancellation terms are on the [refund policy page](/refund-policy/); the [terms of service](/terms/) cover the rest."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ClippingAI",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Browser-based AI video clipper that turns a long video into 9:16 vertical shorts with auto captions and watermark-free MP4 export, processed on the visitor's own device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Full local clipping path, free with no account."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is ClippingAI really free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The full local path runs in your browser with no sign-in and no usage count. The only paid item is the optional cloud review of the transcript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long a video can it handle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The local path's practical limit is your device's memory. A paid cloud review accepts videos up to 2 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A recent desktop Chrome or Edge works best; Firefox and Safari may fail at export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

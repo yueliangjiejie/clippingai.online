@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/clips-editing-timeline.png",
+    "/images/contact-studio.png",
+    "/images/home-workbench-hero.png",
+    "/images/lane-local-laptop.png",
+    "/images/moment-recording.png",
+    "/images/portrait-preview-phone.png",
+    "/images/pricing-laptop-review.png",
+    "/images/vision-manifest.json",
+    "/images/entities/opusclip-free.svg",
+    "/images/entities/vizard-free.svg",
+    "/images/entities/ssemble-free.svg",
+    "/images/entities/price.svg",
+    "/images/entities/yearly-option.svg",
+    "/images/entities/cloud-ai-clip-scoring-runs.svg",
+    "/images/entities/max-video-length.svg",
+    "/images/entities/watermark.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Cookie Policy — ClippingAI",
+  "description": "ClippingAI uses as few cookies as a working site allows: essential cookies and the ones your payment provider sets during checkout. No advertising cookies.",
+  "h1": "Cookies",
+  "heroText": "ClippingAI keeps cookies to the minimum a working site needs. This page lists what is set, by whom, and how to control it in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The free tool sets nothing that tracks you across sites. When you sign in or buy a plan, a session cookie keeps you signed in while you use the site. That cookie is essential, expires when your session ends, and holds nothing about your videos."
+    },
+    {
+      "id": "payment-provider",
+      "title": "Payment provider cookies",
+      "body": "Checkout runs on a third-party payment provider, which may set its own cookies to process the payment securely and detect fraud. We do not control those cookies; the provider's own notice explains them at the point of payment."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking essential cookies breaks sign-in and checkout, but the free tool itself works without any cookie at all, since your video is processed on your own device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy"
+  }
+}

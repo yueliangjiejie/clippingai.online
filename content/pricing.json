@@ -1,0 +1,205 @@
+{
+  "title": "ClippingAI Pricing — AI Video Clipper Plans",
+  "description": "ClippingAI's local clipping path is free. Paid plans add cloud AI clip scoring: Pro at $12/month for 30 runs, Studio at $24/month for 120 runs. Cancel anytime.",
+  "h1": "ClippingAI pricing",
+  "heroText": "The clipping tool itself is free and always runs on your own device. Plans exist for one thing: cloud AI clip scoring, where a stronger cloud model reads your video's transcript and returns a deeper-ranked clip list than the local heuristic.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how many videos you review each month.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": ""
+        },
+        {
+          "title": "Pro — $12/month",
+          "body": ""
+        },
+        {
+          "title": "Studio — $24/month",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "plans-annual",
+      "title": "Pay yearly, save 17%",
+      "body": "Yearly billing prices the same allowances at two months free.",
+      "items": [
+        {
+          "title": "Pro (yearly)",
+          "body": ""
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "One row per difference; everything else is identical across paid plans.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$12/month"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-06T10:18:55.779Z"
+          },
+          {
+            "cells": [
+              "Yearly option",
+              "—",
+              "$120/year ($10/mo equivalent)"
+            ],
+            "status": "working",
+            "recordKey": "yearly-option",
+            "observedAt": "2026-12-06T10:18:55.779Z"
+          },
+          {
+            "cells": [
+              "Cloud AI clip-scoring runs",
+              "Not included",
+              "30 a month"
+            ],
+            "status": "working",
+            "recordKey": "cloud-ai-clip-scoring-runs",
+            "observedAt": "2026-12-06T10:18:55.779Z"
+          },
+          {
+            "cells": [
+              "Max video length per scored video",
+              "Device limit",
+              "2 hours"
+            ],
+            "status": "working",
+            "recordKey": "max-video-length",
+            "observedAt": "2026-12-06T10:18:55.779Z"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "watermark",
+            "observedAt": "2026-12-06T10:18:55.779Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to what buyers ask before checkout."
+    },
+    {
+      "id": "trust",
+      "title": "Secure checkout · cancel anytime",
+      "body": "Payments are processed by Stripe; the site never stores your card."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the free tool limited by a watermark?",
+      "answer": "No. Free exports are watermark-free MP4s, exactly like paid exports. Paid plans add cloud AI clip scoring and longer per-video caps, not a cleaner result."
+    },
+    {
+      "question": "Do I need an account before trying the tool?",
+      "answer": "No. The tool works on the first screen of the homepage with no sign-in. An account only exists once you buy a plan, because checkout creates it."
+    },
+    {
+      "question": "What happens when my monthly runs run out?",
+      "answer": "The tool tells you plainly and offers the next step: a larger plan, or the free local path, which never uses runs. You are never shown a fake result."
+    },
+    {
+      "question": "Does a paid plan upload my video?",
+      "answer": "No. A cloud scoring run sends only the transcript text to ClippingAI's server; the video file itself stays on your device in every plan, including paid ones."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "ClippingAI Pro",
+        "description": "Cloud AI clip-scoring plan for ClippingAI: 30 runs a month, videos up to 2 hours.",
+        "offers": {
+          "@type": "Offer",
+          "price": "12.00",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "ClippingAI Studio",
+        "description": "Cloud AI clip-scoring plan for ClippingAI: 120 runs a month, videos up to 4 hours.",
+        "offers": {
+          "@type": "Offer",
+          "price": "24.00",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What counts as one scoring run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One video processed through the cloud review counts as one run, whatever its length within your plan's cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps your plan active until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a paid plan upload my video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A cloud scoring run sends only the transcript text; the video stays on your device in every plan."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

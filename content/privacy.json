@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy — ClippingAI",
+  "description": "How ClippingAI handles your video: the free tool runs entirely on your device and never uploads your file, and cloud scoring sends data only to produce your clips.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what ClippingAI does with your video and your data. The short version: the free tool runs entirely in your browser on your own device, your video file never leaves it, and the paid cloud scoring runs send your video to our server only to produce the clips you asked for.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "device-processing",
+      "title": "The free tool: nothing is uploaded",
+      "body": "When you use the free tool, your browser loads and decodes the video file you selected. Transcription, the clip suggestions, the 9:16 vertical crop with speaker tracking, and the watermark-free export all happen on your device. No media bytes are sent to us or to anyone else, and we never see your video."
+    },
+    {
+      "id": "cloud-processing",
+      "title": "Paid cloud scoring",
+      "body": "Pro and Studio plans include scoring runs that analyse a video on our server to find the strongest moments. A scoring run sends your video's content to our server, processes it to produce the clip list, and is used only for that purpose. We do not sell it, share it, or use it to build profiles."
+    },
+    {
+      "id": "account-data",
+      "title": "Account and payment data",
+      "body": "Buying a plan creates an account with your email address so your monthly allowance of scoring runs can be tracked. Payments go through a third-party payment provider; your card details go to that provider, not to us. We keep the records needed to run your subscription and to meet tax and accounting obligations."
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep things",
+      "body": "Finished clips are rendered on your device and downloaded by you, so there is nothing for us to store when you use the tool free. Cloud scoring inputs are not kept after your run completes. Account records last as long as your subscription does, plus the period accounting rules require."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can stop using the tool at any time with nothing to delete on the free path. To delete a paid account or its records, write to us through the form on the contact page and we will confirm once it is done."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}

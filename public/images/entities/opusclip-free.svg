@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="OpusClip">
+  <rect width="256" height="256" fill="#161b22"/>
+  <rect width="256" height="256" fill="hsl(45 62% 42%)" opacity="0.88"/>
+  <circle cx="128" cy="128" r="78" fill="none" stroke="#e8a33c" stroke-width="8" opacity="0.9"/>
+  <text x="128" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="800" fill="#e9edf2">OP</text>
+</svg>
