@@ -17,6 +17,7 @@ export const recipeStyles: string = `
   --accent:#F5C84B;
   --accent-hover:#FFD873;
   --accent-press:#D8A62F;
+  --on-accent:#12253C;
   --steel:#8FC3D9;
   --deep:#14263C;
   --line:rgba(244,241,232,.14);
@@ -82,17 +83,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* page frame */
 .page{padding-top:var(--s6)}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:start;padding-top:var(--s5)}
-.home-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"title figure" "lede figure" "tool tool";gap:var(--s3) var(--s6);align-items:start;padding-top:var(--s4)}
+.home-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"title title" "tool tool" "lede figure";gap:var(--s4) var(--s6);align-items:start;padding-top:var(--s4)}
 .home-title{grid-area:title;min-width:0}
 .home-lede{grid-area:lede;min-width:0}
 .home-tool{grid-area:tool;min-width:0;margin-top:var(--s2)}
 .home-tool .tool-card{margin-top:0}
 .hero-title{font-size:var(--t-display);font-weight:600;line-height:1.24;max-width:20ch}
-.hero-lede{margin-top:var(--s4);font-size:19px;line-height:1.6;color:var(--ink-dim);max-width:46ch}
+.hero-lede{margin-top:0;font-size:19px;line-height:1.6;color:var(--ink-dim);max-width:72ch}
 .hero-links{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s5);font-size:15px}
 .hero-links a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--steel);text-underline-offset:5px;padding:6px 0}
 .hero-figure{margin:0}
-.hero-figure img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r-img);filter:saturate(.84) brightness(.95)}
+.hero-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-img);filter:saturate(.84) brightness(.95)}
 .hero-cap{margin-top:var(--s2);font-size:var(--t-small);color:var(--ink-faint);max-width:34ch}
 .page-head{padding-top:var(--s5);max-width:56ch}
 .page-title{font-size:clamp(28px,3vw,40px);line-height:1.24}

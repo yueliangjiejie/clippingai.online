@@ -590,17 +590,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             ) : null}
 
           <div className="action-rail" data-capability="score-highlights" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-            <button type="button" className="link-action" data-jtbd-action="score"
-              aria-disabled={phase === "working" ? "true" : undefined}
-              onClick={() => { if (phase !== "working") void run(); }}>{C.scoreAction}</button>
             <div className="rail-step" data-capability="crop-portrait" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-              <button type="button" className="link-action" data-jtbd-action="crop"
-                aria-disabled={phase === "working" ? "true" : undefined}
-                onClick={() => { if (phase !== "working") void run(); }}>{C.cropAction}</button>
               <div className="rail-step" data-capability="export-clips" data-operation="tool-spec" data-state={phase === "done" ? "done" : phase === "working" ? "working" : phase === "error" ? "error" : "idle"}>
-                <button type="button" className="link-action" data-jtbd-action="export"
-                  aria-disabled={phase === "working" ? "true" : undefined}
-                  onClick={() => { if (phase !== "working") void run(); }}>{C.exportAction}</button>
 
 
           {phase === "done" ? (

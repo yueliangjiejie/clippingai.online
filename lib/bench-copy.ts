@@ -6,7 +6,7 @@
 
 export const BENCH_COPY = {
   toolTitle: "竖屏片段工作台",
-  toolSub: "转写、打分、取景、导出全在本机跑，素材不上传",
+  toolSub: "转写、打分、取景、导出都在你的浏览器里完成；免费档的素材与文稿留在你的电脑上。",
 
   step1: "选入长视频或音频",
   dropTitle: "把整段视频拖进来",

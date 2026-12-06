@@ -41,6 +41,10 @@ export default function HomePage({ route, content, config }: PageProps) {
             </figcaption>
           </figure>
 
+          <div className="home-tool" id="workbench">
+            <StudioBench strings={strings} />
+          </div>
+
           <div className="home-lede">
             {content.heroText ? (
               <p className="hero-lede">
@@ -56,10 +60,6 @@ export default function HomePage({ route, content, config }: PageProps) {
                 ))}
               </p>
             ) : null}
-          </div>
-
-          <div className="home-tool" id="workbench">
-            <StudioBench strings={strings} />
           </div>
         </div>
 

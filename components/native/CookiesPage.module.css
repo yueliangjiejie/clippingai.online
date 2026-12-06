@@ -1,9 +1,14 @@
 .skipLink {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
   z-index: 50;
-  padding: 0.625rem 1rem;
   background: var(--color-accent);
   color: var(--color-on-accent);
   border-radius: var(--radius-control);
@@ -11,8 +16,13 @@
   text-decoration: none;
 }
 .skipLink:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
   left: 1rem;
   top: 1rem;
+  padding: 0.625rem 1rem;
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }

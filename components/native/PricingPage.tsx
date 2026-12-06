@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { InlineText, PageSections } from "./PageBlocks";
-import { PRICING_COPY } from "../../lib/pricing-copy";
+import { PRICING_COPY, PRICING_PLANS } from "../../lib/pricing-copy";
+import PlanCards from "./PlanCards";
 import type { PageProps } from "./page-props";
 
 /**
@@ -48,26 +49,16 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       </p>
                     ) : null}
                   </div>
-                    <ul className="pg-plan-cards grid gap-4 md:grid-cols-3 list-none p-0">
-                      {(section.items ?? []).map((plan) => {
-                        const isFree = (plan.title ?? "").startsWith("免费版");
-                        return (
-                          <li key={plan.title ?? "plan"} className="pg-plan-card rounded-panel bg-surface p-group">
-                            {plan.title ? <h3 className="text-heading">{plan.title}</h3> : null}
-                            {plan.body ? (
-                              <p className="pg-plan-body">
-                                <InlineText text={plan.body} />
-                              </p>
-                            ) : null}
-                            {isFree ? (
-                              <a className="btn btn-primary" href="/">
-                                免费开始剪辑
-                              </a>
-                            ) : null}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                  <PlanCards
+                    plans={PRICING_PLANS}
+                    bodies={Object.fromEntries(
+                      (section.items ?? []).map((plan) => {
+                        const name = (plan.title ?? "").split(" · ")[0]?.trim() ?? "";
+                        const id = name === "专业版" ? "pro" : name === "工作室版" ? "studio" : "free";
+                        return [id, plan.body];
+                      })
+                    )}
+                  />
                 </section>
               ) : section.id === "faq" ? (
                 <section key={section.id} id="faq" className="pg-section">

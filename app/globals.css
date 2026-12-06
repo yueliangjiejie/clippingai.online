@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* Token values for the pages that render Tailwind alias utilities directly
+   (the legal and contact pages). Same palette as recipe-styles.ts. */
+:root {
+  --background: #1b3b5f;
+  --surface: #234a74;
+  --surface-alt: #2a5482;
+  --text: #f4f1e8;
+  --text-muted: rgba(244, 241, 232, 0.76);
+  --line: rgba(244, 241, 232, 0.14);
+  --accent: #f5c84b;
+  --on-accent: #12253c;
+  --radius-control: 10px;
+}
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    design system here (the :root values, the base styles, anything else).
    The platform ships no values and no base styles. The block below only
@@ -14,7 +28,6 @@
   --color-muted: var(--text-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
@@ -139,7 +152,7 @@
   counter-reset: pgstep;
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 .pg-steps li {
   counter-increment: pgstep;
