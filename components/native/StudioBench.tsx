@@ -565,6 +565,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 type="button"
                 className="btn-secondary step-run"
                 data-tool-primary
+                data-jtbd-action="start"
                 data-state={phase === "working" ? "working" : "ready"}
                 disabled={phase === "working"}
                 onClick={run}
@@ -679,6 +680,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
               type="button"
               className="btn btn-secondary step-run"
               data-tool-primary
+              data-jtbd-action="start"
               data-state={phase === "working" ? "working" : "ready"}
               disabled={phase === "working"}
               onClick={run}
