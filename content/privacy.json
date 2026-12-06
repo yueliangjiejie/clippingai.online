@@ -29,6 +29,11 @@
       "id": "your-choices",
       "title": "Your choices",
       "body": "You can stop using the tool at any time with nothing to delete on the free path. To delete a paid account or its records, write to us through the form on the contact page and we will confirm once it is done."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

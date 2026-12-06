@@ -1,1 +1,8 @@
-{}
+{
+  "/images/lane-local-laptop.png": {
+    "src": "/images/derived/share/lane-local-laptop.3dba981e.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "3dba981e0c6a2a21901cc5bd0c31c2618e4afd2abe2ae370a505a35837fda50c"
+  }
+}

@@ -16,8 +16,10 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.7.5",
     "@opennextjs/cloudflare": "1.20.16",
     "fflate": "0.8.3",
+    "mp4-muxer": "^5.2.1",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
