@@ -63,12 +63,19 @@ def load_transcript(path: str) -> str:
         return f.read().strip()
 
 
-def call_deepseek_units(prompt: str) -> dict:
-    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+DEFAULT_MODEL = "deepseek-flash"  # deepseek-chat / deepseek-reasoner were retired on 2026-07-24
+
+
+def deepseek_model() -> str:
+    return os.environ.get("DEEPSEEK_MODEL", "").strip() or DEFAULT_MODEL
+
+
+def call_deepseek_units(prompt: str, api_key: str | None = None) -> dict:
+    api_key = (api_key or os.environ.get("DEEPSEEK_API_KEY", "")).strip()
     if not api_key:
-        raise ValueError("缺少环境变量 DEEPSEEK_API_KEY")
+        raise ValueError("No DeepSeek API key is configured")
     body = json.dumps({
-        "model": "deepseek-chat",
+        "model": deepseek_model(),
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
         "response_format": {"type": "json_object"},
@@ -83,8 +90,14 @@ def call_deepseek_units(prompt: str) -> dict:
             payload = json.loads(resp.read().decode("utf-8"))
         content = payload["choices"][0]["message"]["content"].strip()
         return json.loads(content)
+    except urllib.error.HTTPError as exc:
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:300].strip()
+        except Exception:
+            detail = ""
+        raise RuntimeError(f"DeepSeek request failed with {exc.code}: {detail or exc.reason}") from exc
     except (urllib.error.URLError, KeyError, ValueError) as exc:
-        raise RuntimeError(f"DeepSeek 打点失败：{exc}") from exc
+        raise RuntimeError(f"DeepSeek request failed: {exc}") from exc
 
 
 def call_deepseek(text: str) -> dict:

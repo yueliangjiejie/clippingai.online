@@ -122,6 +122,20 @@ R2_SECRET_ACCESS_KEY=<Secret Access Key>
 脚本只上传本次生成的小型文本探针、比对签名下载内容并删除探针，不上传用户视频，不打印密钥/签名链接，也不自动修改应用模式。
 检查通过后再设置 `AI_CUT_STORAGE=r2` 并重启服务。未配置凭证时只报告缺失变量，不尝试联网。
 
+### 语义选段：平台共享 key + 用户自带 key
+
+```dotenv
+DEEPSEEK_API_KEY=<平台共享 key，可留空>
+DEEPSEEK_MODEL=deepseek-flash
+AI_CUT_PLATFORM_AI_DAILY_LIMIT=200
+```
+
+- `DEEPSEEK_MODEL` 默认 `deepseek-flash`。`deepseek-chat` 与 `deepseek-reasoner` 两个旧别名已于 2026-07-24 下线，写进配置会直接报错。
+- 平台 key 走「订阅内含」通道，每天最多消耗 `AI_CUT_PLATFORM_AI_DAILY_LIMIT` 个任务；设为 `0` 即关闭共享通道，只接受用户自带 key。
+- 用量日期与计数写在 `$AI_CUT_DATA_DIR/platform_ai_usage.json`，按 UTC 零点重置。
+- 用户自带的 key 只存在于单个任务的内存中：不写 job 记录、不落盘、不进日志，任务开始分析时取出并清除；容器重启会丢失，用户需重新提交。
+- 改完 `.env` 要重跑 `scripts/prepare_deploy_secrets.py` 再部署，变量才会注入容器。
+
 **尚未完成**：浏览器直传和前端分片续传、完整媒体 R2 实网、生产队列、真实容器重启恢复、文件过期清理。
 当前客户端仍先上传到 FastAPI，不能绕过 Cloudflare 入口的单请求大小限制。即使媒体存在 R2，本机任务索引和中间文件丢失后仍不能恢复编辑任务。
 这一步没有把整个应用变成无状态服务，不能单凭存储接入就上线生产。

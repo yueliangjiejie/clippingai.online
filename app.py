@@ -28,6 +28,7 @@ from scripts.cut import keep_segments
 from scripts.subtitle import parse_transcript
 from timeline import validate_cuts, local_suggestions, remap_cues, write_srt
 import asr_engine
+import ai_keys
 from template_packaging import Packaging, apply_packaging, remapped_captions, template_catalog
 from access_control import COOKIE, authenticate, require_access, settings
 from clipper_service import ClipPresentation, render_clip, suggest as suggest_short_clips, write_clip_srt, write_clip_ass
@@ -39,6 +40,7 @@ DATA = Path(os.environ.get("AI_CUT_DATA_DIR", ROOT / "data")).resolve()
 DATA.mkdir(parents=True, exist_ok=True)
 MAX_UPLOAD_BYTES = int(os.environ.get("AI_CUT_MAX_UPLOAD_BYTES", 1024**3))
 ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
+NO_SHARED_AI_ALLOWANCE = "The shared AI allowance for today is used up. Add your own DeepSeek API key, or use local rules."
 settings()  # Refuse to start on configuration errors; never silently fall back to anonymous mode.
 get_storage()  # Refuse to start when R2 is explicitly enabled but configuration is incomplete.
 access_guard = require_access(DATA, recover_clip=lambda owner, job_id: recover_short_clip(owner, job_id))
@@ -192,7 +194,10 @@ def analyze(job_id):
         cuts, provider = [], "none"
     elif job["suggestion_provider"] in {"deepseek","local_semantic"}:
         from semantic_edit import analyze as semantic_analyze
-        result = semantic_analyze(transcript,info["duration"],DATA/"cache/semantic",job["suggestion_provider"])
+        own_key = ai_keys.take(job_id) if job.get("ai_key_source") == "byok" else ""
+        if job.get("ai_key_source") == "byok" and not own_key:
+            raise ValueError("Your API key was cleared when the service restarted. Submit the job again, or switch to local rules.")
+        result = semantic_analyze(transcript,info["duration"],DATA/"cache/semantic",job["suggestion_provider"],api_key=own_key)
         cuts, provider = result["cuts"], job["suggestion_provider"]
         update(job_id,semantic_report=result)
     else:
@@ -272,11 +277,14 @@ def terms_page():
 def health():
     from semantic_edit import available as semantic_available
     from temporal_video import available as temporal_available
-    return {"ok": True, "deepseek_configured": bool(os.environ.get("DEEPSEEK_API_KEY")), "asr_available": asr_engine.available(),
+    platform_ai = bool(ai_keys.platform_key()) and ai_keys.daily_limit() > 0
+    return {"ok": True, "deepseek_configured": platform_ai, "deepseek_model": ai_keys.model(),
+            "byok_supported": True, "platform_ai_remaining": ai_keys.remaining(DATA),
+            "asr_available": asr_engine.available(),
             "ffmpeg_available": Path(FFMPEG).exists(), "local_only": not bool(os.environ.get("AI_CUT_PUBLIC_ORIGIN")),
             "active_jobs": len(_active),
             "local_semantic_available":semantic_available(),"temporal_denoise_available":temporal_available(),
-            "short_clip_ai_available":bool(os.environ.get("DEEPSEEK_API_KEY"))}
+            "short_clip_ai_available": True}
 
 
 @app.get('/templates')
@@ -288,13 +296,19 @@ async def create_job(request: Request, video: UploadFile = File(...), transcript
                      burn_subtitles: bool = Form(False), mode: Literal["quick_cut", "caption"] = Form("quick_cut"),
                      suggestion_provider: Literal["local_rules", "deepseek", "local_semantic"] = Form("local_rules"),
                      language: Literal["zh", "en"] = Form("en"), rights: str = Form(...),
-                     allow_experimental_semantic: bool = Form(False)):
+                     allow_experimental_semantic: bool = Form(False), ai_api_key: str = Form("")):
     try: rights_data = RightsConfirmation.model_validate_json(rights).model_dump()
     except ValueError: raise HTTPException(422, "Confirm the rights to the media, people and music, and state your basis")
     ext = Path(video.filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS: raise HTTPException(415, "Choose an mp4/mov/m4v/mkv/webm file")
-    if suggestion_provider == "deepseek" and not os.environ.get("DEEPSEEK_API_KEY"):
-        raise HTTPException(422, "DeepSeek is not configured. Local rules are available (no semantic judgment).")
+    ai_key, ai_source = "", ""
+    if suggestion_provider == "deepseek":
+        try: ai_key, ai_source = ai_keys.resolve(ai_api_key)
+        except ValueError as exc: raise HTTPException(422, str(exc))
+        if not ai_key:
+            raise HTTPException(422, "Semantic suggestions need a DeepSeek API key. Add your own key, or use local rules (no semantic judgment).")
+        if ai_source == "platform" and not ai_keys.allow_platform(DATA):
+            raise HTTPException(429, NO_SHARED_AI_ALLOWANCE, headers={"Retry-After": "3600"})
     if suggestion_provider == "local_semantic":
         if not allow_experimental_semantic:
             raise HTTPException(422,'The local semantic model did not pass evaluation. For experiments only, set allow_experimental_semantic=true; for production use rules plus human review.')
@@ -311,14 +325,20 @@ async def create_job(request: Request, video: UploadFile = File(...), transcript
                 if size > MAX_UPLOAD_BYTES: raise HTTPException(413, "File exceeds the upload limit")
                 dest.write(chunk)
         if not size: raise HTTPException(422, "File is empty")
+        if ai_source == "byok":
+            ai_keys.stash(job_id, ai_key)
+        elif ai_source == "platform" and not ai_keys.consume_platform(DATA):
+            raise HTTPException(429, NO_SHARED_AI_ALLOWANCE, headers={"Retry-After": "3600"})
         job = {"id": job_id, "owner_id": authenticate(request), "filename": f"source{ext}", "status": "queued", "progress": 0, "created_at": now(),
                "transcript": transcript, "dry_run": dry_run, "burn_subtitles": burn_subtitles, "rights": rights_data,
-               "mode": mode, "suggestion_provider": suggestion_provider, "language": language, "history": []}
+               "mode": mode, "suggestion_provider": suggestion_provider, "language": language,
+               "ai_key_source": ai_source, "history": []}
         with _lock:
             save(job)
             enqueue(job_id, analyze)
     except Exception:
         import shutil
+        ai_keys.drop(job_id)
         shutil.rmtree(directory, ignore_errors=True)
         raise
     finally: await video.close()
@@ -348,7 +368,10 @@ def analyze_short_clips(job_id):
     if storage:
         storage.upload(job["owner_id"], job_id, directory / "source_transcript.json")
     update(job_id, progress=55, message="Selecting clip candidates at semantic boundaries")
-    candidates, provider = suggest_short_clips(transcript)
+    own_key = ai_keys.take(job_id) if job.get("ai_key_source") == "byok" else ""
+    if job.get("ai_key_source") == "byok" and not own_key:
+        raise ValueError("Your API key was cleared when the service restarted. Submit the job again, or use local rule-based candidates.")
+    candidates, provider = suggest_short_clips(transcript, api_key=own_key)
     update(job_id, status="review", progress=100, message="Candidates are ready. Preview and choose the clips to export.",
            source_info=info, asr_cache_hit=cached, timing_precision=transcript["precision"],
            candidates=candidates, candidate_provider=provider, selected_clip_ids=[])
@@ -428,7 +451,8 @@ def short_clip_response(job, filename, *, attachment=False):
 
 @app.post("/clips", status_code=202)
 async def create_short_clip_job(request: Request, video: UploadFile = File(...),
-                                language: Literal["zh", "en"] = Form("en"), rights: str = Form(...)):
+                                language: Literal["zh", "en"] = Form("en"), rights: str = Form(...),
+                                ai_api_key: str = Form("")):
     try:
         rights_data = RightsConfirmation.model_validate_json(rights).model_dump()
     except ValueError:
@@ -436,6 +460,12 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
     ext = Path(video.filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(415, "Choose an mp4/mov/m4v/mkv/webm file")
+    try:
+        ai_key, ai_source = ai_keys.resolve(ai_api_key)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    if ai_source == "platform" and not ai_keys.allow_platform(DATA):
+        raise HTTPException(429, NO_SHARED_AI_ALLOWANCE, headers={"Retry-After": "3600"})
     job_id = uuid.uuid4().hex
     directory = folder(job_id)
     directory.mkdir()
@@ -449,9 +479,14 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
                 destination.write(chunk)
         if not size:
             raise HTTPException(422, "File is empty")
+        if ai_source == "byok":
+            ai_keys.stash(job_id, ai_key)
+        elif ai_source == "platform" and not ai_keys.consume_platform(DATA):
+            raise HTTPException(429, NO_SHARED_AI_ALLOWANCE, headers={"Retry-After": "3600"})
         job = {"id": job_id, "workflow": "short_clips", "owner_id": authenticate(request),
                "filename": f"source{ext}", "status": "queued", "progress": 0, "created_at": now(),
-               "language": language, "rights": rights_data, "selected_clip_ids": [], "operation": "analyze"}
+               "language": language, "rights": rights_data, "selected_clip_ids": [], "operation": "analyze",
+               "ai_key_source": ai_source}
         storage = get_storage()
         if storage:
             await run_in_threadpool(storage.upload, job["owner_id"], job_id, directory / job["filename"])
@@ -461,6 +496,7 @@ async def create_short_clip_job(request: Request, video: UploadFile = File(...),
             enqueue(job_id, analyze_short_clips)
     except Exception:
         import shutil
+        ai_keys.drop(job_id)
         shutil.rmtree(directory, ignore_errors=True)
         raise
     finally:

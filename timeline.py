@@ -5,17 +5,39 @@ from scripts.cut import keep_segments
 from scripts.subtitle import to_srt_time
 
 
+# Only hesitation sounds count as filler. Kept deliberately small so the rule
+# never deletes something that carries meaning.
+FILLER_WORDS = {"um", "umm", "uh", "uhh", "er", "erm", "ah", "ahh", "eh", "hmm", "hmmm",
+                "mm", "mmm", "mhm", "mmhmm", "huh", "uhm", "like", "so", "well", "okay",
+                "ok", "right", "you", "know", "i", "mean"}
+_CJK_FILLER = re.compile(r"[嗯呃额啊唔哦唉…]+")
+
+
+def is_filler_only(text):
+    """True only when nothing but hesitation sounds remain (English or Chinese)."""
+    stripped = text.strip().strip("，。！？、,.!?… ")
+    if not stripped:
+        return True
+    if _CJK_FILLER.fullmatch(stripped):
+        return True
+    words = re.findall(r"[A-Za-z]+", stripped)
+    if not words:
+        return False
+    leftover = re.sub(r"[A-Za-z\s，。！？、,.!?…']", "", stripped)
+    return not leftover and all(word.lower() in FILLER_WORDS for word in words)
+
+
 def validate_cuts(cuts, duration):
     if not isinstance(cuts, list) or len(cuts) > 300:
-        raise ValueError("删除建议必须是最多300项的数组")
+        raise ValueError("Cut suggestions must be an array of at most 300 items")
     checked = []
     for cut in cuts:
         start, end = float(cut["start"]), float(cut["end"])
         if not math.isfinite(start) or not math.isfinite(end) or not 0 <= start < end <= duration:
-            raise ValueError("删除区间须为有限数字，且 0≤start<end≤源片时长")
+            raise ValueError("Cut ranges must be finite numbers with 0 ≤ start < end ≤ source duration")
         checked.append({**cut, "start": start, "end": end})
     if not keep_segments(duration, checked):
-        raise ValueError("不能删除整条素材")
+        raise ValueError("The whole recording cannot be cut away")
     return checked
 
 
@@ -26,12 +48,12 @@ def local_suggestions(transcript, duration):
     for left, right in zip(words, words[1:]):
         if right["start"] - left["end"] > 1:
             cuts.append({"start": left["end"]+.1, "end": right["start"]-.1,
-                         "category": "pause", "reason": "词间空白超过1秒，可能是刻意停顿，请试听", "confidence": None})
+                         "category": "pause", "reason": "Silence between words over 1 second — may be a deliberate pause, so listen before you cut", "confidence": None})
     for word in words:
         text = re.sub(r"[\s，。！？、,.!?]", "", word["text"])
-        if text in {"嗯", "呃", "额"} and word["end"] - word["start"] > .2:
+        if is_filler_only(text) and word["end"] - word["start"] > .2:
             cuts.append({"start": word["start"]+.1, "end": word["end"]-.1,
-                         "category": "filler", "reason": "独立口头音，规则识别，需人工确认", "confidence": None})
+                         "category": "filler", "reason": "Standalone hesitation sound found by a rule — confirm by ear", "confidence": None})
     return validate_cuts(cuts, duration)
 
 

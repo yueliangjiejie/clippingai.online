@@ -56,6 +56,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 <ul>
 <li><strong>Transcription</strong> runs on a self-hosted speech model inside our own container. Audio does not leave that container for this step.</li>
 <li><strong>Clip selection</strong> may optionally call a third-party language model to score candidate moments. When this is enabled, only the <em>text transcript</em> of candidate segments is sent — never the video, audio, or your files. If the feature is switched off, the service falls back to a purely local rule-based selection and sends nothing externally.</li>
+<li><strong>Your own API key</strong> (optional): if you paste a DeepSeek API key, it is used for that single job only. It is never written to the job record, to storage, or to logs, and it is discarded as soon as analysis starts.</li>
 <li><strong>Rendering</strong> happens in the same container. Finished clips are written to private storage for your download.</li>
 </ul>
 
@@ -63,10 +64,10 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 <table>
 <tr><th>Provider</th><th>Role</th><th>Data involved</th></tr>
 <tr><td>Cloudflare</td><td>Hosting: Workers, Containers, R2 object storage, DNS and CDN</td><td>All uploaded and generated files while stored; request metadata</td></tr>
-<tr><td>DeepSeek</td><td>Optional language-model scoring for clip selection</td><td>Transcript text of candidate segments only, and only when the feature is enabled</td></tr>
+<tr><td>DeepSeek</td><td>Optional language-model scoring for clip selection — billed to our shared allowance, or to your own DeepSeek account when you supply a key</td><td>Transcript text of candidate segments only, and only when the feature is enabled</td></tr>
 <tr><td>Plausible (self-hosted by a third party)</td><td>Aggregate, cookieless page analytics</td><td>Page URL, referrer, coarse device type, country</td></tr>
 </table>
-<p>These providers are bound to process data only for the purposes above. We do not permit any of them to use your content to train their models, and we do not grant them rights beyond delivering the service.</p>
+<p>These providers are bound to process data only for the purposes above. We do not use your content to train models ourselves, we do not sell it, and we grant no rights beyond delivering the service. When the optional language-model step runs, DeepSeek handles the transcript under DeepSeek’s own API terms and retention policy. If that is not acceptable for a given video, leave the feature off and use local rules, which send nothing externally.</p>
 
 <h2>4. How long we keep it</h2>
 <ul>

@@ -104,18 +104,19 @@ def _chunks(sentences: list[dict], max_chars: int = 7000):
         yield chunk
 
 
-def suggest(transcript: dict) -> tuple[list[dict], str]:
+def suggest(transcript: dict, api_key: str | None = None) -> tuple[list[dict], str]:
     sentences = transcript_sentences(transcript)
     if not sentences:
         raise ValueError("No timestamped transcript is available; clip candidates cannot be generated")
-    if not os.environ.get("DEEPSEEK_API_KEY", "").strip():
+    key = (api_key or os.environ.get("DEEPSEEK_API_KEY", "")).strip()
+    if not key:
         return _fallback(sentences), "sentence_windows"
 
     from scripts.mark import call_deepseek_units
     found = []
     for chunk in _chunks(sentences):
         parsed = SuggestedSpans.model_validate(call_deepseek_units(
-            PROMPT + json.dumps(chunk, ensure_ascii=False)))
+            PROMPT + json.dumps(chunk, ensure_ascii=False), api_key=key))
         by_id = {item["id"]: item for item in chunk}
         for span in parsed.clips:
             if span.first_id not in by_id or span.last_id not in by_id or span.last_id < span.first_id:

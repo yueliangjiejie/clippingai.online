@@ -23,6 +23,8 @@ export class ClipRenderer extends DurableObject {
           R2_ACCESS_KEY_ID: this.env.R2_ACCESS_KEY_ID,
           R2_SECRET_ACCESS_KEY: this.env.R2_SECRET_ACCESS_KEY,
           DEEPSEEK_API_KEY: this.env.DEEPSEEK_API_KEY || "",
+          DEEPSEEK_MODEL: this.env.DEEPSEEK_MODEL || "deepseek-flash",
+          AI_CUT_PLATFORM_AI_DAILY_LIMIT: this.env.AI_CUT_PLATFORM_AI_DAILY_LIMIT || "200",
         },
       });
     }

@@ -27,7 +27,7 @@ def main():
             again = engine.analyze(case['transcript'],case['duration'],Path(temp)/'first')
             assert again['cache_hit'] and len(calls)==1
             protected = engine.analyze(case['transcript'],case['duration'],Path(temp)/'protected',protected=[{'start':0,'end':case['duration']}])
-            assert not protected['cuts'] and protected['rejected'][0]['guard']=='用户指定必留区间'
+            assert not protected['cuts'] and protected['rejected'][0]['guard']=='Protected range requested by the user'
             suggestion['last_id']=10**10
             result = engine.analyze(case['transcript'],case['duration'],Path(temp)/'out-of-range')
             assert not result['cuts'] and result['rejected']
@@ -36,7 +36,7 @@ def main():
             assert not result['cuts']
             suggestion.update(first_id=1,last_id=1,quote='今天介绍这款杯子的材质。')
             result = engine.analyze(case['transcript'],case['duration'],Path(temp)/'misclassified')
-            assert not result['cuts'] and '有意义文字' in result['rejected'][0]['guard']
+            assert not result['cuts'] and 'meaningful words' in result['rejected'][0]['guard']
         units = [{'id':i,'start':i,'end':i+.8,'text':'一条完整句子。'} for i in range(20)]
         pieces = engine.chunks(units,30)
         assert len(pieces)>1 and set(u['id'] for part in pieces for u in part)==set(range(20))
