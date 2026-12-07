@@ -235,6 +235,7 @@ export default function ClipperTool() {
           type="file"
           accept="video/mp4,video/quicktime,video/webm,video/*"
           className="file-input"
+          data-tool-input="source"
           aria-label={t.chooseFile}
           onChange={(e) => pick(e.target.files?.[0] ?? null)}
         />
@@ -249,30 +250,34 @@ export default function ClipperTool() {
         ) : null}
       </div>
 
-      <fieldset className="presets">
-        <legend>{t.presetLabel}</legend>
-        {PRESETS.map((p) => (
-          <label key={p.id} className={`preset${preset === p.id ? " checked" : ""}`}>
-            <input
-              type="radio"
-              name="clip-length"
-              value={p.id}
-              checked={preset === p.id}
-              onChange={() => setPreset(p.id)}
-            />
-            {p.label}
-          </label>
-        ))}
+      <div className="tool-settings">
+        <div className="field">
+          <label className="field-label" htmlFor="clip-length">{t.presetLabel}</label>
+          <select
+            id="clip-length"
+            name="clip-length"
+            className="clip-length"
+            data-tool-input="clip-length"
+            value={preset}
+            onChange={(e) => setPreset(e.target.value)}
+          >
+            {PRESETS.map((p) => (
+              <option key={p.id} value={p.id}>{p.label}</option>
+            ))}
+          </select>
+        </div>
         <label className="preset captions-toggle">
           <input type="checkbox" checked={captions} onChange={(e) => setCaptions(e.target.checked)} />
           Captions
         </label>
-      </fieldset>
+      </div>
 
       <button
         type="button"
         className="primary"
         data-primary
+        data-tool-primary
+        data-tool-action="primary"
         aria-disabled={!ready || working}
         aria-busy={working || exporting != null}
         onClick={() => { if (!ready) { inputRef.current?.click(); return; } void run(); }}

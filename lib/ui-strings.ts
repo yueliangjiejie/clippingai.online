@@ -47,7 +47,7 @@ export const primary = {
   reasonDense: "Dense speech — {words} words per minute",
   reasonEnergy: "Loudest passage of the video",
   reasonTop: "Highest score of the batch",
-  exportMp4: "Export 720p MP4",
+  exportMp4: "Export MP4",
   exportSrt: "SRT",
   exportJson: "JSON",  exportAll: "Export all clips (MP4)",
   exportWorking: "Rendering clip {n} of {total}…",
