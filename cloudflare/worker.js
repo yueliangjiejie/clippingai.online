@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { HOME_HTML, FEATURES_HTML, PRICING_HTML } from "./pages.js";
 
 const PORT = 8080;
 const COOKIE = "ai_cut_session";
@@ -9,6 +10,31 @@ const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
 const SESSION_TTL = 86400;
 const LOGIN_PANEL_OLD = '<section id="loginPanel" hidden style="max-width:480px;margin:40px auto"><h2>Sign in to ClippingAI</h2><p class="muted">Enter your access password to open the workspace.</p><form id="loginForm"><label>Access password<input id="loginPassword" type="password" autocomplete="current-password" required maxlength="256" style="width:100%"></label><button id="loginButton">Sign in</button><p id="loginMessage" role="status"></p></form></section>';
 const LOGIN_PANEL_NEW = '<section id="loginPanel" hidden style="max-width:480px;margin:40px auto"><h2>Sign in to ClippingAI</h2><p class="muted">Use your Google account to open the workspace.</p><a href="/auth/login" id="loginButton" class="link">Continue with Google</a><form id="loginForm" hidden></form><p id="loginMessage" role="status"></p></section>';
+const USAGE_BADGE_CSS = '<style>#usageBadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#687386;background:#F2F4F8;border:1px solid #E7EAF0;border-radius:999px;padding:6px 12px;margin-left:8px}#usageBadge b{color:#4F5DD5}</style>';
+const BYOK_SCRIPT = `<script>
+(function(){
+  var orig = window.fetch.bind(window);
+  window.fetch = function(path, opts){
+    opts = opts || {};
+    var body = opts.body;
+    if (body && body instanceof FormData && body.has('ai_api_key') && String(body.get('ai_api_key')).trim()) {
+      opts.headers = new Headers(opts.headers || {});
+      opts.headers.set('X-AI-Cut-BYOK', '1');
+    }
+    return orig(path, opts);
+  };
+  function showUsage(u){
+    if (!u || !u.limit) return;
+    var h = document.querySelector('header .brand');
+    if (!h || document.getElementById('usageBadge')) return;
+    var el = document.createElement('span');
+    el.id = 'usageBadge';
+    el.innerHTML = 'Free analyses today: <b>' + u.remaining + '/' + u.limit + '</b>';
+    h.appendChild(el);
+  }
+  orig('/auth/status').then(function(r){return r.json()}).then(function(s){if (s.usage) showUsage(s.usage)}).catch(function(){});
+})();
+</script>`;
 
 const b64url = (bytes) => {
   let s = "";
@@ -28,15 +54,37 @@ async function signSession(secret, sub) {
   return `${payload}.${b64url(sig)}`;
 }
 
-function subscriberSet(env) {
-  return new Set(
-    (env.AI_CUT_SUBSCRIBERS || "").split(",").map((s) => s.trim()).filter(Boolean)
-  );
+async function sessionSub(secret, token) {
+  if (!secret || !token) return "";
+  const parts = token.split(".");
+  if (parts.length !== 2) return "";
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]
+    );
+    const raw = Uint8Array.from(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const valid = await crypto.subtle.verify("HMAC", key, raw, new TextEncoder().encode(parts[0]));
+    if (!valid) return "";
+    const json = JSON.parse(new TextDecoder().decode(
+      Uint8Array.from(atob(parts[0].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))
+    ));
+    if (json.exp && json.exp < Math.floor(Date.now() / 1000)) return "";
+    return /^[0-9]{1,100}$/.test(String(json.sub)) ? String(json.sub) : "";
+  } catch {
+    return "";
+  }
 }
 
-function isAllowedSub(env, sub) {
-  // An empty allowlist means nobody can sign in — fail closed during setup.
-  return subscriberSet(env).has(String(sub));
+// Optional denylist: only blocks explicitly listed accounts, everyone else is
+// welcome. An empty value means open sign-up.
+function isBlockedSub(env, sub) {
+  return new Set((env.AI_CUT_BLOCKED_SUBS || "").split(",").map((s) => s.trim()).filter(Boolean))
+    .has(String(sub));
+}
+
+function tokenFrom(request) {
+  return (request.headers.get("cookie") || "")
+    .split(";").map((s) => s.trim()).find((s) => s.startsWith(`${COOKIE}=`))?.split("=")[1] || "";
 }
 
 async function verifyGoogleCode(code, env, request) {
@@ -77,6 +125,23 @@ function htmlPage(title, message, ok) {
 
 export class ClipRenderer extends DurableObject {
   starting;
+
+  async usage(sub) {
+    const day = new Date().toISOString().slice(0, 10);
+    const used = Number((await this.ctx.storage.get(`q:${sub}:${day}`)) || 0);
+    const limit = Number(this.env.AI_CUT_FREE_DAILY_LIMIT || 3);
+    return { used, limit, remaining: Math.max(0, limit - used) };
+  }
+
+  async consume(sub) {
+    const day = new Date().toISOString().slice(0, 10);
+    const key = `q:${sub}:${day}`;
+    const used = Number((await this.ctx.storage.get(key)) || 0);
+    const limit = Number(this.env.AI_CUT_FREE_DAILY_LIMIT || 3);
+    if (used >= limit) return false;
+    await this.ctx.storage.put(key, used + 1);
+    return true;
+  }
 
   async start() {
     const container = this.ctx.container;
@@ -158,6 +223,24 @@ export default {
 
     if (url.pathname === "/favicon.ico") return new Response(null, { status: 204 });
 
+    // Public marketing pages: served by the Worker, no container wake-up.
+    const staticPage = { "/features": FEATURES_HTML, "/pricing": PRICING_HTML }[url.pathname];
+    if (staticPage && request.method === "GET") {
+      return new Response(staticPage, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
+      });
+    }
+    // "/" is the marketing home for signed-out visitors and the workspace for
+    // signed-in ones, so existing frontend redirects keep working unchanged.
+    if (url.pathname === "/" && request.method === "GET") {
+      const sub = await sessionSub(env.AI_CUT_TOKEN_SECRET, tokenFrom(request));
+      if (!sub) {
+        return new Response(HOME_HTML, {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
+        });
+      }
+    }
+
     // Google OAuth: start
     if (url.pathname === "/auth/login") {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
@@ -209,12 +292,8 @@ export default {
       if (!env.AI_CUT_TOKEN_SECRET) {
         return htmlPage("Sign-in failed", "Session signing is not configured.", false);
       }
-      if (!isAllowedSub(env, info.sub)) {
-        return htmlPage(
-          "No active subscription",
-          `Your Google account is signed in but does not have an active subscription yet. Send this Google sub to the owner to be added: ${String(info.sub)}`,
-          false
-        );
+      if (isBlockedSub(env, info.sub)) {
+        return htmlPage("Access unavailable", "This account cannot use the workspace. Contact the owner.", false);
       }
       const token = await signSession(env.AI_CUT_TOKEN_SECRET, String(info.sub));
       const response = new Response(null, {
@@ -228,14 +307,33 @@ export default {
     }
 
     if (url.pathname === "/auth/status") {
-      const cookie = request.headers.get("cookie") || "";
-      const token = cookie.split(";").map((s) => s.trim()).find((s) => s.startsWith(`${COOKIE}=`))?.split("=")[1];
+      const sub = await sessionSub(env.AI_CUT_TOKEN_SECRET, tokenFrom(request));
+      const stub = env.RENDERER.getByName("clippingai-v2");
+      const usage = sub ? await stub.usage(sub).catch(() => null) : null;
       return Response.json({
         requires_login: true,
-        authenticated: Boolean(token),
+        authenticated: Boolean(sub),
         provider: "google",
         deployment: true,
+        usage,
       }, { headers: { "Cache-Control": "no-store" } });
+    }
+
+    // Per-account free allowance on AI analysis. BYOK jobs carry a header set
+    // by a small script injected into the workspace HTML, so they skip quota.
+    if (request.method === "POST" && (url.pathname === "/clips" || url.pathname === "/jobs")) {
+      const sub = await sessionSub(env.AI_CUT_TOKEN_SECRET, tokenFrom(request));
+      const byok = request.headers.get("x-ai-cut-byok") === "1";
+      if (sub && !byok) {
+        const stub = env.RENDERER.getByName("clippingai-v2");
+        const allowed = await stub.consume(sub).catch(() => true);
+        if (!allowed) {
+          return Response.json({
+            detail: "Free daily analysis limit reached. Add your own DeepSeek key in the form to keep going, or try again tomorrow.",
+            code: "QUOTA_EXCEEDED",
+          }, { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "3600" } });
+        }
+      }
     }
 
     if (url.pathname === "/auth/logout" || (url.pathname === "/auth/session" && request.method === "DELETE")) {
@@ -259,14 +357,13 @@ export default {
     try {
       const response = await env.RENDERER.getByName("clippingai-v2").fetch(request);
       if (url.pathname === "/" && response.headers.get("content-type")?.includes("text/html")) {
-        const html = await response.text();
-        if (html.includes(LOGIN_PANEL_OLD)) {
-          const headers = new Headers(response.headers);
-          headers.delete("content-length");
-          return new Response(html.replace(LOGIN_PANEL_OLD, LOGIN_PANEL_NEW), {
-            status: response.status, statusText: response.statusText, headers,
-          });
-        }
+        let html = await response.text();
+        html = html.replace(LOGIN_PANEL_OLD, LOGIN_PANEL_NEW)
+          .replace("</body>", BYOK_SCRIPT + "</body>")
+          .replace("</head>", USAGE_BADGE_CSS + "</head>");
+        const headers = new Headers(response.headers);
+        headers.delete("content-length");
+        return new Response(html, { status: response.status, statusText: response.statusText, headers });
       }
       return response;
     } catch {
