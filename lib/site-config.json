@@ -905,7 +905,7 @@
     {
       "id": "transcribe-file",
       "title": "On-device transcription of long videos",
-      "jtbd": "Reads the visitor's own video or audio file and transcribes it in the browser with an on-device speech model into per-sentence text with start and end timecodes (seconds, to 0.1 s), showing progress and an estimated time remaining.",
+      "jtbd": "Transcribes the visitor's own video or audio file on-device in the browser into per-sentence text with start and end timecodes (to 0.1 s), showing progress and an estimated time remaining.",
       "inputs": [
         {
           "id": "media",
@@ -1104,7 +1104,7 @@
     {
       "id": "export-clips",
       "title": "Export the clip, subtitles and edit manifest",
-      "jtbd": "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes.",
+      "jtbd": "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen resolution (720p on the free lane), plus a matching .srt subtitle file and a clip-manifest JSON with scores, reasons and timecodes.",
       "inputs": [
         {
           "id": "resolution",
@@ -1125,7 +1125,7 @@
       ],
       "output": {
         "label": "Three export files",
-        "description": "Three files listed in the same spot: the clip MP4 (chosen quality, no watermark), a matching .srt subtitle file, and an edit-manifest JSON (scores, reasons, timecodes), with one small-print line noting the explicit 'AI-generated' label in the first 2 seconds and the implicit one in the metadata."
+        "description": "Three files listed in the same spot: the clip MP4 (chosen resolution, no watermark), a matching .srt subtitle file, and a clip-manifest JSON with scores, reasons and timecodes."
       },
       "acceptance": [
         {
@@ -1151,8 +1151,8 @@
           ],
           "setup": [
             {
-              "toolId": "crop-portrait",
-              "acceptanceId": "centered-50"
+              "toolId": "score-highlights",
+              "acceptanceId": "three-sentences"
             }
           ]
         }

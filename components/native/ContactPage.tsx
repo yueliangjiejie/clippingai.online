@@ -40,11 +40,11 @@ function ContactHeader({ config, currentPath }: { config: PageProps["config"]; c
   return (
     <header className="site-header bg-background text-foreground">
       <div className="wrap">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <a href="/" className="site-brand text-lg font-semibold tracking-wide">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:h-16 sm:flex-nowrap sm:gap-6 sm:py-0">
+          <a href="/" className="site-brand whitespace-nowrap text-lg font-semibold tracking-wide">
             {config.brandName}
           </a>
-          <nav aria-label="Main navigation" className="site-nav flex items-center gap-5">
+          <nav aria-label="Main navigation" className="site-nav flex items-center gap-4">
             {config.nav.map((item) => (
               <a
                 key={item.href}
@@ -58,7 +58,7 @@ function ContactHeader({ config, currentPath }: { config: PageProps["config"]; c
           </nav>
           <a
             href="/"
-            className="site-start inline-flex h-12 items-center justify-center rounded-control border-2 border-foreground px-5 text-sm font-medium text-foreground hover:opacity-90"
+            className="site-start inline-flex h-12 items-center justify-center whitespace-nowrap rounded-control border-2 border-foreground px-3 text-sm font-medium text-foreground hover:opacity-90 sm:px-5"
           >
             Start clipping
           </a>

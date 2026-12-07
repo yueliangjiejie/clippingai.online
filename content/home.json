@@ -35,7 +35,7 @@
         },
         {
           "title": "④ 9:16 reframing, auto captions and watermark-free export",
-          "body": "A crop track follows the speaker's face or the subject to build the 9:16 vertical clip, with the subject's centre x-position labelled per timecode and the original and vertical previews side by side for manual fine-tuning. Export the chosen clip as a watermark-free MP4 at your tier's resolution (the first 2 seconds carry an explicit \"AI-generated\" label, and the file metadata carries the implicit label), plus same-named .srt captions and a clip manifest JSON with scores, reasons and timecodes."
+          "body": "A crop track follows the speaker's face or the subject to build the 9:16 vertical clip, with the subject's centre x-position labelled per timecode and the original and vertical previews side by side for manual fine-tuning. Export the chosen clip as a watermark-free MP4 at the chosen resolution, plus same-named .srt captions and a clip manifest JSON with scores, reasons and timecodes."
         }
       ]
     },
@@ -122,8 +122,8 @@
           "body": "The on-device model is hungry for memory and compute; desktop Chrome and Edge are the most reliable. For phones or very old computers use the paid cloud video lane instead."
         },
         {
-          "title": "No AI-label removal",
-          "body": "The explicit and implicit AI-generated labels in exported files are kept to meet transparency rules such as the EU AI Act transparency obligations and US state synthetic-media laws (see our privacy policy). This site does not offer a label-free version and will not help you strip them; how and where finished files are labelled is described in the [privacy policy](/privacy/)."
+          "title": "No watermark, and no AI label either",
+          "body": "The exported MP4 carries no watermark and no burned-in AI-generated label — the tool adds neither, so disclosure is the publisher's responsibility. Whether a platform's transparency rules (such as the EU AI Act) require you to declare AI-generated media is a decision you make where you post; nothing about the file tells the tool's choice for you."
         }
       ]
     }
@@ -143,7 +143,7 @@
     },
     {
       "question": "Do exported clips carry a watermark?",
-      "answer": "No watermark. Exported files keep the AI-generated labels that transparency rules such as the EU AI Act and US synthetic-media disclosure laws require; this site does not offer a label-free version."
+      "answer": "No watermark, and no burned-in AI-generated label either: the tool adds neither. If the platform you post on requires an AI disclosure, that declaration is yours to make — the exported file does not carry one."
     },
     {
       "question": "What does \"cloud\" scoring mean?",

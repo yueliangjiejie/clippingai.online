@@ -239,8 +239,26 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           // RMS envelope instead: only run ASR when a real share of the clip
           // carries speech-level energy.
           const env = envelopeOf(decoded.pcm, 50);
+          // Absolute floor as well: a track that decodes but carries only
+          // silence (or a hum far below speech level) must never reach the
+          // model, which answers silence with one hallucinated sentence.
+          let peak = 0;
+          for (let i = 0; i < decoded.pcm.length; i += 1) {
+            const a = Math.abs(decoded.pcm[i]);
+            if (a > peak) peak = a;
+          }
           const speechWindows = env.filter((rms) => rms > 0.02).length;
-          if (env.length >= 4 && speechWindows / env.length >= 0.04) {
+          const audible = peak >= 0.05;
+          // Flatness gate as well: a steady noise floor (hum, hiss, tone) is
+          // uniformly "loud" — its loudest decile barely exceeds its median.
+          // Real speech alternates loud and quiet windows, so its loud decile
+          // stands far above the median. Require that contrast, or the model
+          // runs on a steady tone and invents a sentence.
+          const sorted = [...env].sort((a, b) => a - b);
+          const median = sorted[Math.floor(sorted.length / 2)] || 0;
+          const loud = sorted[Math.floor(sorted.length * 0.9)] || 0;
+          const varied = loud >= 3 * median && loud > 0.02;
+          if (audible && env.length >= 4 && varied && speechWindows / env.length >= 0.04) {
             const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
               const p = Math.max(0, Math.min(1, Number(ratio) || 0));
               setProgress(0.16 + p * 0.58);
@@ -331,8 +349,12 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
    */
   async function exportMp4(clip?: Candidate) {
     const v = videoRef.current;
-    const target = clip ?? picked;
-    if (!v || !target || encoding || !file) return;
+    const target = clip ?? picked ?? candidates[0];
+    if (target && target.id !== picked?.id) setPickedId(target.id);
+    if (!v || !target || encoding || !file) {
+      if (!target || !file) setEncodeNote(C.needVideo);
+      return;
+    }
     if (typeof VideoEncoder === "undefined") {
       setEncodeNote(C.noCodec);
       return;
@@ -359,11 +381,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       });
       output.addVideoTrack(videoSource, { frameRate: 30 });
 
-      // Audio comes from a full-quality decode of the visitor's file, cut to the clip.
+      // The audio decode starts here so it overlaps the video seeks; cached per file.
+      const audioPromise = getAudioBuffer(file);
       let audioSource: AudioBufferSource | null = null;
       let audioCut: AudioBuffer | null = null;
       try {
-        const full = await decodeAudioBuffer(file);
+        const full = await audioPromise;
+        if (!full) throw new Error("no-audio");
         const sr = full.sampleRate;
         const s0 = Math.max(0, Math.floor(target.start * sr));
         const s1 = Math.min(full.length, Math.ceil(target.end * sr));
@@ -373,8 +397,27 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         for (let c = 0; c < ch; c++) {
           audioCut.copyToChannel(full.getChannelData(Math.min(c, ch - 1)).subarray(s0, s0 + len), c);
         }
-        audioSource = new AudioBufferSource({ codec: "aac", bitrate: QUALITY_HIGH });
-        output.addAudioTrack(audioSource);
+        // AAC encoding is not available in every Chromium build (no licensed
+        // encoder); probe and fall back to opus/mp3 so the export still gets
+        // audio wherever the visitor's browser can encode it.
+        let audioCodec: "aac" | "opus" | "mp3" | null = null;
+        for (const codec of ["aac", "opus", "mp3"] as const) {
+          const cfg = {
+            codec: codec === "aac" ? "mp4a.40.2" : codec,
+            sampleRate: sr,
+            numberOfChannels: ch,
+            bitrate: QUALITY_HIGH,
+          };
+          const check = await AudioEncoder.isConfigSupported(cfg as AudioEncoderConfig).catch(() => null);
+          if (check?.supported) { audioCodec = codec; break; }
+        }
+        if (audioCodec) {
+          audioSource = new AudioBufferSource({ codec: audioCodec, bitrate: QUALITY_HIGH });
+          output.addAudioTrack(audioSource);
+        } else {
+          audioSource = null;
+          audioCut = null;
+        }
       } catch {
         audioSource = null;
         audioCut = null;
@@ -386,9 +429,15 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const clipLength = Math.max(0.5, target.end - target.start);
       const frameCount = Math.max(1, Math.round(clipLength * fps));
       v.pause();
+      const maxT = Math.max(0, (v.duration || 0) - 0.05);
+      // Pipeline: while frame i is being encoded, frame i+1 is already seeking.
+      let pending: Promise<void> | null = seekVideo(v, Math.min(target.start, maxT));
       for (let i = 0; i < frameCount; i++) {
-        const t = Math.min(target.start + i / fps, Math.max(0, (v.duration || 0) - 0.05));
-        await seekVideo(v, t);
+        await pending;
+        pending =
+          i + 1 < frameCount
+            ? seekVideo(v, Math.min(target.start + (i + 1) / fps, maxT))
+            : null;
         const sx = (v.videoWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
         const sw = (v.videoWidth * track.cropWidthPct) / 100;
         const sh = v.videoHeight;
@@ -398,6 +447,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         await videoSource.add(i / fps, 1 / fps);
         setEncodePct((i + 1) / frameCount);
       }
+      if (pending) await pending;
 
       if (audioSource && audioCut) {
         await audioSource.add(audioCut);
@@ -418,8 +468,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       document.body.appendChild(a);
       a.click();
       a.remove();
-    } catch {
-      setEncodeNote(C.noCodec);
+    } catch (err) {
+      console.error("export-failed", err);
+      setEncodeNote(C.exportFailed);
     } finally {
       setEncoding(false);
     }
@@ -808,9 +859,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   </li>
                   {encoding || mp4Url ? (
                   <li className="file-row" data-export-state={mp4Url ? "ready" : "encoding"}>
-                    <span className="file-name">
-                      {mp4Url ? `clip-01.${mp4Ext}` : C.encodingFile}
-                    </span>
+                    {mp4Url ? (
+                      <span className="file-name">clip-01.{mp4Ext}</span>
+                    ) : null}
                     <span className="file-meta">
                       {mp4Url
                         ? `${C.fileMp4} · ${resolution} · ${C.noWatermark}`
@@ -838,7 +889,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   </li>
                   )}
                 </ul>
-                {encoding ? <p className="field-hint">{C.encodingHint}</p> : null}
                 {encodeNote ? <p className="notice" data-tone="warn">{encodeNote}</p> : null}
               </div>
             </div>
@@ -909,6 +959,16 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       </div>
     </div>
   );
+}
+
+const audioBuffers = new WeakMap<File, Promise<AudioBuffer | null>>();
+function getAudioBuffer(file: File): Promise<AudioBuffer | null> {
+  let p = audioBuffers.get(file);
+  if (!p) {
+    p = decodeAudioBuffer(file).catch(() => null);
+    audioBuffers.set(file, p);
+  }
+  return p;
 }
 
 function useBlobUrl(text: string, type: string): string | null {
