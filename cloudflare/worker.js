@@ -23,24 +23,8 @@ export class ClipRenderer extends DurableObject {
       DEEPSEEK_MODEL: this.env.DEEPSEEK_MODEL || "deepseek-flash",
       AI_CUT_PLATFORM_AI_DAILY_LIMIT: this.env.AI_CUT_PLATFORM_AI_DAILY_LIMIT || "200",
     };
-    // container.start() env is only read at boot. Restart when secrets change,
-    // otherwise a Worker-only deploy leaves the old credentials in the VM.
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(env)));
-    const fingerprint = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-    const previous = await this.ctx.storage.get("container_env_fingerprint");
-    if (container.running && previous !== fingerprint) {
-      await container.destroy("container environment changed");
-      for (let i = 0; i < 50 && container.running; i++) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      }
-    }
     if (!container.running) {
       container.start({ enableInternet: true, env });
-      await this.ctx.storage.put("container_env_fingerprint", fingerprint);
-    }
-    if (!this.monitorAttached) {
-      this.monitorAttached = true;
-      this.ctx.waitUntil(container.monitor().catch(() => {}));
     }
     await container.setInactivityTimeout(5 * 60 * 1000);
     for (let attempt = 0; attempt < 150; attempt++) {
@@ -103,7 +87,7 @@ export default {
       return Response.json({ detail: "Uploads are limited to 80 MB during the private beta" }, { status: 413 });
     }
     try {
-      return await env.RENDERER.getByName("primary").fetch(request);
+      return await env.RENDERER.getByName("clippingai-v2").fetch(request);
     } catch {
       return Response.json({ detail: "Service temporarily unavailable. Please try again shortly." }, {
         status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" },
