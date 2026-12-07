@@ -42,6 +42,9 @@ def main():
                 AI_CUT_LOGIN_PASSWORD_HASH=encoded)
     if values.get("DEEPSEEK_API_KEY"):
         data["DEEPSEEK_API_KEY"] = values["DEEPSEEK_API_KEY"]
+    for name in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "AI_CUT_SUBSCRIBERS"):
+        if values.get(name):
+            data[name] = values[name]
     descriptor = os.open(output, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600)
     with os.fdopen(descriptor, "w") as stream:
         json.dump(data, stream)
