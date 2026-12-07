@@ -1027,7 +1027,7 @@
     {
       "id": "crop-portrait",
       "title": "9:16 crop track",
-      "jtbd": "Generates a 9:16 vertical crop track for the chosen clip from face or subject position, gives the subject-center horizontal percentage per segment, shows the original frame and the vertical preview side by side, and lets you fine-tune and re-track by hand.",
+      "jtbd": "Tracks the subject or face to produce a 9:16 vertical crop with a per-segment center percentage you can adjust and re-track by hand.",
       "inputs": [
         {
           "id": "media",
@@ -1170,7 +1170,7 @@
     "toolPromises": [
       "Reads the visitor's own video or audio file and transcribes it in the browser with an on-device speech model into per-sentence text with start and end timecodes (seconds, to 0.1 s), showing progress and an estimated time remaining.",
       "Splits the transcript into sentences, scores each on four dimensions at 0–25 each, and ranks 5–10 candidates, each with a 0–100 overall score, a one-line selection reason and start/end timecodes, in a suggested publishing order.",
-      "Generates a 9:16 vertical crop track for the chosen clip from face or subject position, gives the subject-center horizontal percentage per segment, shows the original frame and the vertical preview side by side, and lets you fine-tune and re-track by hand.",
+      "Builds a 9:16 vertical crop from face or subject tracking, with a per-segment center percentage and manual re-track.",
       "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes."
     ],
     "requiresAuth": true,
