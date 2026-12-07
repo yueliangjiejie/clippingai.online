@@ -1,16 +1,16 @@
 {
-  "title": "联系 AI 视频剪辑工具：反馈、计费与数据请求",
-  "description": "AI 视频剪辑工具的联系页：结果异常、批量导出、计费与数据删除请求分别怎么写、该附上什么、多久回复。",
-  "h1": "联系 AI 视频剪辑工具",
-  "heroText": "AI 视频剪辑工具是一个由站长独立运营的网站。想反馈问题、询问计费或请求删除数据，都可以用本页下方的留言表单一次说清楚；表单内容只保存在本站自己的后台，站长处理时能看到。",
+  "title": "Contact ClippingAI: feedback, billing and data requests",
+  "description": "The ClippingAI contact page: how to report a wrong result, ask about billing or request data deletion — what to include for each, and how soon you will hear back.",
+  "h1": "Contact ClippingAI",
+  "heroText": "ClippingAI is a site run by its owner personally. To report a problem, ask about billing, or request that your data be deleted, use the message form below and say it all at once; messages are stored only in this site's own backend, which the operator reads when handling them.",
   "ctas": [
     {
-      "label": "写留言表单",
+      "label": "Open the message form",
       "href": "/contact/",
       "primary": true
     },
     {
-      "label": "先看价格与额度",
+      "label": "See pricing and allowances first",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,88 +18,88 @@
   "sections": [
     {
       "id": "what-to-write",
-      "title": "可以写信谈什么",
-      "body": "表单收四类来信：结果不对、功能有缺、计费与价格、数据与删除。每类写清对应的信息，站长才能在同一封回复里处理。",
+      "title": "What you can write about",
+      "body": "The form takes four kinds of mail: a wrong result, a missing feature, billing and pricing, and data and deletion. Give the details for your kind, and the operator can settle it in one reply.",
       "items": [
         {
-          "title": "结果看起来不对",
-          "body": "自动字幕漏句、分数偏高或偏低、竖屏裁剪把主体裁掉、批量导出的画面与预览不一致，都算这一类。"
+          "title": "A result looks wrong",
+          "body": "Auto captions missing sentences, a score too high or too low, 9:16 reframing cutting the subject off, or a batch export that differs from the preview — all count here."
         }
       ]
     },
     {
       "id": "what-to-include",
-      "title": "来信里要带上什么",
-      "body": "附上信息越具体，第一次回复就越可能直接解决问题。下面按问题类型列了各自的要点。",
+      "title": "What to include",
+      "body": "The more specific the attachments, the likelier the first reply solves it. Below are the points for each kind of problem.",
       "items": [
         {
-          "title": "结果不对：附上输入与预期",
-          "body": "写清你选的是本机处理还是云端转写、发端时间码、你期望的结果和实际看到的结果；报错文字整段复制过来。"
+          "title": "Wrong result: input and expectation",
+          "body": "Say whether you used on-device processing or cloud transcription, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."
         },
         {
-          "title": "把片段一起发来",
-          "body": "时间码和分数常常要靠片段本身核对。原文件里含私人影像或不想外传的部分，可以只发问题那一段。"
+          "title": "Send the clip along",
+          "body": "Timecodes and scores often need the clip itself to check. If the original holds private footage you would rather not send, send just the part with the problem."
         },
         {
-          "title": "计费问题：附上扣款凭据",
-          "body": "扣款日期、金额、账户登录用的邮箱，以及支付渠道账单上的订单号；请不要在表单里填写银行卡号。"
+          "title": "Billing: the charge record",
+          "body": "The charge date, the amount, the email on the account, and the order number on your payment provider's statement; please never type card numbers into the form."
         },
         {
-          "title": "删除请求：写清删除范围",
-          "body": "说明是删除账户与云端转写记录，还是只删除某一次云端转写；本机处理的文件始终只在你自己的设备上。"
+          "title": "Deletion: the exact scope",
+          "body": "Say whether you want the account and its cloud transcription history deleted, or only one cloud transcription; files processed on-device have always stayed only on your own device."
         }
       ]
     },
     {
       "id": "response-time",
-      "title": "多久能收到回复",
-      "body": "工作日提交的来信一般在两个工作日内回复，节假日顺延。需要重跑字幕或裁剪核对的问题会多花一点时间，站长会在回信里说明进度。",
+      "title": "How soon you will hear back",
+      "body": "Mail submitted on a working day usually gets a reply within two working days, holidays shifting the clock. Problems that need rerunning captions or rechecking a crop take a little longer, and the operator notes progress in the reply.",
       "items": [
         {
-          "title": "提交后会发生什么",
-          "body": "表单提交成功后，留言会出现在本站后台的留言列表里，并带一个编号；再次来信时报这个编号即可接上同一件事。"
+          "title": "What happens after you submit",
+          "body": "A successful submission lands in the operator's message list with a reference number; quote that number in any follow-up and it joins the same thread."
         },
         {
-          "title": "处理结果怎么回到你手里",
-          "body": "站长的回复用你留言时填写的联系方式送达，不会再发到别处，也不会转给第三方。"
+          "title": "How the answer reaches you",
+          "body": "The operator replies to the contact details you gave in the form — nowhere else, and never to a third party."
         }
       ]
     },
     {
       "id": "not-here",
-      "title": "本站帮不上忙的事",
-      "body": "有些事不在本站的范围里：它不是社交媒体平台，也不是剪映、OpusClip 等剪辑软件的售后渠道。把这些请求发给对应平台本身，才有办法处理。",
+      "title": "What this site cannot do for you",
+      "body": "Some things are out of scope: this is not a social platform, and it is not the support channel for CapCut, OpusClip or other editing software. Send those requests to the platform itself.",
       "items": [
         {
-          "title": "平台上的限流、封号与版权投诉",
-          "body": "发布后遇到的这些问题归发布平台管，联系发布平台本身的申诉渠道；本站只能说明导出文件的规格，不能改动平台的判定。"
+          "title": "Platform throttling, bans and copyright complaints",
+          "body": "Problems after you publish belong to the platform you published on; use that platform's own appeal channel. This site can only explain the exported file's specs, not change a platform's ruling."
         },
         {
-          "title": "其他剪辑软件的技术支持",
-          "body": "剪映、OpusClip 等软件的功能、价格、订阅与本工具无关，本站无法代查或代办退款。"
+          "title": "Support for other editing software",
+          "body": "Features, prices, subscriptions and refunds of CapCut, OpusClip and similar software have nothing to do with this tool; the operator cannot check or refund on their behalf."
         },
         {
-          "title": "索要不带 AI 标识的成片",
-          "body": "导出文件按标识要求附带显式与隐式标识，本站不提供删除标识的版本或工具。"
+          "title": "A copy without the AI disclosure",
+          "body": "AI-generated video may need a disclosure under the rules of the platform you publish to. ClippingAI adds no watermark and no burned-in label to your export; meeting a platform's AI-disclosure rules stays your responsibility as the publisher."
         }
       ]
     },
     {
       "id": "how-to-write",
-      "title": "怎么写好一封留言",
-      "body": "一句话说清问题，再说结果，最后附上输入；这三样齐了，多数问题第一封就能定位。",
+      "title": "How to write a good message",
+      "body": "One sentence on the problem, then the result, then the input; with those three, most problems are pinned down in the first mail.",
       "items": [
         {
-          "title": "标题写问题的形状",
-          "body": "「3 分钟横屏素材，竖屏裁剪在后半段偏离主体」比「有个问题」更容易被立刻对上号。"
+          "title": "Put the shape of the problem in the subject",
+          "body": "\"3-minute landscape footage, the 9:16 crop drifts off the subject in the second half\" gets matched at once; \"there is a problem\" does not."
         },
         {
-          "title": "只谈一件事",
-          "body": "一封留言只写一个问题；两件事搅在一起，往往两边都要来回两趟才能问清。"
+          "title": "One matter per message",
+          "body": "One problem per mail; two tangled together usually mean two rounds of back-and-forth for each."
         },
         {
-          "title": "不要附账号密码",
-          "body": "站长不需要，也不会向你索取登录密码或验证码。"
+          "title": "Never send passwords",
+          "body": "The operator does not need them and will never ask for a password or a verification code."
         }
       ]
     }
@@ -109,19 +109,19 @@
     "@graph": [
       {
         "@type": "ContactPage",
-        "name": "联系 AI 视频剪辑工具",
-        "description": "AI 视频剪辑工具的联系页：结果异常、批量导出、计费与数据删除请求分别怎么写、该附上什么、多久回复。",
-        "inLanguage": "zh-CN",
+        "name": "Contact ClippingAI",
+        "description": "The ClippingAI contact page: how to report a wrong result, ask about billing or request data deletion — what to include for each, and how soon you will hear back.",
+        "inLanguage": "en",
         "url": "https://site.example/contact/"
       },
       {
         "@type": "Organization",
-        "name": "AI 视频剪辑工具",
+        "name": "ClippingAI",
         "url": "https://site.example/",
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer support",
-          "availableLanguage": "zh-CN",
+          "availableLanguage": "en",
           "url": "https://site.example/contact/"
         }
       }

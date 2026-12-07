@@ -10,7 +10,7 @@ export default function PrivacyPage({ content }: PageProps) {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
-        跳到主要内容
+        Skip to main content
       </a>
       <main id="main" className="bg-background text-foreground">
         <div className="mx-auto max-w-[36em] px-6 py-12 sm:px-8 md:py-16">
@@ -57,7 +57,7 @@ export default function PrivacyPage({ content }: PageProps) {
 
             {faq.length > 0 && (
               <section className="mt-16" aria-labelledby="faq-heading">
-                <h2 id="faq-heading" className="text-title">常见问题</h2>
+                <h2 id="faq-heading" className="text-title">FAQ</h2>
                 <div className="mt-6 space-y-8">
                   {faq.map((item, index) => (
                     <div key={index}>

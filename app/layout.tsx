@@ -7,9 +7,9 @@ import "./globals.css";
 import "./pages.css";
 
 export const metadata = {
-  title: "AI 视频剪辑工具：长视频免费拆成竖屏片段",
+  title: "ClippingAI — AI video clipper: turn long videos into vertical shorts",
   description:
-    "把长视频拖进来，在本机浏览器里转写、按钩子/密度/完整度/情绪打分，排好 9:16 取景并导出竖屏片段。素材不上传。",
+    "Drop in a 20-minute podcast, interview or talking-head video. Transcribe and score it in your browser, get ranked 9:16 vertical clips with captions and no watermark. Free tier: nothing is uploaded.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

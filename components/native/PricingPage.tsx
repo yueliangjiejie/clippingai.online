@@ -54,7 +54,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                     bodies={Object.fromEntries(
                       (section.items ?? []).map((plan) => {
                         const name = (plan.title ?? "").split(" · ")[0]?.trim() ?? "";
-                        const id = name === "专业版" ? "pro" : name === "工作室版" ? "studio" : "free";
+                        const id = /pro/i.test(name) ? "pro" : /studio/i.test(name) ? "studio" : "free";
                         return [id, plan.body];
                       })
                     )}

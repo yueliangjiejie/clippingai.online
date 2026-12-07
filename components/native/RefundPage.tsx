@@ -37,7 +37,7 @@ export default function RefundPage({ content, config }: PageProps) {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
-        跳至正文
+        Skip to main content
       </a>
       <article className={styles.page}>
         <header>
@@ -121,7 +121,7 @@ export default function RefundPage({ content, config }: PageProps) {
                     </tbody>
                   </table>
                   {table.lastCheckedAt ? (
-                    <p className="mt-4 text-sm text-muted tabular-nums">最后更新：{table.lastCheckedAt}</p>
+                    <p className="mt-4 text-sm text-muted tabular-nums">Last updated: {table.lastCheckedAt}</p>
                   ) : null}
                 </div>
               )}
@@ -131,7 +131,7 @@ export default function RefundPage({ content, config }: PageProps) {
 
         {faq && faq.length > 0 && (
           <section id="faq" className="mt-section">
-            <h2 className="text-title">常见问题</h2>
+            <h2 className="text-title">FAQ</h2>
             <dl className="mt-group max-w-[48ch] space-y-6">
               {faq.map((entry) => (
                 <div key={entry.question} className="space-y-2">

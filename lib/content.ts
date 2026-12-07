@@ -145,7 +145,7 @@ function sanitizeHeading(value: string): string {
 }
 
 // Research evidence ids ("ev_019") are the planning ledger's citations, not
-// visitor copy: 宝宝辅食's home page printed "(ev_019, ev_022)" mid-sentence
+// visitor copy: the template site's home page printed "(ev_019, ev_022)" mid-sentence
 // (owner design review, 2026-10-12). The sources themselves still render as
 // the page's reference links.
 const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，、;；]?\s*)+[)）\]】]/gi;

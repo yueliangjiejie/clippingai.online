@@ -18,7 +18,7 @@ export default function TermsPage(props: PageProps) {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
-        跳到主要内容
+        Skip to main content
       </a>
       <main id="main" className="bg-background text-foreground p-section">
         <article className="mx-auto w-full max-w-3xl">
@@ -60,7 +60,7 @@ export default function TermsPage(props: PageProps) {
           {faq.length > 0 ? (
             <section className="mt-section flex flex-col gap-group" aria-labelledby="faq-heading">
               <h2 id="faq-heading" className="text-title">
-                常见问题
+                FAQ
               </h2>
               {faq.map((entry) => (
                 <div key={entry.question} className="flex flex-col gap-2">

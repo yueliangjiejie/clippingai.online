@@ -41,10 +41,10 @@ export type SiteChromeConfig = {
 };
 
 const POLICY_LINKS: ChromeLink[] = [
-  { label: "隐私政策", href: "/privacy/" },
-  { label: "使用条款", href: "/terms/" },
-  { label: "Cookie 说明", href: "/cookies/" },
-  { label: "退款与取消", href: "/refund/" },
+  { label: "Privacy policy", href: "/privacy/" },
+  { label: "Terms of service", href: "/terms/" },
+  { label: "Cookies", href: "/cookies/" },
+  { label: "Refunds & cancellation", href: "/refund/" },
 ];
 
 function hrefOf(link: ChromeLink): string {
@@ -81,12 +81,12 @@ export function SiteHeader({
   const t = uiStringsFor();
   const word = (key: string, fallback: string) => t[key] ?? fallback;
   const nav = config.nav ?? [];
-  const siteName = config.siteName ?? config.brandName ?? "AI 视频剪辑工具";
+  const siteName = config.siteName ?? config.brandName ?? "ClippingAI";
 
   return (
     <header className="site-head">
       <a className="skip" href="#main">
-        {word("chromeSkip", "跳到主要内容")}
+        {word("chromeSkip", "Skip to main content")}
       </a>
       <div className="wrap">
         <div className="bar">
@@ -96,7 +96,7 @@ export function SiteHeader({
             ) : null}
             <span className="brand-word">{siteName}</span>
           </Link>
-          <nav className="nav" aria-label={word("chromeNav", "主导航")}>
+          <nav className="nav" aria-label={word("chromeNav", "Main navigation")}>
             {nav.map((link) => {
               const href = hrefOf(link);
               const active = samePath(href, here);
@@ -116,12 +116,12 @@ export function SiteHeader({
               href="/contact/"
               aria-current={samePath("/contact/", here) ? "page" : undefined}
             >
-              {word("navContact", "联系我们")}
+              {word("navContact", "Contact")}
             </Link>
           </nav>
           <div className="head-actions">
             <Link className="head-cta" href="/#workbench">
-              {word("headerCta", "开始剪辑")}
+              {word("headerCta", "Start clipping")}
             </Link>
           </div>
         </div>
@@ -139,7 +139,7 @@ export function SiteFooter({
   const t = uiStringsFor();
   const word = (key: string, fallback: string) => t[key] ?? fallback;
   const groups = (config.footerGroups ?? []).filter((group) => (group.links ?? []).length > 0);
-  const siteName = config.siteName ?? config.brandName ?? "AI 视频剪辑工具";
+  const siteName = config.siteName ?? config.brandName ?? "ClippingAI";
 
   return (
     <footer className="site-foot">
@@ -152,7 +152,7 @@ export function SiteFooter({
               ) : null}
               <span className="brand-word">{siteName}</span>
             </Link>
-            <p className="foot-note">{config.footerNote ?? "长视频在本机拆成竖屏片段，素材不上传。"}</p>
+            <p className="foot-note">{config.footerNote ?? "Long videos are split into 9:16 clips on your device. Nothing is uploaded."}</p>
           </div>
           <div className="foot-groups">
             {groups.map((group) => (
@@ -170,7 +170,7 @@ export function SiteFooter({
               </div>
             ))}
             <div className="foot-group">
-              <p className="foot-title">{word("footPolicies", "条款与隐私")}</p>
+              <p className="foot-title">{word("footPolicies", "Policies & privacy")}</p>
               <ul className="foot-links">
                 {POLICY_LINKS.map((link) => (
                   <li key={hrefOf(link)}>
@@ -188,7 +188,7 @@ export function SiteFooter({
             © {new Date().getFullYear()} {siteName}
           </small>
           <a className="foot-credit" href="https://shipsite.ai" rel="noopener noreferrer">
-            {word("footCredit", "由 Shipsite 构建")}
+            {word("footCredit", "Built with Shipsite")}
           </a>
         </div>
       </div>

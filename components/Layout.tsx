@@ -1,5 +1,5 @@
 // The page's layout primitives (Shipsite's starter; the site's engineer owns the file once it is in the tree).
-// Owner, 2026-12-04, on BPM Finder and Mashup Maker at 1440 ("这布局怎么又乱七八糟的…从根上优化一下"; "跟狗啃的一样"):
+// Owner, 2026-12-04, on BPM Finder and Mashup Maker at 1440 ("this layout is a mess again"): fix it at the root; "like a dog chewed it").
 // pages hand-rolled their own containers and spacing, so one page carried two container widths and two left edges,
 // a heading column beside three items, a lone card in a three-column grid, blocks glued to the next section, list
 // dots above their titles and a second closing button. Composed from these, a page cannot come out that way:

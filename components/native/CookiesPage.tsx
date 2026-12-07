@@ -85,7 +85,7 @@ export default function CookiesPage({ content, config }: PageProps) {
   return (
     <>
       <a href="#main" className={styles.skipLink}>
-        跳到主要内容
+        Skip to main content
       </a>
       <main id="main" className={`${styles.page} bg-background text-foreground`}>
         <div className={styles.inner}>
@@ -129,7 +129,7 @@ export default function CookiesPage({ content, config }: PageProps) {
             {content.faq?.length ? (
               <section id="faq" className={styles.section} aria-labelledby="faq-heading">
                 <h2 id="faq-heading" className={`text-title ${styles.sectionTitle}`}>
-                  常见问题
+                  FAQ
                 </h2>
                 <div className={styles.faqList}>
                   {content.faq.map((entry) => (

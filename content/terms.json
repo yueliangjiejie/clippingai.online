@@ -1,16 +1,16 @@
 {
-  "title": "AI 视频剪辑工具使用条款：账户、素材与导出",
-  "description": "AI 视频剪辑工具的使用条款：账户与付费档、你上传素材的责任、导出文件的 AI 生成标识、禁止用途，以及免费在本机跑的范围。",
-  "h1": "AI 视频剪辑工具使用条款",
-  "heroText": "这份条款约定你与 AI 视频剪辑工具之间的使用关系：你导入什么、承担什么，本站提供什么、不承诺什么。继续使用工具即表示你接受下列约定。",
+  "title": "ClippingAI Terms of Service: accounts, your media, your exports",
+  "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you process, AI-generated content disclosure, prohibited uses, and what the free on-device AI video clipper covers.",
+  "h1": "ClippingAI Terms of Service",
+  "heroText": "These terms set the relationship between you and ClippingAI: what you bring, what you are responsible for, what the service provides and what it does not promise. Continuing to use the tool means you accept them.",
   "ctas": [
     {
-      "label": "查看付费档的价格",
+      "label": "See plan pricing",
       "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "有问题就留言",
+      "label": "Leave us a message",
       "href": "/contact/",
       "primary": false
     }
@@ -18,153 +18,149 @@
   "sections": [
     {
       "id": "service",
-      "title": "本站提供什么",
-      "body": "AI 视频剪辑工具在浏览器里把一段横屏长视频拆成竖屏片段：转写、打分挑高光、生成 9:16 裁剪、逐句字幕，并导出成片与配套文件。不付费也能在本机完成这条路，付费档把云端转写加进来。"
+      "title": "What the service provides",
+      "body": "ClippingAI is a browser-based AI video clipper: it turns a long horizontal video into 9:16 vertical clips — transcription, highlight scoring, speaker-aware 9:16 reframing, auto captions — and exports the finished clip with its caption and manifest files. The whole on-device lane works free; paid plans add cloud transcription."
     },
     {
       "id": "accounts",
-      "title": "账户与付费档",
-      "body": "免费的本机处理不需要账户。购买付费档时才会建立账户：一个邮箱对应一个账户，云端转写按分钟计额度，续订与你选的周期一致，取消后到期为止仍可使用。",
+      "title": "Accounts and paid plans",
+      "body": "Free on-device processing needs no account. An account exists only once you buy a paid plan: one email per account, cloud transcription metered in minutes, renewal on the period you chose, and use continues to the end of the period after you cancel.",
       "items": [
         {
-          "title": "账户信息要真实",
-          "body": "填写的邮箱必须是你本人能收信的地址，它是找回账户与接收发票的唯一凭据。"
+          "title": "Account details must be real",
+          "body": "The email you give must be one you actually read; it is the only way to recover the account and receive invoices."
         },
         {
-          "title": "额度按月计算",
-          "body": "云端转写额度在每个计费周期开始时重置，未用完的部分不结转到下个月。"
+          "title": "Allowance resets monthly",
+          "body": "The cloud transcription allowance resets at the start of each billing period; unused minutes do not roll over."
         },
         {
-          "title": "取消与退款",
-          "body": "取消方式与退款条件按 [退款与取消说明](/refund/) 执行。"
+          "title": "Cancellation and refunds",
+          "body": "Cancellation steps and refund conditions follow the [refunds and cancellation page](/refund/)."
         }
       ]
     },
     {
       "id": "your-content",
-      "title": "你导入的素材与你的责任",
-      "body": "素材的版权与使用权始终在你手上。你声明自己有权处理导入的内容，并有权发布导出的成片。",
+      "title": "Your media and your responsibility",
+      "body": "Copyright and usage rights in your material stay yours throughout. You confirm you are allowed to process what you import and allowed to publish the clips you export.",
       "items": [
         {
-          "title": "作品与肖像的权利",
-          "body": "出镜者、背景音乐与画面里出现的第三方作品都要有相应授权；公开传播前先确认。"
+          "title": "Rights in the work and the people in it",
+          "body": "People on camera, background music and third-party works in frame all need the matching permission; check before you publish."
         },
         {
-          "title": "处理并留存记录",
-          "body": "素材只在两条路径各自规定的位置处理：本机路线素材不上传，云端转写只送音频。"
+          "title": "Where processing happens",
+          "body": "Material is processed only where each lane says: the on-device lane never uploads; cloud transcription sends audio only."
         },
         {
-          "title": "出了问题你负责",
-          "body": "因素材权利或内容违法引发的争议与赔偿由你承担，本站可依要求下架相关服务。"
+          "title": "Disputes are yours",
+          "body": "Disputes and damages arising from rights in your material or unlawful content are yours to carry; ClippingAI can suspend the related service on request."
         }
       ]
     },
     {
       "id": "outputs",
-      "title": "导出文件与 AI 生成标识",
-      "body": "导出的成片按规格固定附带标识，它不是可以关闭的选项。",
+      "title": "Exports and AI-generated content",
+      "body": "Exports are clean: 720p vertical MP4 with no watermark and no burned-in label. What that means for disclosure is below.",
       "items": [
         {
-          "title": "显式标识",
-          "body": "成片起始 2 秒的画面含「AI 生成」文字标识，导出所选清晰度时一并写入。"
+          "title": "No watermark, no burned-in label",
+          "body": "ClippingAI adds no watermark and no visible label to exported clips, at any plan or resolution."
         },
         {
-          "title": "隐式标识",
-          "body": "文件元数据里写入生成合成内容属性、服务名称等信息，也就是 AI 内容标识中的隐式部分，方便发布平台核验。"
+          "title": "Metadata stays honest",
+          "body": "Export files keep their normal technical metadata. ClippingAI does not strip or forge provenance metadata, and we do not provide tools for doing so."
         },
         {
-          "title": "不要删除或篡改",
-          "body": "删除、篡改、伪造标识属于违规行为；本站不出售、也不提供删除标识的工具或版本。"
-        },
-        {
-          "title": "发布时的责任",
-          "body": "在各平台发布时按平台要求主动声明 AI 生成内容，这一步由你完成。"
+          "title": "Disclosure when publishing",
+          "body": "Clips made with ClippingAI are AI-assisted edits of your footage. When you publish, follow the AI-content disclosure rules of the platform you post to — labeling there is your decision and your responsibility."
         }
       ]
     },
     {
       "id": "acceptable-use",
-      "title": "禁止的用法",
-      "body": "本站只为合法的剪辑工作服务。下列用法一律禁止，账户可被停用且不退余额。",
+      "title": "Prohibited uses",
+      "body": "ClippingAI serves lawful editing work only. The uses below are prohibited and can end an account without refunding the balance.",
       "items": [
         {
-          "title": "制作违法或侵权内容",
-          "body": "包括未经同意的换脸、仿冒他人身份、盗用他人作品素材加工后发布。"
+          "title": "Unlawful or infringing content",
+          "body": "Including non-consensual face swaps, impersonation, or republishing third-party material you do not have the rights to."
         },
         {
-          "title": "篡改标识",
-          "body": "删除、改写或伪造导出文件里的 AI 内容标识，以及改用其他工具绕开标识。"
+          "title": "Stripping provenance",
+          "body": "Removing, altering or forging provenance or disclosure metadata in exports, or routing through other tools to dodge platform disclosure rules."
         },
         {
-          "title": "自动滥用",
-          "body": "用脚本或批量账号反复调用接口、绕过额度限制，或把账户转给他人使用。"
+          "title": "Automated abuse",
+          "body": "Scripted or multi-account hammering of the service, circumventing allowance limits, or handing your account to someone else."
         },
         {
-          "title": "规避付费通道",
-          "body": "借用他人账户使用云端转写，或转售、共享本工具的输出服务。"
+          "title": "Circumventing payment",
+          "body": "Using someone else's account for cloud transcription, or reselling or sharing the tool's output as a service."
         }
       ]
     },
     {
       "id": "security",
-      "title": "账号与安全",
-      "body": "请自行保管登录凭据，不要与他人共用同一账户。发现异常登录请立刻从 [联系页面](/contact/) 报告；因共用或泄露造成的费用由账户持有人承担。"
+      "title": "Accounts and security",
+      "body": "Keep your credentials to yourself and do not share the account. Report suspicious sign-ins immediately from the [contact page](/contact/); costs caused by sharing or a leaked password are the account holder's."
     },
     {
       "id": "availability",
-      "title": "服务的变动与责任边界",
-      "body": "浏览器算力、网络与文件本身都会影响结果，本站按现状提供服务，不保证每一次转写、评分或裁剪都符合你的预期。",
+      "title": "Changes and limits of liability",
+      "body": "Browser compute, the network and the file itself all affect results. ClippingAI is provided as is; we do not promise every transcription, score or crop matches your expectation.",
       "items": [
         {
-          "title": "停止或调整功能",
-          "body": "功能与价格可能调整，重大变化会提前在站内说明，已购买的周期内按原条款执行。"
+          "title": "Changes to features",
+          "body": "Features and prices can change; material changes are announced on the site first, and a period you already paid runs on its original terms."
         },
         {
-          "title": "设备与网络限制",
-          "body": "本机路线需要较新的桌面浏览器；跑不动的设备可以改用付费档的云端转写。"
+          "title": "Device and network limits",
+          "body": "The on-device lane needs a recent desktop browser; machines that cannot manage it can use a paid plan's cloud transcription."
         },
         {
-          "title": "责任上限",
-          "body": "因使用本站造成的间接损失不在赔偿范围内；直接损失的赔偿以你近十二个月支付的费用为上限。"
+          "title": "Liability cap",
+          "body": "Indirect losses from using ClippingAI are not covered; direct damages are capped at what you paid in the last twelve months."
         }
       ]
     },
     {
       "id": "law",
-      "title": "独立运营与适用法律",
-      "body": "AI 视频剪辑工具是一个由站长独立运营的网站，与剪映、OpusClip、VIDIO、Vizard 等剪辑服务没有隶属、赞助或代理关系，本站不以任何软件的官方身份提供服务。",
+      "title": "Independent service and governing terms",
+      "body": "ClippingAI is an independently operated website. It has no affiliation, sponsorship or agency relationship with OpusClip, Vizard, VIDIO, CapCut or any other editing service, and does not present itself as any software's official product.",
       "items": [
         {
-          "title": "条款更新",
-          "body": "条款的更新会发布在本页并注明日期，继续使用即视为接受更新后的版本。"
+          "title": "Updates to these terms",
+          "body": "Updates are published on this page with a date; continued use means you accept the updated version."
         },
         {
-          "title": "不可排除的权利",
-          "body": "本条款不影响法律赋予你的、不能通过约定排除的权利。"
+          "title": "Rights that cannot be waived",
+          "body": "These terms do not affect rights the law gives you that cannot be excluded by agreement — including your rights under the GDPR and the CCPA/CPRA described in the [privacy policy](/privacy/)."
         },
         {
-          "title": "适用法律",
-          "body": "本条款以中华人民共和国法律为准据；发生争议时先协商解决，协商不成向运营方所在地有管辖权的法院起诉。"
+          "title": "Disputes",
+          "body": "Talk to us first: most problems end at the message form. Formal disputes are resolved in the courts of the operator's place of business."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "免费使用需要注册账号吗？",
-      "answer": "不需要。转写、打分、竖屏裁剪与导出都在你的浏览器里完成，打开 [AI 视频剪辑工具](/) 导入文件就能开始；只有购买云端转写的付费档时才建立账户。"
+      "question": "Do I need an account to use the free AI video clipper?",
+      "answer": "No. Transcription, scoring, 9:16 reframing and export all run in your browser — open [ClippingAI](/), import a file and start. An account exists only when you buy a paid plan's cloud transcription."
     },
     {
-      "question": "付费档的云端转写额度可以留到下个月吗？",
-      "answer": "不可以。云端转写额度按每个计费周期计算，周期开始时重置，未用完的分钟数不结转；周期与取消规则见 [退款与取消说明](/refund/)。"
+      "question": "Can unused cloud transcription minutes roll over to next month?",
+      "answer": "No. The cloud allowance is measured per billing period and resets when the period starts; unused minutes do not carry over. Periods and cancellation follow the [refunds and cancellation page](/refund/)."
     },
     {
-      "question": "我可以用导出的片段做广告投放吗？",
-      "answer": "前提是你对素材有完整权利：出镜者授权、音乐授权、第三方作品授权都要到位。本站只负责处理与导出，投放位置与平台规则由你判断。"
+      "question": "Can I run exported clips as ads?",
+      "answer": "Only if your rights in the material are complete: on-camera consent, music licensing, third-party works. ClippingAI processes and exports; ad placement and platform rules are yours to judge."
     },
     {
-      "question": "账户可以转让或共享吗？",
-      "answer": "不可以。一个账户对应一个购买人，共享账户属于禁止用法；需要多人分别使用时，请各自购买。"
+      "question": "Can I share or transfer my account?",
+      "answer": "No. One account, one buyer; shared accounts are a prohibited use. For several people, buy separately."
     }
   ],
   "schema": {
@@ -172,9 +168,9 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "AI 视频剪辑工具使用条款",
-        "description": "AI 视频剪辑工具的使用条款：账户与付费档、你上传素材的责任、导出文件的 AI 生成标识、禁止用途，以及免费在本机跑的范围。",
-        "inLanguage": "zh-CN",
+        "name": "ClippingAI Terms of Service",
+        "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you process, AI-generated content disclosure, prohibited uses, and what the free on-device AI video clipper covers.",
+        "inLanguage": "en",
         "url": "https://site.example/terms/"
       }
     ]

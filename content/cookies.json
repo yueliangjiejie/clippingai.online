@@ -1,16 +1,16 @@
 {
-  "title": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
-  "description": "本站不写 Cookie，也不投放广告追踪。浏览器里会出现的存储是两项本地存储——登录提示与界面随机种子，本页列明它们的用途与清理方法。",
-  "h1": "AI 视频剪辑工具 Cookie 说明",
-  "heroText": "本站不写任何 Cookie，也不做跨站广告投放。下表列出浏览器里会出现的每一项本地存储——共两项——的用途、保存期限和清理方法。",
+  "title": "ClippingAI Cookie notice: what is stored and how to clear it",
+  "description": "This site sets no cookies and runs no ad tracking. The storage you may find in your browser is two localStorage items — a sign-in hint and an interface random seed. This page lists what each does and how to clear it.",
+  "h1": "ClippingAI Cookie notice",
+  "heroText": "This site sets no cookies and runs no cross-site advertising. The table below lists every item of browser storage this site can write — two in all — with its purpose, how long it lasts, and how to clear it.",
   "ctas": [
     {
-      "label": "回到 AI 视频剪辑工具",
+      "label": "Back to the AI video clipper",
       "href": "/",
       "primary": true
     },
     {
-      "label": "查看隐私政策",
+      "label": "Read the privacy policy",
       "href": "/privacy/",
       "primary": false
     }
@@ -18,23 +18,23 @@
   "sections": [
     {
       "id": "storage-table",
-      "title": "本站写入的存储项",
-      "body": "工具的全部处理——转写、打分、取景与导出——都发生在页面内存里，不写入任何 Cookie。浏览器里会出现下面这两项本地存储，都在你自己的设备上，不会被发送到任何服务器。",
+      "title": "What this site writes",
+      "body": "The whole tool — transcription, scoring, 9:16 reframing and export — runs in page memory and writes no cookies. Two localStorage items can appear in your browser; both stay on your own device and are never sent to any server.",
       "table": {
-        "caption": "本站写入的本地存储",
+        "caption": "Local storage this site writes",
         "columns": [
-          "名称",
-          "类型",
-          "用途",
-          "期限"
+          "Name",
+          "Type",
+          "Purpose",
+          "Lifetime"
         ],
         "rows": [
           {
             "cells": [
               "shipsite_session_hint",
-              "本地存储",
-              "登录后记住「你登录过」这一状态，让页面在确认会话之前就能画出登录入口，避免页头闪烁",
-              "退出登录即清除"
+              "Local storage",
+              "Remembers that you have signed in before, so the page can draw the sign-in entry before the session is confirmed and the header does not flicker",
+              "Cleared when you sign out"
             ],
             "status": "working",
             "recordKey": "cookie-session",
@@ -43,9 +43,9 @@
           {
             "cells": [
               "shipsite_ab",
-              "本地存储",
-              "一串随机字符，用来在页面打开期间把新访客与老访客分组统计界面改动效果；它不含任何个人信息，也不会被发送出去",
-              "清除后重新随机生成，随时可删"
+              "Local storage",
+              "A string of random characters used to group new and returning visitors while measuring interface changes; it holds no personal information and is never sent anywhere",
+              "Re-randomized when cleared; safe to delete any time"
             ],
             "status": "working",
             "recordKey": "cookie-ab",
@@ -57,56 +57,56 @@
     },
     {
       "id": "no-tracking",
-      "title": "没有广告与追踪脚本",
-      "body": "本站不嵌入广告网络、社交插件或第三方统计脚本，也不会通过 Cookie 把你和其他网站上的浏览串起来。付费档的收款在支付服务商的页面上完成，那一步适用它自己的 Cookie 说明。"
+      "title": "No ads and no tracking scripts",
+      "body": "This site embeds no ad networks, social plugins or third-party analytics scripts, and never links your browsing here to other sites through cookies. Payment for paid plans happens on the payment provider's own page, where that provider's own cookie notice applies."
     },
     {
       "id": "processing-in-memory",
-      "title": "本机处理不落盘",
-      "body": "免费档的转写、打分、取景与导出全部在浏览器内存里完成，结果只存在于当前页面；刷新或关闭页面后自动消失，本站服务器收不到这些素材。",
+      "title": "On-device processing never touches disk",
+      "body": "On the free plan, transcription, scoring, reframing and export all run in browser memory. Results exist only in the current page and vanish when you refresh or close it; this site's servers never receive that material.",
       "steps": [
         {
-          "title": "视频与音频",
-          "body": "用你自己的浏览器解码，不上传，也不写入任何本地存储。"
+          "title": "Video and audio",
+          "body": "Decoded by your own browser — never uploaded, never written to any local storage."
         },
         {
-          "title": "文稿与分数",
-          "body": "转写文稿、每段候选的分数与理由都只在页面内存里，关闭页面即清除。"
+          "title": "Transcript and scores",
+          "body": "The transcript, each candidate's score and reason live only in page memory and are cleared when the page closes."
         },
         {
-          "title": "导出的文件",
-          "body": "MP4、字幕与清单文件由浏览器直接下载到你的下载文件夹，本站不保留副本。"
+          "title": "Exported files",
+          "body": "The MP4, captions and manifest download straight to your download folder; this site keeps no copy."
         }
       ]
     },
     {
       "id": "clear",
-      "title": "怎么清掉这些存储",
-      "body": "浏览器设置里删除本站的站点数据即可。清除后这两项本地存储一并消失：登录提示消失、需要重新登录，界面种子重新随机生成，都不会影响你账户里的订阅与额度，也不会动你已导出的文件。",
+      "title": "How to clear this storage",
+      "body": "Delete this site's data in your browser settings. Both items go with it: the sign-in hint disappears and you sign in again, and the interface seed re-randomizes — neither touches your subscription, your allowance, or files you have already exported.",
       "steps": [
         {
-          "title": "桌面浏览器",
-          "body": "在地址栏左侧的站点信息菜单里找到 Cookie 与站点数据，选择删除本站数据，再刷新页面即可。"
+          "title": "Desktop browsers",
+          "body": "Open the site-info menu at the left of the address bar, find Cookies and site data, choose to delete this site's data, then refresh the page."
         },
         {
-          "title": "手机浏览器",
-          "body": "在浏览器设置里清除本站的网站数据；不同浏览器的入口名称略有差异，都在「隐私」或「网站设置」下。"
+          "title": "Mobile browsers",
+          "body": "Clear this site's website data in the browser settings; the exact menu name varies a little by browser, always under Privacy or Site settings."
         },
         {
-          "title": "想只删一部分",
-          "body": "在开发者工具的 Application（应用）面板里找到 Local Storage：删除 shipsite_session_hint 相当于退出登录，删除 shipsite_ab 只是让统计种子重新随机，两条互不影响。"
+          "title": "Only one of the two",
+          "body": "In the developer tools' Application panel, find Local Storage: deleting shipsite_session_hint is the same as signing out; deleting shipsite_ab only re-randomizes the measurement seed. The two do not affect each other."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "拒绝 Cookie 还能使用本机处理功能吗？",
-      "answer": "可以，而且本站本来就不用 Cookie。转写、打分、取景与导出不依赖任何 Cookie 或本地存储，直接打开页面就能用。"
+      "question": "Can I use the on-device features if I refuse cookies?",
+      "answer": "Yes — this site sets no cookies in the first place. Transcription, scoring, reframing and export depend on no cookie and no local storage; just open the page and use them."
     },
     {
-      "question": "为什么表格里只有两项？",
-      "answer": "因为本站确实只写这两项：shipsite_session_hint 只在登录过付费档账户后出现，shipsite_ab 每个访客都有。如果将来新增或更换存储条目，本页表格会随之更新并标注重检日期。"
+      "question": "Why does the table list only two items?",
+      "answer": "Because this site writes exactly these two: shipsite_session_hint appears only after you have signed in to a paid account, and shipsite_ab every visitor has. If a storage item is ever added or replaced, this page's table is updated with a new check date."
     }
   ],
   "schema": {
@@ -114,9 +114,9 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "AI 视频剪辑工具 Cookie 说明",
-        "description": "本站不写 Cookie，也不投放广告追踪。浏览器里会出现的存储是两项本地存储——登录提示与界面随机种子，本页列明它们的用途与清理方法。",
-        "inLanguage": "zh-CN",
+        "name": "ClippingAI Cookie notice",
+        "description": "This site sets no cookies and runs no ad tracking. The storage you may find in your browser is two localStorage items — a sign-in hint and an interface random seed. This page lists what each does and how to clear it.",
+        "inLanguage": "en",
         "url": "https://site.example/cookies/"
       }
     ]

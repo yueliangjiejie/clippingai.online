@@ -1,16 +1,16 @@
 {
-  "title": "AI 视频剪辑工具退款与取消：订阅、首月优惠与云端分钟",
-  "description": "AI 视频剪辑工具退款与取消怎么走：取消订阅在哪一步生效、首月优惠为什么不能重复、已用云端分钟怎么算，以及隐私删除怎么申请。",
-  "h1": "AI 视频剪辑工具退款与取消",
-  "heroText": "免费在本机跑，不涉及付款，也就没有可退的钱；付费档的退款、取消与发票都在这页写清楚。",
+  "title": "ClippingAI Refunds and Cancellation: subscriptions, first-month offer, cloud minutes",
+  "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect, why the first-month offer cannot repeat, how used cloud minutes are treated, and how to request data deletion.",
+  "h1": "ClippingAI Refunds and Cancellation",
+  "heroText": "The free tier runs on your device and involves no payment, so there is nothing to refund there; refunds, cancellation and invoices for paid plans are spelled out on this page.",
   "ctas": [
     {
-      "label": "查看价格与档位",
+      "label": "See plan pricing",
       "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "写消息给站长",
+      "label": "Message the operator",
       "href": "/contact/",
       "primary": false
     }
@@ -18,78 +18,78 @@
   "sections": [
     {
       "id": "what-is-refundable",
-      "title": "什么能退，什么不能",
-      "body": "付费只买一件事：云端转写音频分钟，按档位每月计量；本机的转写、打分与导出都在免费档里完成，没有订单，也就没有可退的钱。",
+      "title": "What is refundable and what is not",
+      "body": "A paid plan buys one thing: cloud transcription audio minutes, metered monthly per tier; on-device transcription, scoring and export are covered by the free tier, create no order, and leave nothing to refund.",
       "items": [
         {
-          "title": "订阅月费",
-          "body": "专业版 $9/月、工作室版 $19/月，按订阅周期扣费。已过出账日的那一期是已交付的服务期，退款按当期的云端分钟使用情况判断。"
+          "title": "Subscription month fee",
+          "body": "Pro is $9/month and Studio $19/month, charged per subscription period. A period that has passed its billing date is a delivered service period, and any refund is judged by that period's cloud minute usage."
         },
         {
-          "title": "已用掉的云端分钟",
-          "body": "云端转写音频分钟是买来就消耗的资源，已经转写过的分钟不退，因为算力已经花在这次转写上。"
+          "title": "Cloud minutes already used",
+          "body": "Cloud transcription audio minutes are consumed on use. Minutes already transcribed are not refunded, because the compute was spent on that transcription."
         },
         {
-          "title": "未使用的云端分钟",
-          "body": "订阅期内没有用到的云端额度不折现、不结转到下个月，档位按月重置。"
+          "title": "Unused cloud minutes",
+          "body": "Cloud allowance unused within a subscription period is not paid out and does not roll over; the allowance resets monthly."
         }
       ],
       "table": {
-        "caption": "按情形看退款结果",
+        "caption": "Refund outcomes by situation",
         "columns": [
-          "情形",
-          "退款处理",
-          "说明"
+          "Situation",
+          "Refund treatment",
+          "Notes"
         ],
         "rows": [
           {
             "cells": [
-              "免费档的全部操作",
-              "无需退款",
-              "本机完成，没有订单"
+              "Everything on the free tier",
+              "No refund needed",
+              "Runs on-device; no order exists"
             ],
             "status": "working",
-            "recordKey": "免费档的全部操作",
+            "recordKey": "free-tier-all",
             "observedAt": "2026-11-30T07:03:43.428Z"
           },
           {
             "cells": [
-              "付费档刚购买、尚未使用云端转写",
-              "按购买渠道原路退回这一期",
-              "请在消息里写明订单时间"
+              "Paid plan just purchased, cloud transcription not yet used",
+              "That period refunded the way you paid",
+              "State the order time in your message"
             ],
             "status": "working",
-            "recordKey": "付费档刚购买-尚未使用云端转写",
+            "recordKey": "paid-unused",
             "observedAt": "2026-11-30T07:03:43.428Z"
           },
           {
             "cells": [
-              "付费档已用掉部分云端分钟",
-              "按未使用的部分协商，已用部分不退",
-              "写明用了多少分钟"
+              "Paid plan with part of the cloud minutes used",
+              "Unused part negotiated; used part not refunded",
+              "State how many minutes you used"
             ],
             "status": "working",
-            "recordKey": "付费档已用掉部分云端分钟",
+            "recordKey": "paid-partial",
             "observedAt": "2026-11-30T07:03:43.428Z"
           },
           {
             "cells": [
-              "首月优惠价那一期",
-              "按优惠价退，不按原价",
-              "每一位客户仅限一次"
+              "The first-month offer period",
+              "Refunded at the offer price, not full price",
+              "Once per customer"
             ],
             "status": "working",
-            "recordKey": "首月优惠价那一期",
+            "recordKey": "intro-offer",
             "observedAt": "2026-11-30T07:03:43.428Z"
           },
           {
             "cells": [
-              "年付档中途取消",
-              "剩余整月按未使用处理，不折算单月差价",
-              "年付 $90 或 $190"
+              "Yearly plan cancelled mid-term",
+              "Remaining whole months treated as unused, no per-month proration",
+              "Yearly is $90 or $190"
             ],
             "status": "working",
-            "recordKey": "年付档中途取消",
+            "recordKey": "yearly-midterm",
             "observedAt": "2026-11-30T07:03:43.428Z"
           }
         ],
@@ -98,89 +98,89 @@
     },
     {
       "id": "cancel",
-      "title": "怎么取消订阅",
-      "body": "取消在订阅管理里一步完成，不必写明理由；当期已付的服务走到周期结束，之后不再扣费。",
+      "title": "How to cancel a subscription",
+      "body": "Cancelling is one step in subscription management and needs no reason; the period you already paid runs to its end, and nothing is charged after that.",
       "steps": [
         {
-          "title": "打开订阅页",
-          "body": "登录购买时使用的账户，在订阅管理里找到 AI 视频剪辑工具。"
+          "title": "Open the subscription page",
+          "body": "Sign in with the account you bought with and find ClippingAI in subscription management."
         },
         {
-          "title": "点取消续费",
-          "body": "当期到期后不再续订，云端分钟额度在周期结束前照常可用。"
+          "title": "Press cancel renewal",
+          "body": "The subscription does not renew when the period ends; the cloud minute allowance stays usable until then."
         },
         {
-          "title": "回到本机继续工作",
-          "body": "取消后本机转写、打分与导出不受影响，免费档一直可用。"
+          "title": "Keep working on-device",
+          "body": "After cancelling, on-device transcription, scoring and export are unaffected, and the free tier stays available forever."
         }
       ]
     },
     {
       "id": "intro-offer",
-      "title": "首月优惠与重复购买",
-      "body": "新客户首月 $4，之后 $9/月，每位客户仅限一次；用过的账户再买按 $9/月计。",
+      "title": "The first-month offer and repeat purchases",
+      "body": "New customers pay $4 for the first month, then $9/month, once per customer; an account that has used it buys again at $9/month.",
       "items": [
         {
-          "title": "换账户就为了再拿一次",
-          "body": "同一付款方式或同一账户关联的重复购买不会被当成新客户，多余的那笔按原价处理。"
+          "title": "Switching accounts to grab it twice",
+          "body": "Repeat purchases tied to the same payment method or the same person are not treated as a new customer; the extra purchase is charged at full price."
         },
         {
-          "title": "年付档没有首月价",
-          "body": "年付 $90 或 $190 一次扣满一年，优惠只覆盖第一个月的按月订阅。"
+          "title": "Yearly plans have no first-month price",
+          "body": "Yearly billing charges $90 or $190 for a full year; the offer only covers the first month of a monthly subscription."
         }
       ]
     },
     {
       "id": "privacy-deletion",
-      "title": "删除你的数据",
-      "body": "本机处理的文件不离开设备，服务器上没有副本可删；云端转写的音频与文稿需要你主动申请删除。",
+      "title": "Deleting your data",
+      "body": "On-device files never leave your device, so there is no server copy to delete; cloud transcription audio and transcripts are deleted on request.",
       "items": [
         {
-          "title": "本机文件",
-          "body": "转写、打分与导出都在浏览器里完成，原文件不经过站点服务器，你不用为删除它提出申请。"
+          "title": "On-device files",
+          "body": "Transcription, scoring and export happen in your browser and the source file never passes through our servers — no deletion request is needed for it."
         },
         {
-          "title": "云端音频与文稿",
-          "body": "云端转写的音频和逐句文稿用于生成剪辑清单，删除申请要写明上传日期与文件名。"
+          "title": "Cloud audio and transcripts",
+          "body": "Cloud transcription audio and per-sentence transcripts are used to build your clip manifest and are deleted as soon as that transcription finishes; you can also ask us to confirm deletion, stating the upload date and file name."
         },
         {
-          "title": "导出文件",
-          "body": "已导出的 MP4、.srt 与剪辑清单 JSON 在你自己的设备上，站方无法代为删除。"
+          "title": "Exported files",
+          "body": "Exported MP4, .srt and manifest JSON live on your own device; the operator cannot delete them for you."
         }
       ]
     },
     {
       "id": "independent-note",
-      "title": "关于这个站点",
-      "body": "AI 视频剪辑工具是独立站点，由站长本人运营，与各剪辑服务商及国内剪辑软件公司没有关联，也未获授权或背书。",
+      "title": "About this site",
+      "body": "ClippingAI is an independent site operated by its owner personally. It has no affiliation with, authorization from, or endorsement by the editing services and software companies named on these pages.",
       "items": [
         {
-          "title": "名字与商标",
-          "body": "页面上出现的第三方产品名只用来把不同服务的收费方式说清楚，商标归各自所有者。"
+          "title": "Names and trademarks",
+          "body": "Third-party product names appear only to compare how services charge; their trademarks belong to their owners."
         },
         {
-          "title": "为什么写在这里",
-          "body": "跨境订阅、平台规则与商标归属容易混淆，这页把边界一次说清，其他页面不再重复。"
+          "title": "Why it is written here",
+          "body": "Cross-border subscriptions, platform rules and trademark ownership are easy to confuse; this page draws the boundary once, and other pages do not repeat it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "免费档会扣钱吗？",
-      "answer": "不会。免费档的转写、打分与导出在你的浏览器里完成，没有订单、没有订阅，也就不产生扣费或退款。"
+      "question": "Does the free tier ever charge me?",
+      "answer": "No. The free tier's transcription, scoring and export run in your browser — no order, no subscription, so no charge or refund can arise."
     },
     {
-      "question": "刚买了付费档，也没用过云端分钟，能退吗？",
-      "answer": "可以。购买后尚未使用云端转写音频分钟，在这一期内原路退回，请在联系页的消息里附上订单时间与付款方式的后四位（不要写卡号）。"
+      "question": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
+      "answer": "Yes. If you have not used cloud transcription audio minutes since purchase, that period is refunded the way you paid. Attach the order time and the last four digits of the payment method in a message on the contact page (never card numbers)."
     },
     {
-      "question": "云端分钟用了一半，剩下的部分怎么算？",
-      "answer": "已用掉的分钟不退，未使用的部分按这一期剩余处理，具体金额以你消息里写明的用量为准。"
+      "question": "I used half my cloud minutes — how is the rest treated?",
+      "answer": "Used minutes are not refunded. The unused part is treated as the remainder of the period, and the exact amount follows the usage you state in your message."
     },
     {
-      "question": "取消以后还能继续用吗？",
-      "answer": "可以。取消只停掉下个月扣费，本机上的转写、打分与导出一直免费；云端额度在当期结束时停止。"
+      "question": "Can I keep using ClippingAI after cancelling?",
+      "answer": "Yes. Cancelling only stops next period's charge. On-device transcription, scoring and export stay free forever, and the cloud allowance runs until the period you paid for ends."
     }
   ],
   "schema": {
@@ -188,18 +188,18 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "AI 视频剪辑工具退款与取消",
-        "description": "AI 视频剪辑工具退款与取消怎么走：取消订阅在哪一步生效、首月优惠为什么不能重复、已用云端分钟怎么算。",
-        "inLanguage": "zh-CN",
+        "name": "ClippingAI Refunds and Cancellation",
+        "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect, why the first-month offer cannot repeat, how used cloud minutes are treated.",
+        "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
-          "name": "AI 视频剪辑工具",
+          "name": "ClippingAI",
           "url": "https://site.example/"
         }
       },
       {
         "@type": "Organization",
-        "name": "AI 视频剪辑工具",
+        "name": "ClippingAI",
         "url": "https://site.example/"
       },
       {
@@ -207,34 +207,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "免费档会扣钱吗？",
+            "name": "Does the free tier ever charge me?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。免费档的转写、打分与导出在你的浏览器里完成，没有订单、没有订阅，也就不产生扣费或退款。"
+              "text": "No. The free tier's transcription, scoring and export run in your browser — no order, no subscription, so no charge or refund can arise."
             }
           },
           {
             "@type": "Question",
-            "name": "刚买了付费档，也没用过云端分钟，能退吗？",
+            "name": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。购买后尚未使用云端转写音频分钟，在这一期内原路退回。"
+              "text": "Yes. If you have not used cloud transcription audio minutes since purchase, that period is refunded the way you paid."
             }
           },
           {
             "@type": "Question",
-            "name": "云端分钟用了一半，剩下的部分怎么算？",
+            "name": "I used half my cloud minutes — how is the rest treated?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "已用掉的分钟不退，未使用的部分按这一期剩余处理。"
+              "text": "Used minutes are not refunded. The unused part is treated as the remainder of the period."
             }
           },
           {
             "@type": "Question",
-            "name": "取消以后还能继续用吗？",
+            "name": "Can I keep using ClippingAI after cancelling?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。取消只停掉下个月扣费，本机上的转写、打分与导出一直免费。"
+              "text": "Yes. Cancelling only stops next period's charge. On-device transcription, scoring and export stay free forever."
             }
           }
         ]

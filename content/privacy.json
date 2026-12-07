@@ -1,16 +1,16 @@
 {
-  "title": "AI 视频剪辑工具的隐私政策：素材不上传与云端转写",
-  "description": "AI 视频剪辑工具怎么处理你的文件与账户信息：本机处理时素材不上传，云端转写时上传什么、保存什么，以及你的删除与导出权利。",
-  "h1": "AI 视频剪辑工具隐私政策",
-  "heroText": "本页说明 AI 视频剪辑工具在使用哪些功能时碰到你的数据、碰到哪些、放在哪里。一句话预览：在本机跑的那条路，素材不上传。",
+  "title": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
+  "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what cloud transcription sends and keeps, and your GDPR/CCPA deletion and export rights.",
+  "h1": "ClippingAI Privacy Policy",
+  "heroText": "This page explains when ClippingAI touches your data, what it touches and where it lives. One-line preview: on the on-device path, your media is not uploaded.",
   "ctas": [
     {
-      "label": "回到 AI 视频剪辑工具开始转写",
+      "label": "Back to the clip maker",
       "href": "/",
       "primary": true
     },
     {
-      "label": "请求删除数据",
+      "label": "Request data deletion",
       "href": "/contact/",
       "primary": false
     }
@@ -18,122 +18,122 @@
   "sections": [
     {
       "id": "two-lanes",
-      "title": "两条处理路径，两份数据账",
-      "body": "工具把工作分在本机和云端两条路上，隐私后果完全不同。默认那条在本机跑完，另一条只在你选了付费档的云端转写后才启动。"
+      "title": "Two processing lanes, two data stories",
+      "body": "The AI video clipper splits its work into an on-device lane and a cloud lane, with completely different privacy consequences. The default lane runs entirely in your browser; the cloud lane only starts after you choose a paid plan's cloud transcription."
     },
     {
       "id": "on-device",
-      "title": "本机处理：素材不上传",
-      "body": "转写、打分、竖屏裁剪、字幕与导出都在你的浏览器里完成，导入的视频与音频文件不会离开你的设备，本站服务器收不到这份文件，也存不下它。",
+      "title": "On-device processing: no upload",
+      "body": "Transcription, scoring, 9:16 reframing, caption generation and export all run in your browser. The video and audio files you import never leave your device — our servers do not receive them and have nowhere to store them.",
       "items": [
         {
-          "title": "为此必须付出的代价",
-          "body": "浏览器能调用的算力和内存有限，长视频的本机转写比云端慢，旧设备可能跑不动。"
+          "title": "The trade-off",
+          "body": "A browser has limited compute and memory, so on-device transcription of long videos is slower than the cloud lane, and older machines may not manage it."
         },
         {
-          "title": "关闭页面等于清空",
-          "body": "结果只存在当前页面；刷新或关闭标签页后需要重新导入，本站没有副本可以恢复。"
+          "title": "Closing the page wipes everything",
+          "body": "Results exist only in the current page. After a refresh or a closed tab you import again — ClippingAI keeps no copy to restore."
         },
         {
-          "title": "不留下账户",
-          "body": "走这条路不需要登录，自动字幕与竖屏合成只在本机生成，本站不会记录你处理了哪些片子。"
+          "title": "No account involved",
+          "body": "This lane needs no sign-in. Auto captions and vertical clips are generated locally, and ClippingAI never records which videos you processed."
         }
       ]
     },
     {
       "id": "cloud",
-      "title": "云端转写：上传什么，保存什么",
-      "body": "只有你选了付费档的云端转写，音频才会被送到本站服务器去识别，那正是付费档卖的更准更快的处理。上传的只有音频，视频画面本身不参与这一步。",
+      "title": "Cloud transcription: what is sent, what is kept",
+      "body": "Only when you pick a paid plan's cloud transcription is audio sent to our servers for recognition — that is the more accurate, faster processing the paid plans sell. Only audio goes up; the video picture itself never leaves your device.",
       "items": [
         {
-          "title": "为什么需要另一条路",
-          "body": "云端模型比浏览器内的本机模型更准、更快，但每处理一分钟都要占用服务器上的计算，所以这条通道只随付费档提供。"
+          "title": "Why a second lane exists",
+          "body": "The cloud model is more accurate and faster than the in-browser model, but every minute costs server compute, so this channel ships only with the paid plans."
         },
         {
-          "title": "账户与计费资料",
-          "body": "购买云端转写的同时会建立账户，本站为此处理你登录用的邮箱、付款渠道返回的订单号与本月已用分钟数。"
+          "title": "Account and billing data",
+          "body": "Buying cloud transcription creates an account. For it we process the email you sign in with, the order numbers your payment provider returns, and the minutes used this month."
         },
         {
-          "title": "你应当避免上传的内容",
-          "body": "素材涉及他人隐私、未成年人或受保密约定限制的内容时，先自己判断是否适合送到云端；不确定就改用本机处理。"
+          "title": "What you should not send",
+          "body": "If your material involves other people's privacy, minors, or content under confidentiality, judge for yourself whether it belongs in the cloud; when unsure, stay on the on-device lane."
         }
       ]
     },
     {
       "id": "browser-storage",
-      "title": "存在你设备上的东西",
-      "body": "除了你自己导入的素材，浏览器里还留着两样东西：记语言与主题偏好的设置，以及登录付费档之后的会话凭据。",
+      "title": "What is kept on your device",
+      "body": "Besides the media you import, your browser holds two things: settings that remember language and theme preferences, and a session credential once you sign in to a paid plan.",
       "items": [
         {
-          "title": "登录会话",
-          "body": "用来保持付费档账户的登录状态，退出登录后即失效。"
+          "title": "Sign-in session",
+          "body": "Keeps your paid-plan session alive and stops working the moment you sign out."
         },
         {
-          "title": "不投放广告追踪",
-          "body": "本站不在本机路线上放置广告脚本，也不会把素材内容用于训练模型或卖给第三方。"
+          "title": "No ad tracking, no training",
+          "body": "We run no ad scripts on the on-device lane, and we never use your media content to train models, for analytics, or for sale to third parties — a contractual no-training and no-retention commitment."
         },
         {
-          "title": "Cookie 的细目",
-          "body": "各类存储、用途与清理方法写在 [Cookie 说明](/cookies/) 里。"
+          "title": "Storage details",
+          "body": "Every storage item, its purpose and how to clear it are listed in the [Cookie notice](/cookies/)."
         }
       ]
     },
     {
       "id": "sharing",
-      "title": "会不会给第三方",
-      "body": "实测下来的立场是：不给。本站不出售个人信息，也不把素材内容提供给广告或数据经纪方；唯一的外部环节是收款时由支付服务商处理付款。",
+      "title": "Do we share anything with third parties",
+      "body": "Our position, tested in practice: no. ClippingAI does not sell personal information and does not hand media content to advertisers or data brokers. The only external party is the payment provider that processes payments.",
       "items": [
         {
-          "title": "支付服务商",
-          "body": "付款在你的浏览器与支付服务商的页面之间完成，本站只接收订单结果，不接触卡号。"
+          "title": "Payment provider",
+          "body": "Payment happens between your browser and the payment provider's page; ClippingAI receives only the order result and never sees card numbers."
         },
         {
-          "title": "法律要求的情形",
-          "body": "只有在有权机关依法定程序提出要求时，本站才会按要求的范围提供所存的记录。"
+          "title": "Legal requests",
+          "body": "Only when a competent authority makes a lawful, properly documented request do we disclose the records we hold, and then only to the requested scope."
         }
       ]
     },
     {
       "id": "rights",
-      "title": "你的权利与请求方式",
-      "body": "你可以查看、更正、导出或删除本站保存的账户资料与云端转写记录。请求从 [联系页面](/contact/) 的留言表单提交，写清要处理的范围即可。"
+      "title": "Your rights and how to use them (GDPR/CCPA)",
+      "body": "You can access, correct, export or delete the account data and cloud transcription records we hold. This covers the rights the GDPR and the CCPA/CPRA give you: access, deletion, portability and the right not to be discriminated against for exercising them. Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. We never sell or share personal information for cross-context behavioral advertising as those laws define it."
     },
     {
       "id": "retention",
-      "title": "保存多久",
-      "body": "账户资料在账户存续期间保存，注销后按法定统计与财务留存要求再保存必要期限；云端转写产生的音频文件在转写完成后即删除，不用于任何其他用途。",
+      "title": "How long we keep things",
+      "body": "Account data is kept while your account exists, then only as long as accounting and tax rules require after closure. Cloud transcription audio is deleted as soon as that transcription finishes — a no-retention commitment — and is never used for training or any other purpose.",
       "items": [
         {
-          "title": "留言多久处理完",
-          "body": "留言在问题处理完毕、你确认之后删除，最长不超过一年，编号只为接上同一件事而保留。"
+          "title": "Contact messages",
+          "body": "Messages are deleted once the issue is resolved and you have confirmed, at most one year later; the reference number stays only so a follow-up can continue the same matter."
         },
         {
-          "title": "浏览日志",
-          "body": "服务器只记录访问时间、路径与错误码，用于安全和排障，保留三十天，不含素材内容。"
+          "title": "Server logs",
+          "body": "The server records access time, path and status codes only, for security and debugging, for thirty days. Logs contain no media content."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "用 AI 视频剪辑工具时，我的视频被保存了吗？",
-      "answer": "本机处理时没有：导入的文件只在你的浏览器里解码与计算，不会上传，本站服务器拿不到这份文件。只有你选了付费档的云端转写，音频才会上传到本站服务器，转写完成后即删除。"
+      "question": "Does ClippingAI save my videos?",
+      "answer": "Not on the on-device path: the file you import is decoded and processed only in your browser and is never uploaded — our servers never receive it. Only with a paid plan's cloud transcription is audio uploaded, and it is deleted as soon as that transcription finishes."
     },
     {
-      "question": "云端转写会保留多久？",
-      "answer": "云端转写只为这一次识别使用，转写完成后音频文件即删除，不用于训练、分析或其他用途；账户里保留的是本月已用分钟数这类计费记录，不含素材内容。"
+      "question": "How long is cloud transcription kept?",
+      "answer": "Cloud transcription audio exists only for that one recognition and is deleted the moment transcription finishes. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
     },
     {
-      "question": "怎样删除我的账户资料？",
-      "answer": "在 [联系页面](/contact/) 留言，写清要删除账户与云端转写记录，还是只删除某一次转写；站长会按你说明的范围处理，并回信确认。"
+      "question": "How do I delete my account data?",
+      "answer": "Leave a message on the [contact page](/contact/) saying whether you want the account and cloud transcription records deleted, or just one transcription. We process exactly the scope you describe and confirm by reply."
     },
     {
-      "question": "你们会把素材卖给第三方吗？",
-      "answer": "不会。本站不出售个人信息，也不向广告或数据经纪方提供素材内容；除收款环节的支付服务商外，没有其他环节接收你的数据。"
+      "question": "Do you sell my material to third parties?",
+      "answer": "No. ClippingAI does not sell personal information and does not give media content to advertisers or data brokers. Apart from the payment provider handling checkout, no other party receives your data."
     },
     {
-      "question": "我能在导出成片里去掉 AI 内容标识吗？",
-      "answer": "不能。导出文件在开头 2 秒带显式「AI 生成」标识，元数据里带隐式标识，这是本站按标识要求固定下来的规格，不出售、也不提供删除标识的版本。"
+      "question": "Do exported clips carry a watermark or AI label?",
+      "answer": "No. Exports are 720p vertical MP4s with no watermark — that is the product. What the clip contains is generated with AI assistance, so when you publish it, follow the disclosure rules of the platform you post to; adding that disclosure is your call and your responsibility, not something ClippingAI does for you or prevents."
     }
   ],
   "schema": {
@@ -141,9 +141,9 @@
     "@graph": [
       {
         "@type": "PrivacyPolicy",
-        "name": "AI 视频剪辑工具隐私政策",
-        "description": "AI 视频剪辑工具怎么处理你的文件与账户信息：本机处理时素材不上传，云端转写时上传什么、保存什么，以及你的删除与导出权利。",
-        "inLanguage": "zh-CN",
+        "name": "ClippingAI Privacy Policy",
+        "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what cloud transcription sends and keeps, and your GDPR/CCPA deletion and export rights.",
+        "inLanguage": "en",
         "url": "https://site.example/privacy/",
         "datePublished": "2026-11-30",
         "dateModified": "2026-11-30"

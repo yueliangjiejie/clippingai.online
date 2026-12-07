@@ -44,10 +44,10 @@ export const SCORE_KEYS = ["hook", "density", "completeness", "emotion"] as cons
 export type ScoreKey = (typeof SCORE_KEYS)[number];
 
 export const SCORE_LABELS: Record<ScoreKey, string> = {
-  hook: "开场钩子",
-  density: "信息密度",
-  completeness: "完整度",
-  emotion: "情绪强度",
+  hook: "Opening hook",
+  density: "Information density",
+  completeness: "Self-contained",
+  emotion: "Emotional charge",
 };
 
 const WEIGHTS: Record<ScoreKey, number> = {
@@ -61,6 +61,12 @@ const WEIGHTS: Record<ScoreKey, number> = {
 export const CHARS_PER_SECOND = 4.2;
 
 const HOOK_WORDS = [
+  // English hooks
+  "why", "how", "never", "stop", "the truth", "no one tells you", "mistake", "everyone",
+  "actually", "turns out", "you should", "did you know", "here's", "watch",
+  "listen", "wait", "the trick", "the biggest", "the one thing", "first",
+  "last", "warning", "nobody tells you",
+  // Chinese hooks
   "为什么",
   "怎么",
   "千万",
@@ -79,11 +85,18 @@ const HOOK_WORDS = [
   "才发现",
 ];
 
-const DIRECT_ADDRESS = ["你", "你们", "大家", "咱们"];
+const DIRECT_ADDRESS = ["you", "your", "we", "us", "you all", "你", "你们", "大家", "咱们"];
 
-const FILLERS = ["嗯", "呃", "那个", "然后", "就是", "这个", "怎么说", "对不对", "你知道吗", "的话", "这样子"];
+const FILLERS = ["um", "uh", "like,", "you know", "i mean", "sort of", "kind of", "basically", "anyway",
+  "嗯", "呃", "那个", "然后", "就是", "这个", "怎么说", "对不对", "你知道吗", "的话", "这样子"];
 
 const EMOTION_WORDS = [
+  // English emotion words
+  "love", "hate", "angry", "scared", "afraid", "amazing", "insane", "crazy",
+  "shocking", "unbelievable", "cried", "laugh", "funny", "terrifying", "wild",
+  "brutal", "heartbreaking", "obsessed", "nightmare", "best", "worst", "wow",
+  "explode", "exploded", "furious", "devastated", "thrilled",
+  // Chinese emotion words
   "笑",
   "哭",
   "气死",
@@ -111,6 +124,9 @@ const EMOTION_WORDS = [
 ];
 
 const VERB_HINTS = [
+  "is", "are", "was", "were", "have", "has", "will", "can", "do", "does",
+  "did", "make", "made", "see", "saw", "go", "went", "come", "think",
+  "give", "let", "feel", "know", "find", "become",
   "是",
   "了",
   "在",
@@ -135,18 +151,21 @@ const VERB_HINTS = [
   "变成",
 ];
 
-const LEADING_CONJUNCTIONS = ["然后", "所以", "但是", "因为", "而且", "不过", "接着", "另外", "还有", "那"];
+const LEADING_CONJUNCTIONS = ["and", "so", "but", "because", "however", "also", "then", "besides",
+  "然后", "所以", "但是", "因为", "而且", "不过", "接着", "另外", "还有", "那"];
 
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
 function countAny(text: string, words: string[]): number {
+  const hay = text.toLowerCase();
   let n = 0;
-  for (const w of words) {
+  for (const raw of words) {
+    const w = raw.toLowerCase();
     let from = 0;
     for (;;) {
-      const at = text.indexOf(w, from);
+      const at = hay.indexOf(w, from);
       if (at < 0) break;
       n += 1;
       from = at + w.length;
@@ -182,7 +201,7 @@ export function formatSrtClock(seconds: number): string {
 export function splitSentences(text: string): string[] {
   const clean = text.replace(/\r/g, "").replace(/[ \t]+/g, " ").trim();
   if (!clean) return [];
-  const parts = clean.split(/(?<=[。！？!?；;…])|\n+/);
+  const parts = clean.split(/(?<=[。！？!?；;…])|(?<=[.])\s+|\n+/);
   const out: string[] = [];
   for (const raw of parts) {
     const piece = raw
@@ -209,11 +228,21 @@ export function splitSentences(text: string): string[] {
   return out;
 }
 
+/** Words spoken per second, for Latin-script text. */
+export const WORDS_PER_SECOND = 2.6;
+
+/** Spoken duration of a line: CJK runs at character pace, Latin text at word pace. */
+export function spokenSeconds(line: string): number {
+  const cjk = (line.match(/[\u3400-\u9fff]/g) ?? []).length;
+  const words = (line.toLowerCase().match(/[a-z']+/g) ?? []).length;
+  return Math.max(1.2, cjk / CHARS_PER_SECOND + words / WORDS_PER_SECOND);
+}
+
 /** Sentence list with estimated timecodes, used when only text is known. */
 export function sentencesFromText(text: string, startAt = 0): Sentence[] {
   let t = startAt;
   return splitSentences(text).map((line, i) => {
-    const duration = Math.max(1.2, line.length / CHARS_PER_SECOND);
+    const duration = spokenSeconds(line);
     const sentence: Sentence = { id: `s${i + 1}`, start: t, end: t + duration, text: line };
     t += duration + 0.28;
     return sentence;
@@ -285,7 +314,7 @@ function densityPoints(text: string, seconds: number): number {
 
 function completenessPoints(text: string): number {
   let score = 52;
-  if (/[。！？!?]$/.test(text)) score += 16;
+  if (/[。！？!?.]$/.test(text)) score += 16;
   else if (/[，,、]$/.test(text)) score -= 22;
   if (text.length >= 10 && text.length <= 44) score += 12;
   if (text.length < 6) score -= 14;
@@ -321,17 +350,17 @@ export function totalScore(scores: ClipScores): number {
 }
 
 const REASON_LINES: Record<ScoreKey, string> = {
-  hook: "开头一句就把问题抛出来，前三秒留得住手滑的人。",
-  density: "一句一个信息点，没有来回绕的口水话。",
-  completeness: "起承转合都在这一条里，不靠上一条也看得懂。",
-  emotion: "情绪词密，适合当竖屏的情绪爆点。",
+  hook: "The opening line raises a question in the first three seconds, so a scrolling thumb stops here.",
+  density: "Every line carries one point, with no filler circling the same idea.",
+  completeness: "The arc is all here — it reads on its own without the clip before it.",
+  emotion: "Dense with charged words, a natural emotional peak for a vertical clip.",
 };
 
 const CAUTION_LINES: Record<ScoreKey, string> = {
-  hook: "开头偏平，把疑问句或结论剪到最前更稳。",
-  density: "有口水词，剪掉重复的一半会更好看。",
-  completeness: "开头像半句话，前后各留半句再接。",
-  emotion: "语气偏平，配一张字幕卡或换一条更有起伏的。",
+  hook: "The opening is flat; moving the question or the conclusion to the front lands harder.",
+  density: "There is filler; cutting the repeated half makes this tighter.",
+  completeness: "It starts mid-thought; keep a few words on either side when trimming.",
+  emotion: "The tone stays level; pair it with a caption card or pick a clip with more swing.",
 };
 
 function rankedKeys(scores: ClipScores): ScoreKey[] {

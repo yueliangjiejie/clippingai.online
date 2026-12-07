@@ -32,12 +32,12 @@ export default function HomePage({ route, content, config }: PageProps) {
           <figure className="hero-figure">
             <img
               src="/images/home-workbench-hero.png"
-              alt="夜里，一位剪辑师坐在暗色桌前：显示器上是带时间线的剪辑界面，旁边的笔记本显示一段室内画面，台灯把桌面照亮。"
+              alt="At night an editor sits at a dark desk: the monitor shows a timeline-based editing interface, a laptop beside it shows indoor footage, and a desk lamp lights the tabletop."
               width={1880}
               height={1106}
             />
             <figcaption className="hero-cap">
-              深夜的工作台：时间线、取景和成片都在同一次坐下的时间里完成。
+              A late-night workbench: timeline, reframing and the finished clip all happen in one sitting.
             </figcaption>
           </figure>
 

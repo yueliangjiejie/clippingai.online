@@ -5,19 +5,20 @@
  */
 
 export const PRICING_COPY = {
-  toggleLabel: "计费周期",
-  monthly: "按月",
-  yearly: "按年",
-  yearlySaving: "按年付比月付省约 17%",
-  soonCta: "购买即将开放",
-  soonHint: "付费档定价已定，购买通道即将开放；今天先用免费版。",
-  freeCta: "免费开始剪辑",
-  comingSoon: "即将开通",
+  toggleLabel: "Billing period",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  yearlySaving: "Yearly billing saves about 17% vs monthly",
+  soonCta: "Checkout coming soon",
+  soonHint: "Paid plans are priced and ready; checkout opens soon. The free tier works today.",
+  freeCta: "Start clipping free",
+  comingSoon: "Coming soon",
   terms:
-    "云端分钟按自然月发放，当月用完即停、下月自动恢复；本机处理不占额度。订阅可随时取消，取消后当期剩余时间仍可使用。",
-  endTitle: "先免费拆一条，再决定要不要买云端分钟",
-  endBody: "免费版在本机跑完整条流程：转写、打分、9:16 取景、720p 无水印导出。",
-  endCta: "去拆第一条长视频",
+    "Cloud minutes reset each calendar month: unused minutes do not roll over, and the allowance restores on the first of the next month. On-device processing never uses your allowance. You can cancel a subscription at any time and keep using the rest of the current period.",
+  endTitle: "Clip one video free, then decide about cloud minutes",
+  endBody:
+    "The free tier runs the whole flow on your device: transcribe, score, 9:16 reframing and watermark-free 720p export.",
+  endCta: "Clip your first long video",
 };
 
 /** The price rows, from the pricing contract: what the buyer pays today, what
@@ -39,39 +40,39 @@ export type PlanCard = {
 export const PRICING_PLANS: PlanCard[] = [
   {
     id: "free",
-    name: "免费版",
+    name: "Free",
     figure: {
       month: { amount: "$0" },
       year: { amount: "$0" },
     },
     ctas: {
-      month: { label: "免费开始剪辑", href: "/" },
-      year: { label: "免费开始剪辑", href: "/" },
+      month: { label: "Start clipping free", href: "/" },
+      year: { label: "Start clipping free", href: "/" },
     },
   },
   {
     id: "pro",
-    name: "专业版",
-    badge: "最多人选",
+    name: "Pro",
+    badge: "Most popular",
     figure: {
-      month: { amount: "$4", was: "$9", per: "首月", note: "之后 $9/月；首月优惠每位客户仅限一次" },
-      year: { amount: "$7.50", per: "/月", note: "按年 $90 计费，比月付省 17%" },
+      month: { amount: "$4", was: "$9", per: "first month", note: "Then $9/month. First-month price: once per customer" },
+      year: { amount: "$7.50", per: "/mo", note: "Billed $90/year — saves 17% vs monthly" },
     },
     ctas: {
-      month: { label: "订阅专业版", href: "/api/pay/checkout?plan=pro" },
-      year: { label: "按年订阅专业版", href: "/api/pay/checkout?plan=pro-annual" },
+      month: { label: "Subscribe to Pro", href: "/api/pay/checkout?plan=pro" },
+      year: { label: "Subscribe to Pro yearly", href: "/api/pay/checkout?plan=pro-annual" },
     },
   },
   {
     id: "studio",
-    name: "工作室版",
+    name: "Studio",
     figure: {
-      month: { amount: "$19", per: "/月" },
-      year: { amount: "$15.83", per: "/月", note: "按年 $190 计费，比月付省 17%" },
+      month: { amount: "$19", per: "/mo" },
+      year: { amount: "$15.83", per: "/mo", note: "Billed $190/year — saves 17% vs monthly" },
     },
     ctas: {
-      month: { label: "订阅工作室版", href: "/api/pay/checkout?plan=studio" },
-      year: { label: "按年订阅工作室版", href: "/api/pay/checkout?plan=studio-annual" },
+      month: { label: "Subscribe to Studio", href: "/api/pay/checkout?plan=studio" },
+      year: { label: "Subscribe to Studio yearly", href: "/api/pay/checkout?plan=studio-annual" },
     },
   },
 ];

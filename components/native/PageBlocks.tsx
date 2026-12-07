@@ -50,7 +50,7 @@ function CheckedDate({ value }: { value: string }) {
   const day = value.slice(0, 10);
   return (
     <figcaption className="pg-checked">
-      核查日期 <time dateTime={value}>{day}</time>
+      Last checked <time dateTime={value}>{day}</time>
     </figcaption>
   );
 }
@@ -175,7 +175,7 @@ export function PageSections({
 
 export function PageFaq({
   faq,
-  title = "常见问题",
+  title = "FAQ",
 }: {
   faq?: { question: string; answer: string }[];
   title?: string;

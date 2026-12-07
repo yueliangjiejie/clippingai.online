@@ -271,7 +271,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   }
   // No platform "Sources" strip under the page. It listed every link in the
   // copy under every page (Beat Maker: Soundation and Soundtrap under each
-  // guide and the About; owner 2026-11-13: "source不应该显示在生成的站点上").
+  // guide and the About; owner 2026-11-13: "source should not show on the generated site").
   // Links stay inline where the copy and the page's own design put them, and
   // zero outbound links is a warning, not a failure (#2769).
   const v = config.visual;

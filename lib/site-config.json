@@ -1,19 +1,19 @@
 {
-  "title": "AI 视频剪辑工具：长视频免费拆成竖屏片段",
-  "description": "把 20 分钟以上的口播、访谈、播客放进浏览器，本机转写、逐段打分、出 5–10 条带字幕的 9:16 片段；原片不上传，免费档 720p 无水印。",
-  "brandName": "AI 视频剪辑工具",
-  "domain": "ai.shipsite-preview.dev",
-  "language": "zh",
+  "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
+  "description": "Drop a 20-minute-plus talking-head video, interview or podcast into your browser: on-device transcription, per-segment scoring, and 5–10 captioned 9:16 clips. No upload — your media stays on your machine — and the free plan exports 720p with no watermark.",
+  "brandName": "ClippingAI",
+  "domain": "clippingai.online",
+  "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI 视频剪辑工具：长视频免费拆成竖屏片段",
-      "description": "把 20 分钟以上的中文长视频放进浏览器：本机转写带时间码、逐段打分，出 5–10 条 9:16 片段与发布顺序；原片不上传，免费档 720p 无水印。",
+      "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
+      "description": "Load a 20-minute-plus long video in your browser: on-device transcription with timecodes, per-segment scoring, and 5–10 ranked 9:16 clips with a publishing order. No upload; the free plan exports 720p with no watermark.",
       "index": true,
       "canonical": "/",
-      "navLabel": "首页",
+      "navLabel": "Home",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -47,11 +47,11 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "AI 视频剪辑工具 价格：免费本机跑，付费档即将开放",
-      "description": "免费版本机转写、打分与 720p 无水印导出，结果永久可用；专业版与工作室版的云端转写额度即将公布。与 OpusClip、VIDIO 的差别看得见。",
+      "title": "ClippingAI Pricing: free on your machine, paid plans coming soon",
+      "description": "The free plan does transcription, scoring and watermark-free 720p export in your browser, and your results stay yours forever; cloud transcription allowances for Pro and Studio will be announced soon. See exactly how it differs from OpusClip and VIDIO.",
       "index": true,
       "canonical": "/pricing/",
-      "navLabel": "价格",
+      "navLabel": "Pricing",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -76,11 +76,11 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "联系 AI 视频剪辑工具：反馈、计费与数据请求",
-      "description": "AI 视频剪辑工具的联系页：结果异常、批量导出、计费与数据删除请求分别怎么写、该附上什么、多久回复。",
+      "title": "Contact ClippingAI: feedback, billing and data requests",
+      "description": "The ClippingAI contact page: how to report a wrong result, ask about batch export, billing or a data deletion request, what to include and how soon we reply.",
       "index": true,
       "canonical": "/contact/",
-      "navLabel": "联系 AI 视频剪辑工具：反馈、计费与数据请求",
+      "navLabel": "Contact ClippingAI: feedback, billing and data requests",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -103,11 +103,11 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "AI 视频剪辑工具的隐私政策：素材不上传与云端转写",
-      "description": "AI 视频剪辑工具怎么处理你的文件与账户信息：本机处理时素材不上传，云端转写时上传什么、保存什么，以及你的删除与导出权利。",
+      "title": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
+      "description": "How ClippingAI handles your files and account data: on-device processing never uploads your media, what cloud transcription uploads and keeps, and your deletion and export rights.",
       "index": true,
       "canonical": "/privacy/",
-      "navLabel": "AI 视频剪辑工具的隐私政策：素材不上传与云端转写",
+      "navLabel": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -130,11 +130,11 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "AI 视频剪辑工具使用条款：账户、素材与导出",
-      "description": "AI 视频剪辑工具的使用条款：账户与付费档、你上传素材的责任、导出文件的 AI 生成标识、禁止用途，以及免费在本机跑的范围。",
+      "title": "ClippingAI Terms of use: accounts, media and exports",
+      "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you load, AI-generated labels on exports, prohibited uses, and what the free on-device tier covers.",
       "index": true,
       "canonical": "/terms/",
-      "navLabel": "AI 视频剪辑工具使用条款：账户、素材与导出",
+      "navLabel": "ClippingAI Terms of use: accounts, media and exports",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -157,11 +157,11 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
-      "description": "AI 视频剪辑工具只用两项本地存储：工具设置与统计种子；不投放广告追踪。本页列明名称、用途、期限与清理方法。",
+      "title": "ClippingAI Cookie notice: what is stored and how to clear it",
+      "description": "ClippingAI keeps only two local storage items: tool settings and an analytics seed; it runs no ad tracking. This page lists each item's name, purpose, lifetime and how to clear it.",
       "index": true,
       "canonical": "/cookies/",
-      "navLabel": "AI 视频剪辑工具 Cookie 说明：存了什么、怎么清",
+      "navLabel": "ClippingAI Cookie notice: what is stored and how to clear it",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -184,11 +184,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "AI 视频剪辑工具退款与取消：订阅与云端分钟（即将开放）",
-      "description": "AI 视频剪辑工具退款与取消怎么走：付费档开放后取消在哪一步生效、首月优惠为什么不能重复、已用云端分钟怎么算，以及隐私删除怎么申请。",
+      "title": "ClippingAI Refunds and cancellation: subscriptions and cloud minutes (coming soon)",
+      "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect once paid plans open, why the first-month offer cannot repeat, how used cloud minutes count, and how to request deletion under privacy.",
       "index": true,
       "canonical": "/refund/",
-      "navLabel": "AI 视频剪辑工具退款与取消：订阅、首月优惠与云端分钟",
+      "navLabel": "ClippingAI Refunds and cancellation: subscriptions, first-month offer and cloud minutes",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -211,11 +211,11 @@
   ],
   "nav": [
     {
-      "label": "首页",
+      "label": "Home",
       "href": "/"
     },
     {
-      "label": "价格",
+      "label": "Pricing",
       "href": "/pricing/"
     }
   ],
@@ -229,22 +229,22 @@
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "首屏是一行两条：左支（七栏）是标题、品牌自述句、导语与两个文字链接，右支（五栏）是一张 21:9 横带照片；工作台卡横贯",
-    "navigationModel": "页眉：左侧品牌字标，三个链接成组靠左，右侧一个描边次按钮『开始剪辑』回到工作台——它不用实心黄，首屏唯一的实心强调按钮留",
-    "heroComposition": "标题左支压普鲁士蓝地面；右支一张 21:9 圆角横带与标题同一顶线；工作台卡横贯整幅在其下，卡顶边的时间码标尺是首屏唯一",
-    "radiusFamily": "一个圆角族：卡片 18px、控件 10px、图片 16px，不做胶囊。",
-    "buttonGeometry": "实心矩形，48px 高、10px 圆角；主按钮唯一高光笔黄填充、深墨字；次按钮透明底 + 2px 纸白描边；未就绪保持同",
-    "surfaceTreatment": "面板是地面的一个明度台阶（#234A74 浮在 #1B3B5F 上），卡内活区再上一阶为 #2A5482；不描边、不投影",
-    "backgroundTexture": "无纹理：地面是平的普鲁士蓝；唯一的『质地』是代码画出来的时间码标尺与进度条。",
-    "dataDisplay": "数字一律 tabular-nums：时间码写成 M:SS.s，分数写成 0–100 的整数，分项分挂在综合分下方一行；候",
-    "iconLanguage": "2px 描边线性图标（24 栅格）：上传、文件、播放、暂停、下载、微调、导出；没有色块底托，也不给每张卡配图标。",
+    "layoutArchetype": "First screen is a two-column row: the left branch (seven columns) holds the headline, brand line, lede and two text links; the right branch (five columns) a 21:9 banner photo; the workbench card spans below",
+    "navigationModel": "Header: brand wordmark left, three links grouped left, an outlined secondary button 'Start clipping' on the right returning to the workbench — it does not use the solid yellow, which stays the only solid accent button above the fold",
+    "heroComposition": "The headline sits on the Prussian-blue ground on the left; the right branch a 21:9 rounded banner on the same top line as the headline; the workbench card spans the full width below, and the timecode ruler on its top edge is the signature element above the fold",
+    "radiusFamily": "One radius family: cards 18px, controls 10px, images 16px; no pills.",
+    "buttonGeometry": "Solid rectangles, 48px tall, 10px radius; the primary button is the only highlighter-yellow fill with dark-ink text; secondary buttons transparent with a 2px paper-white border; the not-ready state keeps the same geometry",
+    "surfaceTreatment": "Panels are one luminance step up from the ground (#234A74 on #1B3B5F), active areas inside a card step up again to #2A5482; no borders, no shadows",
+    "backgroundTexture": "No texture: the ground is flat Prussian blue; the only texture is the code-drawn timecode ruler and progress bars.",
+    "dataDisplay": "All numerals use tabular-nums: timecodes as M:SS.s, scores as 0–100 integers, subscores on one line under the overall score; candidates",
+    "iconLanguage": "2px stroke line icons on a 24px grid: upload, file, play, pause, download, adjust, export; no colored chip behind them, and not every card gets an icon.",
     "sectionSequence": [],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "标尺上的黄条在阶段推进时滑到当前刻度（240ms，缓出）",
-      "文稿逐句浮现：位移 6px、透明度 0→1，句间 12ms 递增",
-      "进度条随实际速度填充，预计剩余时间以数字跳变，不做脉冲"
+      "The yellow bar on the ruler slides to the current tick as each phase advances (240ms, ease-out)",
+      "Transcript sentences fade in one by one: 6px offset, opacity 0→1, 12ms stagger",
+      "The progress bar fills at the real processing speed; the estimated time remaining ticks as a number, never pulsing"
     ],
     "typeScale": 1.5,
     "headingWeight": 500,
@@ -266,20 +266,20 @@
       "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC','PingFang SC',sans-serif"
     },
     "variantDefaults": {
-      "cards": "面板卡：24px 内边距、无描边无阴影、标题 20px、正文 17px、行高 1.75；一组卡等高。",
-      "hero": "站酷庆科黄油体 500，clamp(32px,3.5vw,52px)，行高 1.22，左对齐，两行以内；h1 用冻结稿标",
-      "tool": "工作台卡：卡面 #234A74、18px 圆角、24px 内边距；顶边一条时间码标尺（五格刻度，当前格压黄条）；四舱并排",
-      "media": "照片一律圆角 16px、饱和度降到 .82、亮度压到 .94；图注 14px 次级色，单行限 34 字。",
-      "table": "真表格：首列行标签，其余列等宽；行间靠明度交替分层，只有表头下一条 1px；≤900px 转成带 data-label",
-      "faq": "单列问答，问句 17px 加粗同字号，答句正文色；问答之间 24px 间距，不画线不折叠。",
-      "steps": "步骤编号用正文同字号的普通数字，不做徽章；每步 h3 + 一段说明，步骤之间 32px。",
-      "button": "主按钮唯一实心高光笔黄 #F5C84B、深墨字 #14263C、48px 高、10px 圆角、左右 22px 内边距；悬",
-      "upload": "Upload area 上传区：卡内一整块 2px 虚线投放区（描边用钢青 #8FC3D9，对卡面 #234A74 约",
-      "input": "Text input 输入框：最小高 48px、2px 钢青 #8FC3D9 边框、10px 圆角、#2A5482 底、",
-      "select": "Select 下拉：与输入同族，48px 高、2px 钢青边框、appearance:none、右侧自绘双线段箭头；ho",
-      "slider": "Slider 滑轨：4px 轨道 rgba(244,241,232,.32)、自绘 20px 圆形 thumb（黄底 +"
+      "cards": "Panel cards: 24px padding, no border or shadow, 20px headings, 17px body, 1.75 line-height; cards in a group are equal height.",
+      "hero": "ZCOOL KuaiLe-weight display at 500, clamp(32px,3.5vw,52px), 1.22 line-height, left-aligned, within two lines; the h1 uses the frozen copy's headline",
+      "tool": "Workbench card: face #234A74, 18px radius, 24px padding; a timecode ruler along its top edge (five ticks, the current one under a yellow bar); four bays side by side",
+      "media": "Photos always 16px radius, saturation down to .82, brightness to .94; captions 14px secondary color, one line of at most 34 characters.",
+      "table": "Real table: row labels in the first column, equal-width remaining columns; rows separated by alternating luminance, a single 1px rule under the header; below 900px it becomes data-label rows",
+      "faq": "Single-column Q&A, questions 17px bold at body size, answers in body color; 24px spacing between pairs, no rules, no accordion.",
+      "steps": "Step numbers are plain numerals at body size, no badges; each step is an h3 plus one paragraph, 32px between steps.",
+      "button": "The primary button is the only solid highlighter yellow #F5C84B with dark-ink text #14263C, 48px tall, 10px radius, 22px side padding; on hover",
+      "upload": "Upload area: one full-width 2px dashed drop zone inside the card (steel-cyan #8FC3D9 border, about 3:1 against the card face #234A74)",
+      "input": "Text input: minimum 48px tall, 2px steel-cyan #8FC3D9 border, 10px radius, #2A5482 fill,",
+      "select": "Select: same family as inputs, 48px tall, 2px steel-cyan border, appearance:none, a hand-drawn two-stroke chevron on the right; on hover",
+      "slider": "Slider: 4px track rgba(244,241,232,.32), a hand-drawn 20px round thumb (yellow fill with"
     },
-    "aestheticDirection": "普鲁士蓝工作台上的高光笔",
+    "aestheticDirection": "Highlighter on a Prussian-blue workbench",
     "customDialect": {
       "space": {
         "related": 1,
@@ -296,8 +296,8 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "一条长片，值得发出去的只有几段。",
-      "lede": "把一条 20 分钟以上的中文长视频选进浏览器，本机转写、逐段打分、竖屏裁剪，拿走 5–10 条带字幕的片段。"
+      "headline": "One long video, only a few segments worth posting.",
+      "lede": "Load a 20-minute-plus long video in your browser, transcribe on your machine, score each segment, crop to vertical, and walk away with 5–10 captioned clips."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -318,7 +318,7 @@
               "children": [
                 {
                   "type": "hero",
-                  "variant": "普鲁士蓝地面上的两行庆科黄油体标题（32–52px），其下一行高光笔黄的品牌自述句，再下一句导语 17px 限 30 字",
+                  "variant": "A two-line display headline on the Prussian-blue ground (32–52px), one highlighter-yellow brand line under it, then a 17px lede of at most 30 characters",
                   "emphasis": "lead"
                 }
               ]
@@ -329,7 +329,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "首屏右支的 21:9 圆角横带照片（hero-subject，锚在 /），与标题同一顶线；不压标题、不与工具卡相接",
+                  "variant": "The 21:9 rounded banner photo in the first screen's right branch (hero-subject, anchored on /), on the same top line as the headline; it never sits behind the headline nor touches the tool card",
                   "emphasis": "quiet"
                 }
               ]
@@ -346,7 +346,7 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "工作台卡左舱：卡顶边横贯整张卡的是代码绘制的 00:00→成片 时间码标尺（五格刻度，当前格压黄条）；空状态只有虚线投放",
+                  "variant": "Workbench card, first bay: a code-drawn 00:00→final timecode ruler spans the whole card's top edge (five ticks, the current one under a yellow bar); the empty state is just the dashed drop zone",
                   "emphasis": "lead",
                   "capability": "transcribe-file"
                 }
@@ -358,7 +358,7 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "工作台卡中舱：未输入时不绘制；有文稿后长出 5–10 条候选行，每行左侧综合分（30px 数字）、中间一行中文理由与起止",
+                  "variant": "Workbench card, second bay: not drawn until input; once a transcript exists it grows 5–10 candidate rows, each with the overall score on the left (30px numeral), a one-line selection reason and timecodes in the middle",
                   "capability": "score-highlights"
                 }
               ]
@@ -369,7 +369,7 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "工作台卡第三舱：9:16 取景示意图与原画面对照（代码绘制，不摆空框），下方逐段时间码与主体中心百分比；一条微调滑轨（自",
+                  "variant": "Workbench card, third bay: a code-drawn 9:16 framing diagram beside the original frame (no empty placeholder boxes), per-segment timecodes and subject-center percentages below; one fine-tune slider (hand-drawn",
                   "capability": "crop-portrait"
                 }
               ]
@@ -380,7 +380,7 @@
               "children": [
                 {
                   "type": "tool",
-                  "variant": "工作台卡第四舱：清晰度一个自绘下拉（720p / 1080p）、一个黄色主按钮『导出片段』；导出后同一位置列出三个文件（",
+                  "variant": "Workbench card, fourth bay: one hand-drawn quality select (720p / 1080p) and one yellow primary button 'Export clip'; after exporting, three files are listed in the same spot (",
                   "capability": "export-clips"
                 }
               ]
@@ -396,7 +396,7 @@
               "children": [
                 {
                   "type": "steps",
-                  "variant": "四步竖排：编号用正文同字号普通数字，每步 h3 + 一段说明；步骤之间靠 22px 留白分开，不画线不做卡",
+                  "variant": "Four steps stacked: numbers are plain numerals at body size, each step an h3 plus one paragraph; separated by 22px whitespace, no rules, no cards",
                   "source": "how-it-works"
                 }
               ]
@@ -407,7 +407,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "figure 4:3 圆角 16px，图注 14px 单行限 30 字，压在图片下方左对齐"
+                  "variant": "A 4:3 figure, 16px radius, 14px caption of at most 30 characters under the image, left-aligned"
                 }
               ]
             }
@@ -422,7 +422,7 @@
               "children": [
                 {
                   "type": "table",
-                  "variant": "真表格：首列行标签左对齐，另两列等宽；行间靠明度交替分层，只有表头下一条 1px 分隔；窄屏转成带行标签的行卡",
+                  "variant": "Real table: row labels left-aligned in the first column, the other two columns equal width; rows separated by alternating luminance, a single 1px rule under the header; narrow screens turn rows into labeled cards",
                   "source": "free-vs-cloud",
                   "mobilePresentation": "cards"
                 }
@@ -439,7 +439,7 @@
               "children": [
                 {
                   "type": "cards",
-                  "variant": "五条无图标横条卡：标题 19px、正文 16px，卡面无描边无阴影，只比地面亮一级；每条之间 14px",
+                  "variant": "Five icon-free horizontal cards: 19px titles, 16px body, faces one luminance step above the ground, no borders or shadows; 14px between them",
                   "source": "limits"
                 }
               ]
@@ -450,7 +450,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "竖长 figure，圆角 16px，图下一行图注"
+                  "variant": "A tall portrait figure, 16px radius, one caption line under it"
                 }
               ]
             }
@@ -465,7 +465,7 @@
               "children": [
                 {
                   "type": "faq",
-                  "variant": "单列问答：问句 17px 加粗同字号、答句正文色；问答之间只靠 22px 间距分隔，不画线不做折叠面板"
+                  "variant": "Single-column Q&A: questions 17px bold at body size, answers in body color; separated only by 22px spacing, no rules, no accordion"
                 }
               ]
             },
@@ -475,7 +475,7 @@
               "children": [
                 {
                   "type": "actions",
-                  "variant": "安静的侧栏：回工具的链接 + 一行套餐提示（免费本机跑，云端转写 $9/月起）"
+                  "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud transcription from $9/month)"
                 }
               ]
             }
@@ -504,7 +504,7 @@
                 "children": [
                   {
                     "type": "hero",
-                    "variant": "与首页同一套标题字，两行以内，价格数字用 tabular-nums",
+                    "variant": "Same heading style as Home, two lines max, Pricing numbers in tabular-nums",
                     "emphasis": "lead"
                   }
                 ]
@@ -515,7 +515,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "一段导语与价格页的入口链接行",
+                    "variant": "One intro paragraph plus the entry link row to Pricing",
                     "emphasis": "quiet"
                   }
                 ]
@@ -531,7 +531,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "三张方案卡并排；卡上方一个自绘的月付/年付切换（默认月付）；专业版卡比另两张亮一级并带一枚非胶囊的高光笔黄短条；每张卡：",
+                    "variant": "Three plan cards side by side; a hand-drawn monthly/annual toggle above them (monthly default); the Pro card is one luminance step brighter than the other two with a short non-pill highlighter-yellow bar; each card:",
                     "source": "plans"
                   }
                 ]
@@ -547,7 +547,7 @@
                 "children": [
                   {
                     "type": "table",
-                    "variant": "真表格，四列；行间明度交替，只用表头下一条分隔线",
+                    "variant": "A real table, four columns; rows alternate in luminance, the only rule under the header",
                     "source": "comparison",
                     "mobilePresentation": "cards"
                   }
@@ -564,7 +564,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "账单与取消这一段导语，接问答"
+                    "variant": "A billing-and-cancellation lede, then the FAQ"
                   }
                 ]
               },
@@ -574,7 +574,7 @@
                 "children": [
                   {
                     "type": "statusStrip",
-                    "variant": "信任行：安全结账、随时取消、退款说明的链接"
+                    "variant": "A trust row: links for secure checkout, cancel anytime, refunds"
                   }
                 ]
               }
@@ -606,7 +606,7 @@
                 "children": [
                   {
                     "type": "hero",
-                    "variant": "与首页同标题字，两行内",
+                    "variant": "Same heading style as Home, two lines max",
                     "emphasis": "lead"
                   }
                 ]
@@ -617,7 +617,7 @@
                 "children": [
                   {
                     "type": "actions",
-                    "variant": "留言表单的入口（写留言表单）与价格页链接，一个是次按钮、一个是文字链接"
+                    "variant": "Entry to the message form (write a message) plus a Pricing link, one secondary button and one text link"
                   }
                 ]
               }
@@ -632,7 +632,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "四类来信的导语与列表，单列 36em 行宽",
+                    "variant": "A lede and list for the four kinds of messages, single column at a 36em measure",
                     "source": "what-to-write"
                   }
                 ]
@@ -648,7 +648,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "四张无图标横条卡，标题 20px、正文 17px",
+                    "variant": "Four icon-free horizontal cards, 20px titles, 17px body",
                     "source": "what-to-include"
                   }
                 ]
@@ -659,7 +659,7 @@
                 "children": [
                   {
                     "type": "steps",
-                    "variant": "两段时间线：提交后会发生什么、处理结果怎么回来；外加一句回复时长",
+                    "variant": "Two short timelines: what happens after you submit and how the answer comes back; plus one line on reply time",
                     "source": "response-time"
                   }
                 ]
@@ -675,7 +675,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "三张横条卡，安静一级，不用警示色",
+                    "variant": "Three horizontal cards, one step quieter, no warning colors",
                     "source": "not-here"
                   }
                 ]
@@ -691,7 +691,7 @@
                 "children": [
                   {
                     "type": "steps",
-                    "variant": "三条并列的写法建议，编号用正文同字号普通数字",
+                    "variant": "Three parallel writing tips, numbered with plain numerals at body size",
                     "source": "how-to-write"
                   }
                 ]
@@ -702,7 +702,7 @@
                 "children": [
                   {
                     "type": "statusStrip",
-                    "variant": "一行小字：表单内容只保存在本站后台，站长处理时能看到"
+                    "variant": "One small-print line: the form's contents are stored only in this site's backend and are visible to the owner when handled"
                   }
                 ]
               }
@@ -730,7 +730,7 @@
                 "children": [
                   {
                     "type": "hero",
-                    "variant": "普鲁士蓝地面上的两行庆科黄油体标题（32–52px），其下一行高光笔黄的品牌自述句，再下一句导语 17px 限 30 字",
+                    "variant": "A two-line display headline on the Prussian-blue ground (32–52px), one highlighter-yellow brand line under it, then a 17px lede of at most 30 characters",
                     "emphasis": "lead"
                   }
                 ]
@@ -741,7 +741,7 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "首屏右支的 21:9 圆角横带照片（hero-subject，锚在 /），与标题同一顶线；不压标题、不与工具卡相接",
+                    "variant": "The 21:9 rounded banner photo in the first screen's right branch (hero-subject, anchored on /), on the same top line as the headline; it never sits behind the headline nor touches the tool card",
                     "emphasis": "quiet"
                   }
                 ]
@@ -758,7 +758,7 @@
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "工作台卡左舱：卡顶边横贯整张卡的是代码绘制的 00:00→成片 时间码标尺（五格刻度，当前格压黄条）；空状态只有虚线投放",
+                    "variant": "Workbench card, first bay: a code-drawn 00:00→final timecode ruler spans the whole card's top edge (five ticks, the current one under a yellow bar); the empty state is just the dashed drop zone",
                     "emphasis": "lead",
                     "capability": "transcribe-file"
                   }
@@ -770,7 +770,7 @@
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "工作台卡中舱：未输入时不绘制；有文稿后长出 5–10 条候选行，每行左侧综合分（30px 数字）、中间一行中文理由与起止",
+                    "variant": "Workbench card, second bay: not drawn until input; once a transcript exists it grows 5–10 candidate rows, each with the overall score on the left (30px numeral), a one-line selection reason and timecodes in the middle",
                     "capability": "score-highlights"
                   }
                 ]
@@ -781,7 +781,7 @@
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "工作台卡第三舱：9:16 取景示意图与原画面对照（代码绘制，不摆空框），下方逐段时间码与主体中心百分比；一条微调滑轨（自",
+                    "variant": "Workbench card, third bay: a code-drawn 9:16 framing diagram beside the original frame (no empty placeholder boxes), per-segment timecodes and subject-center percentages below; one fine-tune slider (hand-drawn",
                     "capability": "crop-portrait"
                   }
                 ]
@@ -792,7 +792,7 @@
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "工作台卡第四舱：清晰度一个自绘下拉（720p / 1080p）、一个黄色主按钮『导出片段』；导出后同一位置列出三个文件（",
+                    "variant": "Workbench card, fourth bay: one hand-drawn quality select (720p / 1080p) and one yellow primary button 'Export clip'; after exporting, three files are listed in the same spot (",
                     "capability": "export-clips"
                   }
                 ]
@@ -808,7 +808,7 @@
                 "children": [
                   {
                     "type": "steps",
-                    "variant": "四步竖排：编号用正文同字号普通数字，每步 h3 + 一段说明；步骤之间靠 22px 留白分开，不画线不做卡",
+                    "variant": "Four steps stacked: numbers are plain numerals at body size, each step an h3 plus one paragraph; separated by 22px whitespace, no rules, no cards",
                     "source": "how-it-works"
                   }
                 ]
@@ -819,7 +819,7 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "figure 4:3 圆角 16px，图注 14px 单行限 30 字，压在图片下方左对齐"
+                    "variant": "A 4:3 figure, 16px radius, 14px caption of at most 30 characters under the image, left-aligned"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "children": [
                   {
                     "type": "table",
-                    "variant": "真表格：首列行标签左对齐，另两列等宽；行间靠明度交替分层，只有表头下一条 1px 分隔；窄屏转成带行标签的行卡",
+                    "variant": "Real table: row labels left-aligned in the first column, the other two columns equal width; rows separated by alternating luminance, a single 1px rule under the header; narrow screens turn rows into labeled cards",
                     "source": "free-vs-cloud",
                     "mobilePresentation": "cards"
                   }
@@ -851,7 +851,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "五条无图标横条卡：标题 19px、正文 16px，卡面无描边无阴影，只比地面亮一级；每条之间 14px",
+                    "variant": "Five icon-free horizontal cards: 19px titles, 16px body, faces one luminance step above the ground, no borders or shadows; 14px between them",
                     "source": "limits"
                   }
                 ]
@@ -862,7 +862,7 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "竖长 figure，圆角 16px，图下一行图注"
+                    "variant": "A tall portrait figure, 16px radius, one caption line under it"
                   }
                 ]
               }
@@ -877,7 +877,7 @@
                 "children": [
                   {
                     "type": "faq",
-                    "variant": "单列问答：问句 17px 加粗同字号、答句正文色；问答之间只靠 22px 间距分隔，不画线不做折叠面板"
+                    "variant": "Single-column Q&A: questions 17px bold at body size, answers in body color; separated only by 22px spacing, no rules, no accordion"
                   }
                 ]
               },
@@ -887,7 +887,7 @@
                 "children": [
                   {
                     "type": "actions",
-                    "variant": "安静的侧栏：回工具的链接 + 一行套餐提示（免费本机跑，云端转写 $9/月起）"
+                    "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud transcription from $9/month)"
                   }
                 ]
               }
@@ -904,23 +904,23 @@
   "toolSpecs": [
     {
       "id": "transcribe-file",
-      "title": "本机转写长视频",
-      "jtbd": "读取访客在本机选择的视频或音频文件，用浏览器内的语音识别模型转写为逐句中文文稿，每句带起始与结束时间码（秒，精确到 0.1 秒），并显示已完成百分比与随实际速度修正的预计剩余时间。",
+      "title": "On-device transcription of long videos",
+      "jtbd": "Reads the video or audio file the visitor picks on their machine and transcribes it in the browser with an on-device speech model into per-sentence text, each sentence with start and end timecodes (seconds, to 0.1 s), showing completed percentage and an estimated time remaining corrected by real speed.",
       "inputs": [
         {
           "id": "media",
           "kind": "file",
-          "label": "选入视频或音频",
+          "label": "Choose a video or audio file",
           "required": true,
           "typical": {
             "kind": "video",
-            "profile": "一条 20 分钟以上的中文口播或访谈，1080p MP4/MOV，200 MB–2 GB"
+            "profile": "A 20-minute-plus talking-head video or interview, 1080p MP4/MOV, 200 MB–2 GB"
           }
         }
       ],
       "output": {
-        "label": "逐句文稿与进度",
-        "description": "第一行是读取到的素材时长与预估耗时，时长写成 M:SS.s（例如 0:02.0）这种一位小数的形式；下面是逐句列表，每行左端一个同格式的起始时间码，右侧是该句中文。运行中同一位置显示当前阶段、已完成百分比和按实际速度修正后的预计剩余时间。"
+        "label": "Per-sentence transcript and progress",
+        "description": "The first line shows the detected media duration and estimated processing time, the duration in one-decimal M:SS.s form (for example 0:02.0); below it the per-sentence list, each row with a start timecode in the same format on the left and the sentence on the right. While running, the same spot shows the current phase, completed percentage and an estimated time remaining corrected by real speed."
       },
       "acceptance": [
         {
@@ -933,7 +933,7 @@
             },
             {
               "kind": "contains",
-              "value": "未检测到语音"
+              "value": "No speech detected"
             }
           ],
           "files": {
@@ -950,7 +950,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "先选入一个视频或音频文件"
+              "value": "Choose a video or audio file first"
             }
           ],
           "files": {
@@ -961,48 +961,48 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "语音识别用浏览器内的开源 Whisper 类模型在本机运行；模型文件在按下开始之后才下载并缓存，选入的视频与音频字节不出设备。"
+      "privacyNote": "Speech recognition runs on your machine with an open-source Whisper-class model in the browser; the model file downloads and caches only after you press start, and the bytes of the video or audio you choose never leave your device."
     },
     {
       "id": "score-highlights",
-      "title": "四维打分与候选排序",
-      "jtbd": "把文稿拆成语句后按开场钩子、信息密度、完整表达、情绪峰值四项各 0–25 分打分，输出 0–100 综合分、每条候选的中文选段理由与起止时间码，并按分数从高到低给出 5–10 条候选与发布顺序建议。",
+      "title": "Four-dimension scoring and candidate ranking",
+      "jtbd": "Splits the transcript into sentences and scores each on four dimensions — opening hook, information density, complete thought, emotional peak — at 0–25 each, outputs a 0–100 overall score, a one-line selection reason and start/end timecodes per candidate, and ranks 5–10 candidates with a suggested publishing order.",
       "inputs": [
         {
           "id": "transcript",
           "kind": "text",
-          "label": "逐句文稿",
-          "placeholder": "每行一句，句首带起始时间码，例如：00:12.4 我第一年做账号只有三十八个粉丝。",
+          "label": "Per-sentence transcript",
+          "placeholder": "One sentence per line with a start timecode, e.g. 00:12.4 In my first year I had thirty-eight followers.",
           "required": true,
           "multiline": true,
           "typical": {
             "kind": "text",
-            "profile": "一条 20 分钟长片的逐句文稿，约 300–400 句、6000–9000 字，每句句首带起始时间码"
+            "profile": "A 20-minute long video's per-sentence transcript, about 300-400 sentences, each line starting with its timecode"
           }
         }
       ],
       "output": {
-        "label": "候选清单与发布顺序",
-        "description": "按综合分从高到低排列的候选行：综合分（0–100）、四项分项分（各 0–25）、一行中文选段理由、起止时间码（M:SS.s）；末尾一行写出发布顺序建议。"
+        "label": "Candidate list and publishing order",
+        "description": "Candidate rows ranked by overall score: overall score (0–100), four subscores (0–25 each), a one-line selection reason, start/end timecodes (M:SS.s); a final line suggests the publishing order."
       },
       "acceptance": [
         {
           "id": "three-sentences",
           "given": {
-            "transcript": "00:00.0 我第一年做账号只有三十八个粉丝。\n00:03.5 后来我发现爆款都只做一件事：把结论放在前三秒。\n00:08.2 所以我把这套方法拆成了三步。"
+            "transcript": "00:00.0 In my first year my account had only 38 followers.\n00:03.5 Then I found out every viral video does one thing: it puts the conclusion in the first three seconds.\n00:08.2 So I broke that method down into three steps."
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "综合分"
+              "value": "Overall score"
             },
             {
               "kind": "contains",
-              "value": "开场钩子"
+              "value": "Opening hook"
             },
             {
               "kind": "contains",
-              "value": "发布顺序"
+              "value": "Publishing order"
             }
           ]
         },
@@ -1014,7 +1014,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "先放入逐句文稿"
+              "value": "Paste a per-sentence transcript first"
             }
           ],
           "expectedState": "error"
@@ -1022,32 +1022,32 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "打分在访客的浏览器里按四项规则计算，文稿不上传。"
+      "privacyNote": "Scoring runs in the visitor's browser against the four rules; the transcript is not uploaded."
     },
     {
       "id": "crop-portrait",
-      "title": "9:16 裁剪轨迹",
-      "jtbd": "对选定片段按人脸或画面主体的位置生成 9:16 竖屏裁剪轨迹，逐段时间码给出主体中心横坐标百分比，同屏显示原画面与竖屏预览，并允许手动微调后重排。",
+      "title": "9:16 crop track",
+      "jtbd": "Generates a 9:16 vertical crop track for the chosen clip from face or subject position, gives the subject-center horizontal percentage per segment, shows the original frame and the vertical preview side by side, and lets you fine-tune and re-track by hand.",
       "inputs": [
         {
           "id": "media",
           "kind": "file",
-          "label": "选入视频",
+          "label": "Choose a video",
           "required": true,
           "typical": {
             "kind": "video",
-            "profile": "从上面选中的那一段候选，横屏 1080p，通常 20–60 秒"
+            "profile": "The candidate segment chosen above, landscape 1080p, usually 20–60 seconds"
           }
         },
         {
           "id": "offset",
           "kind": "number",
-          "label": "主体中心横坐标（%，50 为画面正中）"
+          "label": "Subject center x (%; 50 is the middle of the frame)"
         }
       ],
       "output": {
-        "label": "裁剪轨迹与竖屏预览",
-        "description": "一张标注了 9:16 的竖屏预览与原画面对照；下方逐段时间码一行，写明该段主体中心横坐标百分比（例如 0.0–2.0s 主体中心 50%）；改过微调值后按『重排裁剪轨迹』即按新值重算。"
+        "label": "Crop track and vertical preview",
+        "description": "A 9:16-labeled vertical preview beside the original frame; below it, one line per segment giving the subject-center horizontal percentage (for example 0.0–2.0s subject center 50%); after changing the fine-tune value, 'Re-track crop' recomputes with the new value."
       },
       "acceptance": [
         {
@@ -1099,33 +1099,33 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "画面分析与预览都在浏览器内完成，片段不上传。"
+      "privacyNote": "Frame analysis and preview happen in the browser; the clip is not uploaded."
     },
     {
       "id": "export-clips",
-      "title": "导出成片、字幕与剪辑清单",
-      "jtbd": "为选定片段生成逐句字幕时间轴，导出所选清晰度的无水印 MP4（免费档 720p、付费档 1080p，起始 2 秒含「AI 生成」显式标识、元数据含隐式标识）、同名 .srt 字幕与含分数、理由、时间码的剪辑清单 JSON。",
+      "title": "Export the clip, subtitles and edit manifest",
+      "jtbd": "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes.",
       "inputs": [
         {
           "id": "resolution",
           "kind": "select",
-          "label": "导出清晰度",
+          "label": "Export quality",
           "required": true,
           "options": [
             {
               "value": "720p",
-              "label": "720p（免费版）"
+              "label": "720p (free plan)"
             },
             {
               "value": "1080p",
-              "label": "1080p（付费档）"
+              "label": "1080p (paid plans)"
             }
           ]
         }
       ],
       "output": {
-        "label": "三个导出文件",
-        "description": "同一位置列出三个文件：片段 MP4（所选清晰度、无水印）、同名 .srt 字幕、剪辑清单 JSON（含分数、理由、时间码），并有一行小字说明起始 2 秒带「AI 生成」显式标识、元数据带隐式标识。"
+        "label": "Three export files",
+        "description": "Three files listed in the same spot: the clip MP4 (chosen quality, no watermark), a matching .srt subtitle file, and an edit-manifest JSON (scores, reasons, timecodes), with one small-print line noting the explicit 'AI-generated' label in the first 2 seconds and the implicit one in the metadata."
       },
       "acceptance": [
         {
@@ -1159,7 +1159,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "编码、字幕与清单都在浏览器内生成，成片不上传。"
+      "privacyNote": "Encoding, subtitles and the manifest are all generated in the browser; the finished clip is not uploaded."
     }
   ],
   "runtimeRequirements": {
@@ -1168,22 +1168,15 @@
       "file-transform"
     ],
     "toolPromises": [
-      "读取访客在本机选择的视频或音频文件，用浏览器内的语音识别模型转写为逐句中文文稿，每句带起始与结束时间码（秒，精确到 0.1 秒），并显示已完成百分比与随实际速度修正的预计剩余时间。",
-      "把文稿拆成语句后按开场钩子、信息密度、完整表达、情绪峰值四项各 0–25 分打分，输出 0–100 综合分、每条候选的中文选段理由与起止时间码，并按分数从高到低给出 5–10 条候选与发布顺序建议。",
-      "对选定片段按人脸或画面主体的位置生成 9:16 竖屏裁剪轨迹，逐段时间码给出主体中心横坐标百分比，同屏显示原画面与竖屏预览，并允许手动微调后重排。",
-      "为选定片段生成逐句字幕时间轴，导出所选清晰度的无水印 MP4（免费档 720p、付费档 1080p，起始 2 秒含「AI 生成」显式标识、元数据含隐式标识）、同名 .srt 字幕与含分数、理由、时间码的剪辑清单 JSON。"
+      "Reads the video or audio file the visitor picks on their machine and transcribes it in the browser with an on-device speech model into per-sentence text, each sentence with start and end timecodes (seconds, to 0.1 s), showing completed percentage and an estimated time remaining corrected by real speed.",
+      "Splits the transcript into sentences and scores each on four dimensions — opening hook, information density, complete thought, emotional peak — at 0–25 each, outputs a 0–100 overall score, a one-line selection reason and start/end timecodes per candidate, and ranks 5–10 candidates with a suggested publishing order.",
+      "Generates a 9:16 vertical crop track for the chosen clip from face or subject position, gives the subject-center horizontal percentage per segment, shows the original frame and the vertical preview side by side, and lets you fine-tune and re-track by hand.",
+      "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes."
     ],
     "requiresAuth": true,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1207,8 +1200,8 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "首屏第一行右支的一张横带：21:9、圆角 16px、overflow 裁切、object-fit cover，饱和度压到 .82、亮度 .94，与标题支同一顶线、宽五栏；它不压在标题背后，也不与工作台卡相接；≤900px 时移到工具卡之上，裁成 3:1。",
-      "shape": "21:9 圆角横带，占首屏右支五栏"
+      "treatment": "A banner in the first screen's right branch: 21:9, 16px radius, overflow crop, object-fit cover, saturation .82, brightness .94, on the same top line as the headline branch, five columns wide; it never sits behind the headline nor touches the workbench card; below 900px it moves above the tool card cropped to 3:1.",
+      "shape": "21:9 rounded banner, five columns of the first screen's right branch"
     },
     {
       "path": "/images/moment-recording.png",
@@ -1227,8 +1220,8 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "4:3 裁切、圆角 16px，饱和度压到 .82，放在四步文字的右侧；图注在下、左对齐，14px 次级色。",
-      "shape": "4:3 圆角矩形"
+      "treatment": "4:3 crop, 16px radius, saturation .82, beside the four-step text; caption below, left-aligned, 14px secondary color.",
+      "shape": "4:3 rounded rectangle"
     },
     {
       "path": "/images/lane-local-laptop.png",
@@ -1247,8 +1240,8 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "放在对照表下方：最大宽 720px、21:9 裁切、圆角 16px、饱和度 .82，图注在下；不用通栏，避免与表格争注意力。",
-      "shape": "21:9 圆角矩形，最大宽 720px"
+      "treatment": "Below the comparison table: max width 720px, 21:9 crop, 16px radius, saturation .82, caption below; never full-bleed, so it does not fight the table for attention.",
+      "shape": "21:9 rounded rectangle, max width 720px"
     },
     {
       "path": "/images/portrait-preview-phone.png",
@@ -1267,8 +1260,8 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "竖长 4:5 裁切、圆角 16px，放在五条横条卡的右侧；图注两行以内，14px 次级色。",
-      "shape": "竖长 4:5 圆角矩形"
+      "treatment": "Tall 4:5 crop, 16px radius, to the right of the five horizontal cards; caption within two lines, 14px secondary color.",
+      "shape": "Tall 4:5 rounded rectangle"
     },
     {
       "path": "/images/entities/upload.svg",
@@ -1526,43 +1519,50 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "产品",
+      "title": "Product",
       "links": [
         {
-          "label": "首页",
+          "label": "Home",
           "href": "/"
         },
         {
-          "label": "价格",
+          "label": "Pricing",
           "href": "/pricing/"
         },
         {
-          "label": "联系",
+          "label": "Contact",
           "href": "/contact/"
         }
       ]
     },
     {
-      "title": "条款与数据",
+      "title": "Terms and data",
       "links": [
         {
-          "label": "隐私政策",
+          "label": "Privacy policy",
           "href": "/privacy/"
         },
         {
-          "label": "服务条款",
+          "label": "Terms of service",
           "href": "/terms/"
         },
         {
-          "label": "Cookie 说明",
+          "label": "Cookie notice",
           "href": "/cookies/"
         },
         {
-          "label": "退款与取消",
+          "label": "Refunds and cancellation",
           "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "「AI 视频剪辑工具」是站长独立运营的网站，与 OpusClip、VIDIO、Vizard、剪映等产品没有隶属或合作关系，产品名只用于识别与比较；分数、时间码与清晰度是工具按你的输入与本机算力给出的结果，不承诺平台流量或收益。"
+  "footerNote": "ClippingAI is an independently operated website with no affiliation or partnership with OpusClip, VIDIO, Vizard or CapCut; product names are used only for identification and comparison. Scores, timecodes and clarity are produced by the tool from your input and your machine's compute, with no promise of platform reach or revenue.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

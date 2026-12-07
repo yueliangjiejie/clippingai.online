@@ -44,7 +44,7 @@ function ContactHeader({ config, currentPath }: { config: PageProps["config"]; c
           <a href="/" className="site-brand text-lg font-semibold tracking-wide">
             {config.brandName}
           </a>
-          <nav aria-label="主导航" className="site-nav flex items-center gap-5">
+          <nav aria-label="Main navigation" className="site-nav flex items-center gap-5">
             {config.nav.map((item) => (
               <a
                 key={item.href}
@@ -60,7 +60,7 @@ function ContactHeader({ config, currentPath }: { config: PageProps["config"]; c
             href="/"
             className="site-start inline-flex h-12 items-center justify-center rounded-control border-2 border-foreground px-5 text-sm font-medium text-foreground hover:opacity-90"
           >
-            开始剪辑
+            Start clipping
           </a>
         </div>
       </div>
@@ -74,7 +74,7 @@ function ContactFooter({ config }: { config: PageProps["config"] }) {
       <div className="wrap">
         <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="site-footer-brand text-sm">{config.brandName}</p>
-          <nav aria-label="页脚导航" className="site-footer-nav flex flex-wrap gap-4">
+          <nav aria-label="Footer navigation" className="site-footer-nav flex flex-wrap gap-4">
             {config.nav.map((item) => (
               <a key={item.href} href={item.href} className="site-footer-link text-sm hover:opacity-90">
                 {item.label}
@@ -95,7 +95,7 @@ export default function ContactPage({ content, config, route }: PageProps) {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
-        跳到主要内容
+        Skip to main content
       </a>
       <ContactHeader config={config} currentPath={route} />
       <main className="pg-doc" id="main">

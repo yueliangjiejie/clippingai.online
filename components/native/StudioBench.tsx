@@ -4,7 +4,7 @@
  * The workbench: one file (or one transcript) in, a 9:16 clip out.
  *
  * One main path — the visitor gives the material, presses the one primary, and
- * every later step (转写 → 打分 → 取景 → 导出) fills in below it. Nothing here
+ * every later step (transcribe → score → reframe → export) fills in below it. Nothing here
  * asks how it runs: the model and the lane are the product's business.
  */
 
@@ -23,7 +23,15 @@ import {
   type Candidate,
   type Sentence,
 } from "../../lib/clip-core";
-import { decodeAudio, probeMedia } from "../../lib/media-probe";
+import { decodeAudio, decodeAudioBuffer, probeMedia } from "../../lib/media-probe";
+import {
+  AudioBufferSource,
+  BufferTarget,
+  CanvasSource,
+  Mp4OutputFormat,
+  Output,
+  QUALITY_HIGH,
+} from "mediabunny";
 import { transcribeOnDevice } from "../../lib/local-asr";
 import { BENCH_COPY as C } from "../../lib/bench-copy";
 
@@ -236,8 +244,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             }));
           }
         } catch {
-          // 本机识别没有跑起来（模型没加载到、浏览器不支持）：降级为继续，
-          // 不把整条链拦死——输出里给出警示，访客可把文稿贴进第 2 步。
+          // On-device ASR failed to run (model not loaded, unsupported browser):
+          // fall through and keep the pipeline alive — warn in the output and let
+          // the visitor paste their transcript into step 2.
           asrUnavailable = true;
         }
         if (body) setTranscript(body);
@@ -282,127 +291,122 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     if (v && Number.isFinite(seconds)) v.currentTime = seconds;
   }
 
-  async function exportMp4() {
+  function seekVideo(v: HTMLVideoElement, seconds: number) {
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (!settled) {
+          settled = true;
+          resolve();
+        }
+      };
+      v.addEventListener("seeked", done, { once: true });
+      window.setTimeout(done, 700);
+      try {
+        v.currentTime = seconds;
+      } catch {
+        done();
+      }
+    });
+  }
+
+  /**
+   * Real export: decodes the visitor's frames off the media and encodes them
+   * with WebCodecs into a genuine MP4 (mediabunny muxes). Offline, not
+   * realtime — the button resolves once the blob exists and downloads it.
+   */
+  async function exportMp4(clip?: Candidate) {
     const v = videoRef.current;
-    if (!v || !picked || encoding) return;
-    if (typeof MediaRecorder === "undefined" || !("captureStream" in HTMLCanvasElement.prototype)) {
+    const target = clip ?? picked;
+    if (!v || !target || encoding || !file) return;
+    if (typeof VideoEncoder === "undefined") {
       setEncodeNote(C.noCodec);
       return;
     }
     const height = resolution === "1080p" ? 1920 : 1280;
     const width = Math.round((height * 9) / 16);
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      setEncodeNote(C.noCodec);
-      return;
-    }
 
     setEncoding(true);
     setEncodePct(0);
     setEncodeNote("");
     setMp4Url(null);
 
-    const clipLength = Math.max(0.5, picked.end - picked.start);
-    const stream = canvas.captureStream(30);
-    let audio: MediaStreamTrack | null = null;
     try {
-      const Ctor = window.AudioContext;
-      if (!audioCtx.current) audioCtx.current = new Ctor();
-      const ac = audioCtx.current;
-      if (!audioSource.current) audioSource.current = ac.createMediaElementSource(v);
-      const dest = ac.createMediaStreamDestination();
-      audioSource.current.connect(dest);
-      audioSource.current.connect(ac.destination);
-      if (ac.state === "suspended") void ac.resume();
-      audio = dest.stream.getAudioTracks()[0] ?? null;
-      if (audio) stream.addTrack(audio);
-    } catch {
-      audio = null;
-    }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("no2d");
 
-    const types = [
-      'video/mp4;codecs="avc1.42E01E"',
-      "video/mp4",
-      'video/webm;codecs="vp9"',
-      "video/webm",
-    ];
-    const mimeType = types.find((t) => MediaRecorder.isTypeSupported(t)) ?? "";
-    if (!mimeType) {
-      setEncoding(false);
-      setEncodeNote(C.noCodec);
-      return;
-    }
-
-    let recorder: MediaRecorder;
-    try {
-      recorder = new MediaRecorder(stream, {
-        mimeType,
-        videoBitsPerSecond: resolution === "1080p" ? 6_000_000 : 3_000_000,
+      const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
+      const videoSource = new CanvasSource(canvas, {
+        codec: "avc",
+        bitrate: resolution === "1080p" ? 6_000_000 : 3_000_000,
       });
-    } catch {
-      setEncoding(false);
-      setEncodeNote(C.noCodec);
-      return;
-    }
+      output.addVideoTrack(videoSource, { frameRate: 30 });
 
-    const chunks: BlobPart[] = [];
-    recorder.ondataavailable = (e) => {
-      if (e.data && e.data.size) chunks.push(e.data);
-    };
-    const finished = new Promise<Blob>((resolve) => {
-      recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType.split(";")[0] }));
-    });
-
-    try {
-      v.pause();
-      v.currentTime = picked.start;
-      await new Promise<void>((resolve) => {
-        const done = () => resolve();
-        v.addEventListener("seeked", done, { once: true });
-        window.setTimeout(done, 600);
-      });
-      recorder.start(200);
-      await v.play();
-      const started = performance.now();
-      await new Promise<void>((resolve) => {
-        const tick = () => {
-          const now = performance.now();
-          const elapsed = (now - started) / 1000;
-          setEncodePct(Math.min(1, elapsed / clipLength));
-          if (elapsed >= clipLength || v.currentTime >= picked.end || v.ended) {
-            resolve();
-            return;
-          }
-          const source = v;
-          const sx = (source.videoWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
-          const sw = (source.videoWidth * track.cropWidthPct) / 100;
-          const sh = source.videoHeight;
-          if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(source, sx, 0, sw, sh, 0, 0, width, height);
-          window.requestAnimationFrame(tick);
-        };
-        window.requestAnimationFrame(tick);
-      });
-      recorder.stop();
-      v.pause();
-      const blob = await finished;
-      setMp4Ext(mimeType.indexOf("mp4") >= 0 ? "mp4" : "webm");
-      setMp4Url(URL.createObjectURL(blob));
-      setEncodePct(1);
-    } catch {
+      // Audio comes from a full-quality decode of the visitor's file, cut to the clip.
+      let audioSource: AudioBufferSource | null = null;
+      let audioCut: AudioBuffer | null = null;
       try {
-        recorder.stop();
+        const full = await decodeAudioBuffer(file);
+        const sr = full.sampleRate;
+        const s0 = Math.max(0, Math.floor(target.start * sr));
+        const s1 = Math.min(full.length, Math.ceil(target.end * sr));
+        const len = Math.max(1, s1 - s0);
+        const ch = full.numberOfChannels;
+        audioCut = new AudioBuffer({ length: len, sampleRate: sr, numberOfChannels: ch });
+        for (let c = 0; c < ch; c++) {
+          audioCut.copyToChannel(full.getChannelData(Math.min(c, ch - 1)).subarray(s0, s0 + len), c);
+        }
+        audioSource = new AudioBufferSource({ codec: "aac", bitrate: QUALITY_HIGH });
+        output.addAudioTrack(audioSource);
       } catch {
-        /* already stopped */
+        audioSource = null;
+        audioCut = null;
       }
+
+      await output.start();
+
+      const fps = 24;
+      const clipLength = Math.max(0.5, target.end - target.start);
+      const frameCount = Math.max(1, Math.round(clipLength * fps));
+      v.pause();
+      for (let i = 0; i < frameCount; i++) {
+        const t = Math.min(target.start + i / fps, Math.max(0, (v.duration || 0) - 0.05));
+        await seekVideo(v, t);
+        const sx = (v.videoWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
+        const sw = (v.videoWidth * track.cropWidthPct) / 100;
+        const sh = v.videoHeight;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, width, height);
+        if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(v, sx, 0, sw, sh, 0, 0, width, height);
+        await videoSource.add(i / fps, 1 / fps);
+        setEncodePct((i + 1) / frameCount);
+      }
+
+      if (audioSource && audioCut) {
+        await audioSource.add(audioCut);
+      }
+      await output.finalize();
+      const bytes = (output.target as BufferTarget).buffer;
+      if (!bytes || !bytes.byteLength) throw new Error("empty_mp4");
+
+      const blob = new Blob([bytes], { type: "video/mp4" });
+      const url = URL.createObjectURL(blob);
+      setMp4Ext("mp4");
+      setMp4Url(url);
+      setEncodePct(1);
+      // Hand the file over immediately: pressing the button produces a download.
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "clip-01.mp4";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch {
       setEncodeNote(C.noCodec);
     } finally {
-      stream.getTracks().forEach((t) => {
-        if (t !== audio) t.stop();
-      });
-      if (audio) audio.stop();
       setEncoding(false);
     }
   }
@@ -464,7 +468,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 <p className="drop-hint">{C.dropHint}</p>
                 {file ? (
                   <p className="drop-file">
-                    {C.filePicked}：{fileName} · {fileSizeText(fileSize)}
+                    {C.filePicked}: {fileName} · {fileSizeText(fileSize)}
                   </p>
                 ) : null}
               </div>
@@ -617,14 +621,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                         ))}
                       </ul>
                       <p className="clip-text">
-                        {C.scoreReason}：{clip.reason}
-                        {clip.caution ? ` · ${C.caution}：${clip.caution}` : ""}
+                        {C.scoreReason}: {clip.reason}
+                        {clip.caution ? ` · ${C.caution}: ${clip.caution}` : ""}
                       </p>
                       <p className="field-hint">{summariseScores(clip.scores)}</p>
                       <button
                         type="button"
                         className="btn btn-secondary"
-                        onClick={() => setPickedId(clip.id)}
+                        onClick={() => {
+                          setPickedId(clip.id);
+                          if (file) void exportMp4(clip);
+                        }}
                       >
                         {clip.id === picked?.id ? C.picked : C.pick}
                       </button>
@@ -702,13 +709,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 <p className="file-meta" data-jtbd-output="crop-track">
                   {track.keyframes.map((k) => (
                     <span key={k.time}>
-                      {formatTimecode(k.time)} 主体中心 {Math.round(k.centerPct)}% · 9:16
+                      {formatTimecode(k.time)} subject center {Math.round(k.centerPct)}% · 9:16
                       {"　"}
                     </span>
                   ))}
                 </p>
                 <p className="field-hint">
-                  裁切宽度 {Math.round(track.cropWidthPct)}% · {C.stageNote}
+                  crop width {Math.round(track.cropWidthPct)}% · {C.stageNote}
                 </p>
               </div>
             </div>
@@ -762,17 +769,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   <h3 className="out-title">{C.exportTitle}</h3>
                 </div>
                 <p className="file-meta" data-jtbd-output="export-files" hidden={false}>
-                  <span>{picked ? `片段 ${formatTimecode(picked.start)}–${formatTimecode(picked.end)}` : ""}</span>
+                  <span>{picked ? `Clip ${formatTimecode(picked.start)}–${formatTimecode(picked.end)}` : ""}</span>
                 </p>
                 <ul className="files">
                   <li className="file-row">
                     <span className="file-name">clip-01.srt</span>
                     <span className="file-meta">
-                      {C.fileSrt} · {srtText ? `${srtText.length} 字符` : C.noCues}
+                      {C.fileSrt} · {srtText ? `${srtText.length} characters` : C.noCues}
                     </span>
                     {srtUrl ? (
                       <a className="btn btn-secondary" href={srtUrl} download="clip-01.srt">
-                        下载
+                        {C.downloadLabel}
                       </a>
                     ) : null}
                   </li>
@@ -781,28 +788,41 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     <span className="file-meta">{C.fileJson}</span>
                     {jsonUrl ? (
                       <a className="btn btn-secondary" href={jsonUrl} download="clip-01.json">
-                        下载
+                        {C.downloadLabel}
                       </a>
                     ) : null}
                   </li>
-                  <li className="file-row">
+                  {encoding || mp4Url ? (
+                  <li className="file-row" data-export-state={mp4Url ? "ready" : "encoding"}>
                     <span className="file-name">
-                      clip-01.{mp4Url ? mp4Ext : resolution === "1080p" ? "mp4" : "mp4"}
+                      {mp4Url ? `clip-01.${mp4Ext}` : C.encodingFile}
                     </span>
                     <span className="file-meta">
-                      {C.fileMp4} · {resolution} · 无水印
-                      {encoding ? ` · ${C.encoding} ${Math.round(encodePct * 100)}%` : ""}
+                      {mp4Url
+                        ? `${C.fileMp4} · ${resolution} · ${C.noWatermark}`
+                        : `${C.encoding} ${Math.round(encodePct * 100)}%`}
                     </span>
                     {mp4Url ? (
                       <a className="btn btn-secondary" href={mp4Url} download={`clip-01.${mp4Ext}`}>
-                        下载
+                        {C.download}
                       </a>
-                    ) : encoding ? null : (
-                      <button type="button" className="btn btn-secondary" onClick={() => void exportMp4()}>
-                        {C.exportMp4(resolution)}
-                      </button>
+                    ) : (
+                      <span className="file-meta" role="status">{C.encodingHint}</span>
                     )}
                   </li>
+                  ) : (
+                  <li className="file-row">
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={!file || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
+                      onClick={() => void exportMp4()}
+                    >
+                      {C.exportMp4(resolution)}
+                    </button>
+                    {!file ? <p className="field-hint">{C.needVideo}</p> : null}
+                  </li>
+                  )}
                 </ul>
                 {encoding ? <p className="field-hint">{C.encodingHint}</p> : null}
                 {encodeNote ? <p className="notice" data-tone="warn">{encodeNote}</p> : null}
@@ -867,7 +887,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
           <p className="stage-note">
             {picked
-              ? `片段 ${formatTimecode(picked.start)}–${formatTimecode(picked.end)} · ${Math.round(totalSeconds)} 秒 · ${resolution}`
+              ? `Clip ${formatTimecode(picked.start)}–${formatTimecode(picked.end)} · ${Math.round(totalSeconds)} s · ${resolution}`
               : C.stageNote}
           </p>
         </aside>
