@@ -210,7 +210,7 @@ export default {
       if (!isAllowedSub(env, info.sub)) {
         return htmlPage(
           "No active subscription",
-          "Your Google account is signed in but does not have an active subscription yet. Contact the owner to be added.",
+          `Your Google account is signed in but does not have an active subscription yet. Send this Google sub to the owner to be added: ${String(info.sub)}`,
           false
         );
       }
