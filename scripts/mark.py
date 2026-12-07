@@ -79,6 +79,9 @@ def call_deepseek_units(prompt: str, api_key: str | None = None) -> dict:
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
         "response_format": {"type": "json_object"},
+        # deepseek-flash defaults to thinking mode; reasoning consumes the
+        # output budget and leaves content empty, which breaks JSON parsing.
+        "thinking": {"type": "disabled"},
     }).encode("utf-8")
     req = urllib.request.Request(
         "https://api.deepseek.com/chat/completions",
@@ -88,7 +91,9 @@ def call_deepseek_units(prompt: str, api_key: str | None = None) -> dict:
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
-        content = payload["choices"][0]["message"]["content"].strip()
+        content = (payload["choices"][0]["message"].get("content") or "").strip()
+        if not content:
+            raise ValueError("DeepSeek returned an empty answer; check the thinking-mode setting")
         return json.loads(content)
     except urllib.error.HTTPError as exc:
         try:
