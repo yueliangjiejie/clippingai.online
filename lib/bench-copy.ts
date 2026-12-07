@@ -63,7 +63,7 @@ export const BENCH_COPY = {
 
   estimateNote: "Timecodes are estimated from speaking pace (on-device transcription returns text only); fine-tune against the preview before exporting.",
   scoreTotal: "Overall score",
-  orderLabel: "Publish order",
+  orderLabel: "Publishing order",
   scoreReason: "Why this clip",
   clipName: (index: number) => `Clip ${index}`,
   pick: "Export this clip",
@@ -92,7 +92,7 @@ export const BENCH_COPY = {
   encodingDone: "MP4 ready — download below.",
   noCodec: "This browser cannot record MP4, so MP4 encoding is unavailable; captions and the manifest still download.",
 
-  errNoInput: "Add a video or audio file first, or paste a sentence transcript.",
+  errNoInput: "Choose a video or audio file first. Already have a script? Paste a per-sentence transcript first, then pick highlights from it.",
   errNoSentences: "The transcript has no complete sentence yet — write one before starting.",
   errTranscribe: "On-device transcription did not finish; you can retry, or paste the transcript into step 2 directly.",
 } as const;

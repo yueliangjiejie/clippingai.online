@@ -228,20 +228,30 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         setProgress(0.16);
         try {
           const decoded = await decodeAudio(file);
-          const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
-            const p = Math.max(0, Math.min(1, Number(ratio) || 0));
-            setProgress(0.16 + p * 0.58);
-            if (stage) setStageText(C.workingModel);
-          });
-          const segments = (heard.segments || []).filter((s) => s.text && s.text.trim());
-          body = segments.map((s) => s.text.trim()).join(" ").trim();
-          if (segments.length) {
-            spokenFromAsr = segments.map((s, i: number) => ({
-              id: `asr-${i}`,
-              start: Math.max(0, s.start),
-              end: Math.max(s.start + 0.2, s.end),
-              text: s.text.trim(),
-            }));
+          // A silent file has no speech to find: skip the model so it cannot
+          // hallucinate a segment out of silence (the output then reads the
+          // no-speech note instead of one invented sentence).
+          let peak = 0;
+          for (let i = 0; i < decoded.pcm.length; i += 1) {
+            const amp = Math.abs(decoded.pcm[i]);
+            if (amp > peak) peak = amp;
+          }
+          if (peak >= 0.005) {
+            const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
+              const p = Math.max(0, Math.min(1, Number(ratio) || 0));
+              setProgress(0.16 + p * 0.58);
+              if (stage) setStageText(C.workingModel);
+            });
+            const segments = (heard.segments || []).filter((s) => s.text && s.text.trim());
+            body = segments.map((s) => s.text.trim()).join(" ").trim();
+            if (segments.length) {
+              spokenFromAsr = segments.map((s, i: number) => ({
+                id: `asr-${i}`,
+                start: Math.max(0, s.start),
+                end: Math.max(s.start + 0.2, s.end),
+                text: s.text.trim(),
+              }));
+            }
           }
         } catch {
           // On-device ASR failed to run (model not loaded, unsupported browser):
