@@ -23,7 +23,7 @@ import {
   type Candidate,
   type Sentence,
 } from "../../lib/clip-core";
-import { decodeAudio, decodeAudioBuffer, probeMedia } from "../../lib/media-probe";
+import { decodeAudio, decodeAudioBuffer, envelopeOf, probeMedia } from "../../lib/media-probe";
 import {
   AudioBufferSource,
   BufferTarget,
@@ -233,13 +233,14 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           const decoded = await decodeAudio(file);
           // A silent file has no speech to find: skip the model so it cannot
           // hallucinate a segment out of silence (the output then reads the
-          // no-speech note instead of one invented sentence).
-          let peak = 0;
-          for (let i = 0; i < decoded.pcm.length; i += 1) {
-            const amp = Math.abs(decoded.pcm[i]);
-            if (amp > peak) peak = amp;
-          }
-          if (peak >= 0.005) {
+          // no-speech note instead of one invented sentence). A plain peak
+          // check is not enough — a clip with only a low noise floor passes
+          // it, the model still runs and invents one sentence. Gate on the
+          // RMS envelope instead: only run ASR when a real share of the clip
+          // carries speech-level energy.
+          const env = envelopeOf(decoded.pcm, 50);
+          const speechWindows = env.filter((rms) => rms > 0.02).length;
+          if (env.length >= 4 && speechWindows / env.length >= 0.04) {
             const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
               const p = Math.max(0, Math.min(1, Number(ratio) || 0));
               setProgress(0.16 + p * 0.58);
