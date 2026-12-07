@@ -163,6 +163,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
+    // A newly picked file is a new input: a pasted transcript belonged to the
+    // previous run and must not be reused as ASR input for this one.
+    setTranscript("");
     setMediaUrl(URL.createObjectURL(next));
     setDuration(0);
     setPlaceholder(false);
