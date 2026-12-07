@@ -7,26 +7,40 @@ export class ClipRenderer extends DurableObject {
 
   async start() {
     const container = this.ctx.container;
+    const env = {
+      AI_CUT_AUTH_MODE: "token",
+      AI_CUT_PUBLIC_ORIGIN: "https://clippingai.online",
+      AI_CUT_TOKEN_SECRET: this.env.AI_CUT_TOKEN_SECRET,
+      AI_CUT_LOGIN_PASSWORD_HASH: this.env.AI_CUT_LOGIN_PASSWORD_HASH,
+      AI_CUT_LOGIN_USER_ID: "owner",
+      AI_CUT_STORAGE: "r2",
+      AI_CUT_MAX_UPLOAD_BYTES: String(80 * 1024 * 1024),
+      R2_ACCOUNT_ID: this.env.R2_ACCOUNT_ID,
+      R2_BUCKET: this.env.R2_BUCKET,
+      R2_ACCESS_KEY_ID: this.env.R2_ACCESS_KEY_ID,
+      R2_SECRET_ACCESS_KEY: this.env.R2_SECRET_ACCESS_KEY,
+      DEEPSEEK_API_KEY: this.env.DEEPSEEK_API_KEY || "",
+      DEEPSEEK_MODEL: this.env.DEEPSEEK_MODEL || "deepseek-flash",
+      AI_CUT_PLATFORM_AI_DAILY_LIMIT: this.env.AI_CUT_PLATFORM_AI_DAILY_LIMIT || "200",
+    };
+    // container.start() env is only read at boot. Restart when secrets change,
+    // otherwise a Worker-only deploy leaves the old credentials in the VM.
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(env)));
+    const fingerprint = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    const previous = await this.ctx.storage.get("container_env_fingerprint");
+    if (container.running && previous !== fingerprint) {
+      await container.destroy("container environment changed");
+      for (let i = 0; i < 50 && container.running; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
     if (!container.running) {
-      container.start({
-        enableInternet: true,
-        env: {
-          AI_CUT_AUTH_MODE: "token",
-          AI_CUT_PUBLIC_ORIGIN: "https://clippingai.online",
-          AI_CUT_TOKEN_SECRET: this.env.AI_CUT_TOKEN_SECRET,
-          AI_CUT_LOGIN_PASSWORD_HASH: this.env.AI_CUT_LOGIN_PASSWORD_HASH,
-          AI_CUT_LOGIN_USER_ID: "owner",
-          AI_CUT_STORAGE: "r2",
-          AI_CUT_MAX_UPLOAD_BYTES: String(80 * 1024 * 1024),
-          R2_ACCOUNT_ID: this.env.R2_ACCOUNT_ID,
-          R2_BUCKET: this.env.R2_BUCKET,
-          R2_ACCESS_KEY_ID: this.env.R2_ACCESS_KEY_ID,
-          R2_SECRET_ACCESS_KEY: this.env.R2_SECRET_ACCESS_KEY,
-          DEEPSEEK_API_KEY: this.env.DEEPSEEK_API_KEY || "",
-          DEEPSEEK_MODEL: this.env.DEEPSEEK_MODEL || "deepseek-flash",
-          AI_CUT_PLATFORM_AI_DAILY_LIMIT: this.env.AI_CUT_PLATFORM_AI_DAILY_LIMIT || "200",
-        },
-      });
+      container.start({ enableInternet: true, env });
+      await this.ctx.storage.put("container_env_fingerprint", fingerprint);
+    }
+    if (!this.monitorAttached) {
+      this.monitorAttached = true;
+      this.ctx.waitUntil(container.monitor().catch(() => {}));
     }
     await container.setInactivityTimeout(5 * 60 * 1000);
     for (let attempt = 0; attempt < 150; attempt++) {
