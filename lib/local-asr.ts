@@ -51,7 +51,15 @@ async function loadPipeline(onModelProgress?: (percent: number) => void) {
   asrModelEnv(env);
   // The self-hosted model is the q8 build, so both devices load the same
   // weights; a device that fails falls back to the other with the same files.
-  const device = "gpu" in navigator && (navigator as Navigator & { gpu?: unknown }).gpu ? "webgpu" : "wasm";
+  // navigator.gpu can exist while no adapter is actually available (headless
+  // browsers, disabled GPUs): probe it, and only take webgpu when one answers.
+  let device: "webgpu" | "wasm" = "wasm";
+  try {
+    const gpu = (navigator as Navigator & { gpu?: GPU }).gpu;
+    device = gpu && (await gpu.requestAdapter()) ? "webgpu" : "wasm";
+  } catch {
+    device = "wasm";
+  }
   const make = (dev: "webgpu" | "wasm") =>
     pipeline("automatic-speech-recognition", ASR_MODEL_ID, {
       dtype: "q8",

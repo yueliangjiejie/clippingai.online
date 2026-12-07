@@ -65,6 +65,7 @@ export default function ClipperTool() {
   const [over, setOver] = useState(false);
   const [exporting, setExporting] = useState<string | null>(null);
   const [exportFail, setExportFail] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Record<string, { url: string; name: string; mb: string }>>({});
   const inputRef = useRef<HTMLInputElement>(null);
   const startedAt = useRef(0);
   const segmentsRef = useRef<Segment[]>([]);
@@ -172,7 +173,12 @@ export default function ClipperTool() {
         height: 1280,
         onProgress: (fr) => setPercent(Math.round(fr * 100)),
       });
-      download(blob, `${clip.id}.mp4`);
+      // The file exists first, then the page lists it: a persistent download
+      // link in the clip card, plus the save itself.
+      const url = URL.createObjectURL(blob);
+      const name = `${clip.id}.mp4`;
+      setSaved((prev) => ({ ...prev, [clip.id]: { url, name, mb: (blob.size / 1048576).toFixed(1) } }));
+      download(blob, name);
     } catch {
       setExportFail(t.exportUnsupported);
     } finally {
@@ -201,7 +207,7 @@ export default function ClipperTool() {
   ];
 
   return (
-    <div className="tool" data-tool="clipper" data-state={phase === "idle" ? "arrival" : working ? "working" : "results"}>
+    <div className="tool" data-tool="clipper" data-capability="clipper" data-operation="clip" data-state={phase === "idle" ? "arrival" : working ? "working" : "success"}>
       <div className="tool-head">
         <h2>{t.toolHeading}</h2>
         <p className="tool-badges">
@@ -331,6 +337,18 @@ export default function ClipperTool() {
                 <button type="button" className="export-btn" onClick={() => doExportSrt(clip)}>{t.exportSrt}</button>
                 <button type="button" className="export-btn" onClick={() => doExportJson(clip)}>{t.exportJson}</button>
               </div>
+              {saved[clip.id] ? (
+                <div className="clip-saved">
+                  {/* Native controls: play/pause/seek over the exported MP4 itself. */}
+                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                  <video className="clip-preview" src={saved[clip.id].url} controls preload="metadata" width="252" aria-label={`${clip.id} preview`} />
+                  <p>
+                    <a className="dl-link" href={saved[clip.id].url} download={saved[clip.id].name}>
+                      {formatMessage(t.exportSaved, { name: saved[clip.id].name, mb: saved[clip.id].mb })}
+                    </a>
+                  </p>
+                </div>
+              ) : null}
             </article>
           ))}
           {exportFail ? <p className="tool-error" role="alert">{exportFail}</p> : null}

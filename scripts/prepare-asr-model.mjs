@@ -3,7 +3,7 @@
 // it from this site's own origin (never the HF CDN, which can refuse a
 // workers.dev Referer). Files over 25 MB (Cloudflare's per-asset deploy
 // limit) are written as byte parts the page joins with fetch + Blob.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, copyFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
 const REV = "64da57285918e20ea79ea5c88eed7197933abaa8";
@@ -46,5 +46,18 @@ for (const [file, sha] of FILES) {
     );
   }
   console.log(`${file}: ${buf.length} bytes, sha256 ok`);
+}
+// The ONNX Runtime wasm pair ships inside the installed package: copy it to
+// the same self-hosted root so no runtime request leaves this origin (the
+// library's default points at a CDN, which cross-origin isolation refuses).
+const ORT_OUT = new URL("../ort/", OUT);
+await mkdir(ORT_OUT, { recursive: true });
+for (const f of [
+  "ort-wasm-simd-threaded.jsep.mjs",
+  "ort-wasm-simd-threaded.jsep.wasm",
+  "ort-wasm-simd-threaded.mjs",
+  "ort-wasm-simd-threaded.wasm",
+]) {
+  await copyFile(new URL(`../node_modules/onnxruntime-web/dist/${f}`, import.meta.url), new URL(f, ORT_OUT));
 }
 console.log("ASR model prepared under dist/runtime/asr/");

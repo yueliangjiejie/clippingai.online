@@ -52,8 +52,12 @@ export function rankHighlights(
 ): Clip[] {
   const spoken = segments.filter((s) => s.text.length > 0);
   if (spoken.length === 0) return [];
-  const [minLen, maxLen] = targetSeconds(preset);
+  const [minLen0, maxLen0] = targetSeconds(preset);
   const total = spoken[spoken.length - 1].end;
+  // Media shorter than the target window (a 52 s trailer under the 60 s
+  // preset) still gets clips: relax the window to half the spoken span.
+  const minLen = total < minLen0 ? Math.max(6, Math.floor(total * 0.5)) : minLen0;
+  const maxLen = total < minLen0 ? total : maxLen0;
 
   type Candidate = { start: number; end: number; score: number; why: string; segs: Segment[] };
   const candidates: Candidate[] = [];

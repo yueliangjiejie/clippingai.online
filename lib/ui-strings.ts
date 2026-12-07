@@ -51,6 +51,7 @@ export const primary = {
   exportSrt: "SRT",
   exportJson: "JSON",  exportAll: "Export all clips (MP4)",
   exportWorking: "Rendering clip {n} of {total}…",
+  exportSaved: "Download {name} · {mb} MB",
   exportUnsupported: "MP4 export needs WebCodecs (Chrome, Edge, or Safari 17+). SRT and JSON captions still download here.",
   exportDone: "Saved {name}",
   resultReady: "{n} clips ready — no watermark, no upload, no sign-up.",
