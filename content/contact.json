@@ -34,7 +34,7 @@
       "items": [
         {
           "title": "Wrong result: input and expectation",
-          "body": "Say whether you used on-device processing or cloud transcription, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."
+          "body": "Say whether you used on-device processing or the paid cloud lane, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."
         },
         {
           "title": "Send the clip along",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Deletion: the exact scope",
-          "body": "Say whether you want the account and its cloud transcription history deleted, or only one cloud transcription; files processed on-device have always stayed only on your own device."
+          "body": "Say whether you want the account and its cloud job history deleted, or only one cloud job; files processed on-device have always stayed only on your own device."
         }
       ]
     },

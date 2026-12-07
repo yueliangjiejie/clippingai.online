@@ -41,21 +41,21 @@
     },
     {
       "id": "free-vs-cloud",
-      "title": "On-device vs cloud transcription",
-      "body": "The free tier runs the whole flow on your device at zero cost to us; cloud transcription swaps in a more accurate, faster model and is sold by the minute.",
+      "title": "On-device vs cloud processing",
+      "body": "The free tier runs the whole flow on your device at zero cost to us; the paid cloud lane swaps in a faster cloud pipeline for the whole video and is sold by the minute.",
       "table": {
-        "caption": "Free on-device lane vs paid cloud transcription lane",
+        "caption": "Free on-device lane vs paid cloud video lane",
         "columns": [
           "",
           "Free (on-device)",
-          "Cloud transcription (paid tiers)"
+          "Cloud video lane (paid tiers)"
         ],
         "rows": [
           {
             "cells": [
               "Where it runs",
               "Free results are produced on the visitor's own device; the file never leaves it",
-              "Every cloud transcription sends the visitor's audio segments to our servers"
+              "The whole video uploads by direct transfer to cloud storage (up to 90 minutes per file)"
             ],
             "recordKey": "upload",
             "observedAt": "2026-11-30T07:03:43.428Z"
@@ -73,7 +73,7 @@
             "cells": [
               "How it is billed",
               "Free; no cloud minutes used",
-              "Cloud transcription audio minutes are deducted from the month's allowance"
+              "Cloud video minutes, counted by the input video's duration, are deducted from the month's allowance"
             ],
             "recordKey": "billing",
             "observedAt": "2026-11-30T07:03:43.428Z"
@@ -119,7 +119,7 @@
         },
         {
           "title": "Phones may struggle",
-          "body": "The on-device model is hungry for memory and compute; desktop Chrome and Edge are the most reliable. For phones or very old computers use the paid cloud transcription lane instead."
+          "body": "The on-device model is hungry for memory and compute; desktop Chrome and Edge are the most reliable. For phones or very old computers use the paid cloud video lane instead."
         },
         {
           "title": "No AI-label removal",
@@ -131,11 +131,11 @@
   "faq": [
     {
       "question": "Do I need an account to use this AI video clipper?",
-      "answer": "No. Choose a file on the home page and the whole flow — transcription, scoring, 9:16 reframing and export — runs without an account and without any usage counter. Only paid cloud transcription needs a session, and that comes with the purchase."
+      "answer": "No. Choose a file on the home page and the whole flow — transcription, scoring, 9:16 reframing and export — runs without an account and without any usage counter. Only the paid cloud lane needs a session, and that comes with the purchase."
     },
     {
       "question": "Is my video uploaded?",
-      "answer": "Free results are produced on your own device and the file never leaves it; closing the tab clears everything. Cloud transcription is a separate lane: it sends the visitor's audio segments to our servers, is billed by audio minute, and is only sold with the paid tiers."
+      "answer": "Free results are produced on your own device and the file never leaves it; closing the tab clears everything. The paid cloud lane is separate: the whole video uploads by direct transfer to our cloud storage (up to 90 minutes per file), is billed by input-video duration, and is deleted as soon as processing finishes. It is only sold with the paid tiers."
     },
     {
       "question": "Can I still use a low-scoring clip?",
@@ -147,7 +147,7 @@
     },
     {
       "question": "What does \"cloud\" scoring mean?",
-      "answer": "Scoring always happens on your own device. \"Cloud\" refers only to transcription: the audio is first turned into per-sentence text, then scoring returns to your browser with the same four criteria. Scores, reasons and timecodes stay checkable clip by clip, and you can switch segments afterwards."
+      "answer": "In the free on-device lane, scoring happens on your own device. In the paid cloud lane, transcription and segment selection run in our cloud pipeline; you can still switch or adjust segments afterwards. Scores, reasons and timecodes stay checkable clip by clip."
     },
     {
       "question": "Which clip should I post first?",

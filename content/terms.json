@@ -19,12 +19,12 @@
     {
       "id": "service",
       "title": "What the service provides",
-      "body": "ClippingAI is a browser-based AI video clipper: it turns a long horizontal video into 9:16 vertical clips — transcription, highlight scoring, speaker-aware 9:16 reframing, auto captions — and exports the finished clip with its caption and manifest files. The whole on-device lane works free; paid plans add cloud transcription."
+      "body": "ClippingAI is a browser-based AI video clipper: it turns a long horizontal video into 9:16 vertical clips — transcription, highlight scoring, speaker-aware 9:16 reframing, auto captions — and exports the finished clip with its caption and manifest files. The whole on-device lane works free; paid plans add the cloud video lane."
     },
     {
       "id": "accounts",
       "title": "Accounts and paid plans",
-      "body": "Free on-device processing needs no account. An account exists only once you buy a paid plan: one email per account, cloud transcription metered in minutes, renewal on the period you chose, and use continues to the end of the period after you cancel.",
+      "body": "Free on-device processing needs no account. An account exists only once you buy a paid plan: one email per account, the cloud lane metered in video minutes, renewal on the period you chose, and use continues to the end of the period after you cancel.",
       "items": [
         {
           "title": "Account details must be real",
@@ -32,7 +32,7 @@
         },
         {
           "title": "Allowance resets monthly",
-          "body": "The cloud transcription allowance resets at the start of each billing period; unused minutes do not roll over."
+          "body": "The cloud video allowance resets at the start of each billing period; unused minutes do not roll over."
         },
         {
           "title": "Cancellation and refunds",
@@ -51,7 +51,7 @@
         },
         {
           "title": "Where processing happens",
-          "body": "Material is processed only where each lane says: the on-device lane never uploads; cloud transcription sends audio only."
+          "body": "Material is processed only where each lane says: the on-device lane never uploads; the paid cloud lane uploads the whole video by direct transfer to our cloud storage, up to 90 minutes per file."
         },
         {
           "title": "Disputes are yours",
@@ -97,7 +97,7 @@
         },
         {
           "title": "Circumventing payment",
-          "body": "Using someone else's account for cloud transcription, or reselling or sharing the tool's output as a service."
+          "body": "Using someone else's account for the paid cloud lane, or reselling or sharing the tool's output as a service."
         }
       ]
     },
@@ -117,7 +117,7 @@
         },
         {
           "title": "Device and network limits",
-          "body": "The on-device lane needs a recent desktop browser; machines that cannot manage it can use a paid plan's cloud transcription."
+          "body": "The on-device lane needs a recent desktop browser; machines that cannot manage it can use a paid plan's cloud video lane."
         },
         {
           "title": "Liability cap",
@@ -148,10 +148,10 @@
   "faq": [
     {
       "question": "Do I need an account to use the free AI video clipper?",
-      "answer": "No. Transcription, scoring, 9:16 reframing and export all run in your browser — open [ClippingAI](/), import a file and start. An account exists only when you buy a paid plan's cloud transcription."
+      "answer": "No. Transcription, scoring, 9:16 reframing and export all run in your browser — open [ClippingAI](/), import a file and start. An account exists only when you buy a paid plan's cloud video lane."
     },
     {
-      "question": "Can unused cloud transcription minutes roll over to next month?",
+      "question": "Can unused cloud video minutes roll over to next month?",
       "answer": "No. The cloud allowance is measured per billing period and resets when the period starts; unused minutes do not carry over. Periods and cancellation follow the [refunds and cancellation page](/refund/)."
     },
     {

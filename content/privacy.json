@@ -1,6 +1,6 @@
 {
-  "title": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
-  "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what cloud transcription sends and keeps, and your GDPR/CCPA deletion and export rights.",
+  "title": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
+  "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your GDPR/CCPA deletion and export rights.",
   "h1": "ClippingAI Privacy Policy",
   "heroText": "This page explains when ClippingAI touches your data, what it touches and where it lives. One-line preview: on the on-device path, your media is not uploaded.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "two-lanes",
       "title": "Two processing lanes, two data stories",
-      "body": "The AI video clipper splits its work into an on-device lane and a cloud lane, with completely different privacy consequences. The default lane runs entirely in your browser; the cloud lane only starts after you choose a paid plan's cloud transcription."
+      "body": "The AI video clipper splits its work into an on-device lane and a cloud lane, with completely different privacy consequences. The default lane runs entirely in your browser; the cloud lane only starts after you choose a paid plan's cloud processing."
     },
     {
       "id": "on-device",
@@ -42,8 +42,8 @@
     },
     {
       "id": "cloud",
-      "title": "Cloud transcription: what is sent, what is kept",
-      "body": "Only when you pick a paid plan's cloud transcription is audio sent to our servers for recognition — that is the more accurate, faster processing the paid plans sell. Only audio goes up; the video picture itself never leaves your device.",
+      "title": "Cloud processing: what is sent, what is kept",
+      "body": "Only when you pick a paid plan's cloud processing does your media go to our servers — that is the faster, higher-resolution processing the paid plans sell. The whole video file uploads by direct transfer to our cloud storage (so it does not pass through our API server), up to 90 minutes per file; the clip pipeline runs there and the finished clips come back to you as download links.",
       "items": [
         {
           "title": "Why a second lane exists",
@@ -51,7 +51,7 @@
         },
         {
           "title": "Account and billing data",
-          "body": "Buying cloud transcription creates an account. For it we process the email you sign in with, the order numbers your payment provider returns, and the minutes used this month."
+          "body": "Buying a cloud plan creates an account. For it we process the email you sign in with, the order numbers your payment provider returns, and the video minutes used this month."
         },
         {
           "title": "What you should not send",
@@ -96,12 +96,12 @@
     {
       "id": "rights",
       "title": "Your rights and how to use them (GDPR/CCPA)",
-      "body": "You can access, correct, export or delete the account data and cloud transcription records we hold. This covers the rights the GDPR and the CCPA/CPRA give you: access, deletion, portability and the right not to be discriminated against for exercising them. Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. We never sell or share personal information for cross-context behavioral advertising as those laws define it."
+      "body": "You can access, correct, export or delete the account data and cloud job records we hold. This covers the rights the GDPR and the CCPA/CPRA give you: access, deletion, portability and the right not to be discriminated against for exercising them. Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. We never sell or share personal information for cross-context behavioral advertising as those laws define it."
     },
     {
       "id": "retention",
       "title": "How long we keep things",
-      "body": "Account data is kept while your account exists, then only as long as accounting and tax rules require after closure. Cloud transcription audio is deleted as soon as that transcription finishes — a no-retention commitment — and is never used for training or any other purpose.",
+      "body": "The uploaded video is deleted as soon as processing finishes — a no-retention commitment — and is never used for training or any other purpose. The finished clips you have not downloaded yet stay in our cloud storage for 7 days so you can retrieve them, then are deleted automatically.",
       "items": [
         {
           "title": "Contact messages",
@@ -117,15 +117,15 @@
   "faq": [
     {
       "question": "Does ClippingAI save my videos?",
-      "answer": "Not on the on-device path: the file you import is decoded and processed only in your browser and is never uploaded — our servers never receive it. Only with a paid plan's cloud transcription is audio uploaded, and it is deleted as soon as that transcription finishes."
+      "answer": "Not on the on-device path: the file you import is decoded and processed only in your browser and is never uploaded — our servers never receive it. Only with a paid plan's cloud processing is the whole video uploaded, and it is deleted as soon as processing finishes."
     },
     {
-      "question": "How long is cloud transcription kept?",
-      "answer": "Cloud transcription audio exists only for that one recognition and is deleted the moment transcription finishes. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
+      "question": "How long is cloud processing kept?",
+      "answer": "The uploaded video exists only for that one job and is deleted the moment processing finishes. Finished clips you have not downloaded yet stay in cloud storage for 7 days, then are deleted automatically. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
     },
     {
       "question": "How do I delete my account data?",
-      "answer": "Leave a message on the [contact page](/contact/) saying whether you want the account and cloud transcription records deleted, or just one transcription. We process exactly the scope you describe and confirm by reply."
+      "answer": "Leave a message on the [contact page](/contact/) saying whether you want the account and cloud job records deleted, or just one job. We process exactly the scope you describe and confirm by reply."
     },
     {
       "question": "Do you sell my material to third parties?",
@@ -142,7 +142,7 @@
       {
         "@type": "PrivacyPolicy",
         "name": "ClippingAI Privacy Policy",
-        "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what cloud transcription sends and keeps, and your GDPR/CCPA deletion and export rights.",
+        "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your deletion and export rights.",
         "inLanguage": "en",
         "url": "https://site.example/privacy/",
         "datePublished": "2026-11-30",

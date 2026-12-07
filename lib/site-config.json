@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "ClippingAI Pricing: free on your machine, paid plans coming soon",
-      "description": "The free plan does transcription, scoring and watermark-free 720p export in your browser, and your results stay yours forever; cloud transcription allowances for Pro and Studio will be announced soon. See exactly how it differs from OpusClip and VIDIO.",
+      "description": "The free plan does transcription, scoring and watermark-free 720p export in your browser, and your results stay yours forever; cloud video minute allowances for Pro and Studio will be announced soon. See exactly how it differs from OpusClip and VIDIO.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -103,11 +103,11 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
-      "description": "How ClippingAI handles your files and account data: on-device processing never uploads your media, what cloud transcription uploads and keeps, and your deletion and export rights.",
+      "title": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
+      "description": "How ClippingAI handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your deletion and export rights.",
       "index": true,
       "canonical": "/privacy/",
-      "navLabel": "ClippingAI Privacy Policy: no upload on-device, cloud transcription disclosed",
+      "navLabel": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -475,7 +475,7 @@
               "children": [
                 {
                   "type": "actions",
-                  "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud transcription from $9/month)"
+                  "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud plans from $9/month)"
                 }
               ]
             }
@@ -887,7 +887,7 @@
                 "children": [
                   {
                     "type": "actions",
-                    "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud transcription from $9/month)"
+                    "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud plans from $9/month)"
                   }
                 ]
               }
@@ -1027,7 +1027,7 @@
     {
       "id": "crop-portrait",
       "title": "9:16 crop track",
-      "jtbd": "Tracks the subject or face to produce a 9:16 vertical crop with a per-segment center percentage you can adjust and re-track by hand.",
+      "jtbd": "Builds a 9:16 vertical crop from face or subject tracking, with a per-segment center percentage and manual re-track.",
       "inputs": [
         {
           "id": "media",

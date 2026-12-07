@@ -17,7 +17,7 @@ const EN: UiStrings = {
   headerCta: "Start clipping",
   footerTitle: "ClippingAI",
   footerNote:
-    "The free tier runs entirely in your browser; nothing is uploaded. Cloud transcription plans are not on sale yet — see the pricing page for details.",
+    "The free tier runs entirely in your browser; nothing is uploaded. Paid cloud plans are not on sale yet — see the pricing page for details.",
   footerLegal: "Policies & contact",
   footPolicies: "Policies & privacy",
   footCredit: "Built with Shipsite",

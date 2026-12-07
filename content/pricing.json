@@ -1,6 +1,6 @@
 {
   "title": "ClippingAI Pricing — Free On-Device, Cloud Transcription From $9/Month",
-  "description": "The free tier transcribes, scores and exports 720p without a watermark on your own device; Pro at $9/month adds 300 minutes of cloud transcription and 1080p, Studio at $19/month adds 900 minutes. Compare the difference with OpusClip and VIDIO line by line.",
+  "description": "The free tier transcribes, scores and exports 720p without a watermark on your own device; Pro at $9/month adds 300 cloud video minutes and 1080p, Studio at $19/month adds 900. Compare the difference with OpusClip and VIDIO line by line.",
   "h1": "Pricing — Free On-Device, Cloud Transcription From $9/Month",
   "heroText": "For anyone turning a 20-minute-plus long video into shorts every week: the free tier runs the whole flow on your own device, and when you need faster, more accurate transcription, more concurrent jobs and 1080p output, buy cloud minutes by the month.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Three plans",
-      "body": "Pick by how many long videos you cut each week; cloud minutes are granted monthly, stop when the month's allowance is used up, and restore automatically next month.",
+      "body": "Pick by how many long videos you cut each week; cloud minutes are granted monthly, stop when the month's allowance is used up, and restore automatically next month. The paid plans are not purchasable yet — this page describes exactly what each tier will include.",
       "items": [
         {
           "title": "Free · $0",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro · Most popular",
-          "body": "First month $4 for new customers, then $9/month (once per customer); yearly $90/year, the equivalent of $7.50/month. 300 minutes of cloud transcription a month, 2 concurrent jobs, 1080p export and same-named .srt."
+          "body": "First month $4 for new customers, then $9/month (once per customer); yearly $90/year, the equivalent of $7.50/month. 300 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 2 concurrent jobs, 1080p export and same-named .srt."
         },
         {
           "title": "Studio",
-          "body": "$19/month; yearly $190/year, the equivalent of $15.83/month. 900 minutes of cloud transcription a month, 4 concurrent jobs, 1080p export and same-named .srt — for teams cutting four or more long videos a week."
+          "body": "$19/month; yearly $190/year, the equivalent of $15.83/month. 900 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 4 concurrent jobs, 1080p export and same-named .srt — for teams cutting four or more long videos a week."
         }
       ]
     },
@@ -45,7 +45,7 @@
         "rows": [
           {
             "cells": [
-              "Cloud transcription audio minutes a month",
+              "Cloud video minutes a month (by input duration)",
               "0",
               "300",
               "900"
@@ -95,8 +95,8 @@
   ],
   "faq": [
     {
-      "question": "How are cloud transcription minutes counted?",
-      "answer": "By the audio duration sent to cloud transcription: a 20-minute file uses 20 minutes. On-device transcription never uses the allowance and is never counted."
+      "question": "How are cloud video minutes counted?",
+      "answer": "By the input video's duration: a 45-minute source uses 45 cloud minutes, whatever the length of the clips it produces. Each file may be up to 90 minutes; the whole video uploads by direct transfer to our cloud storage, where the clip pipeline runs. On-device transcription never uses the allowance and is never counted."
     },
     {
       "question": "What happens when I use up this month's allowance?",
@@ -121,7 +121,7 @@
       {
         "@type": "Product",
         "name": "ClippingAI",
-        "description": "Browser-based AI video clipper that turns long video into captioned 9:16 vertical clips; the free tier runs on-device and the paid tiers add cloud transcription minutes.",
+        "description": "Browser-based AI video clipper that turns long video into captioned 9:16 vertical clips; the free tier runs on-device and the paid tiers add cloud video minutes counted by input duration.",
         "brand": {
           "@type": "Brand",
           "name": "ClippingAI"
@@ -155,10 +155,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How are cloud transcription minutes counted?",
+            "name": "How are cloud video minutes counted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "By the audio duration sent to cloud transcription: a 20-minute file uses 20 minutes. On-device transcription never uses the allowance."
+              "text": "By the input video's duration: a 45-minute source uses 45 cloud minutes. Each file may be up to 90 minutes. On-device transcription never uses the allowance."
             }
           },
           {

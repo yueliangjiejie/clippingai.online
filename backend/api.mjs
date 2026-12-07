@@ -6,11 +6,13 @@
 //   GET  /api/pay/checkout       no sale is open on this site yet: a page, not raw JSON
 //   POST /api/_site/contact      the contact form's message, kept in the site's D1
 //   POST /api/_site/events       the site's own event route (analytics the owner connected)
-//   POST /api/cloud/transcribe   the paid cloud transcription lane; 503 until the key exists
+//   POST /api/cloud/transcribe   the paid cloud video lane; 503 until the keys exist
 //
 // Anything else under /api answers 404 as JSON, never as a page's HTML.
 
 /** The tiers the pricing page sells, with the allowances its copy states. */
+import { cloudApiResponse } from "./cloud.mjs";
+
 export const PLANS = [
   {
     id: "free",
@@ -211,6 +213,23 @@ async function transcribe(request, env) {
 export async function apiResponse(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
+
+  // The paid cloud video lane (R2 direct upload + engine jobs). Signed paths
+  // like /api/cloud/jobs/:id/ready must not lose their last segment, so the
+  // cloud router sees the raw path first.
+  const cloudAnswer = await cloudApiResponse(request, env, url.pathname, method);
+  if (cloudAnswer) return cloudAnswer;
+
+  // The platform's payment status probe: whether checkout could charge, and
+  // which key set it would charge with, read from the key present (never from
+  // a guessed value).
+  if (path === "/api/pay/status") {
+    if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
+    const liveKey = env.PAYMENT_PRIVATE_KEY || "";
+    const testKey = env.PAYMENT_TEST_PRIVATE_KEY || "";
+    const live = Boolean(liveKey) && !/test/i.test(liveKey);
+    return json({ ok: true, keysBound: live ? Boolean(liveKey) : Boolean(testKey), mode: live ? "live" : "test" });
+  }
 
   if (path === "/api/pay/plan") {
     if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });

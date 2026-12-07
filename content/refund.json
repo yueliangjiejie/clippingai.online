@@ -19,7 +19,7 @@
     {
       "id": "what-is-refundable",
       "title": "What is refundable and what is not",
-      "body": "A paid plan buys one thing: cloud transcription audio minutes, metered monthly per tier; on-device transcription, scoring and export are covered by the free tier, create no order, and leave nothing to refund.",
+      "body": "A paid plan buys one thing: cloud video minutes, metered monthly per tier by input-video duration; on-device transcription, scoring and export are covered by the free tier, create no order, and leave nothing to refund.",
       "items": [
         {
           "title": "Subscription month fee",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Cloud minutes already used",
-          "body": "Cloud transcription audio minutes are consumed on use. Minutes already transcribed are not refunded, because the compute was spent on that transcription."
+          "body": "Cloud video minutes are consumed on use. Minutes already processed are not refunded, because the compute was spent on that job."
         },
         {
           "title": "Unused cloud minutes",
@@ -54,7 +54,7 @@
           },
           {
             "cells": [
-              "Paid plan just purchased, cloud transcription not yet used",
+              "Paid plan just purchased, cloud lane not yet used",
               "That period refunded the way you paid",
               "State the order time in your message"
             ],
@@ -133,7 +133,7 @@
     {
       "id": "privacy-deletion",
       "title": "Deleting your data",
-      "body": "On-device files never leave your device, so there is no server copy to delete; cloud transcription audio and transcripts are deleted on request.",
+      "body": "On-device files never leave your device, so there is no server copy to delete; the uploaded video and its cloud job records are deleted on request.",
       "items": [
         {
           "title": "On-device files",
@@ -141,7 +141,7 @@
         },
         {
           "title": "Cloud audio and transcripts",
-          "body": "Cloud transcription audio and per-sentence transcripts are used to build your clip manifest and are deleted as soon as that transcription finishes; you can also ask us to confirm deletion, stating the upload date and file name."
+          "body": "The uploaded video is used to build your clip manifest and is deleted as soon as processing finishes; you can also ask us to confirm deletion, stating the upload date and file name."
         },
         {
           "title": "Exported files",
@@ -172,7 +172,7 @@
     },
     {
       "question": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
-      "answer": "Yes. If you have not used cloud transcription audio minutes since purchase, that period is refunded the way you paid. Attach the order time and the last four digits of the payment method in a message on the contact page (never card numbers)."
+      "answer": "Yes. If you have not used cloud video minutes since purchase, that period is refunded the way you paid. Attach the order time and the last four digits of the payment method in a message on the contact page (never card numbers)."
     },
     {
       "question": "I used half my cloud minutes — how is the rest treated?",
@@ -218,7 +218,7 @@
             "name": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. If you have not used cloud transcription audio minutes since purchase, that period is refunded the way you paid."
+              "text": "Yes. If you have not used cloud video minutes since purchase, that period is refunded the way you paid."
             }
           },
           {
