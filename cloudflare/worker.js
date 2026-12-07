@@ -7,6 +7,8 @@ const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
 const SESSION_TTL = 86400;
+const LOGIN_PANEL_OLD = '<section id="loginPanel" hidden style="max-width:480px;margin:40px auto"><h2>Sign in to ClippingAI</h2><p class="muted">Enter your access password to open the workspace.</p><form id="loginForm"><label>Access password<input id="loginPassword" type="password" autocomplete="current-password" required maxlength="256" style="width:100%"></label><button id="loginButton">Sign in</button><p id="loginMessage" role="status"></p></form></section>';
+const LOGIN_PANEL_NEW = '<section id="loginPanel" hidden style="max-width:480px;margin:40px auto"><h2>Sign in to ClippingAI</h2><p class="muted">Use your Google account to open the workspace.</p><a href="/auth/login" id="loginButton" class="link">Continue with Google</a><form id="loginForm" hidden></form><p id="loginMessage" role="status"></p></section>';
 
 const b64url = (bytes) => {
   let s = "";
@@ -255,7 +257,18 @@ export default {
       return Response.json({ detail: "Uploads are limited to 80 MB during the private beta" }, { status: 413 });
     }
     try {
-      return await env.RENDERER.getByName("clippingai-v2").fetch(request);
+      const response = await env.RENDERER.getByName("clippingai-v2").fetch(request);
+      if (url.pathname === "/" && response.headers.get("content-type")?.includes("text/html")) {
+        const html = await response.text();
+        if (html.includes(LOGIN_PANEL_OLD)) {
+          const headers = new Headers(response.headers);
+          headers.delete("content-length");
+          return new Response(html.replace(LOGIN_PANEL_OLD, LOGIN_PANEL_NEW), {
+            status: response.status, statusText: response.statusText, headers,
+          });
+        }
+      }
+      return response;
     } catch {
       return Response.json({ detail: "Service temporarily unavailable. Please try again shortly." }, {
         status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" },
