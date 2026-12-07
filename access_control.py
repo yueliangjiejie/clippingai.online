@@ -12,7 +12,7 @@ from fastapi import HTTPException, Request, Security
 from fastapi.security import HTTPBearer
 
 COOKIE = "ai_cut_session"
-PUBLIC = {"/", "/site.css", "/tools/ai-video-clipper/", "/tools/auto-captions/", "/tools/video-trim/", "/tools/remove-silence/", "/tools/video-converter/", "/tools/video-compressor/", "/tools/filler-word-cut/", "/tools/video-templates/", "/tools/image-upscaler/", "/tools/image-enhancer/", "/tools/image-repair/", "/tools/video-enhancer/", "/tools/video-temporal-denoise/", "/tools/video-subtitle-repair/", "/tools/video-mark-repair/", "/app", "/app/captions", "/app/quick-cut", "/app/templates", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
+PUBLIC = {"/", "/site.css", "/tool-embed.js", "/workbench-theme.css", "/tools/ai-video-clipper/", "/tools/auto-captions/", "/tools/video-trim/", "/tools/remove-silence/", "/tools/video-converter/", "/tools/video-compressor/", "/tools/filler-word-cut/", "/tools/video-templates/", "/tools/image-upscaler/", "/tools/image-enhancer/", "/tools/image-repair/", "/tools/video-enhancer/", "/tools/video-temporal-denoise/", "/tools/video-subtitle-repair/", "/tools/video-mark-repair/", "/app", "/app/captions", "/app/quick-cut", "/app/templates", "/health", "/auth/status", "/auth/login", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"}
 BEARER = HTTPBearer(auto_error=False, description="token 模式由可信身份网关签发；local 模式仅供本机单用户")
 
 

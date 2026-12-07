@@ -262,6 +262,16 @@ def site_css():
     return FileResponse(ROOT / "web/site.css", media_type="text/css")
 
 
+@app.get("/tool-embed.js")
+def tool_embed_js():
+    return FileResponse(ROOT / "web/tool-embed.js", media_type="text/javascript")
+
+
+@app.get("/workbench-theme.css")
+def workbench_theme_css():
+    return FileResponse(ROOT / "web/workbench-theme.css", media_type="text/css")
+
+
 @app.get("/tools/ai-video-clipper/")
 def clipper_page():
     return FileResponse(ROOT / "web/tool-clipper.html")

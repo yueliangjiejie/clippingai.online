@@ -80,7 +80,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/favicon.ico") return new Response(null, { status: 204 });
-    if (!["/", "/health", "/site.css", "/app", "/app/captions", "/tools/ai-video-clipper/", "/tools/auto-captions/"].includes(url.pathname)
+    if (!["/", "/health", "/site.css", "/tool-embed.js", "/workbench-theme.css", "/app", "/app/captions", "/tools/ai-video-clipper/", "/tools/auto-captions/"].includes(url.pathname)
         && !/^\/(auth|clips|jobs|templates|usage)(?:\/|$)/.test(url.pathname)) {
       return Response.json({ detail: "页面不存在" }, { status: 404 });
     }

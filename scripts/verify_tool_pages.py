@@ -29,6 +29,10 @@ def main():
             response = public.get(path)
             assert response.status_code == 200 and marker in response.text, (path, response.status_code)
         assert public.get("/site.css").status_code == 200
+        assert 'src="/app?embed=1"' in public.get("/tools/ai-video-clipper/").text
+        assert 'src="/app/captions?embed=1"' in public.get("/tools/auto-captions/").text
+        assert public.get("/tool-embed.js").status_code == 200
+        assert public.get("/workbench-theme.css").status_code == 200
         assert public.get("/usage").status_code == 401
         assert public.get("/jobs/" + "c" * 32).status_code == 401
 
