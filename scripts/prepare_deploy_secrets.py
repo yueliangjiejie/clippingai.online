@@ -36,7 +36,7 @@ def main():
         set_key(path, "AI_CUT_LOGIN_PASSWORD_HASH", encoded)
     path.chmod(0o600)
     output = ROOT / ".runtime/cloudflare-secrets.json"
-    output.parent.mkdir(exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
     data = {name: values[name] for name in required}
     data.update(AI_CUT_TOKEN_SECRET=values["AI_CUT_TOKEN_SECRET"],
                 AI_CUT_LOGIN_PASSWORD_HASH=encoded)
