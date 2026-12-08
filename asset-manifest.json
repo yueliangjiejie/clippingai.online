@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/home-workbench-hero.png",
+    "/images/lane-local-laptop.png",
+    "/images/moment-recording.png",
+    "/images/portrait-preview-phone.png",
+    "/images/vision-manifest.json",
+    "/images/entities/upload.svg",
+    "/images/entities/model.svg",
+    "/images/entities/billing.svg",
+    "/images/entities/when.svg",
+    "/images/entities/export.svg",
+    "/images/entities/cloud-minutes.svg",
+    "/images/entities/resolution.svg",
+    "/images/entities/concurrency.svg",
+    "/images/entities/annual-saving.svg",
+    "/images/entities/cookie-settings.svg",
+    "/images/entities/cookie-session.svg",
+    "/images/entities/cookie-protect.svg",
+    "/images/entities/cookie-memory.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,244 @@
+{
+  "title": "ClippingAI Refunds and Cancellation: subscriptions, first-month offer, cloud minutes",
+  "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect, why the first-month offer cannot repeat, how used cloud minutes are treated, and how to request data deletion.",
+  "h1": "ClippingAI Refunds and Cancellation",
+  "heroText": "The free tier runs on your device and involves no payment, so there is nothing to refund there; refunds, cancellation and invoices for paid plans are spelled out on this page.",
+  "ctas": [
+    {
+      "label": "See plan pricing",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Message the operator",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-refundable",
+      "title": "What is refundable and what is not",
+      "body": "A paid plan buys one thing: cloud video minutes, metered monthly per tier by input-video duration; on-device transcription, scoring and export are covered by the free tier, create no order, and leave nothing to refund.",
+      "items": [
+        {
+          "title": "Subscription month fee",
+          "body": "Pro is $9/month and Studio $19/month, charged per subscription period. A period that has passed its billing date is a delivered service period, and any refund is judged by that period's cloud minute usage."
+        },
+        {
+          "title": "Cloud minutes already used",
+          "body": "Cloud video minutes are consumed on use. Minutes already processed are not refunded, because the compute was spent on that job."
+        },
+        {
+          "title": "Unused cloud minutes",
+          "body": "Cloud allowance unused within a subscription period is not paid out and does not roll over; the allowance resets monthly."
+        }
+      ],
+      "table": {
+        "caption": "Refund outcomes by situation",
+        "columns": [
+          "Situation",
+          "Refund treatment",
+          "Notes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Everything on the free tier",
+              "No refund needed",
+              "Runs on-device; no order exists"
+            ],
+            "status": "working",
+            "recordKey": "free-tier-all",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Paid plan just purchased, cloud lane not yet used",
+              "That period refunded the way you paid",
+              "State the order time in your message"
+            ],
+            "status": "working",
+            "recordKey": "paid-unused",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Paid plan with part of the cloud minutes used",
+              "Unused part negotiated; used part not refunded",
+              "State how many minutes you used"
+            ],
+            "status": "working",
+            "recordKey": "paid-partial",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "The first-month offer period",
+              "Refunded at the offer price, not full price",
+              "Once per customer"
+            ],
+            "status": "working",
+            "recordKey": "intro-offer",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Yearly plan cancelled mid-term",
+              "Remaining whole months treated as unused, no per-month proration",
+              "Yearly is $90 or $190"
+            ],
+            "status": "working",
+            "recordKey": "yearly-midterm",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "cancel",
+      "title": "How to cancel a subscription",
+      "body": "Cancelling is one step in subscription management and needs no reason; the period you already paid runs to its end, and nothing is charged after that.",
+      "steps": [
+        {
+          "title": "Open the subscription page",
+          "body": "Sign in with the account you bought with and find ClippingAI in subscription management."
+        },
+        {
+          "title": "Press cancel renewal",
+          "body": "The subscription does not renew when the period ends; the cloud minute allowance stays usable until then."
+        },
+        {
+          "title": "Keep working on-device",
+          "body": "After cancelling, on-device transcription, scoring and export are unaffected, and the free tier stays available forever."
+        }
+      ]
+    },
+    {
+      "id": "intro-offer",
+      "title": "The first-month offer and repeat purchases",
+      "body": "New customers pay $4 for the first month, then $9/month, once per customer; an account that has used it buys again at $9/month.",
+      "items": [
+        {
+          "title": "Switching accounts to grab it twice",
+          "body": "Repeat purchases tied to the same payment method or the same person are not treated as a new customer; the extra purchase is charged at full price."
+        },
+        {
+          "title": "Yearly plans have no first-month price",
+          "body": "Yearly billing charges $90 or $190 for a full year; the offer only covers the first month of a monthly subscription."
+        }
+      ]
+    },
+    {
+      "id": "privacy-deletion",
+      "title": "Deleting your data",
+      "body": "On-device files never leave your device, so there is no server copy to delete; the uploaded video and its cloud job records are deleted on request.",
+      "items": [
+        {
+          "title": "On-device files",
+          "body": "Transcription, scoring and export happen in your browser and the source file never passes through our servers — no deletion request is needed for it."
+        },
+        {
+          "title": "Cloud audio and transcripts",
+          "body": "The uploaded video is used to build your clip manifest and is deleted as soon as processing finishes; you can also ask us to confirm deletion, stating the upload date and file name."
+        },
+        {
+          "title": "Exported files",
+          "body": "Exported MP4, .srt and manifest JSON live on your own device; the operator cannot delete them for you."
+        }
+      ]
+    },
+    {
+      "id": "independent-note",
+      "title": "About this site",
+      "body": "ClippingAI is an independent site operated by its owner personally. It has no affiliation with, authorization from, or endorsement by the editing services and software companies named on these pages.",
+      "items": [
+        {
+          "title": "Names and trademarks",
+          "body": "Third-party product names appear only to compare how services charge; their trademarks belong to their owners."
+        },
+        {
+          "title": "Why it is written here",
+          "body": "Cross-border subscriptions, platform rules and trademark ownership are easy to confuse; this page draws the boundary once, and other pages do not repeat it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free tier ever charge me?",
+      "answer": "No. The free tier's transcription, scoring and export run in your browser — no order, no subscription, so no charge or refund can arise."
+    },
+    {
+      "question": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
+      "answer": "Yes. If you have not used cloud video minutes since purchase, that period is refunded the way you paid. Attach the order time and the last four digits of the payment method in a message on the contact page (never card numbers)."
+    },
+    {
+      "question": "I used half my cloud minutes — how is the rest treated?",
+      "answer": "Used minutes are not refunded. The unused part is treated as the remainder of the period, and the exact amount follows the usage you state in your message."
+    },
+    {
+      "question": "Can I keep using ClippingAI after cancelling?",
+      "answer": "Yes. Cancelling only stops next period's charge. On-device transcription, scoring and export stay free forever, and the cloud allowance runs until the period you paid for ends."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "ClippingAI Refunds and Cancellation",
+        "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect, why the first-month offer cannot repeat, how used cloud minutes are treated.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "ClippingAI",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "ClippingAI",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the free tier ever charge me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free tier's transcription, scoring and export run in your browser — no order, no subscription, so no charge or refund can arise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I just bought a paid plan and have not used any cloud minutes — can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you have not used cloud video minutes since purchase, that period is refunded the way you paid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I used half my cloud minutes — how is the rest treated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Used minutes are not refunded. The unused part is treated as the remainder of the period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep using ClippingAI after cancelling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancelling only stops next period's charge. On-device transcription, scoring and export stay free forever."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

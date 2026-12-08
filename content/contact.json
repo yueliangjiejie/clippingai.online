@@ -1,0 +1,130 @@
+{
+  "title": "Contact ClippingAI: feedback, billing and data requests",
+  "description": "The ClippingAI contact page: how to report a wrong result, ask about billing or request data deletion — what to include for each, and how soon you will hear back.",
+  "h1": "Contact ClippingAI",
+  "heroText": "ClippingAI is a site run by its owner personally. To report a problem, ask about billing, or request that your data be deleted, use the message form below and say it all at once; messages are stored only in this site's own backend, which the operator reads when handling them.",
+  "ctas": [
+    {
+      "label": "Open the message form",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See pricing and allowances first",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "The form takes four kinds of mail: a wrong result, a missing feature, billing and pricing, and data and deletion. Give the details for your kind, and the operator can settle it in one reply.",
+      "items": [
+        {
+          "title": "A result looks wrong",
+          "body": "Auto captions missing sentences, a score too high or too low, 9:16 reframing cutting the subject off, or a batch export that differs from the preview — all count here."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more specific the attachments, the likelier the first reply solves it. Below are the points for each kind of problem.",
+      "items": [
+        {
+          "title": "Wrong result: input and expectation",
+          "body": "Say whether you used on-device processing or the paid cloud lane, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."
+        },
+        {
+          "title": "Send the clip along",
+          "body": "Timecodes and scores often need the clip itself to check. If the original holds private footage you would rather not send, send just the part with the problem."
+        },
+        {
+          "title": "Billing: the charge record",
+          "body": "The charge date, the amount, the email on the account, and the order number on your payment provider's statement; please never type card numbers into the form."
+        },
+        {
+          "title": "Deletion: the exact scope",
+          "body": "Say whether you want the account and its cloud job history deleted, or only one cloud job; files processed on-device have always stayed only on your own device."
+        }
+      ]
+    },
+    {
+      "id": "response-time",
+      "title": "How soon you will hear back",
+      "body": "Mail submitted on a working day usually gets a reply within two working days, holidays shifting the clock. Problems that need rerunning captions or rechecking a crop take a little longer, and the operator notes progress in the reply.",
+      "items": [
+        {
+          "title": "What happens after you submit",
+          "body": "A successful submission lands in the operator's message list with a reference number; quote that number in any follow-up and it joins the same thread."
+        },
+        {
+          "title": "How the answer reaches you",
+          "body": "The operator replies to the contact details you gave in the form — nowhere else, and never to a third party."
+        }
+      ]
+    },
+    {
+      "id": "not-here",
+      "title": "What this site cannot do for you",
+      "body": "Some things are out of scope: this is not a social platform, and it is not the support channel for CapCut, OpusClip or other editing software. Send those requests to the platform itself.",
+      "items": [
+        {
+          "title": "Platform throttling, bans and copyright complaints",
+          "body": "Problems after you publish belong to the platform you published on; use that platform's own appeal channel. This site can only explain the exported file's specs, not change a platform's ruling."
+        },
+        {
+          "title": "Support for other editing software",
+          "body": "Features, prices, subscriptions and refunds of CapCut, OpusClip and similar software have nothing to do with this tool; the operator cannot check or refund on their behalf."
+        },
+        {
+          "title": "A copy without the AI disclosure",
+          "body": "AI-generated video may need a disclosure under the rules of the platform you publish to. ClippingAI adds no watermark and no burned-in label to your export; meeting a platform's AI-disclosure rules stays your responsibility as the publisher."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write",
+      "title": "How to write a good message",
+      "body": "One sentence on the problem, then the result, then the input; with those three, most problems are pinned down in the first mail.",
+      "items": [
+        {
+          "title": "Put the shape of the problem in the subject",
+          "body": "\"3-minute landscape footage, the 9:16 crop drifts off the subject in the second half\" gets matched at once; \"there is a problem\" does not."
+        },
+        {
+          "title": "One matter per message",
+          "body": "One problem per mail; two tangled together usually mean two rounds of back-and-forth for each."
+        },
+        {
+          "title": "Never send passwords",
+          "body": "The operator does not need them and will never ask for a password or a verification code."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact ClippingAI",
+        "description": "The ClippingAI contact page: how to report a wrong result, ask about billing or request data deletion — what to include for each, and how soon you will hear back.",
+        "inLanguage": "en",
+        "url": "https://site.example/contact/"
+      },
+      {
+        "@type": "Organization",
+        "name": "ClippingAI",
+        "url": "https://site.example/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "availableLanguage": "en",
+          "url": "https://site.example/contact/"
+        }
+      }
+    ]
+  }
+}

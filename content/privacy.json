@@ -1,0 +1,153 @@
+{
+  "title": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
+  "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your GDPR/CCPA deletion and export rights.",
+  "h1": "ClippingAI Privacy Policy",
+  "heroText": "This page explains when ClippingAI touches your data, what it touches and where it lives. One-line preview: on the on-device path, your media is not uploaded.",
+  "ctas": [
+    {
+      "label": "Back to the clip maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Request data deletion",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-lanes",
+      "title": "Two processing lanes, two data stories",
+      "body": "The AI video clipper splits its work into an on-device lane and a cloud lane, with completely different privacy consequences. The default lane runs entirely in your browser; the cloud lane only starts after you choose a paid plan's cloud processing."
+    },
+    {
+      "id": "on-device",
+      "title": "On-device processing: no upload",
+      "body": "Transcription, scoring, 9:16 reframing, caption generation and export all run in your browser. The video and audio files you import never leave your device — our servers do not receive them and have nowhere to store them.",
+      "items": [
+        {
+          "title": "The trade-off",
+          "body": "A browser has limited compute and memory, so on-device transcription of long videos is slower than the cloud lane, and older machines may not manage it."
+        },
+        {
+          "title": "Closing the page wipes everything",
+          "body": "Results exist only in the current page. After a refresh or a closed tab you import again — ClippingAI keeps no copy to restore."
+        },
+        {
+          "title": "No account involved",
+          "body": "This lane needs no sign-in. Auto captions and vertical clips are generated locally, and ClippingAI never records which videos you processed."
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud processing: what is sent, what is kept",
+      "body": "Only when you pick a paid plan's cloud processing does your media go to our servers — that is the faster, higher-resolution processing the paid plans sell. The whole video file uploads by direct transfer to our cloud storage (so it does not pass through our API server), up to 90 minutes per file; the clip pipeline runs there and the finished clips come back to you as download links.",
+      "items": [
+        {
+          "title": "Why a second lane exists",
+          "body": "The cloud model is more accurate and faster than the in-browser model, but every minute costs server compute, so this channel ships only with the paid plans."
+        },
+        {
+          "title": "Account and billing data",
+          "body": "Buying a cloud plan creates an account. For it we process the email you sign in with, the order numbers your payment provider returns, and the video minutes used this month."
+        },
+        {
+          "title": "What you should not send",
+          "body": "If your material involves other people's privacy, minors, or content under confidentiality, judge for yourself whether it belongs in the cloud; when unsure, stay on the on-device lane."
+        }
+      ]
+    },
+    {
+      "id": "browser-storage",
+      "title": "What is kept on your device",
+      "body": "Besides the media you import, your browser holds two things: settings that remember language and theme preferences, and a session credential once you sign in to a paid plan.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Keeps your paid-plan session alive and stops working the moment you sign out."
+        },
+        {
+          "title": "No ad tracking, no training",
+          "body": "We run no ad scripts on the on-device lane, and we never use your media content to train models, for analytics, or for sale to third parties — a contractual no-training and no-retention commitment."
+        },
+        {
+          "title": "Storage details",
+          "body": "Every storage item, its purpose and how to clear it are listed in the [Cookie notice](/cookies/)."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Do we share anything with third parties",
+      "body": "Our position, tested in practice: no. ClippingAI does not sell personal information and does not hand media content to advertisers or data brokers. The only external party is the payment provider that processes payments.",
+      "items": [
+        {
+          "title": "Payment provider",
+          "body": "Payment happens between your browser and the payment provider's page; ClippingAI receives only the order result and never sees card numbers."
+        },
+        {
+          "title": "Legal requests",
+          "body": "Only when a competent authority makes a lawful, properly documented request do we disclose the records we hold, and then only to the requested scope."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to use them (GDPR/CCPA)",
+      "body": "You can access, correct, export or delete the account data and cloud job records we hold. This covers the rights the GDPR and the CCPA/CPRA give you: access, deletion, portability and the right not to be discriminated against for exercising them. Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. We never sell or share personal information for cross-context behavioral advertising as those laws define it."
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep things",
+      "body": "The uploaded video is deleted as soon as processing finishes — a no-retention commitment — and is never used for training or any other purpose. The finished clips you have not downloaded yet stay in our cloud storage for 7 days so you can retrieve them, then are deleted automatically.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "Messages are deleted once the issue is resolved and you have confirmed, at most one year later; the reference number stays only so a follow-up can continue the same matter."
+        },
+        {
+          "title": "Server logs",
+          "body": "The server records access time, path and status codes only, for security and debugging, for thirty days. Logs contain no media content."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does ClippingAI save my videos?",
+      "answer": "Not on the on-device path: the file you import is decoded and processed only in your browser and is never uploaded — our servers never receive it. Only with a paid plan's cloud processing is the whole video uploaded, and it is deleted as soon as processing finishes."
+    },
+    {
+      "question": "How long is cloud processing kept?",
+      "answer": "The uploaded video exists only for that one job and is deleted the moment processing finishes. Finished clips you have not downloaded yet stay in cloud storage for 7 days, then are deleted automatically. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
+    },
+    {
+      "question": "How do I delete my account data?",
+      "answer": "Leave a message on the [contact page](/contact/) saying whether you want the account and cloud job records deleted, or just one job. We process exactly the scope you describe and confirm by reply."
+    },
+    {
+      "question": "Do you sell my material to third parties?",
+      "answer": "No. ClippingAI does not sell personal information and does not give media content to advertisers or data brokers. Apart from the payment provider handling checkout, no other party receives your data."
+    },
+    {
+      "question": "Do exported clips carry a watermark or AI label?",
+      "answer": "No. Exports are 720p vertical MP4s with no watermark — that is the product. What the clip contains is generated with AI assistance, so when you publish it, follow the disclosure rules of the platform you post to; adding that disclosure is your call and your responsibility, not something ClippingAI does for you or prevents."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "PrivacyPolicy",
+        "name": "ClippingAI Privacy Policy",
+        "description": "How ClippingAI, a browser-based AI video clipper, handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your deletion and export rights.",
+        "inLanguage": "en",
+        "url": "https://site.example/privacy/",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30"
+      }
+    ]
+  }
+}

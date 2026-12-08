@@ -1,0 +1,87 @@
+name = "shipsite-site-prj-8769103f-79c-ai"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-8769103f-79c-ai.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-8769103f-79c-ai-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-8769103f-79c-ai.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "clippingai-preview"
+database_id = "e325d395-6566-4c9d-ad8c-0eec965a2755"
+
+# The paid cloud video lane: the visitor's whole video is uploaded directly to
+# R2 by presigned PUT, so no request ever passes through this Worker's ~100 MB
+# body limit. The S3 credentials that presign those URLs are owner-added
+# secrets (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY); until they
+# are on the Worker the lane answers 503 cloud_lane_not_connected and the
+# pricing page keeps the tier as 未上架 (P42: never fake a working integration).
+[[env.preview.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "clippingai-media-preview"
+
+[env.production]
+name = "shipsite-site-prj-8769103f-79c-ai"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://clippingai.online"
+SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "clippingai-production"
+database_id = "87191166-d3a0-44b0-ab6b-febbf6eeade3"
+
+[[env.production.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "clippingai-media-prod"

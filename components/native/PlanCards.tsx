@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-copy";
+
+/**
+ * The three plan cards with the monthly/annual billing toggle. Both periods'
+ * prices are always in the HTML (shown or hidden by data-billing / data-period
+ * rules in app/pages.css), so the page carries the full price set without
+ * JavaScript too. The site launches free first: the paid tiers show their
+ * prices as "coming soon" and carry nothing to buy today — no checkout control
+ * until the owner turns payments on.
+ */
+
+function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" | "year" }) {
+  return (
+    <div className="plan-figure" data-period={periodKey}>
+      <span className="plan-amount">{period.amount}</span>
+      {period.was ? <s className="plan-was">{period.was}</s> : null}
+      {period.per ? <span className="plan-per">{period.per}</span> : null}
+      {period.note ? <span className="plan-note">{period.note}</span> : null}
+    </div>
+  );
+}
+
+function SoonCta({ period }: { period: "month" | "year" }) {
+  return (
+    <button
+      type="button"
+      className="btn btn-primary plan-cta"
+      data-period={period}
+      data-state="soon"
+      aria-disabled="true"
+      title={PRICING_COPY.soonHint}
+    >
+      {PRICING_COPY.soonCta}
+    </button>
+  );
+}
+
+function Card({ plan, body }: { plan: PlanCard; body?: string }) {
+  return (
+    <li className={`plan-card${plan.id === "pro" ? " plan-card-lead" : ""}`} data-plan={plan.id}>
+      <div className="plan-top">
+        <h3 className="plan-name">{plan.name}</h3>
+        {plan.badge ? <span className="plan-badge">{plan.badge}</span> : null}
+      </div>
+      <Figure period={plan.figure.month} periodKey="month" />
+      <Figure period={plan.figure.year} periodKey="year" />
+      {body ? <p className="plan-desc">{body}</p> : null}
+      {plan.id === "free" ? (
+        <div className="plan-buys">
+          <a className="btn btn-primary plan-cta" href={plan.ctas.month.href}>
+            {plan.ctas.month.label}
+          </a>
+        </div>
+      ) : (
+        <div className="plan-buys">
+          <SoonCta period="month" />
+          <SoonCta period="year" />
+        </div>
+      )}
+    </li>
+  );
+}
+
+export default function PlanCards({ plans, bodies }: { plans: PlanCard[]; bodies: Record<string, string | undefined> }) {
+  const [billing, setBilling] = useState<"month" | "year">("month");
+  return (
+    <div className="plan-buy" data-billing={billing}>
+      <div className="plan-toggle" role="group" aria-label={PRICING_COPY.toggleLabel}>
+        <button type="button" aria-pressed={billing === "month"} onClick={() => setBilling("month")}>
+          {PRICING_COPY.monthly}
+        </button>
+        <button type="button" aria-pressed={billing === "year"} onClick={() => setBilling("year")}>
+          {PRICING_COPY.yearly}
+        </button>
+        <span className="plan-toggle-note">{PRICING_COPY.yearlySaving}</span>
+      </div>
+      <ul className="plan-cards">
+        {plans.map((plan) => (
+          <Card key={plan.id} plan={plan} body={bodies[plan.id]} />
+        ))}
+      </ul>
+      <p className="plan-terms">{PRICING_COPY.terms}</p>
+    </div>
+  );
+}

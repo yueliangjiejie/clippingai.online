@@ -1,0 +1,1573 @@
+{
+  "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
+  "description": "Drop a 20-minute-plus talking-head video, interview or podcast into your browser: on-device transcription, per-segment scoring, and 5–10 captioned 9:16 clips. No upload — your media stays on your machine — and the free plan exports 720p with no watermark.",
+  "brandName": "ClippingAI",
+  "domain": "clippingai.online",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
+      "description": "Load a 20-minute-plus long video in your browser: on-device transcription with timecodes, per-segment scoring, and 5–10 ranked 9:16 clips with a publishing order. No upload; the free plan exports 720p with no watermark.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "6c558b1a4eab9c33e38b7284b010b0e62b483b4cfddbdb270b5ea0194adc5751",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:2acfe3375eff14472996c1415a6d6987e9d6ba4187d50ba26050372f9bca6e58",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "ClippingAI Pricing: free on your machine, paid plans coming soon",
+      "description": "The free plan does transcription, scoring and watermark-free 720p export in your browser, and your results stay yours forever; cloud video minute allowances for Pro and Studio will be announced soon. See exactly how it differs from OpusClip and VIDIO.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a8a357a68cbaae6454354456757556856c3113bd2a461b84bb67f301e806db48",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eb8ae7cbc40910843f4bf6d4e5d62cd51e1011675172ea1649539e2f8d8ec697",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact ClippingAI: feedback, billing and data requests",
+      "description": "The ClippingAI contact page: how to report a wrong result, ask about batch export, billing or a data deletion request, what to include and how soon we reply.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact ClippingAI: feedback, billing and data requests",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d2b00096ca088d9221b43e4b101ef482c3046a6835286d3bba022041657b4ed6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8cc2056a9afda00026679bcdf919ca55e538c5589c2114ac341b082a198e242d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
+      "description": "How ClippingAI handles your files and account data: on-device processing never uploads your media, what the paid cloud lane uploads and keeps, and your deletion and export rights.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "ClippingAI Privacy Policy: no upload on-device, cloud processing disclosed",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:13263ca500eb2b200fd8b78219b5bf502097aa048869e1d27d6cae7b7aece68a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "ClippingAI Terms of use: accounts, media and exports",
+      "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you load, AI-generated labels on exports, prohibited uses, and what the free on-device tier covers.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "ClippingAI Terms of use: accounts, media and exports",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:932b53e7ca7187924f7f04767aca34327c533b2c93c487e123d165874aeff1ff",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "ClippingAI Cookie notice: what is stored and how to clear it",
+      "description": "ClippingAI keeps only two local storage items: tool settings and an analytics seed; it runs no ad tracking. This page lists each item's name, purpose, lifetime and how to clear it.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "ClippingAI Cookie notice: what is stored and how to clear it",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b458e92ff9718ea9504327b1e6b3e9a9ea2f3184a471982a13cf5425c7cd98bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "ClippingAI Refunds and cancellation: subscriptions and cloud minutes (coming soon)",
+      "description": "How ClippingAI refunds and cancellation work: when a cancellation takes effect once paid plans open, why the first-month offer cannot repeat, how used cloud minutes count, and how to request deletion under privacy.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "ClippingAI Refunds and cancellation: subscriptions, first-month offer and cloud minutes",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8186a9b25c7563a8eb310f6200fa38ce7ed8c86722f488117ef9f05170f23366",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#1b3b5f",
+    "surface": "#234a74",
+    "text": "#f4f1e8",
+    "accent": "#f5c84b",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "First screen is a two-column row: the left branch (seven columns) holds the headline, brand line, lede and two text links; the right branch (five columns) a 21:9 banner photo; the workbench card spans below",
+    "navigationModel": "Header: brand wordmark left, three links grouped left, an outlined secondary button 'Start clipping' on the right returning to the workbench — it does not use the solid yellow, which stays the only solid accent button above the fold",
+    "heroComposition": "The headline sits on the Prussian-blue ground on the left; the right branch a 21:9 rounded banner on the same top line as the headline; the workbench card spans the full width below, and the timecode ruler on its top edge is the signature element above the fold",
+    "radiusFamily": "One radius family: cards 18px, controls 10px, images 16px; no pills.",
+    "buttonGeometry": "Solid rectangles, 48px tall, 10px radius; the primary button is the only highlighter-yellow fill with dark-ink text; secondary buttons transparent with a 2px paper-white border; the not-ready state keeps the same geometry",
+    "surfaceTreatment": "Panels are one luminance step up from the ground (#234A74 on #1B3B5F), active areas inside a card step up again to #2A5482; no borders, no shadows",
+    "backgroundTexture": "No texture: the ground is flat Prussian blue; the only texture is the code-drawn timecode ruler and progress bars.",
+    "dataDisplay": "All numerals use tabular-nums: timecodes as M:SS.s, scores as 0–100 integers, subscores on one line under the overall score; candidates",
+    "iconLanguage": "2px stroke line icons on a 24px grid: upload, file, play, pause, download, adjust, export; no colored chip behind them, and not every card gets an icon.",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The yellow bar on the ruler slides to the current tick as each phase advances (240ms, ease-out)",
+      "Transcript sentences fade in one by one: 6px offset, opacity 0→1, 12ms stagger",
+      "The progress bar fills at the real processing speed; the estimated time remaining ticks as a number, never pulsing"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1b3b5f",
+      "surface": "#234a74",
+      "text": "#f4f1e8",
+      "accent": "#f5c84b",
+      "secondary": "#8fc3d9",
+      "gradient": {
+        "angle": 150,
+        "from": "#354c5d",
+        "to": "#5c6559"
+      },
+      "font": "'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif",
+      "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC','PingFang SC',sans-serif"
+    },
+    "variantDefaults": {
+      "cards": "Panel cards: 24px padding, no border or shadow, 20px headings, 17px body, 1.75 line-height; cards in a group are equal height.",
+      "hero": "ZCOOL KuaiLe-weight display at 500, clamp(32px,3.5vw,52px), 1.22 line-height, left-aligned, within two lines; the h1 uses the frozen copy's headline",
+      "tool": "Workbench card: face #234A74, 18px radius, 24px padding; a timecode ruler along its top edge (five ticks, the current one under a yellow bar); four bays side by side",
+      "media": "Photos always 16px radius, saturation down to .82, brightness to .94; captions 14px secondary color, one line of at most 34 characters.",
+      "table": "Real table: row labels in the first column, equal-width remaining columns; rows separated by alternating luminance, a single 1px rule under the header; below 900px it becomes data-label rows",
+      "faq": "Single-column Q&A, questions 17px bold at body size, answers in body color; 24px spacing between pairs, no rules, no accordion.",
+      "steps": "Step numbers are plain numerals at body size, no badges; each step is an h3 plus one paragraph, 32px between steps.",
+      "button": "The primary button is the only solid highlighter yellow #F5C84B with dark-ink text #14263C, 48px tall, 10px radius, 22px side padding; on hover",
+      "upload": "Upload area: one full-width 2px dashed drop zone inside the card (steel-cyan #8FC3D9 border, about 3:1 against the card face #234A74)",
+      "input": "Text input: minimum 48px tall, 2px steel-cyan #8FC3D9 border, 10px radius, #2A5482 fill,",
+      "select": "Select: same family as inputs, 48px tall, 2px steel-cyan border, appearance:none, a hand-drawn two-stroke chevron on the right; on hover",
+      "slider": "Slider: 4px track rgba(244,241,232,.32), a hand-drawn 20px round thumb (yellow fill with"
+    },
+    "aestheticDirection": "Highlighter on a Prussian-blue workbench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.25
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0,0.1,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One long video, only a few segments worth posting.",
+      "lede": "Load a 20-minute-plus long video in your browser, transcribe on your machine, score each segment, crop to vertical, and walk away with 5–10 captioned clips."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "A two-line display headline on the Prussian-blue ground (32–52px), one highlighter-yellow brand line under it, then a 17px lede of at most 30 characters",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "The 21:9 rounded banner photo in the first screen's right branch (hero-subject, anchored on /), on the same top line as the headline; it never sits behind the headline nor touches the tool card",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "Workbench card, first bay: a code-drawn 00:00→final timecode ruler spans the whole card's top edge (five ticks, the current one under a yellow bar); the empty state is just the dashed drop zone",
+                  "emphasis": "lead",
+                  "capability": "transcribe-file"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "Workbench card, second bay: not drawn until input; once a transcript exists it grows 5–10 candidate rows, each with the overall score on the left (30px numeral), a one-line selection reason and timecodes in the middle",
+                  "capability": "score-highlights"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 2,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "Workbench card, third bay: a code-drawn 9:16 framing diagram beside the original frame (no empty placeholder boxes), per-segment timecodes and subject-center percentages below; one fine-tune slider (hand-drawn",
+                  "capability": "crop-portrait"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "Workbench card, fourth bay: one hand-drawn quality select (720p / 1080p) and one yellow primary button 'Export clip'; after exporting, three files are listed in the same spot (",
+                  "capability": "export-clips"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "Four steps stacked: numbers are plain numerals at body size, each step an h3 plus one paragraph; separated by 22px whitespace, no rules, no cards",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "A 4:3 figure, 16px radius, 14px caption of at most 30 characters under the image, left-aligned"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "Real table: row labels left-aligned in the first column, the other two columns equal width; rows separated by alternating luminance, a single 1px rule under the header; narrow screens turn rows into labeled cards",
+                  "source": "free-vs-cloud",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Five icon-free horizontal cards: 19px titles, 16px body, faces one luminance step above the ground, no borders or shadows; 14px between them",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "A tall portrait figure, 16px radius, one caption line under it"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "Single-column Q&A: questions 17px bold at body size, answers in body color; separated only by 22px spacing, no rules, no accordion"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud plans from $9/month)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "Same heading style as Home, two lines max, Pricing numbers in tabular-nums",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "One intro paragraph plus the entry link row to Pricing",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Three plan cards side by side; a hand-drawn monthly/annual toggle above them (monthly default); the Pro card is one luminance step brighter than the other two with a short non-pill highlighter-yellow bar; each card:",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "A real table, four columns; rows alternate in luminance, the only rule under the header",
+                    "source": "comparison",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "A billing-and-cancellation lede, then the FAQ"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "A trust row: links for secure checkout, cancel anytime, refunds"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "Same heading style as Home, two lines max",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "Entry to the message form (write a message) plus a Pricing link, one secondary button and one text link"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "A lede and list for the four kinds of messages, single column at a 36em measure",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Four icon-free horizontal cards, 20px titles, 17px body",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "Two short timelines: what happens after you submit and how the answer comes back; plus one line on reply time",
+                    "source": "response-time"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Three horizontal cards, one step quieter, no warning colors",
+                    "source": "not-here"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "Three parallel writing tips, numbered with plain numerals at body size",
+                    "source": "how-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "One small-print line: the form's contents are stored only in this site's backend and are visible to the owner when handled"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "A two-line display headline on the Prussian-blue ground (32–52px), one highlighter-yellow brand line under it, then a 17px lede of at most 30 characters",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "The 21:9 rounded banner photo in the first screen's right branch (hero-subject, anchored on /), on the same top line as the headline; it never sits behind the headline nor touches the tool card",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "Workbench card, first bay: a code-drawn 00:00→final timecode ruler spans the whole card's top edge (five ticks, the current one under a yellow bar); the empty state is just the dashed drop zone",
+                    "emphasis": "lead",
+                    "capability": "transcribe-file"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "Workbench card, second bay: not drawn until input; once a transcript exists it grows 5–10 candidate rows, each with the overall score on the left (30px numeral), a one-line selection reason and timecodes in the middle",
+                    "capability": "score-highlights"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 2,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "Workbench card, third bay: a code-drawn 9:16 framing diagram beside the original frame (no empty placeholder boxes), per-segment timecodes and subject-center percentages below; one fine-tune slider (hand-drawn",
+                    "capability": "crop-portrait"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 3,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "Workbench card, fourth bay: one hand-drawn quality select (720p / 1080p) and one yellow primary button 'Export clip'; after exporting, three files are listed in the same spot (",
+                    "capability": "export-clips"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "Four steps stacked: numbers are plain numerals at body size, each step an h3 plus one paragraph; separated by 22px whitespace, no rules, no cards",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "A 4:3 figure, 16px radius, 14px caption of at most 30 characters under the image, left-aligned"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "Real table: row labels left-aligned in the first column, the other two columns equal width; rows separated by alternating luminance, a single 1px rule under the header; narrow screens turn rows into labeled cards",
+                    "source": "free-vs-cloud",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Five icon-free horizontal cards: 19px titles, 16px body, faces one luminance step above the ground, no borders or shadows; 14px between them",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "A tall portrait figure, 16px radius, one caption line under it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "Single-column Q&A: questions 17px bold at body size, answers in body color; separated only by 22px spacing, no rules, no accordion"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "A quiet sidebar: a link back to the tool plus one plan line (free on your machine; cloud plans from $9/month)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "transcribe-file",
+      "title": "On-device transcription of long videos",
+      "jtbd": "Reads the visitor's own video or audio file and transcribes it in the browser with an on-device speech model into per-sentence text with start and end timecodes (seconds, to 0.1 s), showing progress and an estimated time remaining.",
+      "inputs": [
+        {
+          "id": "media",
+          "kind": "file",
+          "label": "Choose a video or audio file",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "A 20-minute-plus talking-head video or interview, 1080p MP4/MOV, 200 MB–2 GB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Per-sentence transcript and progress",
+        "description": "The first line shows the detected media duration and estimated processing time, the duration in one-decimal M:SS.s form (for example 0:02.0); below it the per-sentence list, each row with a start timecode in the same format on the left and the sentence on the right. While running, the same spot shows the current phase, completed percentage and an estimated time remaining corrected by real speed."
+      },
+      "acceptance": [
+        {
+          "id": "silent-test-clip",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:02.0"
+            },
+            {
+              "kind": "contains",
+              "value": "No speech detected"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        },
+        {
+          "id": "no-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose a video or audio file first"
+            }
+          ],
+          "files": {
+            "media": null
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Speech recognition runs on your machine with an open-source Whisper-class model in the browser; the model file downloads and caches only after you press start, and the bytes of the video or audio you choose never leave your device."
+    },
+    {
+      "id": "score-highlights",
+      "title": "Four-dimension scoring and candidate ranking",
+      "jtbd": "Splits the transcript into sentences, scores each on four dimensions at 0–25 each, and ranks 5–10 candidates, each with a 0–100 overall score, a one-line selection reason and start/end timecodes, in a suggested publishing order.",
+      "inputs": [
+        {
+          "id": "transcript",
+          "kind": "text",
+          "label": "Per-sentence transcript",
+          "placeholder": "One sentence per line with a start timecode, e.g. 00:12.4 In my first year I had thirty-eight followers.",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "A 20-minute long video's per-sentence transcript, about 300-400 sentences, each line starting with its timecode"
+          }
+        }
+      ],
+      "output": {
+        "label": "Candidate list and publishing order",
+        "description": "Candidate rows ranked by overall score: overall score (0–100), four subscores (0–25 each), a one-line selection reason, start/end timecodes (M:SS.s); a final line suggests the publishing order."
+      },
+      "acceptance": [
+        {
+          "id": "three-sentences",
+          "given": {
+            "transcript": "00:00.0 In my first year my account had only 38 followers.\n00:03.5 Then I found out every viral video does one thing: it puts the conclusion in the first three seconds.\n00:08.2 So I broke that method down into three steps."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Overall score"
+            },
+            {
+              "kind": "contains",
+              "value": "Opening hook"
+            },
+            {
+              "kind": "contains",
+              "value": "Publishing order"
+            }
+          ]
+        },
+        {
+          "id": "empty-transcript",
+          "given": {
+            "transcript": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste a per-sentence transcript first"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Scoring runs in the visitor's browser against the four rules; the transcript is not uploaded."
+    },
+    {
+      "id": "crop-portrait",
+      "title": "9:16 crop track",
+      "jtbd": "Builds a 9:16 vertical crop from face or subject tracking, with a per-segment center percentage and manual re-track.",
+      "inputs": [
+        {
+          "id": "media",
+          "kind": "file",
+          "label": "Choose a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "The candidate segment chosen above, landscape 1080p, usually 20–60 seconds"
+          }
+        },
+        {
+          "id": "offset",
+          "kind": "number",
+          "label": "Subject center x (%; 50 is the middle of the frame)"
+        }
+      ],
+      "output": {
+        "label": "Crop track and vertical preview",
+        "description": "A 9:16-labeled vertical preview beside the original frame; below it, one line per segment giving the subject-center horizontal percentage (for example 0.0–2.0s subject center 50%); after changing the fine-tune value, 'Re-track crop' recomputes with the new value."
+      },
+      "acceptance": [
+        {
+          "id": "centered-50",
+          "given": {
+            "offset": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "50%"
+            },
+            {
+              "kind": "contains",
+              "value": "9:16"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        },
+        {
+          "id": "offset-35",
+          "given": {
+            "offset": "35"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "35%"
+            },
+            {
+              "kind": "contains",
+              "value": "0.0"
+            }
+          ],
+          "files": {
+            "media": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Frame analysis and preview happen in the browser; the clip is not uploaded."
+    },
+    {
+      "id": "export-clips",
+      "title": "Export the clip, subtitles and edit manifest",
+      "jtbd": "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes.",
+      "inputs": [
+        {
+          "id": "resolution",
+          "kind": "select",
+          "label": "Export quality",
+          "required": true,
+          "options": [
+            {
+              "value": "720p",
+              "label": "720p (free plan)"
+            },
+            {
+              "value": "1080p",
+              "label": "1080p (paid plans)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Three export files",
+        "description": "Three files listed in the same spot: the clip MP4 (chosen resolution, no watermark), a matching .srt subtitle file, and a clip-manifest JSON with scores, reasons and timecodes."
+      },
+      "acceptance": [
+        {
+          "id": "export-720",
+          "given": {
+            "resolution": "720p"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "720p"
+            },
+            {
+              "kind": "contains",
+              "value": ".srt"
+            }
+          ]
+        },
+        {
+          "id": "export-1080",
+          "given": {
+            "resolution": "1080p"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1080p"
+            },
+            {
+              "kind": "contains",
+              "value": ".srt"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Encoding, subtitles and the manifest are all generated in the browser; the finished clip is not uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "toolPromises": [
+      "Reads the visitor's own video or audio file and transcribes it in the browser with an on-device speech model into per-sentence text with start and end timecodes (seconds, to 0.1 s), showing progress and an estimated time remaining.",
+      "Splits the transcript into sentences, scores each on four dimensions at 0–25 each, and ranks 5–10 candidates, each with a 0–100 overall score, a one-line selection reason and start/end timecodes, in a suggested publishing order.",
+      "Builds a 9:16 vertical crop from face or subject tracking, with a per-segment center percentage and manual re-track.",
+      "Builds a per-sentence subtitle timeline for the chosen clip and exports a watermark-free MP4 at the chosen quality (720p on the free plan, 1080p on paid plans, with an explicit 'AI-generated' label in the first 2 seconds and an implicit one in the metadata), a matching .srt subtitle file, and an edit-manifest JSON with scores, reasons and timecodes."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "1be807f86e536467dea4ba107690d80e0878a5aa69dc69d0403958300b1c16f5",
+  "assetPlan": [
+    {
+      "path": "/images/home-workbench-hero.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/17147713/pexels-photo-17147713.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/video-editor-working-in-dark-17147713/",
+      "license": "pexels-license",
+      "attribution": "Cemrecan Yurtman via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A banner in the first screen's right branch: 21:9, 16px radius, overflow crop, object-fit cover, saturation .82, brightness .94, on the same top line as the headline branch, five columns wide; it never sits behind the headline nor touches the workbench card; below 900px it moves above the tool card cropped to 3:1.",
+      "shape": "21:9 rounded banner, five columns of the first screen's right branch"
+    },
+    {
+      "path": "/images/moment-recording.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/33923596/pexels-photo-33923596.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/podcast-recording-with-microphone-in-studio-setting-33923596/",
+      "license": "pexels-license",
+      "attribution": "Abdellah Benziane via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "4:3 crop, 16px radius, saturation .82, beside the four-step text; caption below, left-aligned, 14px secondary color.",
+      "shape": "4:3 rounded rectangle"
+    },
+    {
+      "path": "/images/lane-local-laptop.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7485213/pexels-photo-7485213.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/open-laptop-placed-on-table-near-window-7485213/",
+      "license": "pexels-license",
+      "attribution": "Erik Mclean via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-cloud",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Below the comparison table: max width 720px, 21:9 crop, 16px radius, saturation .82, caption below; never full-bleed, so it does not fight the table for attention.",
+      "shape": "21:9 rounded rectangle, max width 720px"
+    },
+    {
+      "path": "/images/portrait-preview-phone.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/38274163/pexels-photo-38274163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/",
+      "license": "pexels-license",
+      "attribution": "GURYAN via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tall 4:5 crop, 16px radius, to the right of the five horizontal cards; caption within two lines, 14px secondary color.",
+      "shape": "Tall 4:5 rounded rectangle"
+    },
+    {
+      "path": "/images/entities/upload.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "upload",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/model.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "model",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/billing.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/when.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "when",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-minutes.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/resolution.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/concurrency.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "concurrency",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/annual-saving.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "annual-saving",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-settings.svg",
+      "subject": "aive-settings",
+      "purpose": "",
+      "alt": "aive-settings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-settings",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-session.svg",
+      "subject": "aive-session",
+      "purpose": "",
+      "alt": "aive-session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-protect.svg",
+      "subject": "aive-protect",
+      "purpose": "",
+      "alt": "aive-protect",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-protect",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookie-memory.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookie-memory",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#1B3B5F;--surface:#234A74;--surface-soft:#2A5482;--text:#F4F1E8;--muted:#C9D8E6;--accent:#F5C84B;--accent-ink:#14263C;--secondary:#8FC3D9;--line:rgba(244,241,232,.22);--radius-card:18px;--radius-control:10px;--space-related:8px;--space-group:20px;--space-section:64px;--container:1200px;--step-small:14px;--step-body:17px;--step-sub:22px;--step-title:30px;--step-display:clamp(32px,3.5vw,52px);--font-display:'ZCOOL QingKe HuangYou','Noto Sans SC','PingFang SC',sans-serif;--font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;--ease:cubic-bezier(0.2,0,0.1,1)}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--step-body);line-height:1.8;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\nh1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:0;line-height:1.2;margin:0 0 var(--space-group);text-wrap:balance}\nh1{font-size:var(--step-display);line-height:1.18}\nh2{font-size:var(--step-title)}\nh3{font-size:var(--step-sub)}\np,li{text-wrap:pretty;margin:0 0 var(--space-group)}\n.tagline{font-family:var(--font-display);font-size:clamp(20px,1.9vw,26px);line-height:1.35;color:var(--accent);margin:0 0 var(--space-group);text-wrap:balance}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.prose{max-width:36em}\n.num,.tc{font-variant-numeric:tabular-nums}\n.skip{position:absolute;left:-9999px}\n.skip:focus{left:16px;top:16px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:var(--radius-control)}\na{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-control);font:inherit;font-weight:700;cursor:pointer;border:2px solid transparent;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 120ms var(--ease)}\n.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}\n.btn-primary:hover{background:#FFD966;border-color:#FFD966}\n.btn-primary:active{background:#E0B23C;border-color:#E0B23C;transform:translateY(1px)}\n.btn-primary[aria-disabled=\"true\"]{background:var(--surface-soft);color:#D9E2EA;border-color:var(--secondary);cursor:not-allowed}\n.btn-primary[aria-disabled=\"true\"]:hover{background:#335E90;border-color:var(--text)}\n.btn-secondary{background:transparent;color:var(--text);border-color:var(--text)}\n.btn-secondary:hover{background:rgba(244,241,232,.12)}\n.btn-secondary:active{background:rgba(244,241,232,.2);transform:translateY(1px)}\n.card{background:var(--surface);border-radius:var(--radius-card);padding:24px}\n.drop{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px;border:2px dashed var(--secondary);border-radius:var(--radius-card);background:var(--surface-soft);text-align:center;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}\n.drop:hover{border-color:var(--text)}\n.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}\n.drop.is-over{border-color:var(--accent);background:rgba(245,200,75,.1)}\n.drop input[type=file]{position:absolute;width:1px;height:1px;padding:0;opacity:0;overflow:hidden}\n.ruler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0 0 var(--space-group);padding:0;gap:0 8px}\n.ruler .tick{padding-top:6px;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums}\n.ruler .tick::before{content:\"\";display:block;height:3px;border-radius:2px;background:var(--line);margin-bottom:8px}\n.ruler .tick[aria-current=\"step\"]{color:var(--text);font-weight:700}\n.ruler .tick[aria-current=\"step\"]::before{background:var(--accent)}\n.progress{height:10px;border-radius:5px;background:rgba(244,241,232,.22);overflow:hidden}\n.progress>span{display:block;height:100%;background:var(--accent);transition:width 300ms var(--ease)}\n.cand{display:grid;grid-template-columns:1fr auto;gap:var(--space-related) var(--space-group);align-items:center;padding:14px 0;background:transparent;border:0;text-align:left;color:inherit;width:100%;cursor:pointer;font:inherit;border-radius:var(--radius-control)}\n.cand:hover{background:rgba(244,241,232,.08)}\n.cand:active{background:rgba(244,241,232,.14)}\n.cand[aria-pressed=\"true\"]{background:rgba(245,200,75,.12)}\n.cand .score{font-size:30px;font-family:var(--font-display)}\n.ruler-score{width:64px;height:4px;background:rgba(244,241,232,.25);position:relative;border-radius:2px}\n.ruler-score>i{position:absolute;top:-2px;width:8px;height:8px;background:var(--accent);border-radius:1px}\n.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}\n.table caption{text-align:left;color:var(--muted);font-size:var(--step-small);padding-bottom:12px}\n.table th,.table td{text-align:left;padding:14px 16px;vertical-align:top}\n.table thead th{border-bottom:1px solid var(--line);font-weight:700}\n.table tbody tr:nth-child(odd){background:rgba(244,241,232,.05)}\n.field{min-height:48px;padding:0 14px;border-radius:var(--radius-control);border:2px solid var(--secondary);background:var(--surface-soft);color:var(--text);font:inherit;width:100%}\n.field:hover{border-color:var(--text)}\n.field:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.select-wrap{position:relative;display:block}\n.select-wrap::after{content:\"\";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}\nselect.field{appearance:none;padding-right:44px;cursor:pointer}\n.slider{appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(244,241,232,.3)}\n.slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);cursor:pointer}\n.slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);cursor:pointer}\n.slider:hover{background:rgba(244,241,232,.5)}\n.media img{display:block;width:100%;height:auto;border-radius:16px;filter:saturate(.82) brightness(.94)}\nfigcaption{font-size:var(--step-small);color:var(--muted);margin-top:10px;max-width:34em}\n.nav{display:flex;align-items:center;gap:24px;min-height:72px}\n.nav .links{display:flex;gap:24px;margin-left:auto}\n.nav a{text-decoration:none}\n.nav .btn{padding:0 16px}\n@media (max-width:900px){h1{font-size:clamp(28px,7vw,34px)}.table thead{display:none}.table tbody tr{display:block;background:transparent;padding:14px 0}.table tbody td{display:flex;gap:12px;padding:2px 0}.table tbody td::before{content:attr(data-label);color:var(--muted);flex:0 0 6.5em;font-size:var(--step-small)}}\n@media (max-width:760px){.card{padding:16px}.ruler{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.ruler .tick:nth-child(5){grid-column:1/-1}.nav{flex-wrap:wrap;gap:12px}.nav .links{gap:16px;font-size:15px;margin-left:0;width:100%}.nav .btn{margin-left:auto}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}.ruler .tick::before,.progress>span{transition:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "transcribe-file",
+      "score-highlights",
+      "crop-portrait",
+      "export-clips"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap"
+  ],
+  "ogImage": "/images/home-workbench-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Terms and data",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie notice",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "ClippingAI is an independently operated website with no affiliation or partnership with OpusClip, VIDIO, Vizard or CapCut; product names are used only for identification and comparison. Scores, timecodes and clarity are produced by the tool from your input and your machine's compute, with no promise of platform reach or revenue.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "attribution": false
+}

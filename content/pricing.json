@@ -1,0 +1,201 @@
+{
+  "title": "ClippingAI Pricing — Free On-Device, Cloud Transcription From $9/Month",
+  "description": "The free tier transcribes, scores and exports 720p without a watermark on your own device; Pro at $9/month adds 300 cloud video minutes and 1080p, Studio at $19/month adds 900. Compare the difference with OpusClip and VIDIO line by line.",
+  "h1": "Pricing — Free On-Device, Cloud Transcription From $9/Month",
+  "heroText": "For anyone turning a 20-minute-plus long video into shorts every week: the free tier runs the whole flow on your own device, and when you need faster, more accurate transcription, more concurrent jobs and 1080p output, buy cloud minutes by the month.",
+  "ctas": [
+    {
+      "label": "Clip a video free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Three plans",
+      "body": "Pick by how many long videos you cut each week; cloud minutes are granted monthly, stop when the month's allowance is used up, and restore automatically next month. The paid plans are not purchasable yet — this page describes exactly what each tier will include.",
+      "items": [
+        {
+          "title": "Free · $0",
+          "body": "The full on-device flow — transcription, scoring, 9:16 reframing and captions — with watermark-free 720p export; no sign-up, no cloud minutes used."
+        },
+        {
+          "title": "Pro · Most popular",
+          "body": "First month $4 for new customers, then $9/month (once per customer); yearly $90/year, the equivalent of $7.50/month. 300 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 2 concurrent jobs, 1080p export and same-named .srt."
+        },
+        {
+          "title": "Studio",
+          "body": "$19/month; yearly $190/year, the equivalent of $15.83/month. 900 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 4 concurrent jobs, 1080p export and same-named .srt — for teams cutting four or more long videos a week."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Where the plans differ",
+      "body": "Every row below is a real difference between the three plans. For market comparison see [OpusClip's pricing page](https://www.opus.pro/pricing) and [VIDIO's pricing page](https://vidio.ai/pricing), both read on 30 November 2026. This site has no affiliation or partnership with OpusClip or VIDIO; their names are used for identification and comparison only.",
+      "table": {
+        "caption": "The core differences between Free, Pro and Studio",
+        "columns": [
+          "",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud video minutes a month (by input duration)",
+              "0",
+              "300",
+              "900"
+            ],
+            "recordKey": "cloud-minutes",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Export resolution",
+              "720p",
+              "1080p",
+              "1080p"
+            ],
+            "recordKey": "resolution",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Concurrent jobs",
+              "1",
+              "2",
+              "4"
+            ],
+            "recordKey": "concurrency",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          },
+          {
+            "cells": [
+              "Yearly vs monthly saving",
+              "—",
+              "17%",
+              "17%"
+            ],
+            "recordKey": "annual-saving",
+            "observedAt": "2026-11-30T07:03:43.428Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-30T07:03:43.428Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing and cancellation",
+      "body": "The billing questions asked most before buying; the details are fuller in the [refund policy](/refund/) and [terms of service](/terms/), and how your data and the app itself are handled is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How are cloud video minutes counted?",
+      "answer": "By the input video's duration: a 45-minute source uses 45 cloud minutes, whatever the length of the clips it produces. Each file may be up to 90 minutes; the whole video uploads by direct transfer to our cloud storage, where the clip pipeline runs. On-device transcription never uses the allowance and is never counted."
+    },
+    {
+      "question": "What happens when I use up this month's allowance?",
+      "answer": "The cloud lane stops accepting new jobs for the rest of the month; on-device transcription, scoring and 720p export keep working. The allowance restores automatically at the start of the next billing period, or upgrade to Studio if you need more sooner."
+    },
+    {
+      "question": "What are the rules for the $4 first month?",
+      "answer": "New Pro customers pay $4 for the first month, then renew at $9/month. Once per customer only: cancel and re-subscribe and the regular $9 applies; Studio has no first-month offer."
+    },
+    {
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. Cancel with one click in your account settings; you keep access for the rest of the current period, nothing is charged after it ends, and you can re-subscribe whenever you like."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "A digital service cannot be refunded in full once cloud minutes have started being consumed; unused portions and cancellations are settled per the [refund policy](/refund/). Questions go through the [contact page](/contact/) with your order number and tier."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "ClippingAI",
+        "description": "Browser-based AI video clipper that turns long video into captioned 9:16 vertical clips; the free tier runs on-device and the paid tiers add cloud video minutes counted by input duration.",
+        "brand": {
+          "@type": "Brand",
+          "name": "ClippingAI"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are cloud video minutes counted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By the input video's duration: a 45-minute source uses 45 cloud minutes. Each file may be up to 90 minutes. On-device transcription never uses the allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up this month's allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cloud lane stops taking new jobs for the rest of the month while the on-device flow keeps working; the allowance restores next billing period, or upgrade to Studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel any time in your account; you keep the rest of the current period and nothing is charged after it ends."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

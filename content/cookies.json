@@ -1,0 +1,124 @@
+{
+  "title": "ClippingAI Cookie notice: what is stored and how to clear it",
+  "description": "This site sets no cookies and runs no ad tracking. The storage you may find in your browser is two localStorage items — a sign-in hint and an interface random seed. This page lists what each does and how to clear it.",
+  "h1": "ClippingAI Cookie notice",
+  "heroText": "This site sets no cookies and runs no cross-site advertising. The table below lists every item of browser storage this site can write — two in all — with its purpose, how long it lasts, and how to clear it.",
+  "ctas": [
+    {
+      "label": "Back to the AI video clipper",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "storage-table",
+      "title": "What this site writes",
+      "body": "The whole tool — transcription, scoring, 9:16 reframing and export — runs in page memory and writes no cookies. Two localStorage items can appear in your browser; both stay on your own device and are never sent to any server.",
+      "table": {
+        "caption": "Local storage this site writes",
+        "columns": [
+          "Name",
+          "Type",
+          "Purpose",
+          "Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "shipsite_session_hint",
+              "Local storage",
+              "Remembers that you have signed in before, so the page can draw the sign-in entry before the session is confirmed and the header does not flicker",
+              "Cleared when you sign out"
+            ],
+            "status": "working",
+            "recordKey": "cookie-session",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "shipsite_ab",
+              "Local storage",
+              "A string of random characters used to group new and returning visitors while measuring interface changes; it holds no personal information and is never sent anywhere",
+              "Re-randomized when cleared; safe to delete any time"
+            ],
+            "status": "working",
+            "recordKey": "cookie-ab",
+            "observedAt": "2026-12-02"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "no-tracking",
+      "title": "No ads and no tracking scripts",
+      "body": "This site embeds no ad networks, social plugins or third-party analytics scripts, and never links your browsing here to other sites through cookies. Payment for paid plans happens on the payment provider's own page, where that provider's own cookie notice applies."
+    },
+    {
+      "id": "processing-in-memory",
+      "title": "On-device processing never touches disk",
+      "body": "On the free plan, transcription, scoring, reframing and export all run in browser memory. Results exist only in the current page and vanish when you refresh or close it; this site's servers never receive that material.",
+      "steps": [
+        {
+          "title": "Video and audio",
+          "body": "Decoded by your own browser — never uploaded, never written to any local storage."
+        },
+        {
+          "title": "Transcript and scores",
+          "body": "The transcript, each candidate's score and reason live only in page memory and are cleared when the page closes."
+        },
+        {
+          "title": "Exported files",
+          "body": "The MP4, captions and manifest download straight to your download folder; this site keeps no copy."
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "title": "How to clear this storage",
+      "body": "Delete this site's data in your browser settings. Both items go with it: the sign-in hint disappears and you sign in again, and the interface seed re-randomizes — neither touches your subscription, your allowance, or files you have already exported.",
+      "steps": [
+        {
+          "title": "Desktop browsers",
+          "body": "Open the site-info menu at the left of the address bar, find Cookies and site data, choose to delete this site's data, then refresh the page."
+        },
+        {
+          "title": "Mobile browsers",
+          "body": "Clear this site's website data in the browser settings; the exact menu name varies a little by browser, always under Privacy or Site settings."
+        },
+        {
+          "title": "Only one of the two",
+          "body": "In the developer tools' Application panel, find Local Storage: deleting shipsite_session_hint is the same as signing out; deleting shipsite_ab only re-randomizes the measurement seed. The two do not affect each other."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the on-device features if I refuse cookies?",
+      "answer": "Yes — this site sets no cookies in the first place. Transcription, scoring, reframing and export depend on no cookie and no local storage; just open the page and use them."
+    },
+    {
+      "question": "Why does the table list only two items?",
+      "answer": "Because this site writes exactly these two: shipsite_session_hint appears only after you have signed in to a paid account, and shipsite_ab every visitor has. If a storage item is ever added or replaced, this page's table is updated with a new check date."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "ClippingAI Cookie notice",
+        "description": "This site sets no cookies and runs no ad tracking. The storage you may find in your browser is two localStorage items — a sign-in hint and an interface random seed. This page lists what each does and how to clear it.",
+        "inLanguage": "en",
+        "url": "https://site.example/cookies/"
+      }
+    ]
+  }
+}

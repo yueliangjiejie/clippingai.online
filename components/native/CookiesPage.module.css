@@ -1,0 +1,227 @@
+.skipLink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  z-index: 50;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skipLink:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.625rem 1rem;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.page {
+  min-height: 100vh;
+}
+.inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+.h1 {
+  margin: 0 0 1.25rem;
+}
+.lead {
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+}
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 3.25rem;
+}
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.primaryCta:hover {
+  opacity: 0.9;
+}
+.primaryCta:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 2px solid var(--color-foreground);
+}
+.secondaryCta:hover {
+  opacity: 0.9;
+}
+.secondaryCta:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.section {
+  margin: 0 0 3rem;
+}
+.sectionTitle {
+  margin: 0 0 0.875rem;
+}
+.sectionBody {
+  margin: 0 0 1.25rem;
+  line-height: 1.75;
+}
+.copyLink {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.copyLink:hover {
+  color: var(--color-accent);
+}
+.copyLink:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.tableWrap {
+  margin-top: 0.75rem;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.caption {
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  padding: 0 0 0.875rem;
+}
+.theadRow th {
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.row th,
+.row td {
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-foreground);
+  vertical-align: top;
+  text-align: left;
+}
+.row:nth-child(even) th,
+.row:nth-child(even) td {
+  background: var(--color-surface);
+}
+.nameCell {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.entityIcon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  vertical-align: -4px;
+}
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.step {
+  margin: 0;
+}
+.stepTitle {
+  margin: 0 0 0.375rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.stepBody {
+  margin: 0;
+  line-height: 1.75;
+}
+.faqList {
+  display: grid;
+  gap: 1.5rem;
+}
+.faqItem {
+  margin: 0;
+}
+.faqQuestion {
+  margin: 0 0 0.375rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .thead {
+    display: none;
+  }
+  .table {
+    display: block;
+  }
+  .table tbody {
+    display: block;
+  }
+  .row {
+    display: block;
+    margin: 0 0 0.875rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-panel);
+  }
+  .row th,
+  .row td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.875rem;
+    background: transparent;
+    border: 0;
+  }
+  .row th {
+    padding-top: 0.875rem;
+    white-space: normal;
+  }
+  .row th::before,
+  .row td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-bottom: 0.125rem;
+  }
+  .row td:last-child {
+    padding-bottom: 0.875rem;
+  }
+  .row:nth-child(even) th,
+  .row:nth-child(even) td {
+    background: transparent;
+  }
+}

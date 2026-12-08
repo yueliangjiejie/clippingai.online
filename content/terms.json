@@ -1,0 +1,178 @@
+{
+  "title": "ClippingAI Terms of Service: accounts, your media, your exports",
+  "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you process, AI-generated content disclosure, prohibited uses, and what the free on-device AI video clipper covers.",
+  "h1": "ClippingAI Terms of Service",
+  "heroText": "These terms set the relationship between you and ClippingAI: what you bring, what you are responsible for, what the service provides and what it does not promise. Continuing to use the tool means you accept them.",
+  "ctas": [
+    {
+      "label": "See plan pricing",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Leave us a message",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service provides",
+      "body": "ClippingAI is a browser-based AI video clipper: it turns a long horizontal video into 9:16 vertical clips — transcription, highlight scoring, speaker-aware 9:16 reframing, auto captions — and exports the finished clip with its caption and manifest files. The whole on-device lane works free; paid plans add the cloud video lane."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and paid plans",
+      "body": "Free on-device processing needs no account. An account exists only once you buy a paid plan: one email per account, the cloud lane metered in video minutes, renewal on the period you chose, and use continues to the end of the period after you cancel.",
+      "items": [
+        {
+          "title": "Account details must be real",
+          "body": "The email you give must be one you actually read; it is the only way to recover the account and receive invoices."
+        },
+        {
+          "title": "Allowance resets monthly",
+          "body": "The cloud video allowance resets at the start of each billing period; unused minutes do not roll over."
+        },
+        {
+          "title": "Cancellation and refunds",
+          "body": "Cancellation steps and refund conditions follow the [refunds and cancellation page](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your media and your responsibility",
+      "body": "Copyright and usage rights in your material stay yours throughout. You confirm you are allowed to process what you import and allowed to publish the clips you export.",
+      "items": [
+        {
+          "title": "Rights in the work and the people in it",
+          "body": "People on camera, background music and third-party works in frame all need the matching permission; check before you publish."
+        },
+        {
+          "title": "Where processing happens",
+          "body": "Material is processed only where each lane says: the on-device lane never uploads; the paid cloud lane uploads the whole video by direct transfer to our cloud storage, up to 90 minutes per file."
+        },
+        {
+          "title": "Disputes are yours",
+          "body": "Disputes and damages arising from rights in your material or unlawful content are yours to carry; ClippingAI can suspend the related service on request."
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "title": "Exports and AI-generated content",
+      "body": "Exports are clean: 720p vertical MP4 with no watermark and no burned-in label. What that means for disclosure is below.",
+      "items": [
+        {
+          "title": "No watermark, no burned-in label",
+          "body": "ClippingAI adds no watermark and no visible label to exported clips, at any plan or resolution."
+        },
+        {
+          "title": "Metadata stays honest",
+          "body": "Export files keep their normal technical metadata. ClippingAI does not strip or forge provenance metadata, and we do not provide tools for doing so."
+        },
+        {
+          "title": "Disclosure when publishing",
+          "body": "Clips made with ClippingAI are AI-assisted edits of your footage. When you publish, follow the AI-content disclosure rules of the platform you post to — labeling there is your decision and your responsibility."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Prohibited uses",
+      "body": "ClippingAI serves lawful editing work only. The uses below are prohibited and can end an account without refunding the balance.",
+      "items": [
+        {
+          "title": "Unlawful or infringing content",
+          "body": "Including non-consensual face swaps, impersonation, or republishing third-party material you do not have the rights to."
+        },
+        {
+          "title": "Stripping provenance",
+          "body": "Removing, altering or forging provenance or disclosure metadata in exports, or routing through other tools to dodge platform disclosure rules."
+        },
+        {
+          "title": "Automated abuse",
+          "body": "Scripted or multi-account hammering of the service, circumventing allowance limits, or handing your account to someone else."
+        },
+        {
+          "title": "Circumventing payment",
+          "body": "Using someone else's account for the paid cloud lane, or reselling or sharing the tool's output as a service."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Accounts and security",
+      "body": "Keep your credentials to yourself and do not share the account. Report suspicious sign-ins immediately from the [contact page](/contact/); costs caused by sharing or a leaked password are the account holder's."
+    },
+    {
+      "id": "availability",
+      "title": "Changes and limits of liability",
+      "body": "Browser compute, the network and the file itself all affect results. ClippingAI is provided as is; we do not promise every transcription, score or crop matches your expectation.",
+      "items": [
+        {
+          "title": "Changes to features",
+          "body": "Features and prices can change; material changes are announced on the site first, and a period you already paid runs on its original terms."
+        },
+        {
+          "title": "Device and network limits",
+          "body": "The on-device lane needs a recent desktop browser; machines that cannot manage it can use a paid plan's cloud video lane."
+        },
+        {
+          "title": "Liability cap",
+          "body": "Indirect losses from using ClippingAI are not covered; direct damages are capped at what you paid in the last twelve months."
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Independent service and governing terms",
+      "body": "ClippingAI is an independently operated website. It has no affiliation, sponsorship or agency relationship with OpusClip, Vizard, VIDIO, CapCut or any other editing service, and does not present itself as any software's official product.",
+      "items": [
+        {
+          "title": "Updates to these terms",
+          "body": "Updates are published on this page with a date; continued use means you accept the updated version."
+        },
+        {
+          "title": "Rights that cannot be waived",
+          "body": "These terms do not affect rights the law gives you that cannot be excluded by agreement — including your rights under the GDPR and the CCPA/CPRA described in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "Disputes",
+          "body": "Talk to us first: most problems end at the message form. Formal disputes are resolved in the courts of the operator's place of business."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the free AI video clipper?",
+      "answer": "No. Transcription, scoring, 9:16 reframing and export all run in your browser — open [ClippingAI](/), import a file and start. An account exists only when you buy a paid plan's cloud video lane."
+    },
+    {
+      "question": "Can unused cloud video minutes roll over to next month?",
+      "answer": "No. The cloud allowance is measured per billing period and resets when the period starts; unused minutes do not carry over. Periods and cancellation follow the [refunds and cancellation page](/refund/)."
+    },
+    {
+      "question": "Can I run exported clips as ads?",
+      "answer": "Only if your rights in the material are complete: on-camera consent, music licensing, third-party works. ClippingAI processes and exports; ad placement and platform rules are yours to judge."
+    },
+    {
+      "question": "Can I share or transfer my account?",
+      "answer": "No. One account, one buyer; shared accounts are a prohibited use. For several people, buy separately."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "ClippingAI Terms of Service",
+        "description": "ClippingAI's terms of service: accounts and paid plans, your responsibility for the media you process, AI-generated content disclosure, prohibited uses, and what the free on-device AI video clipper covers.",
+        "inLanguage": "en",
+        "url": "https://site.example/terms/"
+      }
+    ]
+  }
+}
