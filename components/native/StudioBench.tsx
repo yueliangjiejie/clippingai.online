@@ -25,12 +25,16 @@ import {
 } from "../../lib/clip-core";
 import { decodeAudio, decodeAudioBuffer, envelopeOf, probeMedia } from "../../lib/media-probe";
 import {
+  ALL_FORMATS,
   AudioBufferSource,
+  BlobSource,
   BufferTarget,
   CanvasSource,
+  Input,
   Mp4OutputFormat,
   Output,
   QUALITY_HIGH,
+  VideoSampleSink,
 } from "mediabunny";
 import { transcribeOnDevice } from "../../lib/local-asr";
 import { BENCH_COPY as C } from "../../lib/bench-copy";
@@ -89,6 +93,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [pickedId, setPickedId] = useState<string>("");
 
   const [mp4Url, setMp4Url] = useState<string | null>(null);
+  const [exportedId, setExportedId] = useState<string>("");
   const [mp4Ext, setMp4Ext] = useState("mp4");
   const [encoding, setEncoding] = useState(false);
   const [encodePct, setEncodePct] = useState(0);
@@ -172,6 +177,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setSentences([]);
     setCandidates([]);
     setPickedId("");
+    setExportedId("");
     setMp4Url(null);
     setEncodeNote("");
     setPhase("empty");
@@ -195,6 +201,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setAsrNote(false);
     setEncodeNote("");
     setMp4Url(null);
+    setExportedId("");
     setProgress(0.02);
     setStageText(C.workingProbe);
 
@@ -366,6 +373,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setEncodePct(0);
     setEncodeNote("");
     setMp4Url(null);
+    setExportedId("");
 
     try {
       const canvas = document.createElement("canvas");
@@ -433,7 +441,62 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const frameCount = Math.max(1, Math.round(clipLength * fps));
       v.pause();
       const maxT = Math.max(0, (v.duration || 0) - 0.05);
-      // Pipeline: while frame i is being encoded, frame i+1 is already seeking.
+
+      const aiLabel = (t: number) => {
+        // AI label: burned into the picture for the first 2 seconds of the clip.
+        if (t >= 2) return;
+        const pad = Math.round(width * 0.03);
+        const fs = Math.round(width * 0.045);
+        ctx.font = `${fs}px sans-serif`;
+        const text = "AI-generated";
+        const tw = ctx.measureText(text).width;
+        const boxW = tw + pad * 2;
+        const boxH = fs + pad * 1.5;
+        const bx = width - boxW - pad;
+        const by = height - boxH - pad;
+        ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.fillStyle = "#fff";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, bx + pad, by + boxH / 2);
+        ctx.textBaseline = "alphabetic";
+      };
+
+      // Fast path: decode the visitor's file directly with WebCodecs
+      // (mediabunny's sink) instead of seeking the <video> element once per
+      // frame — same real frames, far less wall time.
+      let decoded = false;
+      try {
+        const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+        const vTrack = await input.getPrimaryVideoTrack();
+        if (!vTrack || !(await vTrack.canDecode())) throw new Error("no-decodable-track");
+        const sink = new VideoSampleSink(vTrack);
+        const endAt = Math.min(target.end, maxT + 0.05);
+        let n = 0;
+        for await (const sample of sink.samples(Math.max(0, target.start), endAt)) {
+          const sx = (sample.displayWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
+          const sw = (sample.displayWidth * track.cropWidthPct) / 100;
+          const sh = sample.displayHeight;
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, width, height);
+          if (sx >= 0 && sw > 0 && sh > 0) sample.draw(ctx, sx, 0, sw, sh, 0, 0, width, height);
+          const t = Math.max(0, sample.timestamp - target.start);
+          aiLabel(t);
+          await videoSource.add(t, sample.duration || 1 / fps);
+          sample.close();
+          n++;
+          setEncodePct(Math.min(0.99, n / frameCount));
+        }
+        if (n === 0) throw new Error("no-frames");
+        decoded = true;
+      } catch (e) {
+        console.warn("direct-decode-failed, falling back to seek loop", e);
+        decoded = false;
+      }
+
+      // Fallback: pipeline seeks through the <video> element, one frame at a
+      // time (while frame i is being encoded, frame i+1 is already seeking).
+      if (!decoded) {
       let pending: Promise<void> | null = seekVideo(v, Math.min(target.start, maxT));
       for (let i = 0; i < frameCount; i++) {
         await pending;
@@ -447,28 +510,12 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, width, height);
         if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(v, sx, 0, sw, sh, 0, 0, width, height);
-        // AI label: burned into the picture for the first 2 seconds of the clip.
-        if (i / fps < 2) {
-          const pad = Math.round(width * 0.03);
-          const fs = Math.round(width * 0.045);
-          ctx.font = `${fs}px sans-serif`;
-          const text = "AI-generated";
-          const tw = ctx.measureText(text).width;
-          const boxW = tw + pad * 2;
-          const boxH = fs + pad * 1.5;
-          const bx = width - boxW - pad;
-          const by = height - boxH - pad;
-          ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-          ctx.fillRect(bx, by, boxW, boxH);
-          ctx.fillStyle = "#fff";
-          ctx.textBaseline = "middle";
-          ctx.fillText(text, bx + pad, by + boxH / 2);
-          ctx.textBaseline = "alphabetic";
-        }
+        aiLabel(i / fps);
         await videoSource.add(i / fps, 1 / fps);
         setEncodePct((i + 1) / frameCount);
       }
       if (pending) await pending;
+      }
 
       if (audioSource && audioCut) {
         await audioSource.add(audioCut);
@@ -481,6 +528,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const url = URL.createObjectURL(blob);
       setMp4Ext("mp4");
       setMp4Url(url);
+      setExportedId(target.id);
       setEncodePct(1);
       // Hand the file over immediately: pressing the button produces a download.
       const a = document.createElement("a");
@@ -715,11 +763,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => {
+                          if (!file) {
+                            // No media file: no export can be produced, so the
+                            // button must not flip to a "picked/exported" state.
+                            setEncodeNote(C.needVideo);
+                            return;
+                          }
                           setPickedId(clip.id);
-                          if (file) void exportMp4(clip);
+                          void exportMp4(clip);
                         }}
                       >
-                        {clip.id === picked?.id ? C.picked : C.pick}
+                        {clip.id === exportedId && mp4Url ? C.picked : C.pick}
                       </button>
                     </li>
                   ))}
