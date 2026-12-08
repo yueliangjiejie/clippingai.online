@@ -449,7 +449,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           const pad = Math.round(width * 0.03);
           const fs = Math.round(width * 0.045);
           ctx.font = `${fs}px sans-serif`;
-          const text = "AI 生成";
+          const text = "AI-generated";
           const tw = ctx.measureText(text).width;
           const boxW = tw + pad * 2;
           const boxH = fs + pad * 1.5;
