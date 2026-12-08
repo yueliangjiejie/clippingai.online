@@ -238,7 +238,7 @@ async function createJob(request, env) {
 async function markReady(request, env, id) {
   if (!cloudLaneConfigured(env)) return laneNotConnected();
   const account = await requireAccount(request, env);
-  if (!account) return json({ ok: false, error: "sign_in_required", message: "云端档需要登录付费账户。" }, 401);
+  if (!account) return json({ ok: false, error: "sign_in_required", message: "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account." }, 401);
   const row = await env.DB.prepare(`SELECT id, status FROM cloud_video_jobs WHERE id = ?`).bind(id).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   if (row.status !== "awaiting_upload") return json({ ok: false, error: "invalid_state", status: row.status }, 409);
@@ -249,7 +249,7 @@ async function markReady(request, env, id) {
 async function getJob(request, env, id) {
   if (!cloudLaneConfigured(env)) return laneNotConnected();
   const account = await requireAccount(request, env);
-  if (!account) return json({ ok: false, error: "sign_in_required", message: "云端档需要登录付费账户。" }, 401);
+  if (!account) return json({ ok: false, error: "sign_in_required", message: "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account." }, 401);
   const row = await env.DB.prepare(`SELECT * FROM cloud_video_jobs WHERE id = ?`).bind(id).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   const out = {
@@ -318,7 +318,7 @@ async function engineComplete(request, env) {
 
   if (body.ok) {
     if (!Number.isFinite(+body.outputSizeBytes) || +body.outputSizeBytes <= 0) {
-      return json({ ok: false, error: "invalid_request", message: "ok=true 需要 outputSizeBytes" }, 400);
+      return json({ ok: false, error: "invalid_request", message: "ok=true requires outputSizeBytes" }, 400);
     }
     await env.DB.batch([
       env.DB.prepare(

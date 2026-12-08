@@ -100,4 +100,7 @@ export const BENCH_COPY = {
   errNoInput: "Choose a video or audio file first. Already have a script? Paste a per-sentence transcript first, then pick highlights from it.",
   errNoSentences: "The transcript has no complete sentence yet — write one before starting.",
   errTranscribe: "On-device transcription did not finish; you can retry, or paste the transcript into step 2 directly.",
+  sessionRestored:
+    "Recovered your last session: the transcript, highlight candidates and your subtitle edits are back. This browser does not keep the media file itself across a reload — re-add the file above to encode a new MP4.",
+  sessionCleared: "Started fresh — the recovered session was cleared when you picked a new file.",
 } as const;
