@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { InlineText, PageSections } from "./PageBlocks";
 import { PRICING_COPY, PRICING_PLANS } from "../../lib/pricing-copy";
+import Link from "next/link";
 import PlanCards from "./PlanCards";
 import type { PageProps } from "./page-props";
 
@@ -98,6 +99,17 @@ export default function PricingPage({ route, content, config }: PageProps) {
           <a className="btn btn-primary" href="/#workbench">
             {PRICING_COPY.endCta}
           </a>
+        </div>
+
+        <div className="wrap pg-end">
+          <div>
+            <h2 className="pg-end-title">Free, no watermark</h2>
+            <p className="pg-end-body">
+              Not ready to pay anything? The free tier already exports{" "}
+              <Link href="/free-no-watermark/">watermark-free clips</Link> — see what it does before you
+              decide on a plan.
+            </p>
+          </div>
         </div>
       </main>
       <SiteFooter config={config} currentPath={route} />

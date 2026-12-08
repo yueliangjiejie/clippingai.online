@@ -1,0 +1,71 @@
+{
+  "title": "AI Video Clipper Free, No Watermark — ClippingAI",
+  "description": "Clip long videos into vertical shorts free, with no watermark, no sign-up and no upload. See our real exports, then run the tool in your browser.",
+  "h1": "AI Video Clipper: Free, No Watermark",
+  "heroText": "ClippingAI's free tier turns a long video into captioned 9:16 vertical clips on your own device: no watermark on the export, no sign-up, and your video never leaves your browser. You can drag a video in right here and run your first export today.",
+  "ctas": [
+    {
+      "label": "Drag in a video and clip it free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to clip a long video into shorts, step by step",
+      "body": "The whole flow runs in your browser, in three steps. Nothing to install, nothing to upload — decoding, transcription, scoring, reframing and export all happen on your own machine.",
+      "items": [
+        {
+          "title": "1. Import your long video",
+          "body": "Drag your video file onto the tool. It stays on your device — the file is read locally and never uploaded. If you already have a transcript, you can paste it instead and skip local transcription."
+        },
+        {
+          "title": "2. The AI scores candidates and tells you why",
+          "body": "ClippingAI scans the video, scores candidate segments and shows each one with its viral score, the reason it was picked, and exact time codes. Don't agree with a pick? Swap in the next candidate with one click."
+        },
+        {
+          "title": "3. Reframe to 9:16, burn in auto captions, export",
+          "body": "Each pick is redrawn as a 9:16 vertical clip with speaker tracking keeping the talking head in frame, auto captions burned in, and exported straight from your browser — watermark-free on the free tier."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "What the output actually looks like",
+      "body": "Rather than a list of features, judge by the real thing: this site publishes the input and the export for the same public long video. The input is the full source file; the output is the finished 9:16 clip produced by this tool. Every exported clip carries its score, its reason and its time codes, and each one can be swapped for the next candidate in one click — the sample exports show exactly that."
+    },
+    {
+      "id": "free-and-limits",
+      "title": "What's free, and what the free tier doesn't promise",
+      "body": "The free tier is the complete on-device flow: local transcription or pasting a transcript, scoring, 9:16 reframing with burned-in captions, and watermark-free export. Because it all runs on your machine, the free tier makes no speed promise — jobs queue per device and wait their turn. What money buys is computing, not unlocked features: paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering. Amounts and allowances live on the plan contract at [pricing](/pricing/); this page doesn't restate them."
+    },
+    {
+      "id": "run-your-first-export",
+      "title": "Run your first export now",
+      "body": "The fastest way to check everything above is to do it: drag a long video into the [tool](/) and let it produce your first vertical clip. The moment your export finishes — a real, watermark-free file on your disk — is exactly the moment to decide whether cloud transcription, concurrency or higher resolution would help. That decision can wait: [pricing](/pricing/) will be there when you need it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is the free tier watermark-free?",
+      "answer": "Because the free tier costs us nothing to run: transcription, scoring, reframing and export all happen on your own device, so there is no server bill to cover with a watermarked free tier. We sell computing power — cloud transcription, concurrency, resolution — not a watermark removal fee."
+    },
+    {
+      "question": "How is this different from tools that lock watermark-free export behind a paywall?",
+      "answer": "Many clipper free tiers put a watermark on exports, cap resolution or expire your work after a few days to push you into subscribing. ClippingAI's free tier gives away the whole on-device flow without those locks; the paid plans sell speed and scale instead."
+    },
+    {
+      "question": "Is my video uploaded anywhere?",
+      "answer": "Not on the free tier. The file is read, transcribed and exported entirely in your browser — you can watch the network panel and see no outgoing video traffic. Upload only ever happens if you later choose a paid cloud lane."
+    },
+    {
+      "question": "What is the label on exported clips?",
+      "answer": "On-device exports burn in a visible label and produce a sidecar metadata file; container-embedded metadata is completed by paid cloud rendering. This is our content-provenance marking, not a watermark promoting ClippingAI — it doesn't cover the frame the way a typical free-tier watermark does."
+    },
+    {
+      "question": "How do auto captions and the viral score work?",
+      "answer": "Captions are generated from the transcription, with line breaks tuned for Chinese speech. The viral score is not a black box: every factor and its weight is published on our method page, so any score and any swap decision can be checked against the written rules."
+    }
+  ]
+}

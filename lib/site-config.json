@@ -207,12 +207,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/free-no-watermark/",
+      "contentKey": "free-no-watermark",
+      "role": "guide",
+      "title": "AI Video Clipper Free, No Watermark — ClippingAI",
+      "description": "Clip long videos into vertical shorts free, with no watermark, no sign-up and no upload. See our real exports, then run the tool in your browser.",
+      "index": true,
+      "navLabel": "Free, no watermark",
+      "lastModified": "2026-12-08",
+      "canonical": "/free-no-watermark/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Free, no watermark",
+      "href": "/free-no-watermark/"
     },
     {
       "label": "Pricing",
@@ -1581,5 +1596,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-5R93FPK5B4"
   }
 }
