@@ -25,6 +25,8 @@ export const BENCH_COPY = {
 
   step3: "9:16 reframing",
   cropMediaLabel: "Reframe source (defaults to the video from step 1)",
+  noFileChosen: "No file chosen",
+  cropSourceInherit: "Using the step 1 file",
   cropMediaHint: "Pick a different video here only when you want to reframe another clip; otherwise leave it empty.",
   offsetLabel: "Subject center",
   resolutionLabel: "Export resolution",

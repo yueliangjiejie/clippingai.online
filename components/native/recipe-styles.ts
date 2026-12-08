@@ -160,10 +160,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .drop-btn{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-ctrl);border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
 .drop-btn:hover{background:var(--raise-2)}
 .drop-btn:active{background:var(--raise)}
-.input-file{width:100%;min-height:48px;padding:10px 14px;background:var(--raise);border:2px solid var(--steel);border-radius:var(--r-ctrl);color:var(--ink);font-size:var(--t-body);cursor:pointer}
-.input-file:hover{border-color:#BFE0EC}
-.input-file::file-selector-button{margin-right:12px;padding:8px 14px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
-.input-file::file-selector-button:hover{background:var(--raise-2)}
+/* No .input-file rules: a bare native file input shows browser-language
+   chrome (选择文件 / No file chosen). Every file input is covered by an
+   English label via .input-pick / .input-cover below. */
+.input-pick{position:relative;display:flex;align-items:center;gap:var(--s3);min-height:48px;width:100%;max-width:100%;padding:6px 14px 6px 8px;background:var(--raise);border:2px solid var(--steel);border-radius:var(--r-ctrl);cursor:pointer}
+.input-pick-text{min-width:0;flex:1;font-size:var(--t-body);color:var(--ink-dim);overflow-wrap:anywhere}
+.input-pick:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.input-cover-wrap{position:relative}
+.reframe-video{display:block;width:100%;max-height:180px;border-radius:12px;margin-top:var(--s3);background:#0B1B2E}
+.input-cover{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
 .export-row{display:flex;align-items:flex-end;gap:var(--s4);flex-wrap:wrap;grid-column:1/-1}
 .export-row .field{flex:1 1 180px;min-width:0}
 .export-row .btn{min-width:160px}

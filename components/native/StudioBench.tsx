@@ -75,6 +75,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  // The reframe (step 3) input has its own row: what it shows must be the file
+  // that row picked, not the step-1 file it inherits by default.
+  const [cropPick, setCropPick] = useState("");
 
   const [transcript, setTranscript] = useState("");
   const [offset, setOffset] = useState(50);
@@ -163,8 +166,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const srtUrl = useBlobUrl(srtText, "application/x-subrip");
   const jsonUrl = useBlobUrl(manifestText, "application/json");
 
-  function pickFile(next: File | null) {
+  function pickFile(next: File | null, from: "media" | "crop" = "media") {
     if (!next) return;
+    setCropPick(from === "crop" ? next.name : "");
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
@@ -793,17 +797,32 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             </div>
             <div className="field">
               <label htmlFor="bench-crop-media">{C.cropMediaLabel}</label>
-              <input
-                id="bench-crop-media"
-                className="input-file"
-                type="file"
-                accept="video/*"
-                data-tool-input="media"
-                onChange={(e) => {
-                  const next = e.target.files && e.target.files[0];
-                  if (next) pickFile(next);
-                }}
-              />
+              {/* The native file input keeps its browser-language button and
+                  "no file chosen" text, so it is covered here the way step 1's
+                  drop zone is: an English label over a transparent input. */}
+              <div className="input-pick">
+                <label className="drop-btn" htmlFor="bench-crop-media">
+                  {C.chooseFile}
+                </label>
+                <p className="input-pick-text">
+                  {cropPick
+                    ? `${C.filePicked}: ${cropPick}`
+                    : file && fileName
+                      ? `${C.cropSourceInherit}: ${fileName}`
+                      : C.noFileChosen}
+                </p>
+                <input
+                  id="bench-crop-media"
+                  className="input-cover"
+                  type="file"
+                  accept="video/*"
+                  data-tool-input="media"
+                  onChange={(e) => {
+                    const next = e.target.files && e.target.files[0];
+                    if (next) pickFile(next, "crop");
+                  }}
+                />
+              </div>
               <p className="field-hint">{C.cropMediaHint}</p>
             </div>
             <div className="field">
@@ -851,8 +870,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 <p className="file-meta" data-jtbd-output="crop-track">
                   {track.keyframes.map((k) => (
                     <span key={k.time}>
-                      {formatTimecode(k.time)} subject center {Math.round(k.centerPct)}% · 9:16
-                      {"　"}
+                      {formatTimecode(k.time)} subject center {Math.round(k.centerPct)}% · 9:16{" "}
                     </span>
                   ))}
                 </p>

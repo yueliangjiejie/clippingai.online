@@ -16,7 +16,7 @@ import { cloudApiResponse } from "./cloud.mjs";
 export const PLANS = [
   {
     id: "free",
-    name: "免费版",
+    name: "Free",
     price_usd: 0,
     period: "month",
     billing: "none",
@@ -33,7 +33,7 @@ export const PLANS = [
   },
   {
     id: "pro-monthly",
-    name: "专业版（月付）",
+    name: "Pro (monthly)",
     price_usd: 9,
     period: "month",
     billing: "monthly",
@@ -50,7 +50,7 @@ export const PLANS = [
   },
   {
     id: "pro-yearly",
-    name: "专业版（年付）",
+    name: "Pro (yearly)",
     price_usd: 90,
     period: "year",
     monthly_usd: 7.5,
@@ -68,7 +68,7 @@ export const PLANS = [
   },
   {
     id: "studio-monthly",
-    name: "工作室版（月付）",
+    name: "Studio (monthly)",
     price_usd: 19,
     period: "month",
     billing: "monthly",
@@ -85,7 +85,7 @@ export const PLANS = [
   },
   {
     id: "studio-yearly",
-    name: "工作室版（年付）",
+    name: "Studio (yearly)",
     price_usd: 190,
     period: "year",
     monthly_usd: 15.83,

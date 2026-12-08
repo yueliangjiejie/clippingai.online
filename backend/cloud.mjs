@@ -138,7 +138,8 @@ function laneNotConnected() {
     {
       ok: false,
       error: "cloud_lane_not_connected",
-      message: "云端档尚未接通：需要登录付费账户后才能上传长视频。本机流程免费可用。",
+      message:
+        "The cloud lane is not connected yet: uploading a long video needs a paid account. The on-device lane is free and works now.",
     },
     503
   );
@@ -152,7 +153,7 @@ function jobSpec() {
     subtitles: "burn_in",
     resolution: "1080p",
     container: "mp4",
-    language: "zh",
+    language: "en",
   };
 }
 
@@ -185,14 +186,15 @@ async function createJob(request, env) {
       {
         ok: false,
         error: "sign_in_required",
-        message: "云端档需要登录付费账户。登录与结账尚未接通；本机流程免费，不需要账户。",
+        message:
+          "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account.",
       },
       401
     );
   }
   const body = await readJson(request);
   if (!body || !body.filename || !Number.isFinite(+body.sizeBytes) || !Number.isFinite(+body.durationSeconds)) {
-    return json({ ok: false, error: "invalid_request", message: "需要 filename、sizeBytes、durationSeconds" }, 400);
+    return json({ ok: false, error: "invalid_request", message: "filename, sizeBytes and durationSeconds are required" }, 400);
   }
   const durationSeconds = +body.durationSeconds;
   const sizeBytes = +body.sizeBytes;
@@ -201,14 +203,14 @@ async function createJob(request, env) {
       {
         ok: false,
         error: "input_too_long",
-        message: `云端档每条视频不超过 ${MAX_INPUT_MINUTES} 分钟。`,
+        message: `The cloud lane handles videos up to ${MAX_INPUT_MINUTES} minutes each.`,
         max_input_minutes_per_video: MAX_INPUT_MINUTES,
       },
       422
     );
   }
   if (sizeBytes <= 0 || sizeBytes > MAX_INPUT_BYTES) {
-    return json({ ok: false, error: "file_too_large", message: "文件超过 8 GB 上限。" }, 422);
+    return json({ ok: false, error: "file_too_large", message: "The file is over the 8 GB limit." }, 422);
   }
   const id = crypto.randomUUID();
   const sourceKey = sourceKeyFor(id, body.filename);
