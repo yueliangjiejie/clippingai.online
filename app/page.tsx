@@ -11,6 +11,23 @@ export async function generateMetadata(): Promise<Metadata> {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content.title || homeRoute.title || content.h1,
     description: (content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
+    keywords: [
+      "AI video clipper",
+      "long video to shorts",
+      "AI clip maker",
+      "no watermark",
+      "no upload",
+      "privacy",
+      "browser-based",
+      "9:16 vertical clips",
+      "auto captions",
+      "speaker tracking",
+      "viral score",
+      "podcast-to-shorts",
+      "batch export",
+      "clipping AI",
+      "video repurposing",
+    ],
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: homeRoute.index, follow: true },
