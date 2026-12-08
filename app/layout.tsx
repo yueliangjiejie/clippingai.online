@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import "./pages.css";
+import AnalyticsTags from "@/components/AnalyticsTags";
 
 export const metadata = {
   title: "ClippingAI — AI video clipper: turn long videos into vertical shorts",
@@ -13,5 +14,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <AnalyticsTags />
+      {children}
+    </>
+  );
 }
