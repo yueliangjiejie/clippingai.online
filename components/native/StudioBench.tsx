@@ -44,6 +44,32 @@ type Phase = "empty" | "working" | "done" | "error";
 /** A file no browser decoder can read still gets a timeline to work on. */
 const PLACEHOLDER_SECONDS = 2;
 
+/** Refresh recovery: a finished run's text work is kept here for this tab only. */
+const SESSION_KEY = "clippingai-bench-v1";
+
+type KeptSession = {
+  v: 1;
+  fileName: string;
+  transcript: string;
+  sentences: Sentence[];
+  candidates: Candidate[];
+  pickedId: string;
+  offset: number;
+  resolution: string;
+};
+
+function loadKeptSession(): KeptSession | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const kept = JSON.parse(raw) as KeptSession;
+    if (kept.v !== 1 || !Array.isArray(kept.candidates) || kept.candidates.length === 0) return null;
+    return kept;
+  } catch {
+    return null;
+  }
+}
+
 function fitToMedia(list: Sentence[], totalSeconds: number): Sentence[] {
   const last = list[list.length - 1];
   const end = last ? last.end : 0;
@@ -101,6 +127,34 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [encoding, setEncoding] = useState(false);
   const [encodePct, setEncodePct] = useState(0);
   const [encodeNote, setEncodeNote] = useState("");
+
+  // Refresh recovery: after a reload the transcript, highlight candidates and
+  // subtitle edits come back from this browser's sessionStorage. The media file
+  // itself is not kept (a browser cannot hold a File across a reload), so a new
+  // MP4 needs the file re-added — the notice says that honestly.
+  useEffect(() => {
+    const kept = loadKeptSession();
+    if (!kept) return;
+    setFileName(kept.fileName || "");
+    setTranscript(kept.transcript || "");
+    setSentences(Array.isArray(kept.sentences) ? kept.sentences : []);
+    setCandidates(kept.candidates);
+    setPickedId(typeof kept.pickedId === "string" ? kept.pickedId : "");
+    if (typeof kept.offset === "number") setOffset(kept.offset);
+    if (kept.resolution) setResolution(kept.resolution);
+    setPhase("done");
+    setNotice(C.sessionRestored);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== "done") return;
+    try {
+      const kept: KeptSession = { v: 1, fileName, transcript, sentences, candidates, pickedId, offset, resolution };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(kept));
+    } catch {
+      // storage closed — the run still works, a reload just does not recover it
+    }
+  }, [phase, fileName, transcript, sentences, candidates, pickedId, offset, resolution]);
 
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -172,10 +226,24 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
-    // A newly picked file is a new input: a pasted transcript belonged to the
-    // previous run and must not be reused as ASR input for this one.
-    setTranscript("");
     setMediaUrl(URL.createObjectURL(next));
+    // The media file is the one thing a reload cannot keep. When this file is
+    // the one whose recovered analysis sits in sessionStorage, re-attaching it
+    // continues that run (the visitor re-adds the video to encode); any other
+    // file is a new input, and the pasted transcript belonged to the previous
+    // run and must not be reused as ASR input for this one.
+    const kept = loadKeptSession();
+    if (kept && kept.fileName === next.name) {
+      setTranscript(kept.transcript || "");
+      setSentences(Array.isArray(kept.sentences) ? kept.sentences : []);
+      setCandidates(kept.candidates);
+      setPickedId(typeof kept.pickedId === "string" ? kept.pickedId : "");
+      if (typeof kept.offset === "number") setOffset(kept.offset);
+      if (kept.resolution) setResolution(kept.resolution);
+      setPhase("done");
+      return;
+    }
+    setTranscript("");
     setDuration(0);
     setPlaceholder(false);
     setSentences([]);
@@ -184,6 +252,11 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setExportedId("");
     setMp4Url(null);
     setEncodeNote("");
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+      // storage closed — nothing to clear
+    }
     setPhase("empty");
     setNotice("");
     setProgress(0);

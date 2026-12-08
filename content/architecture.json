@@ -1,0 +1,76 @@
+{
+  "title": "How ClippingAI Is Built: One Entry, Two Lanes — ClippingAI",
+  "description": "One entry for ClippingAI: this English front site plus the WorkBuddy engine behind it. The Worker, paths, storage and identity boundaries, and what the cloud lane honestly reports while it is not connected.",
+  "h1": "One Entry, Two Processing Lanes",
+  "heroText": "ClippingAI is one product with one front door. The pages you are reading are the front: an English marketing, pricing and tool experience. Behind it, the WorkBuddy engine supplies the real processing power. This page documents the architecture — the Worker, the paths, the storage and the identity boundaries — and states plainly what works today and what is not connected yet.",
+  "ctas": [
+    {
+      "label": "Try the free on-device clipper",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "single-entry",
+      "title": "The routing plan: one domain, one front, one engine",
+      "body": "There is a single public entry. Pages under the site root (/, /pricing/, /privacy/, this page and the free on-device tool) are answered by this site's Cloudflare Worker, which serves the built Next.js site. Requests under /api/* go to the same Worker's backend code. The heavy video processing engine (WorkBuddy: FastAPI + ASR + FFmpeg) sits behind its own existing Worker service and is reached only through the protected /api/cloud/* contract below — the browser never talks to the engine directly. No second homepage, no duplicated brand.",
+      "items": [
+        {
+          "title": "Front of house (this site)",
+          "body": "Worker: this site's worker.mjs, serving the static Next.js build and its /api routes. Paths: all pages plus /api/pay/*, /api/cloud/*, /api/contact. All-English brand, SEO, pricing and the in-browser free tool."
+        },
+        {
+          "title": "Back of house (the engine)",
+          "body": "The WorkBuddy FastAPI service behind its existing Worker, with its /clips, /jobs and /auth surface preserved as built. It never faces visitors directly; it integrates through the job contract in /api/cloud/engine/*, authenticated by the CLOUD_ENGINE_TOKEN secret."
+        },
+        {
+          "title": "Why this split",
+          "body": "Marketing and compliance copy stay authoritative in one place, and the engine keeps its own codebase and deployment. Each side builds once and does not rebuild the other."
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "Worker, paths, storage and identity boundaries",
+      "body": "The boundaries are explicit, so each piece of data and each privilege has exactly one owner.",
+      "items": [
+        {
+          "title": "Worker boundary",
+          "body": "One public Worker serves pages and /api routes. The engine Worker is service-to-service only. The engine routes /api/cloud/engine/claim and /api/cloud/engine/complete require a Bearer CLOUD_ENGINE_TOKEN; every visitor-facing cloud route requires a signed-in paid account."
+        },
+        {
+          "title": "Path boundary",
+          "body": "PUBLIC paths: every page and the free tool — no account involved. PROTECTED paths: /api/cloud/jobs* (upload, ready, status, download) and everything under /api/pay/* and /api/auth. The engine endpoints /api/cloud/engine/* are protected by token, not by session."
+        },
+        {
+          "title": "Storage boundary",
+          "body": "Cloud video sources go to R2 bucket MEDIA under sources/<job-id>/ by a presigned direct PUT (bypassing the Worker body limit); finished clips land under outputs/<job-id>/ with a presigned download link that expires after 7 days. Job state lives in D1 (cloud_video_jobs). The free on-device lane stores nothing server-side: your file and results stay in your browser."
+        },
+        {
+          "title": "Identity boundary",
+          "body": "Free use needs no identity. Paid cloud processing needs a signed-in paid account (a shipsite_session cookie checked against the site's own session table). No session can exist today, so the cloud lane refuses every visitor call rather than unlocking itself."
+        }
+      ]
+    },
+    {
+      "id": "honest-status",
+      "title": "What is real today, and what is marked not connected",
+      "body": "This page will not present a capability that does not exist. Each lane states its own status, and the interface shows the same status the API reports.",
+      "items": [
+        {
+          "title": "On-device lane: works now, free",
+          "body": "Upload → transcription → candidate scoring → subtitle editing → 9:16 MP4 export with burned-in captions all run in your browser on your own machine, and the exported files are real encoded media built from your own video's frames. No account, no upload, no watermark."
+        },
+        {
+          "title": "Cloud lane: not connected yet, honestly marked",
+          "body": "The full cloud flow (multi-GB upload, engine render, presigned download) is built and specified, but until sign-in, checkout and the R2 credentials are connected, job creation answers 503 cloud_lane_not_connected (and 401 sign_in_required once configured but unsigned in). The site shows that state instead of a button that pretends to render in the cloud — browser exports are never passed off as cloud renders."
+        },
+        {
+          "title": "What switches it on",
+          "body": "Adding the owner's R2 S3 credentials (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY), the CLOUD_ENGINE_TOKEN, and connecting sign-in and checkout. Until then the lane stays closed by code, not by copy."
+        }
+      ]
+    }
+  ]
+}

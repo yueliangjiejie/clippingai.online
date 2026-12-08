@@ -218,6 +218,17 @@
       "navLabel": "Free, no watermark",
       "lastModified": "2026-12-08",
       "canonical": "/free-no-watermark/"
+    },
+    {
+      "path": "/architecture/",
+      "contentKey": "architecture",
+      "role": "guide",
+      "title": "How ClippingAI Is Built: One Entry, Two Lanes — ClippingAI",
+      "description": "One entry for ClippingAI: this English front site plus the WorkBuddy engine behind it. The Worker, paths, storage and identity boundaries, and what the cloud lane honestly reports while it is not connected.",
+      "index": true,
+      "navLabel": "Architecture",
+      "lastModified": "2026-12-08",
+      "canonical": "/architecture/"
     }
   ],
   "nav": [
@@ -1563,6 +1574,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Architecture",
+          "href": "/architecture/"
         }
       ]
     },
