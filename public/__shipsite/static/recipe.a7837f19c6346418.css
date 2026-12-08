@@ -52,8 +52,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:var(--s5);min-height:72px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap}
 .brand-mark{width:26px;height:26px;flex:none}
-.nav{display:flex;align-items:center;gap:var(--s5);margin-inline-start:var(--s4)}
-.nav a{font-size:16px;color:var(--ink-dim);text-decoration:none;padding:10px 2px;border-radius:6px}
+.nav{display:flex;align-items:center;gap:var(--s5);margin-inline-start:var(--s4);min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:16px;color:var(--ink-dim);text-decoration:none;padding:10px 2px;border-radius:6px;white-space:nowrap;flex:none}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
 .head-actions{margin-inline-start:auto}

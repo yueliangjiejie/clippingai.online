@@ -362,6 +362,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     const v = videoRef.current;
     const target = clip ?? picked ?? candidates[0];
     if (target && target.id !== picked?.id) setPickedId(target.id);
+    // Nothing is "selected for export" until its file exists: clear the picked
+    // clip while encoding and only set it again once the MP4 blob is written.
+    setExportedId("");
     if (!v || !target || encoding || !file) {
       if (!target || !file) setEncodeNote(C.needVideo);
       return;
@@ -702,7 +705,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 placeholder={C.transcriptPlaceholder}
                 onChange={(e) => setTranscript(e.target.value)}
               />
-              <p className="field-hint">{C.transcriptHint}</p>
+              <p className="field-hint" data-transcript-hint>
+                {cropPick ? C.transcriptHintReframe : C.transcriptHint}
+              </p>
               <button
                 type="button"
                 className="btn-secondary step-run"
@@ -975,10 +980,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     <button
                       type="button"
                       className="btn btn-secondary"
-                      disabled={!file || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
+                      disabled={!file || encoding || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
                       onClick={() => void exportMp4()}
                     >
-                      {C.exportMp4(resolution)}
+                      {encoding ? `${C.encodingHint} ${Math.round(encodePct * 100)}%` : C.exportMp4(resolution)}
                     </button>
                     <p className="field-hint">{C.aiLabelNote}</p>
                     {!file ? <p className="field-hint">{C.needVideo}</p> : null}
