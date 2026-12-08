@@ -75,6 +75,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  // The reframe (step 3) input has its own row: what it shows must be the file
+  // that row picked, not the step-1 file it inherits by default.
+  const [cropPick, setCropPick] = useState("");
 
   const [transcript, setTranscript] = useState("");
   const [offset, setOffset] = useState(50);
@@ -163,8 +166,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const srtUrl = useBlobUrl(srtText, "application/x-subrip");
   const jsonUrl = useBlobUrl(manifestText, "application/json");
 
-  function pickFile(next: File | null) {
+  function pickFile(next: File | null, from: "media" | "crop" = "media") {
     if (!next) return;
+    setCropPick(from === "crop" ? next.name : "");
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
@@ -358,6 +362,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     const v = videoRef.current;
     const target = clip ?? picked ?? candidates[0];
     if (target && target.id !== picked?.id) setPickedId(target.id);
+    // Nothing is "selected for export" until its file exists: clear the picked
+    // clip while encoding and only set it again once the MP4 blob is written.
+    setExportedId("");
     if (!v || !target || encoding || !file) {
       if (!target || !file) setEncodeNote(C.needVideo);
       return;
@@ -566,7 +573,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
       <div className="tool-body">
         <div className="tool-flow">
-          <div className="spec-holder" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="transcribe-file" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="media">
             <div className="step-head">
               <span className="step-num">1</span>
@@ -681,7 +688,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="score-highlights" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="transcript">
             <div className="step-head">
               <span className="step-num">2</span>
@@ -698,7 +705,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 placeholder={C.transcriptPlaceholder}
                 onChange={(e) => setTranscript(e.target.value)}
               />
-              <p className="field-hint">{C.transcriptHint}</p>
+              <p className="field-hint" data-transcript-hint>
+                {cropPick ? C.transcriptHintReframe : C.transcriptHint}
+              </p>
               <button
                 type="button"
                 className="btn-secondary step-run"
@@ -785,7 +794,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="crop-portrait" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="crop-portrait" data-capability="crop-portrait" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="frame">
             <div className="step-head">
               <span className="step-num">3</span>
@@ -793,17 +802,32 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             </div>
             <div className="field">
               <label htmlFor="bench-crop-media">{C.cropMediaLabel}</label>
-              <input
-                id="bench-crop-media"
-                className="input-file"
-                type="file"
-                accept="video/*"
-                data-tool-input="media"
-                onChange={(e) => {
-                  const next = e.target.files && e.target.files[0];
-                  if (next) pickFile(next);
-                }}
-              />
+              {/* The native file input keeps its browser-language button and
+                  "no file chosen" text, so it is covered here the way step 1's
+                  drop zone is: an English label over a transparent input. */}
+              <div className="input-pick">
+                <label className="drop-btn" htmlFor="bench-crop-media">
+                  {C.chooseFile}
+                </label>
+                <p className="input-pick-text">
+                  {cropPick
+                    ? `${C.filePicked}: ${cropPick}`
+                    : file && fileName
+                      ? `${C.cropSourceInherit}: ${fileName}`
+                      : C.noFileChosen}
+                </p>
+                <input
+                  id="bench-crop-media"
+                  className="input-cover"
+                  type="file"
+                  accept="video/*"
+                  data-tool-input="media"
+                  onChange={(e) => {
+                    const next = e.target.files && e.target.files[0];
+                    if (next) pickFile(next, "crop");
+                  }}
+                />
+              </div>
               <p className="field-hint">{C.cropMediaHint}</p>
             </div>
             <div className="field">
@@ -851,8 +875,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 <p className="file-meta" data-jtbd-output="crop-track">
                   {track.keyframes.map((k) => (
                     <span key={k.time}>
-                      {formatTimecode(k.time)} subject center {Math.round(k.centerPct)}% · 9:16
-                      {"　"}
+                      {formatTimecode(k.time)} subject center {Math.round(k.centerPct)}% · 9:16{" "}
                     </span>
                   ))}
                 </p>
@@ -864,7 +887,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="export-clips" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="export-clips" data-capability="export-clips" data-operation="tool-spec" data-state={specState}>
           <div className="export-row">
             <div className="field">
               <label htmlFor="bench-resolution">{C.resolutionLabel}</label>
@@ -957,10 +980,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     <button
                       type="button"
                       className="btn btn-secondary"
-                      disabled={!file || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
+                      disabled={!file || encoding || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
                       onClick={() => void exportMp4()}
                     >
-                      {C.exportMp4(resolution)}
+                      {encoding ? `${C.encodingHint} ${Math.round(encodePct * 100)}%` : C.exportMp4(resolution)}
                     </button>
                     <p className="field-hint">{C.aiLabelNote}</p>
                     {!file ? <p className="field-hint">{C.needVideo}</p> : null}
