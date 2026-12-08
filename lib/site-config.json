@@ -1130,6 +1130,12 @@
       "acceptance": [
         {
           "id": "export-720",
+          "setup": [
+            {
+              "toolId": "crop-portrait",
+              "acceptanceId": "centered-50"
+            }
+          ],
           "given": {
             "resolution": "720p"
           },
@@ -1146,6 +1152,12 @@
         },
         {
           "id": "export-1080",
+          "setup": [
+            {
+              "toolId": "crop-portrait",
+              "acceptanceId": "centered-50"
+            }
+          ],
           "given": {
             "resolution": "1080p"
           },
