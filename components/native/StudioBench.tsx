@@ -570,7 +570,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
       <div className="tool-body">
         <div className="tool-flow">
-          <div className="spec-holder" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="transcribe-file" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="media">
             <div className="step-head">
               <span className="step-num">1</span>
@@ -685,7 +685,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="score-highlights" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="transcript">
             <div className="step-head">
               <span className="step-num">2</span>
@@ -789,7 +789,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="crop-portrait" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="crop-portrait" data-capability="crop-portrait" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="frame">
             <div className="step-head">
               <span className="step-num">3</span>
@@ -882,7 +882,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
-          <div className="spec-holder" data-capability="export-clips" data-operation="tool-spec" data-state={specState}>
+          <div className="spec-holder" data-tool="export-clips" data-capability="export-clips" data-operation="tool-spec" data-state={specState}>
           <div className="export-row">
             <div className="field">
               <label htmlFor="bench-resolution">{C.resolutionLabel}</label>
