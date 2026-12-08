@@ -85,6 +85,7 @@ export const BENCH_COPY = {
   downloadLabel: "Download",
   encoding: "Encoding MP4 on your machine",
   noWatermark: "no watermark",
+  aiLabelNote: "The exported MP4 carries an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata.",
   noCues: "No speech detected, captions are empty",
   exportMp4: (res: string) => `Encode ${res} MP4`,
   encodingHint: "Encoding runs at playback speed, so a clip takes as long as its own length.",

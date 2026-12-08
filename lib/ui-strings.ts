@@ -92,6 +92,7 @@ const EN: UiStrings = {
   downloadLabel: "Download",
   fileSrt: "Subtitles",
   fileJson: "Clip list",
+  aiLabelNote: "The exported MP4 carries an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata.",
 
   // tool: errors and states
   errNoFile: "Choose a video or audio file first.",

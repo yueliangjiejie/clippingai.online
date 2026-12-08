@@ -444,6 +444,24 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, width, height);
         if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(v, sx, 0, sw, sh, 0, 0, width, height);
+        // AI label: burned into the picture for the first 2 seconds of the clip.
+        if (i / fps < 2) {
+          const pad = Math.round(width * 0.03);
+          const fs = Math.round(width * 0.045);
+          ctx.font = `${fs}px sans-serif`;
+          const text = "AI 生成";
+          const tw = ctx.measureText(text).width;
+          const boxW = tw + pad * 2;
+          const boxH = fs + pad * 1.5;
+          const bx = width - boxW - pad;
+          const by = height - boxH - pad;
+          ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+          ctx.fillRect(bx, by, boxW, boxH);
+          ctx.fillStyle = "#fff";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, bx + pad, by + boxH / 2);
+          ctx.textBaseline = "alphabetic";
+        }
         await videoSource.add(i / fps, 1 / fps);
         setEncodePct((i + 1) / frameCount);
       }
@@ -452,6 +470,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       if (audioSource && audioCut) {
         await audioSource.add(audioCut);
       }
+      output.setMetadataTags({ comment: "AI-generated" });
       await output.finalize();
       const bytes = (output.target as BufferTarget).buffer;
       if (!bytes || !bytes.byteLength) throw new Error("empty_mp4");
@@ -885,6 +904,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     >
                       {C.exportMp4(resolution)}
                     </button>
+                    <p className="field-hint">{C.aiLabelNote}</p>
                     {!file ? <p className="field-hint">{C.needVideo}</p> : null}
                   </li>
                   )}
