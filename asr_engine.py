@@ -14,16 +14,39 @@ def model_path():
     return Path(os.environ.get("AI_CUT_ASR_MODEL", ROOT / "models/faster-whisper-base"))
 
 
-def available():
+# Mandarin speech is where the base model is weakest, so prefer a larger local
+# model for zh when one is present. English keeps base: it is already solid and
+# fast. Both remain overridable through AI_CUT_ASR_MODEL / AI_CUT_ASR_MODEL_ZH.
+def model_path_for(language):
+    explicit = os.environ.get("AI_CUT_ASR_MODEL", "").strip()
+    if explicit:
+        return Path(explicit)
+    if (language or "").lower().startswith("zh"):
+        zh = os.environ.get("AI_CUT_ASR_MODEL_ZH", "").strip()
+        if zh:
+            return Path(zh)
+        for name in ("faster-whisper-large-v3", "faster-whisper-medium"):
+            candidate = ROOT / "models" / name
+            if (candidate / "model.bin").is_file():
+                return candidate
+    return ROOT / "models/faster-whisper-base"
+
+
+def model_name(path):
+    return Path(path).name
+
+
+def available(language=None):
     try:
         import faster_whisper
     except ImportError:
         return False
-    return (model_path() / "model.bin").is_file()
+    return (model_path_for(language) / "model.bin").is_file()
 
 
 def transcribe(video: Path, cache_dir: Path, language="zh"):
-    if not available():
+    path = model_path_for(language)
+    if not (path / "model.bin").is_file():
         raise ValueError("本地 ASR 权重或依赖未安装，请运行 scripts/setup_models.py")
     prompt = ""
     if (ROOT / "hotwords.txt").exists():
@@ -32,7 +55,7 @@ def transcribe(video: Path, cache_dir: Path, language="zh"):
     with video.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024*1024), b""):
             digest.update(chunk)
-    path = model_path().resolve()
+    path = path.resolve()
     key = hashlib.sha256((digest.hexdigest() + str(path) + str((path / "model.bin").stat().st_mtime_ns) + language + prompt + "word-v1").encode()).hexdigest()
     cache_dir.mkdir(parents=True, exist_ok=True)
     target = cache_dir / f"{key}.json"
@@ -50,8 +73,8 @@ def transcribe(video: Path, cache_dir: Path, language="zh"):
         rows = [{"start": s.start, "end": s.end, "text": s.text.strip(),
                  "words": [{"start": w.start, "end": w.end, "text": w.word, "probability": w.probability}
                            for w in (s.words or []) if w.end > w.start]} for s in segments]
-        result = {"source": "faster-whisper-base-cpu-int8", "language": info.language,
-                  "precision": "word", "segments": rows}
+        result = {"source": f"{model_name(path)}-cpu-int8", "model": model_name(path),
+                  "language": info.language, "precision": "word", "segments": rows}
         if not any(row["text"] for row in rows):
             raise ValueError("未识别到可用语音，请检查口播声音")
         pending = target.with_suffix(".tmp")

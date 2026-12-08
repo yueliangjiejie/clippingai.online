@@ -62,7 +62,7 @@ function shell(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · ClippingAI</title><meta name="description" content="Turn long videos into vertical shorts with local transcription, semantic clip suggestions and review-first export."><style>${SITE_CSS}</style></head><body>
 <header><div class="wrap nav"><a class="brand" href="/"><span class="mark">✦</span>ClippingAI</a><nav class="links"><a href="/features">Features</a><a href="/#how">How it works</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a></nav><a class="btn" href="/auth/login">Sign in free</a></div></header>
 ${body}
-<footer><div class="wrap foot"><span>© ClippingAI · Review first, export second.</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/app">Workspace</a></span></div></footer>
+<footer><div class="wrap foot"><span>© ClippingAI · Review first, export second.</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer>
 </body></html>`;
 }
 

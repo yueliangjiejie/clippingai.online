@@ -31,7 +31,8 @@ import asr_engine
 import ai_keys
 from template_packaging import Packaging, apply_packaging, remapped_captions, template_catalog
 from access_control import COOKIE, authenticate, require_access, settings
-from clipper_service import ClipPresentation, render_clip, suggest as suggest_short_clips, write_clip_srt, write_clip_ass
+from clipper_service import (ClipPresentation, generate_packaging, render_clip,
+                             suggest as suggest_short_clips, write_clip_srt, write_clip_ass)
 from object_storage import get_storage
 from web_login import make_login_router
 
@@ -377,15 +378,37 @@ def analyze_short_clips(job_id):
            candidates=candidates, candidate_provider=provider, selected_clip_ids=[])
 
 
+def auto_packaging_for(transcript, start, end, presentation, *, api_key=""):
+    """Fill in title/badge/cta from the clip's own words when the user left them empty.
+
+    Only the shared platform key can be used here: a bring-your-own key is dropped
+    the moment analysis starts, by design. Every attempt is charged against the
+    daily allowance, and running out simply leaves the clip without packaging.
+    """
+    width, height = presentation.output_size
+    empty = {"title": "", "badge": "", "cta": "", "source": "disabled"}
+    if not presentation.auto_packaging:
+        return empty
+    if not api_key:
+        return {**empty, "source": "no_key"}
+    if not ai_keys.consume_platform(DATA):
+        return {**empty, "source": "daily_limit_reached"}
+    return generate_packaging(transcript, start, end, width=width, height=height,
+                              preset=presentation.preset, api_key=api_key)
+
+
 def render_short_clips(job_id):
     directory = folder(job_id)
     job = read(job_id)
     storage = short_clip_storage(job)
     restore_short_clip_inputs(job)
     presentation = ClipPresentation.model_validate(job.get("presentation", {}))
+    width, height = presentation.output_size
     update(job_id, status="rendering", progress=60, message="Generating vertical clips with captions")
     transcript = json.loads((directory / "source_transcript.json").read_text())
     candidates = {item["id"]: item for item in job["candidates"]}
+    # BYOK keys are already gone by now; packaging may only use the shared key.
+    platform_key = ai_keys.platform_key()
     results = []
     for index, clip_id in enumerate(job["selected_clip_ids"], 1):
         item = candidates[clip_id]
@@ -394,10 +417,20 @@ def render_short_clips(job_id):
         ass = directory / f"{stem}.ass"
         output = directory / f"{stem}.mp4"
         write_clip_srt(srt, transcript, item["start"], item["end"])
-        report = write_clip_ass(ass, transcript, item["start"], item["end"], presentation)
-        render_clip(directory / job["filename"], output, ass, item["start"], item["end"], presentation.framing)
+        packaging = auto_packaging_for(transcript, item["start"], item["end"],
+                                       presentation, api_key=platform_key)
+        # A value the user typed always wins over anything the model wrote.
+        title = presentation.title or packaging["title"]
+        cta = presentation.cta or packaging["cta"]
+        badge = presentation.badge or packaging["badge"]
+        effective = presentation.model_copy(update={"badge": badge, "title": title, "cta": cta})
+        report = write_clip_ass(ass, transcript, item["start"], item["end"], effective,
+                                width=width, height=height, title=title, cta=cta)
+        render_report = render_clip(directory / job["filename"], output, ass,
+                                    item["start"], item["end"], effective.framing,
+                                    width=width, height=height, fade=effective.fade_seconds)
         measured = probe(output)
-        if not measured["has_audio"] or (measured["width"], measured["height"]) != (720, 1280):
+        if not measured["has_audio"] or (measured["width"], measured["height"]) != (width, height):
             raise ValueError(f"Clip {index} failed the audio or 9:16 aspect-ratio check")
         if storage:
             storage.upload(job["owner_id"], job_id, output)
@@ -405,7 +438,9 @@ def render_short_clips(job_id):
         results.append({"id": clip_id, "filename": output.name, "duration": measured["duration"],
                         "width": measured["width"], "height": measured["height"],
                         "source_start": item["start"], "source_end": item["end"],
-                        "caption_report": report})
+                        "caption_report": report, "render": render_report,
+                        "packaging": {"title": title, "badge": badge, "cta": cta,
+                                      "source": packaging["source"]}})
         update(job_id, progress=60 + int(35 * index / len(job["selected_clip_ids"])),
                message=f"Generated {index}/{len(job['selected_clip_ids'])} clips")
     bundle = directory / "clippingai-bundle.zip"

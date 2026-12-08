@@ -16,6 +16,52 @@ PRESETS = {
     'vlog': {'name':'生活记录','accent':'4F897B','font_color':'FFFFFF','font_size':36,'margin_v':64,'transition':'fade'}
 }
 
+# Platform UI covers the edges of a 9:16 frame, so text that looks fine in a
+# player can vanish in the app. Measured against the strictest of TikTok / Reels
+# / Shorts at 1080x1920 (2026): the top tabs take ~15%, the caption and audio
+# block ~35% at the bottom, the action column ~17% on the right. Every style row
+# below is positioned inside that box, and line_budget() sizes text to fit it.
+SAFE_TOP = 0.15
+SAFE_BOTTOM = 0.35
+SAFE_LEFT = 0.056
+SAFE_RIGHT = 0.167
+
+
+def em_len(text):
+    """Approximate rendered width of `text` in em units.
+
+    A character-count limit silently overflows on Chinese: a CJK glyph is one
+    full em while Latin averages about half, so 18 characters is 18em in
+    Mandarin and only ~10em in English. Budgeting in em keeps one line inside
+    the frame for both. Latin is deliberately over-estimated (0.6) so a line
+    wraps slightly early instead of being clipped at the edge.
+    """
+    total = 0.0
+    for char in str(text):
+        if char.isspace():
+            total += 0.3
+        elif ord(char) > 0x2E7F:
+            total += 1.0
+        else:
+            total += 0.6
+    return total
+
+
+def font_size(preset, width, height):
+    """The pixel size write_ass() renders with, so budgets match the output."""
+    return max(10, round(PRESETS[preset]['font_size'] * min(width, height) / 720))
+
+
+def safe_margins(width):
+    """Left/right margins that keep a centred line clear of the action column."""
+    return round(width * SAFE_LEFT), round(width * SAFE_RIGHT)
+
+
+def line_budget(width, height, preset='clear', scale=1.0):
+    """How many em fit on one line inside the platform safe area."""
+    left, right = safe_margins(width)
+    return max(4.0, (width - left - right) / (font_size(preset, width, height) * scale))
+
 
 class CaptionWord(BaseModel):
     model_config = ConfigDict(extra='forbid',allow_inf_nan=False)
@@ -102,6 +148,16 @@ def write_ass(path,config,captions,width,height,duration):
     scale = min(width,height)/720
     font = os.environ.get('AI_CUT_FONT_NAME','Heiti SC' if sys.platform=='darwin' else 'Noto Sans CJK SC')
     size = max(10,round(preset['font_size']*scale)); accent = color(preset['accent'])
+    left, right = safe_margins(width)
+    # The preset's own margin_v is kept as the offset above the safe area, so the
+    # three presets still sit at slightly different heights without leaving it.
+    top = round(height * SAFE_TOP)
+    caption_v = round(height * SAFE_BOTTOM) + round(preset['margin_v'] * scale)
+    # The badge sits at the top of the safe area, so the title starts below it;
+    # both share that band and a full-width title would otherwise cover the badge.
+    badge_size = max(9, round(size * .65))
+    badge_h = round(badge_size * 1.2) + round(5 * scale) * 2
+    title_v = top + badge_h + round(12 * scale)
     header = f'''[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -109,10 +165,10 @@ PlayResY: {height}
 WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00202020,&H90000000,-1,0,0,0,100,100,0,0,1,{max(1,round(2*scale))},0,2,24,24,{round(preset['margin_v']*scale)},1
-Style: Title,{font},{round(size*1.25)},{accent},&H00FFFFFF,&H00202020,&H90000000,-1,0,0,0,100,100,0,0,1,1,0,8,24,24,{round(height*.14)},1
-Style: Badge,{font},{max(9,round(size*.65))},&H00FFFFFF,&H00FFFFFF,{accent},{accent},0,0,0,0,100,100,0,0,3,5,0,7,{round(width*.05)},24,{round(height*.04)},1
-Style: CTA,{font},{size},&H00FFFFFF,&H00FFFFFF,{accent},{accent},-1,0,0,0,100,100,0,0,3,8,0,8,24,24,{round(height*.33)},1
+Style: Caption,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00202020,&H90000000,-1,0,0,0,100,100,0,0,1,{max(1,round(2*scale))},0,2,{left},{right},{caption_v},1
+Style: Title,{font},{round(size*1.25)},&H00FFFFFF,&H00FFFFFF,{accent},{accent},-1,0,0,0,100,100,0,0,3,{max(2,round(6*scale))},0,8,{left},{right},{title_v},1
+Style: Badge,{font},{max(9,round(size*.65))},&H00FFFFFF,&H00FFFFFF,{accent},{accent},0,0,0,0,100,100,0,0,3,5,0,7,{left},24,{top},1
+Style: CTA,{font},{size},&H00FFFFFF,&H00FFFFFF,{accent},{accent},-1,0,0,0,100,100,0,0,3,8,0,8,{left},{right},{round(height*.33)},1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''

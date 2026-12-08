@@ -9,6 +9,7 @@ os.environ.setdefault("HF_HOME", str(ROOT / ".cache/huggingface"))
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 parser=argparse.ArgumentParser()
 parser.add_argument('--super-resolution',action='store_true',help='只下载学习型图片超分模型')
+parser.add_argument('--zh',action='store_true',help='额外下载中文口播用的 faster-whisper-medium（约 1.5GB）')
 args=parser.parse_args()
 if args.super_resolution:
     path=ROOT/'models/super-resolution-10.onnx';path.parent.mkdir(exist_ok=True)
@@ -19,3 +20,8 @@ else:
     from huggingface_hub import snapshot_download
     print(snapshot_download("Systran/faster-whisper-base", local_dir=ROOT / "models/faster-whisper-base",
           allow_patterns=["model.bin", "config.json", "tokenizer.json", "vocabulary.*", "preprocessor_config.json"]))
+    if args.zh:
+        # asr_engine.model_path_for() prefers this for zh when model.bin is present;
+        # English keeps base, which is already accurate and much faster.
+        print(snapshot_download("Systran/faster-whisper-medium", local_dir=ROOT / "models/faster-whisper-medium",
+              allow_patterns=["model.bin", "config.json", "tokenizer.json", "vocabulary.*"]))
