@@ -4,7 +4,7 @@
 
 多工具入口、各批次的实际完成状态和开放门槛见 [多工具开发与验收](多工具开发计划.md)。首页只展示切片和自动加字幕；时间裁剪、审核式去静音、转 MP4、压缩、规则去水词、模板包装、三项图片处理及四项视频质量实验已有本地独立页，但真实素材质量验收前不加入首页目录或公网 Worker。
 
-2026-12-07 已将 Shipsite 预览的深蓝、暖黄视觉方向与本地真实处理工作台合并到两个首版工具页：进入页面即可上传、审核并导出，页面与工作台共用同源会话和任务。Shipsite 最新预览部署仍停在托管运行器的 `npm ci` 阶段，预览站尚未接入此后端，也没有通过其自身导出质量检查；整合范围和证据见 [Shipsite 整合与交接](Shipsite整合与交接.md)。
+2026-12-09 本地两工具页已将 Shipsite 视觉方向与真实工作台结合；此成果保存在 GitHub 分支 `codex/workbuddy-engine-preserved`。Shipsite 的独立 Next.js 站已发布到其 workers.dev，GitHub `main` 也已由该站源码替换；两套工程尚未合并，`clippingai.online` 的路由冲突未解决。状态、代码基线与统一任务见 [Shipsite 整合与交接](Shipsite整合与交接.md)。
 
 GitHub 与 Linux 容器准备、Cloudflare 接入前置条件见 [部署进度](DEPLOYMENT.md)。本仓库尚不能直接在 Cloudflare Git 导入后上线。
 

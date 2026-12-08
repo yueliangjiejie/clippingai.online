@@ -1,6 +1,13 @@
 # Shipsite 与 ClippingAI 整合记录
 
-更新：2026-12-07。本文件区分本地整合、Shipsite 预览和正式上线。
+更新：2026-12-09。本文件区分本地整合、Shipsite 版本和正式域名。
+
+## 2026-12-09：源码分叉与统一任务
+
+- Shipsite 版本 `ver_00571078-b05` 已发布到 `shipsite-site-prj-8769103f-79c-ai.yueliangjiejie520.workers.dev`，其质量报告为 0 个阻断、156 个警告。Shipsite 项目自身 `domain` 仍为空；域名计划虽填写 `clippingai.online`，但显示 `routeStatus=dns_conflict`、`baselineStatus=not_configured`。不能把 workers.dev 发布当成正式域名已接入。
+- GitHub `main` 的 `7234ee0` 是 Shipsite 恢复的 Next.js 站点，删除了原来的 `app.py`、`Dockerfile`、`clipper_service.py` 等 Python 引擎文件。WorkBuddy/Codex 的完整工程已保存在 GitHub 分支 `codex/workbuddy-engine-preserved`，提交 `6f22c8f`。两者尚未形成整合 PR，不能直接整树覆盖任一边。
+- Shipsite 新源码有云端任务/R2 的接口草案，但访客流程仍提示云端通道未接通；它没有证明与 WorkBuddy 引擎完成真实上传、ASR、FFmpeg 成片和下载联调。`clippingai.online` 曾返回 FastAPI 风格的 `/health` 和受保护的 `/clips`，正式路由与两个 Worker 的当前归属仍需 Cloudflare 侧复核。
+- 已向 Shipsite 帝江提交统一要求，并建立高优先级改动 `chg_d71bf17861d24a5ca648`：以两条可见提交为基线，先查 DNS/custom domain/route，再做单一前台和真实后端的整合分支/PR，最后验收正式域名。协调消息已保存；规划动作两次返回 `github_runtime_unavailable`（`generated_project_patch_lanes`），因此任务尚未开始实施。平台恢复前不应自动切域名或声称已整合。
 
 ## 两份成果的真实状态
 
