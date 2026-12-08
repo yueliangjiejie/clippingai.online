@@ -24,8 +24,9 @@ export default function AnalyticsTags() {
     if (tags.ga4) {
       const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
       w.dataLayer = w.dataLayer || [];
-      w.gtag = function gtag(...args: unknown[]) {
-        w.dataLayer!.push(args);
+      w.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        (w.dataLayer as unknown[]).push(arguments);
       };
       w.gtag("js", new Date());
       w.gtag("config", tags.ga4);

@@ -11,7 +11,6 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-- 2026-12-07 · 站主明确暂停（2026-12-07，经 WorkBuddy 转达）：在站主给出明确指令前，不得写入 GitHub 仓库 yueliangjiejie/clippingai.online，不得部署或路由到生产域名 clippingai.online，自动重试后也不得自动上线覆盖线上站点。Shipsite 侧只停留在 workers.dev 预览和研究/规划，生产域名与主仓库由 WorkBuddy 管。 — why: 同一域名和同一仓库两边同时在做，自动重试成功后会覆盖 WorkBuddy 已上线的正式站。 (from dijiang:turn_a2be4703d8a64e728290)
 - 2026-12-02 · 导出 MP4 必须编码访客文件里解码出的真实帧：WebCodecs 编码 + mp4 封装，mediabunny 只能当封装器；用 CanvasSource 画渐变/竖条/「9:16」「AI 生成」字样的合成卡片、文件只有 0.0 MB，都算没做导出。 — why: QA 连续两轮判 tool.export-clips.format：encodeMp4 只画合成卡片，clip-01.mp4 0.0 MB、.srt/.json 0 KB，下载按钮也点不动；prd.md:73 已写死 WebCodecs + mp4 封装。 (from run_0a79a716-978)
 - 2026-11-30 · 不要用 #3F5468 做未就绪按钮的填充：它与卡面 #234A74 只有约 1.2:1，控件边界不达 3:1。未就绪态用 #2A5482 填充 + 2px #8FC3D9 描边 + #D9E2EA 字。 — why: QA 以像素测量控件边界（WCAG 1.4.11）；填充本身几乎与卡面同色时，按钮在建成页面上会被判为不够可见。 (from run_fea6c9f2-23e)
 
