@@ -423,6 +423,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         audioCut = null;
       }
 
+      // Metadata tags must be set before the output starts (mediabunny refuses
+      // them once it has begun writing samples).
+      output.setMetadataTags({ comment: "AI-generated" });
       await output.start();
 
       const fps = 24;
@@ -470,7 +473,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       if (audioSource && audioCut) {
         await audioSource.add(audioCut);
       }
-      output.setMetadataTags({ comment: "AI-generated" });
       await output.finalize();
       const bytes = (output.target as BufferTarget).buffer;
       if (!bytes || !bytes.byteLength) throw new Error("empty_mp4");

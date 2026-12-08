@@ -133,7 +133,7 @@
     },
     {
       "question": "Do exported clips carry a watermark or AI label?",
-      "answer": "No. Exports are 720p vertical MP4s with no watermark — that is the product. What the clip contains is generated with AI assistance, so when you publish it, follow the disclosure rules of the platform you post to; adding that disclosure is your call and your responsibility, not something ClippingAI does for you or prevents."
+      "answer": "Exports are watermark-free vertical MP4s, and each MP4 carries an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata — so the file states its own origin. When you publish it, also follow the disclosure rules of the platform you post to; any declaration beyond the label is your call and your responsibility."
     }
   ],
   "schema": {

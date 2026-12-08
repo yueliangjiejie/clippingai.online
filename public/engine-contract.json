@@ -1,0 +1,36 @@
+{
+  "$comment": "Machine contract entry for the subject-tracking reframe (owner request 2026-12: 主体跟踪实现方案/参数/所需库). Aligns the WorkBuddy engine side with what the in-browser workbench (StudioBench / lib/clip-core.ts) produces, so either side reading the same edit-manifest gets the same 9:16 clip.",
+  "contractId": "clippingai-crop-track-v1",
+  "aspect": "9:16",
+  "subjectTracking": {
+    "approach": "deterministic geometric window: one subject-center x-position per clip, constant for the whole clip; a per-clip face/subject detector on the engine side may supply a better centerPct, the window math below is identical either way",
+    "input": { "centerPct": "number, subject center as percent of source width, 0–100, rounded to integer", "durationSeconds": "number, source clip duration" },
+    "libraries": "none required for the window math (plain arithmetic); the detector that proposes centerPct is engine-side (any face/saliency model); browser side ships no ML model",
+    "parameters": {
+      "cropWidthPct": 56.25,
+      "cropWidthPctReason": "a 16:9 frame keeps exactly 9/16 of its width (56.25%) so the 9:16 window is never letterboxed",
+      "centerPctClamp": { "min": 29, "max": 71, "formula": "clamp(round(centerPct), ceil(cropWidthPct/2), floor(100-cropWidthPct/2))" },
+      "keyframes": "when durationSeconds > 0: five evenly spaced samples {time: duration*i/4, centerPct: clamped}; i = 0..4; otherwise one sample {time: 0}",
+      "keyframeInterpolation": "linear in centerPct between keyframes; all keyframes share the same value in v1"
+    }
+  },
+  "export": {
+    "resolutions": { "720p": { "width": 720, "height": 1280 }, "1080p": { "width": 1080, "height": 1920 } },
+    "resolutionToPlan": { "720p": "free", "1080p": "paid (Pro)" },
+    "fps": 24,
+    "bitrateBitsPerSecond": { "720p": 3000000, "1080p": 6000000 },
+    "container": "mp4 (WebCodecs video encoder, mediabunny as muxer only)",
+    "aiLabel": {
+      "burnIn": "text 'AI-generated' drawn on the frames during the first 2 seconds of the clip, bottom-right, translucent backing box",
+      "metadata": "MP4 udta/meta comment tag set to 'AI-generated'",
+      "watermark": "none besides the label"
+    },
+    "sidecarFiles": [".srt subtitle file (one block per sentence candidate)", "edit-manifest JSON"]
+  },
+  "editManifestFields": {
+    "aspect": "9:16",
+    "crop": { "centerPct": "clamped center, percent of source width", "cropWidthPct": 56.25 },
+    "resolution": "720p or 1080p",
+    "clips[]": "order, start, end (seconds, 0.1 precision), timecode, scores, total, reasonZh"
+  }
+}

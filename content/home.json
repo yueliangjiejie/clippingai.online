@@ -122,8 +122,8 @@
           "body": "The on-device model is hungry for memory and compute; desktop Chrome and Edge are the most reliable. For phones or very old computers use the paid cloud video lane instead."
         },
         {
-          "title": "No watermark, and no AI label either",
-          "body": "The exported MP4 carries no watermark and no burned-in AI-generated label — the tool adds neither, so disclosure is the publisher's responsibility. Whether a platform's transparency rules (such as the EU AI Act) require you to declare AI-generated media is a decision you make where you post; nothing about the file tells the tool's choice for you."
+          "title": "No watermark — and a clear AI label",
+          "body": "The exported MP4 carries no watermark, and it carries an 'AI-generated' label: burned into the picture for the first 2 seconds of the clip and written into the file's metadata, so the file tells its own origin. Whether a platform's transparency rules (such as the EU AI Act) require you to declare AI-generated media beyond that is a decision you make where you post."
         }
       ]
     }
@@ -143,7 +143,7 @@
     },
     {
       "question": "Do exported clips carry a watermark?",
-      "answer": "No watermark, and no burned-in AI-generated label either: the tool adds neither. If the platform you post on requires an AI disclosure, that declaration is yours to make — the exported file does not carry one."
+      "answer": "No watermark. The exported MP4 does carry an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata. If the platform you post on requires further AI disclosure, that declaration is yours to make."
     },
     {
       "question": "What does \"cloud\" scoring mean?",

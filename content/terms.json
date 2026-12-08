@@ -62,11 +62,11 @@
     {
       "id": "outputs",
       "title": "Exports and AI-generated content",
-      "body": "Exports are clean: 720p vertical MP4 with no watermark and no burned-in label. What that means for disclosure is below.",
+      "body": "Exports are clean: vertical MP4 with no watermark, and with an 'AI-generated' label burned into the picture for the first 2 seconds of the clip and written into the file's metadata. What that means for disclosure is below.",
       "items": [
         {
-          "title": "No watermark, no burned-in label",
-          "body": "ClippingAI adds no watermark and no visible label to exported clips, at any plan or resolution."
+          "title": "No watermark, clear AI label",
+          "body": "ClippingAI adds no watermark to exported clips, at any plan or resolution. Every exported MP4 carries an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata — so the file itself states how it was made."
         },
         {
           "title": "Metadata stays honest",

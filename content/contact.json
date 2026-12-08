@@ -80,7 +80,7 @@
         },
         {
           "title": "A copy without the AI disclosure",
-          "body": "AI-generated video may need a disclosure under the rules of the platform you publish to. ClippingAI adds no watermark and no burned-in label to your export; meeting a platform's AI-disclosure rules stays your responsibility as the publisher."
+          "body": "AI-generated video may need a disclosure under the rules of the platform you publish to. ClippingAI adds no watermark to your export; every exported MP4 carries an 'AI-generated' label (burned into the picture for the first 2 seconds and written into the file's metadata), and meeting any platform's AI-disclosure rules beyond that stays your responsibility as the publisher."
         }
       ]
     },
