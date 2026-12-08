@@ -762,6 +762,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                       <button
                         type="button"
                         className="btn btn-secondary"
+                        disabled={!file}
                         onClick={() => {
                           if (!file) {
                             // No media file: no export can be produced, so the
@@ -775,6 +776,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                       >
                         {clip.id === exportedId && mp4Url ? C.picked : C.pick}
                       </button>
+                      {!file ? <p className="field-hint">{C.needVideo}</p> : null}
                     </li>
                   ))}
                 </ol>
