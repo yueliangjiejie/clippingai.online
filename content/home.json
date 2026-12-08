@@ -1,8 +1,8 @@
 {
   "title": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
-  "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
+  "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
   "h1": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
-  "heroText": "Feed a 20-minute-plus interview, talking-head video or podcast episode into the browser. ClippingAI transcribes it into per-sentence timed text, scores each candidate clip with a viral score and a written reason, then hands you 5–10 ready-to-post 9:16 vertical clips with auto captions. The free tier runs entirely on your own device — no upload of your video, no sign-up, no watermark.",
+  "heroText": "Feed a 20-minute-plus interview, talking-head video or podcast episode into the browser for long-to-short video repurposing. ClippingAI transcribes it into per-sentence timed text, scores each candidate clip with a viral score and a written reason, then hands you 5–10 ready-to-post 9:16 vertical clips with auto captions. The free tier runs entirely on your own device — no upload of your video, no sign-up, no watermark.",
   "ctas": [
     {
       "label": "Clip a video free",
@@ -35,7 +35,7 @@
         },
         {
           "title": "④ 9:16 reframing, auto captions and watermark-free export",
-          "body": "A crop track follows the speaker's face or the subject to build the 9:16 vertical clip, with the subject's centre x-position labelled per timecode and the original and vertical previews side by side for manual fine-tuning. Export the chosen clip as a watermark-free MP4 at the chosen resolution, plus same-named .srt captions and a clip manifest JSON with scores, reasons and timecodes."
+          "body": "Speaker tracking keeps the crop on the speaker's face or the subject to build the 9:16 vertical clip, with the subject's centre x-position labelled per timecode and the original and vertical previews side by side for manual fine-tuning. Export the chosen clip as a watermark-free MP4 at the chosen resolution, plus same-named .srt captions and a clip manifest JSON with scores, reasons and timecodes."
         }
       ]
     },
@@ -185,6 +185,8 @@
           "On-device speech transcription with per-sentence timecodes to 0.1 s",
           "Four-criteria viral score with a written reason per clip",
           "9:16 vertical crop tracking with auto captions",
+          "Speaker tracking keeps the crop on the speaker through the clip",
+          "Podcast-to-shorts: one episode becomes ready-to-post vertical clips",
           "Watermark-free MP4, same-named .srt and clip manifest JSON export"
         ],
         "offers": {
