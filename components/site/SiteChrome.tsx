@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { EventBeacon } from "./EventBeacon";
 
 type ChromeLink = {
   id?: string;
@@ -85,6 +86,7 @@ export function SiteHeader({
 
   return (
     <header className="site-head">
+      <EventBeacon />
       <a className="skip" href="#main">
         {word("chromeSkip", "Skip to main content")}
       </a>
