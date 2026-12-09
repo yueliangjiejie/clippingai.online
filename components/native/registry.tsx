@@ -29,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/free-no-watermark/": GuidePage,
+  "/opus-clip-alternatives/": GuidePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

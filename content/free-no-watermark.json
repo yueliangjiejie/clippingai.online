@@ -38,7 +38,7 @@
     {
       "id": "free-and-limits",
       "title": "What's free, and what the free tier doesn't promise",
-      "body": "The free tier is the complete on-device flow: local transcription or pasting a transcript, scoring, 9:16 reframing with burned-in captions, and watermark-free export. Because it all runs on your machine, the free tier makes no speed promise — jobs queue per device and wait their turn. What money buys is computing, not unlocked features: paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering. Amounts and allowances live on the plan contract at [pricing](/pricing/); this page doesn't restate them."
+      "body": "The free tier is the complete on-device flow: local transcription or pasting a transcript, scoring, 9:16 reframing with burned-in captions, and watermark-free export. Because it all runs on your machine, the free tier makes no speed promise — jobs queue per device and wait their turn. What money buys is computing, not unlocked features: paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering. Amounts and allowances live on the plan contract at [pricing](/pricing/); this page doesn't restate them. Still weighing one up? See [how ClippingAI compares with Opus Clip](/opus-clip-alternatives/) — watermark, resolution and privacy, feature by feature."
     },
     {
       "id": "run-your-first-export",
