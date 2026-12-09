@@ -1,0 +1,114 @@
+{
+  "title": "Opus Clip Alternatives: How ClippingAI Compares",
+  "description": "Comparing ClippingAI with OpusClip: browser-based clipping with no upload and no watermark on free exports, feature table, pricing facts, and a checklist for choosing.",
+  "h1": "Opus Clip Alternatives: How ClippingAI Compares",
+  "heroText": "OpusClip turns long videos into short vertical clips in the cloud; ClippingAI does the same job entirely in your browser, with no upload of your source file and no watermark on free exports. This page lays out where each one wins so you can decide in one read.",
+  "ctas": [
+    {
+      "label": "Try ClippingAI free in your browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-opusclip-does",
+      "title": "What OpusClip does, and when people look elsewhere",
+      "body": "OpusClip is a cloud-based AI clipper: you upload a long video, it picks highlight segments, reframes them to vertical and adds captions. It fits creators who want a hands-off pipeline and don't mind their footage leaving their machine. People start searching for alternatives when the free tier's constraints bite — its free exports carry a watermark, cap at 720p, and work sits in a three-day window (per its site at the time of writing) — or when they simply don't want raw footage uploaded to a server at all."
+    },
+    {
+      "id": "how-clippingai-compares",
+      "title": "How ClippingAI differs",
+      "body": "ClippingAI runs the whole flow — import, transcription, scoring, 9:16 reframing, captioning and export — in your browser on your own device. The comparison comes down to three differences:",
+      "items": [
+        {
+          "title": "No upload of your source video",
+          "body": "Your file is read and processed locally. Nothing leaves your machine on the free tier — you can watch your network panel and see no outgoing video traffic."
+        },
+        {
+          "title": "No watermark on free exports",
+          "body": "The free tier exports watermark-free, with no sign-up required and no expiry window on your work."
+        },
+        {
+          "title": "9:16 vertical clips with scores and reasons",
+          "body": "Each pick comes with its score, the reason it was chosen and exact time codes, so you can check the selection and swap a segment with one click."
+        }
+      ]
+    },
+    {
+      "id": "feature-table",
+      "title": "Feature by feature",
+      "body": "Where each tool stands on the core jobs of an AI clip maker:",
+      "items": [
+        {
+          "title": "Long video to shorts",
+          "body": "Both tools cut a long video into short vertical clips. OpusClip does it in the cloud after upload; ClippingAI does it locally, in the browser."
+        },
+        {
+          "title": "AI clip scoring",
+          "body": "Both score candidate clips. ClippingAI publishes its scoring weights and swap rules on its method page, so any score can be checked against written rules."
+        },
+        {
+          "title": "Auto captions",
+          "body": "Both add captions automatically. ClippingAI's line breaks are tuned for Chinese speech."
+        },
+        {
+          "title": "Batch export",
+          "body": "ClippingAI's free tier exports clips one at a time; batch concurrency is part of the paid plans. OpusClip offers batch processing in the cloud."
+        },
+        {
+          "title": "Speaker tracking",
+          "body": "Both keep the speaker in frame during 9:16 reframing. Speaker separation in transcription is a paid feature on ClippingAI."
+        }
+      ]
+    },
+    {
+      "id": "free-tier-and-pricing",
+      "title": "Free tier and pricing, stated plainly",
+      "body": "ClippingAI's free tier is the complete on-device flow: no watermark, no sign-up, no upload, and no expiry window. What money buys is computing, not unlocked features — paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering, and are not open yet; amounts and allowances will be published on [pricing](/pricing/) when they launch. OpusClip's free tier carries a watermark, a 720p cap and a three-day window per its own site at the time of writing; its paid plan prices change and belong on its pricing page — we won't restate figures here without a dated source."
+    },
+    {
+      "id": "privacy",
+      "title": "The privacy difference",
+      "body": "With on-device local processing, your source footage never leaves your machine — that's the whole architecture, not a policy promise layered on top of an upload pipeline. Our legal pages back this up in writing: the [privacy policy](/privacy/) describes the local flow, and our terms commit to no training on your footage and no retention of it."
+    },
+    {
+      "id": "checklist",
+      "title": "A checklist for picking any AI clip maker",
+      "body": "Whatever you choose, four questions settle it:",
+      "items": [
+        {
+          "title": "Workflow",
+          "body": "Does the tool fit how you actually work — upload-then-wait, or drag-in-and-run locally? Do you get reasons and time codes for each pick, or just an output?"
+        },
+        {
+          "title": "Output formats",
+          "body": "Does it produce the 9:16 vertical clips with burned-in captions you need, at the resolution you'll publish at?"
+        },
+        {
+          "title": "Footage privacy",
+          "body": "Does your source video have to leave your machine? If privacy matters to you, is that commitment written on legal pages, not just marketing copy?"
+        },
+        {
+          "title": "Cost",
+          "body": "What exactly does the free tier give you, and what is gated? Watch for watermarks, resolution caps, expiry windows and sign-up walls — those are the usual paywall mechanisms."
+        }
+      ]
+    },
+    {
+      "id": "independent-comparison",
+      "title": "About this comparison",
+      "body": "This page is an independent comparison written by ClippingAI. We have no official affiliation with, endorsement from, or partnership with OpusClip, and its features and free-tier terms described here are per its own site at the time of writing and may change. The honest shortcut: try both. OpusClip's free tier will show you its watermark; ours won't."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does ClippingAI's free tier expire my clips?",
+      "answer": "No. Work produced in the browser stays on your device as your own file — there is no server holding it and no window after which it disappears."
+    },
+    {
+      "question": "When will ClippingAI's paid plans be available?",
+      "answer": "They are not open yet. They will add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering; when they launch, prices and allowances will be listed on the pricing page."
+    }
+  ]
+}

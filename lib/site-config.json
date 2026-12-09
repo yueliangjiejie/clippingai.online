@@ -229,6 +229,17 @@
       "navLabel": "Architecture",
       "lastModified": "2026-12-08",
       "canonical": "/architecture/"
+    },
+    {
+      "path": "/opus-clip-alternatives/",
+      "contentKey": "opus-clip-alternatives",
+      "role": "compare",
+      "title": "Opus Clip Alternatives: How ClippingAI Compares",
+      "description": "Comparing ClippingAI with OpusClip: browser-based clipping with no upload and no watermark on free exports, feature table, pricing facts, and a checklist for choosing.",
+      "index": true,
+      "navLabel": "Opus Clip alternatives",
+      "lastModified": "2026-12-09",
+      "canonical": "/opus-clip-alternatives/"
     }
   ],
   "nav": [
@@ -241,8 +252,25 @@
       "href": "/free-no-watermark/"
     },
     {
+      "label": "Opus Clip alternatives",
+      "href": "/opus-clip-alternatives/"
+    },
+    {
       "label": "Pricing",
       "href": "/pricing/"
+    }
+  ],
+  "footerGroups": [
+    {
+      "id": "explore",
+      "title": "Explore",
+      "links": [
+        { "label": "Clip a video free", "href": "/" },
+        { "label": "Free, no watermark", "href": "/free-no-watermark/" },
+        { "label": "Opus Clip alternatives", "href": "/opus-clip-alternatives/" },
+        { "label": "How it works", "href": "/architecture/" },
+        { "label": "Pricing", "href": "/pricing/" }
+      ]
     }
   ],
   "navGroups": [],
