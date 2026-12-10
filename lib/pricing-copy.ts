@@ -56,7 +56,7 @@ export const PRICING_PLANS: PlanCard[] = [
     badge: "Most popular",
     figure: {
       month: { amount: "$4", was: "$9", per: "first month", note: "Then $9/month. First-month price: once per customer" },
-      year: { amount: "$7.50", per: "/mo", note: "Billed $90/year — saves 17% vs monthly" },
+      year: { amount: "$7.50", per: "/mo", note: "Billed $90/year" },
     },
     ctas: {
       month: { label: "Subscribe to Pro", href: "/api/pay/checkout?plan=pro" },
@@ -68,7 +68,7 @@ export const PRICING_PLANS: PlanCard[] = [
     name: "Studio",
     figure: {
       month: { amount: "$19", per: "/mo" },
-      year: { amount: "$15.83", per: "/mo", note: "Billed $190/year — saves 17% vs monthly" },
+      year: { amount: "$15.83", per: "/mo", note: "Billed $190/year" },
     },
     ctas: {
       month: { label: "Subscribe to Studio", href: "/api/pay/checkout?plan=studio" },
