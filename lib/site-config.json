@@ -1,6 +1,6 @@
 {
-  "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
-  "description": "Drop a 20-minute-plus talking-head video, interview or podcast into your browser: on-device transcription, per-segment scoring, and 5–10 captioned 9:16 clips. No upload — your media stays on your machine — and the free plan exports 720p with no watermark.",
+  "title": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
+  "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
   "brandName": "ClippingAI",
   "domain": "clippingai.online",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "ClippingAI: turn long videos into vertical clips, free in your browser",
-      "description": "Load a 20-minute-plus long video in your browser: on-device transcription with timecodes, per-segment scoring, and 5–10 ranked 9:16 clips with a publishing order. No upload; the free plan exports 720p with no watermark.",
+      "title": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
+      "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
