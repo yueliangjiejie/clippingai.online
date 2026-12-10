@@ -179,7 +179,7 @@
         "operatingSystem": "Web",
         "url": "https://site.example/",
         "inLanguage": "en",
-        "description": "Browser-based AI clip maker: transcribe long video to timed text, score segments, and export 9:16 vertical clips with captions and a clip manifest.",
+        "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
         "featureList": [
           "On-device speech transcription with per-sentence timecodes to 0.1 s",
           "Four-criteria viral score with a written reason per clip",
