@@ -14,7 +14,7 @@
     {
       "id": "what-opusclip-does",
       "title": "What OpusClip does, and when people look elsewhere",
-      "body": "OpusClip is a cloud-based AI clipper: you upload a long video, it picks highlight segments, reframes them to vertical and adds captions. It fits creators who want a hands-off pipeline and don't mind their footage leaving their machine. People start searching for alternatives when the free tier's constraints bite — its free exports carry a watermark, cap at 720p, and work sits in a three-day window (per its site at the time of writing) — or when they simply don't want raw footage uploaded to a server at all."
+      "body": "OpusClip is a cloud-based AI clipper: you upload a long video, it picks highlight segments, reframes them to vertical and adds captions. It fits creators who want a hands-off pipeline and don't mind their footage leaving their machine. People start searching for alternatives when the free tier's constraints bite — its free exports carry a watermark, cap at 720p, and work sits in a three-day window (per its site at the time of writing) — or when they simply don't want raw footage uploaded to a server at all. Public user reports also mention free exports and storage expiring after 3 days, opaque per-minute/per-clip pricing with yearly-only headline prices, credits that expired or were locked, no easy account deletion, and an FTC complaint over pricing — all per public reports at the time of writing and may change."
     },
     {
       "id": "how-clippingai-compares",
@@ -59,13 +59,17 @@
         {
           "title": "Speaker tracking",
           "body": "Both keep the speaker in frame during 9:16 reframing. Speaker separation in transcription is a paid feature on ClippingAI."
+        },
+        {
+          "title": "Editing and captions",
+          "body": "Public OpusClip user reports mention unintuitive caption editing and editor changes that hide audio waveforms (per public reports at the time of writing). ClippingAI shows each pick's score, reason and time codes, so cuts can be checked and swapped in one click."
         }
       ]
     },
     {
       "id": "free-tier-and-pricing",
       "title": "Free tier and pricing, stated plainly",
-      "body": "ClippingAI's free tier is the complete on-device flow: no watermark, no sign-up, no upload, and no expiry window. What money buys is computing, not unlocked features — paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering, and are not open yet; amounts and allowances will be published on [pricing](/pricing/) when they launch. OpusClip's free tier carries a watermark, a 720p cap and a three-day window per its own site at the time of writing; its paid plan prices change and belong on its pricing page — we won't restate figures here without a dated source."
+      "body": "ClippingAI's free tier is the complete on-device flow: no watermark, no sign-up, no upload, and no expiry window. What money buys is computing, not unlocked features — paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering, and are not open yet; amounts and allowances will be published on [pricing](/pricing/) when they launch. OpusClip's free tier carries a watermark, a 720p cap and a three-day window per its own site at the time of writing; its paid plan prices change and belong on its pricing page — we won't restate figures here without a dated source. The contrast in one paragraph: ClippingAI's free tier has no expiry window and no watermark, and when paid plans open, pricing will be stated per-minute and per-plan plainly on [pricing](/pricing/) — no yearly-only headline prices and no add-on surprises."
     },
     {
       "id": "privacy",
@@ -105,6 +109,10 @@
     {
       "question": "Does ClippingAI's free tier expire my clips?",
       "answer": "No. Work produced in the browser stays on your device as your own file — there is no server holding it and no window after which it disappears."
+    },
+    {
+      "question": "Does ClippingAI keep my credits or clips hostage?",
+      "answer": "No. Free work stays on your device as your own file, with no expiry window, and there is no account to trap on the free tier — no credits to run out or lock, because nothing is metered."
     },
     {
       "question": "When will ClippingAI's paid plans be available?",
