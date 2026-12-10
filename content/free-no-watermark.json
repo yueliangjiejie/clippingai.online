@@ -49,7 +49,7 @@
   "faq": [
     {
       "question": "Why is the free tier watermark-free?",
-      "answer": "Because the free tier costs us nothing to run: transcription, scoring, reframing and export all happen on your own device, so there is no server bill to cover with a watermarked free tier. We sell computing power — cloud transcription, concurrency, resolution — not a watermark removal fee."
+      "answer": "Because the free tier needs no account and no plan: transcription, scoring, reframing and export all run on your own device, and nothing is charged. The paid plans buy extra computing power — cloud transcription, more concurrent jobs, 1080p — not watermark removal, which stays free at every tier."
     },
     {
       "question": "How is this different from tools that lock watermark-free export behind a paywall?",

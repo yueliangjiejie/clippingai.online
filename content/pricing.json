@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro · Most popular",
-          "body": "First month $4 for new customers, then $9/month (once per customer); yearly $90/year, the equivalent of $7.50/month. 300 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 2 concurrent jobs, 1080p export and same-named .srt."
+          "body": "First month $4 for new customers, then $9/month (once per customer). 300 cloud video minutes a month, 2 concurrent jobs, 1080p export and same-named .srt."
         },
         {
           "title": "Studio",
-          "body": "$19/month; yearly $190/year, the equivalent of $15.83/month. 900 cloud video minutes a month (counted by input-video duration, up to 90 minutes per file), 4 concurrent jobs, 1080p export and same-named .srt — for teams cutting four or more long videos a week."
+          "body": "$19/month. 900 cloud video minutes a month, 4 concurrent jobs, 1080p export and same-named .srt — for teams cutting four or more long videos a week."
         }
       ]
     },
@@ -45,7 +45,7 @@
         "rows": [
           {
             "cells": [
-              "Cloud video minutes a month (by input duration)",
+              "Cloud video minutes a month",
               "0",
               "300",
               "900"
@@ -73,16 +73,6 @@
             "recordKey": "concurrency",
             "observedAt": "2026-11-30T07:03:43.428Z"
           },
-          {
-            "cells": [
-              "Yearly vs monthly saving",
-              "—",
-              "17%",
-              "17%"
-            ],
-            "recordKey": "annual-saving",
-            "observedAt": "2026-11-30T07:03:43.428Z"
-          }
         ],
         "lastCheckedAt": "2026-11-30T07:03:43.428Z"
       }
