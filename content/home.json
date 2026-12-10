@@ -42,7 +42,7 @@
     {
       "id": "free-vs-cloud",
       "title": "On-device vs cloud processing",
-      "body": "The free tier runs the whole flow on your device at zero cost to us; the paid cloud lane swaps in a faster cloud pipeline for the whole video and is sold by the minute — see [how ClippingAI prices its plans](/ai-video-clipper-pricing/) before you compare.",
+      "body": "The free tier runs the whole flow on your device at zero cost to us; the paid cloud lane swaps in a faster cloud pipeline for the whole video and is sold by the minute — see [how ClippingAI prices its plans](/pricing/) before you compare.",
       "table": {
         "caption": "Free on-device lane vs paid cloud video lane",
         "columns": [

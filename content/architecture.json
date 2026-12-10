@@ -64,7 +64,7 @@
         },
         {
           "title": "Cloud lane: not connected yet, honestly marked",
-          "body": "The full cloud flow (multi-GB upload, engine render, presigned download) is built and specified, but until sign-in, checkout and the R2 credentials are connected, job creation answers 503 cloud_lane_not_connected (and 401 sign_in_required once configured but unsigned in). The site shows that state instead of a button that pretends to render in the cloud — browser exports are never passed off as cloud renders. What the computing in this lane will cost is written out in advance on [the pricing breakdown](/ai-video-clipper-pricing/)."
+          "body": "The full cloud flow (multi-GB upload, engine render, presigned download) is built and specified, but until sign-in, checkout and the R2 credentials are connected, job creation answers 503 cloud_lane_not_connected (and 401 sign_in_required once configured but unsigned in). The site shows that state instead of a button that pretends to render in the cloud — browser exports are never passed off as cloud renders. What the computing in this lane will cost is written out in advance on [the pricing breakdown](/pricing/)."
         },
         {
           "title": "What switches it on",
