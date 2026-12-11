@@ -61,6 +61,10 @@
           "body": "Both keep the speaker in frame during 9:16 reframing. Speaker separation in transcription is a paid feature on ClippingAI."
         },
         {
+          "title": "Link import vs. local import",
+          "body": "Link-based clippers depend on a download pipeline outside your control: fetching a video from a public link can be blocked at the source, rate-limited or fail outright, and when the link import fails, the clips break with it — per public reports at the time of writing, this is a recurring complaint about such tools. ClippingAI takes no link and runs no third-party downloader: you import your local file and every step reads it straight from your own machine, so there is no download pipeline to break."
+        },
+        {
           "title": "Editing and captions",
           "body": "Public OpusClip user reports mention unintuitive caption editing and editor changes that hide audio waveforms (per public reports at the time of writing). ClippingAI shows each pick's score, reason and time codes, so cuts can be checked and swapped in one click."
         }

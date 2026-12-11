@@ -60,7 +60,7 @@
       "items": [
         {
           "title": "On-device lane: works now, free",
-          "body": "Upload → transcription → candidate scoring → subtitle editing → 9:16 MP4 export with burned-in captions all run in your browser on your own machine, and the exported files are real encoded media built from your own video's frames. No account, no upload, no watermark."
+          "body": "Upload → transcription → candidate scoring → subtitle editing → 9:16 MP4 export with burned-in captions all run in your browser on your own machine, and the exported files are real encoded media built from your own video's frames. No account, no upload, no watermark. This is the tier described in [free, no watermark](/free-no-watermark/); how it measures up against link-based clippers is covered in [the Opus Clip comparison](/opus-clip-alternatives/)."
         },
         {
           "title": "Cloud lane: not connected yet, honestly marked",
