@@ -228,6 +228,14 @@ export function findRoute(path: string): Route | undefined {
 }
 
 export function siteOrigin(): string {
+  // A production build must emit the site's own domain in every absolute URL
+  // (sitemap, robots host, canonical, og:url, llms.txt): the production deploy
+  // host is the workers.dev Worker, so a build-time override pointing there
+  // would bake the wrong host into the exported files. Previews keep the
+  // override below unchanged.
+  if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") {
+    return `https://${siteConfig.domain}`;
+  }
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {
     try {
