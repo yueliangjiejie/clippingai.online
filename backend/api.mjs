@@ -188,8 +188,8 @@ async function event(request, env) {
   const props = body.props ?? body.properties ?? {};
   if (env.DB) {
     try {
-      await env.DB.prepare("INSERT INTO site_events (id, created_at, name, path, props) VALUES (?, ?, ?, ?, ?)")
-        .bind(crypto.randomUUID(), new Date().toISOString(), name, path || null, JSON.stringify(props).slice(0, 4000))
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), name, path || null, JSON.stringify(props).slice(0, 4000), new Date().toISOString())
         .run();
     } catch {
       // An event that cannot be stored never breaks the page that sent it.
