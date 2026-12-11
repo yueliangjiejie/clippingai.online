@@ -2,7 +2,7 @@
   "title": "AI Video Clipper Free, No Watermark — ClippingAI",
   "description": "Clip long videos into vertical shorts free, with no watermark, no sign-up and no upload. See our real exports, then run the tool in your browser.",
   "h1": "AI Video Clipper: Free, No Watermark",
-  "heroText": "ClippingAI's free tier turns a long video into captioned 9:16 vertical clips on your own device: no watermark on the export, no sign-up, and your video never leaves your browser. You can drag a video in right here and run your first export today.",
+  "heroText": "ClippingAI's free tier turns a long video into captioned 9:16 vertical clips on your own device: a browser-based video clipper with no watermark on the export, no sign-up, and your video never leaves your browser. You can drag a video in right here and run your first export today.",
   "ctas": [
     {
       "label": "Drag in a video and clip it free",
@@ -47,6 +47,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Is ClippingAI a browser-based video clipper?",
+      "answer": "Yes — the whole flow runs in the browser: you import a file, the page transcribes, scores, reframes to 9:16 and exports the finished clip, all on your own machine. Nothing to install, and on the free tier nothing is uploaded either."
+    },
     {
       "question": "Why is the free tier watermark-free?",
       "answer": "Because the free tier needs no account and no plan: transcription, scoring, reframing and export all run on your own device, and nothing is charged. The paid plans buy extra computing power — cloud transcription, more concurrent jobs, 1080p — not watermark removal, which stays free at every tier."
