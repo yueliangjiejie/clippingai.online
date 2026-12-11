@@ -1,128 +1,107 @@
 {
-  "title": "AI 视频剪辑工具 价格：免费本机跑，云端转写 $9/月起",
-  "description": "免费版本机转写、打分与 720p 无水印导出；专业版 $9/月含 300 分钟云端转写与 1080p，工作室版 $19/月含 900 分钟。与 OpusClip、VIDIO 的价格差别看得见。",
-  "h1": "价格：免费在本机跑，云端转写 $9/月起",
-  "heroText": "给每周要把一条 20 分钟以上的中文长视频拆成竖屏片段的人：免费版本机跑完整条流程，需要更快更准的转写、更多并发和 1080p 成片时，再按月买云端转写的分钟数。",
+  "title": "AI Video Clipper Pricing: Free On-Device, Cloud Transcription from $9/mo",
+  "description": "The free tier covers on-device transcription, scoring and 720p watermark-free export. Pro is $9/mo (first month $4 for new customers) with 300 cloud transcription minutes and 1080p; Studio is $19/mo with 900 minutes. Compared with OpusClip and VIDIO pricing.",
+  "h1": "AI video clipper pricing",
+  "heroText": "The free tier runs transcription, scoring and 720p watermark-free export on your own device, with no account and no charge. The paid tiers add the cloud transcription lane: Pro at $9/mo with 300 cloud minutes and 1080p, Studio at $19/mo with 900 minutes and four concurrent jobs. Annual billing saves 17% on both.",
   "ctas": [
-    {
-      "label": "免费开始剪辑",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "订阅专业版（即将开放）",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "订阅工作室版（即将开放）",
-      "href": "/pricing/",
-      "primary": false
-    }
+    { "label": "Start free", "href": "/" },
+    { "label": "See what the free tier includes", "href": "/#free-vs-cloud" }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "三个方案",
-      "body": "按你每周要拆的长视频数量挑一个；云端分钟按月发放，当月用完即停，下月自动恢复。",
+      "title": "Three plans",
+      "body": "Pick by how many long videos you split per week. Cloud minutes are issued monthly: when they run out the cloud lane pauses for the rest of the month and resumes at the start of the next.",
       "items": [
         {
-          "title": "免费版 · $0",
-          "body": "本机转写、打分、竖屏裁剪与字幕全流程，720p 无水印导出；不注册，不扣云端分钟。"
+          "title": "Free · $0",
+          "body": "The whole flow on-device: transcription, scoring, vertical crop and subtitles, with 720p watermark-free export. No account, no cloud minutes used."
         },
         {
-          "title": "专业版 · 最多人选",
-          "body": "新客户首月 $4，之后 $9/月（每位客户仅限一次）；年付 $90/年，折合 $7.50/月。每月 300 分钟云端转写、2 个任务并发、1080p 导出与同名.srt。"
+          "title": "Pro · most popular",
+          "body": "$4 for the first month for new customers, then $9/mo (once per customer). Annual billing is $90/yr, which works out to $7.50/mo. Includes 300 cloud transcription minutes a month, 2 concurrent jobs, 1080p export and matching .srt files."
         },
         {
-          "title": "工作室版",
-          "body": "$19/月；年付 $190/年，折合 $15.83/月。每月 900 分钟云端转写、4 个任务并发、1080p 导出与同名.srt，适合每周拆四条以上长视频的团队。"
+          "title": "Studio",
+          "body": "$19/mo; annual billing is $190/yr, which works out to $15.83/mo. Includes 900 cloud transcription minutes a month, 4 concurrent jobs, 1080p export and matching .srt files — for teams splitting four or more long videos a week."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "差别在哪",
-      "body": "下面每一行就是三个方案之间真正不同的地方。同行比价可参考 [OpusClip 的价格页](https://www.opus.pro/pricing)与 [VIDIO 的价格页](https://vidio.ai/pricing)，两者均于 2026 年 11 月 30 日读取。本站与 OpusClip、VIDIO 等产品无隶属或合作关系，产品名仅用于识别与比较。",
+      "title": "How the plans differ",
+      "body": "Each row is a real difference between the three plans. For market prices, see [OpusClip's pricing page](https://www.opus.pro/pricing) and [VIDIO's pricing page](https://vidio.ai/pricing), both read on 30 November 2026. This site is not affiliated with OpusClip, VIDIO or any other product named; the names are used only for identification and comparison.",
       "table": {
-        "caption": "免费版、专业版与工作室版的核心差别",
-        "columns": [
-          "项目",
-          "免费版",
-          "专业版",
-          "工作室版"
-        ],
+        "caption": "Free, Pro and Studio compared",
+        "columns": ["", "Free", "Pro", "Studio"],
         "rows": [
           {
-            "cells": [
-              "每月云端转写音频分钟",
-              "0",
-              "300",
-              "900"
-            ],
-            "recordKey": "cloud-minutes",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Cloud transcription audio minutes a month", "0", "300", "900"],
+            "recordKey": "cloud-minutes"
           },
           {
-            "cells": [
-              "导出清晰度",
-              "720p",
-              "1080p",
-              "1080p"
-            ],
-            "recordKey": "resolution",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Export resolution", "720p", "1080p", "1080p"],
+            "recordKey": "resolution"
           },
           {
-            "cells": [
-              "任务并发",
-              "1",
-              "2",
-              "4"
-            ],
-            "recordKey": "concurrency",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Concurrent jobs", "1", "2", "4"],
+            "recordKey": "concurrency"
           },
           {
-            "cells": [
-              "年付相对月付省下",
-              "—",
-              "17%",
-              "17%"
-            ],
-            "recordKey": "annual-saving",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Annual vs monthly saving", "—", "17%", "17%"],
+            "recordKey": "annual-saving"
           }
-        ],
-        "lastCheckedAt": "2026-11-30T07:03:43.428Z"
+        ]
       }
     },
     {
       "id": "faq",
-      "title": "账单与取消",
-      "body": "下面几条是购买前最常被问到的账单问题，条款细节在[退款说明](/refund/)与[服务条款](/terms/)里写得更完整，数据与应用自身的处理要求见[隐私政策](/privacy/)。"
+      "title": "Billing and cancellation",
+      "body": "These are the billing questions we hear most before a purchase. The [refund policy](/refund/) and [terms of service](/terms/) spell out the details, and [the privacy policy](/privacy/) covers the data side.",
+      "items": [
+        {
+          "title": "How are cloud transcription minutes counted?",
+          "body": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted."
+        },
+        {
+          "title": "What happens when I run out?",
+          "body": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, the allowance restores itself at the start of the next billing period, and you can upgrade to Studio if you need more now."
+        },
+        {
+          "title": "How does the $4 first month work?",
+          "body": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer."
+        },
+        {
+          "title": "Can I cancel any time?",
+          "body": "Yes — one click in account settings. You keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like."
+        },
+        {
+          "title": "How do refunds work?",
+          "body": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the [refund policy](/refund/); if anything is unclear, leave a message on the [contact page](/contact/) with your order number and plan."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "云端转写的分钟怎么算？",
-      "answer": "按送进云端转写的音频时长计算，素材多长就扣多长，约 20 分钟的素材用 20 分钟。本机转写不占额度，也不会被计数。"
+      "question": "Are the cloud minutes counted by video length?",
+      "answer": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted."
     },
     {
-      "question": "这个月额度用完了怎么办？",
-      "answer": "云端通道在本月内停止接新任务，本机转写、打分与 720p 导出照常可用。额度在下个计费周期自动恢复，急用时可升级到工作室版。"
+      "question": "What happens when this month's minutes run out?",
+      "answer": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, and the allowance restores itself at the start of the next billing period."
     },
     {
-      "question": "首月 $4 是什么规则？",
-      "answer": "专业版新客户第一个月付 $4，从第二个月起按 $9/月续费。每位客户仅限一次，中途取消再订阅不再享受；工作室版没有首月优惠。"
+      "question": "What are the rules on the $4 first month?",
+      "answer": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer."
     },
     {
-      "question": "可以随时取消吗？",
-      "answer": "可以。在账户设置里一键取消，取消后当期剩余时间仍可使用，到期不再扣费，之后可以随时重新订阅。"
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. One click in account settings ends the subscription; you keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like."
     },
     {
-      "question": "怎么退款？",
-      "answer": "数字服务一经开始消耗云端分钟即无法整单退回；未消耗的部分与取消后的结算按[退款说明](/refund/)处理，有疑问可通过[联系页](/contact/)留言，附上订单号与订阅的档位。"
+      "question": "How do I get a refund?",
+      "answer": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the [refund policy](/refund/); for questions, use the [contact page](/contact/) with your order number and plan."
     }
   ],
   "schema": {
@@ -130,80 +109,38 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "AI 视频剪辑工具",
-        "description": "在浏览器里把中文长视频拆成带字幕的 9:16 竖屏片段；免费版本机运行，付费档提供云端转写分钟。",
-        "brand": {
-          "@type": "Brand",
-          "name": "AI 视频剪辑工具"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "免费版",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "专业版",
-            "price": "9",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "工作室版",
-            "price": "19",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          }
-        ]
+        "name": "ClippingAI Pro",
+        "description": "Cloud transcription lane for the AI video clipper: 300 cloud transcription minutes a month, 2 concurrent jobs, 1080p export and matching .srt files.",
+        "brand": { "@type": "Brand", "name": "ClippingAI" },
+        "offers": {
+          "@type": "Offer",
+          "price": "9",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "category": "SoftwareSubscription"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "ClippingAI Studio",
+        "description": "Team tier: 900 cloud transcription minutes a month, 4 concurrent jobs, 1080p export and matching .srt files.",
+        "brand": { "@type": "Brand", "name": "ClippingAI" },
+        "offers": {
+          "@type": "Offer",
+          "price": "19",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "category": "SoftwareSubscription"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "云端转写的分钟怎么算？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "按送进云端转写的音频时长计算，素材多长就扣多长，约 20 分钟的素材用 20 分钟。本机转写不占额度。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "这个月额度用完了怎么办？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "云端通道本月停止接新任务，本机流程照常；额度下个计费周期自动恢复，急用可升级到工作室版。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "可以随时取消吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可以。账户里随时取消，当期剩余时间仍可用，到期不再扣费。"
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "首页",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "价格",
-            "item": "https://site.example/pricing/"
-          }
+          { "@type": "Question", "name": "Are the cloud minutes counted by video length?", "acceptedAnswer": { "@type": "Answer", "text": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted." } },
+          { "@type": "Question", "name": "What happens when this month's minutes run out?", "acceptedAnswer": { "@type": "Answer", "text": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, and the allowance restores itself at the start of the next billing period." } },
+          { "@type": "Question", "name": "What are the rules on the $4 first month?", "acceptedAnswer": { "@type": "Answer", "text": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer." } },
+          { "@type": "Question", "name": "Can I cancel at any time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. One click in account settings ends the subscription; you keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like." } },
+          { "@type": "Question", "name": "How do I get a refund?", "acceptedAnswer": { "@type": "Answer", "text": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the refund policy; for questions, use the contact page with your order number and plan." } }
         ]
       }
     ]
