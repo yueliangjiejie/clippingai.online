@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口播工具｜ClippingAI</title>
+<link rel="stylesheet" href="/site.css">
+<script defer data-domain="clippingai.online" src="https://plausible.shipsolo.io/js/script.js"></script>
+<header class="site-header"><div class="shell"><a class="brand" href="/">Clipping<i>AI</i></a><nav class="site-nav"><a href="/">首页</a><a href="/tools/ai-video-clipper/">短视频切片</a><a href="/tools/auto-captions/">加字幕</a></nav></div></header>
+<main><section class="hero"><div class="shell hero-grid"><div><div class="eyebrow">本地试验工具 · 真实素材待验收</div><h1 id="title"></h1><p class="lead" id="description"></p><div class="actions"><a id="entry" class="button">进入工具 →</a></div><p class="note" id="warning"></p></div><div class="preview"><strong id="exampleTitle"></strong><div class="source"><div class="time">原视频</div><span id="sourceText"></span></div><div class="arrow">↓</div><div class="result"><div class="time">用户确认后</div><span id="resultText"></span></div><p class="note">流程与样式示意，不是实际效果样片；需要授权真实视频验收。</p></div></div></section><section class="section"><div class="shell"><h2 id="stepsTitle"></h2><div class="steps"><div class="step"><b>01 上传</b><p>提供有权处理的口播视频。</p></div><div class="step"><b id="step2Title"></b><p id="step2Text"></p></div><div class="step"><b>03 导出</b><p>试听、预览并审核 MP4 与 SRT。</p></div></div><div class="limits"><strong>当前限制</strong><ul id="limits"></ul></div><a id="entryBottom" class="button">开始本地试用 →</a></div></section></main>
+<footer class="site-footer"><div class="shell"><span>ClippingAI · 本地试验工具</span><span><a href="/">首页</a></span></div></footer>
+<script>
+const config=location.pathname==='/tools/filler-word-cut/'?{
+ title:'口播去水词，先听建议再决定删不删。',description:'本地保守规则标出停顿和口头音候选。你逐条试听、勾选和修改，再生成保留原声的成片。',entry:'/app/quick-cut',warning:'真实语义去水词尚未通过评测。当前不承诺自动识别所有重复、口误或无效段。',example:'可撤销的删减建议',source:'口播原片与带时间的转写',result:'候选区间 → 人工审核 → 音画一起裁切',steps:'每个删除区间都由你确认',step2:'02 审核',step2Text:'试听、纠字、确认待删区间。',limits:['本地规则没有完整语义理解，宁可少删，不自动静默删句。','切点按源时间裁切；复杂口型和呼吸仍需人工试听。','真实口误黄金集与误删率验收尚未完成。']
+}:{
+ title:'给口播视频套用统一的字幕与包装。',description:'选择清晰讲解、轻快种草或生活记录模板，校正字幕，可选标题和角标，预览后导出。',entry:'/app/templates',warning:'模板参数已能实际渲染；节奏、品牌一致性和真实素材观感还需人工验收。',example:'三套基础样式',source:'原片、语音与待纠正的术语',result:'选模板 → 纠字 → 预览 → 成片',steps:'包装参数由你选择',step2:'02 选样式',step2Text:'选模板、字幕、标题与角标，核对画面。',limits:['已有基础字幕与包装，不含自动卡点或完整贴纸转场库。','词级高亮取决于实际转写时间；不是中文逐字精确对齐。','添加音乐须自己提供已授权音轨。']
+};
+document.title=(location.pathname.includes('filler')?'口播去水词':'网感模板')+'｜ClippingAI';
+for(const [selector,value] of [['#title',config.title],['#description',config.description],['#warning',config.warning],['#exampleTitle',config.example],['#sourceText',config.source],['#resultText',config.result],['#stepsTitle',config.steps],['#step2Title',config.step2],['#step2Text',config.step2Text]])document.querySelector(selector).textContent=value;
+document.querySelector('#entry').href=config.entry;document.querySelector('#entryBottom').href=config.entry;
+for(const value of config.limits){const item=document.createElement('li');item.textContent=value;document.querySelector('#limits').append(item)}
+</script>
+</html>
