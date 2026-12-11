@@ -14,7 +14,12 @@ export const PRICING_COPY = {
   freeCta: "Start clipping free",
   comingSoon: "Coming soon",
   terms:
-    "Cloud minutes reset each calendar month: unused minutes do not roll over, and the allowance restores on the first of the next month. On-device processing never uses your allowance. You can cancel a subscription at any time and keep using the rest of the current period.",
+    "Cloud minutes reset each calendar month: unused minutes do not roll over, and the allowance restores on the first of the next month. On-device processing never uses your allowance. You can cancel a subscription at any time and keep using the rest of the current period; refunds are settled per the refund policy (/refund/).",
+  trustLabel: "The last 7 days, measured on this site",
+  trustVisits: "visits",
+  trustRuns: "clipping runs finished",
+  trustNote:
+    "Real counts from this site's own event log — no estimates, no bought reviews.",
   endTitle: "Clip one video free, then decide about cloud minutes",
   endBody:
     "The free tier runs the whole flow on your device: transcribe, score, 9:16 reframing and watermark-free 720p export.",

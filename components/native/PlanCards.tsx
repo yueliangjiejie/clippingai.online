@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-copy";
 
 /**
@@ -83,6 +83,31 @@ export default function PlanCards({ plans, bodies }: { plans: PlanCard[]; bodies
         ))}
       </ul>
       <p className="plan-terms">{PRICING_COPY.terms}</p>
+      <TrustStats />
     </div>
+  );
+}
+
+/** The real last-7-day counts from the site's own event log, read live. */
+function TrustStats() {
+  const [stats, setStats] = useState<{ pageViews: number; runsCompleted: number } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/_site/stats")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.ok) setStats({ pageViews: d.pageViews ?? 0, runsCompleted: d.runsCompleted ?? 0 });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <p className="plan-terms" data-trust-stats>
+      {stats
+        ? `${PRICING_COPY.trustLabel}: ${stats.pageViews} ${PRICING_COPY.trustVisits}, ${stats.runsCompleted} ${PRICING_COPY.trustRuns}. ${PRICING_COPY.trustNote}`
+        : PRICING_COPY.trustNote}
+    </p>
   );
 }

@@ -253,6 +253,32 @@ export async function apiResponse(request, env, url) {
     return contact(request, env);
   }
 
+  if (path === "/api/_site/stats") {
+    // Real, last-7-day counts straight from the site's own event log: what the
+    // pricing page shows beside the offer. No estimates, nothing invented.
+    if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
+    if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+    try {
+      const { results } = await env.DB.prepare(
+        "SELECT name, count(*) AS n FROM shipsite_events WHERE occurred_at > datetime('now','-7 day') GROUP BY name",
+      ).all();
+      const counts = Object.fromEntries((results ?? []).map((row) => [row.name, row.n]));
+      return json(
+        {
+          ok: true,
+          days: 7,
+          pageViews: counts["page_view"] ?? 0,
+          runsStarted: counts["task_start"] ?? 0,
+          runsCompleted: counts["task_complete"] ?? 0,
+        },
+        200,
+        { "Cache-Control": "public, max-age=300" },
+      );
+    } catch {
+      return json({ ok: false, error: "storage_failed" }, 503);
+    }
+  }
+
   if (path === "/api/_site/events") {
     if (method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
     return event(request, env);

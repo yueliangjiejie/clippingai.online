@@ -262,14 +262,45 @@
   ],
   "footerGroups": [
     {
-      "id": "explore",
-      "title": "Explore",
+      "title": "Product",
       "links": [
-        { "label": "Clip a video free", "href": "/" },
-        { "label": "Free, no watermark", "href": "/free-no-watermark/" },
-        { "label": "Opus Clip alternatives", "href": "/opus-clip-alternatives/" },
-        { "label": "How it works", "href": "/architecture/" },
-        { "label": "Pricing", "href": "/pricing/" }
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Architecture",
+          "href": "/architecture/"
+        }
+      ]
+    },
+    {
+      "title": "Terms and data",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie notice",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds and cancellation",
+          "href": "/refund/"
+        }
       ]
     }
   ],
@@ -1587,50 +1618,6 @@
   ],
   "ogImage": "/images/home-workbench-hero.png",
   "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Home",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Architecture",
-          "href": "/architecture/"
-        }
-      ]
-    },
-    {
-      "title": "Terms and data",
-      "links": [
-        {
-          "label": "Privacy policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie notice",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refunds and cancellation",
-          "href": "/refund/"
-        }
-      ]
-    }
-  ],
   "footerNote": "ClippingAI is an independently operated website with no affiliation or partnership with OpusClip, VIDIO, Vizard or CapCut; product names are used only for identification and comparison. Scores, timecodes and clarity are produced by the tool from your input and your machine's compute, with no promise of platform reach or revenue.",
   "attribution": false,
   "freeFirstLaunch": {
@@ -1641,6 +1628,10 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-5R93FPK5B4"
+    "ga4": "G-5R93FPK5B4",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "clippingai.online"
+    }
   }
 }

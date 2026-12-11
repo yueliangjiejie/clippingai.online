@@ -1,128 +1,91 @@
 {
-  "title": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
-  "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
-  "h1": "ClippingAI — AI Video Clipper: Turn Long Videos Into 9:16 Shorts Free",
-  "heroText": "Feed a 20-minute-plus interview, talking-head video or podcast episode into the browser. ClippingAI transcribes it, scores each candidate clip with a viral score and a written reason, and returns 5–10 ready-to-post 9:16 vertical clips with auto captions — all on your own device: no upload, no sign-up, no watermark.",
+  "title": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
+  "description": "Bring a 20-minute-plus long video into the browser: on-device transcription with sentence timecodes, per-segment scoring and reasoning, 5–10 finished 9:16 clips with a publish order. Free tier: transcription, scoring and 720p watermark-free export all on your device; paid tiers add cloud transcription minutes.",
+  "h1": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
+  "heroText": "Pick a talk, interview or podcast of 20 minutes or more and open it in the browser. The AI video clipper first transcribes it into a sentence-by-sentence transcript with timecodes, scores each candidate segment and writes a reason for each pick, then hands you 5–10 finished 9:16 vertical clips with a suggested publish order. The free tier runs the whole flow on your own machine — no sign-up, and the file never leaves your device.",
   "ctas": [
-    {
-      "label": "Clip a video free",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "See pricing",
-      "href": "/pricing/",
-      "primary": false
-    }
+    { "label": "Start clipping free", "href": "#tool" },
+    { "label": "See pricing", "href": "/pricing/" }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "Four steps from long video to shorts",
-      "body": "One path from file to finished clip, and every step's result stays on the page so you can go back and pick a different segment.",
+      "title": "Four steps to finished clips",
+      "body": "There is one path from choosing a file to finished clips. Each step's result stays on the page, and you can go back and pick a different segment at any time.",
       "steps": [
         {
-          "title": "① Choose your long video",
-          "body": "Pick a video or audio file from your computer. The free tier decodes it with your own browser, so the file never leaves your device; for longer material the same flow still runs end to end."
+          "title": "1. Pick your long video",
+          "body": "Choose a video or audio file on your own machine. The free tier decodes it with your own browser — the file never leaves the device — and for longer material, the flow still completes without the cloud step."
         },
         {
-          "title": "② On-device transcription with per-sentence timecodes",
-          "body": "A browser-based speech recognition model turns the long video into per-sentence text, each sentence with start and end timecodes to 0.1 s, and shows progress as a percentage with a time remaining that adjusts to the model's real speed."
+          "title": "2. On-device transcription with sentence timecodes",
+          "body": "In-browser speech recognition turns the long video into a sentence-by-sentence transcript, each sentence with a start and end timecode to 0.1 s. While it runs you see the percentage finished and a remaining-time estimate that corrects itself to the actual speed."
         },
         {
-          "title": "③ Four scores and a written reason for every clip",
-          "body": "Each candidate segment is scored 0–25 on hook, information density, completeness and emotion for a 0–100 viral score, with a written selection reason and timecodes, ranked highest first."
+          "title": "3. Scored 0–25 on four factors, with a reason for each pick",
+          "body": "Once the transcript is split into sentences, each candidate is scored 0–25 on opening hook, information density, complete expression and emotional peak, giving a 0–100 composite score. Each candidate gets a written pick reason plus start and end timecodes, ranked highest to lowest."
         },
         {
-          "title": "④ 9:16 reframing, auto captions and watermark-free export",
-          "body": "Speaker tracking keeps the 9:16 crop on the speaker's face, with the subject's centre x-position labelled per timecode and both previews side by side for manual fine-tuning. Export the chosen clip as a watermark-free MP4, plus same-named .srt captions and a clip manifest JSON with scores, reasons and timecodes."
+          "title": "4. Vertical crop, subtitles and watermark-free export",
+          "body": "The 9:16 crop track follows the face or main subject, with the subject's centre x-position marked per timecode; the original and vertical previews sit side by side and you can fine-tune and reorder. For each chosen clip it generates a sentence-level subtitle timeline, then exports a watermark-free MP4 at your chosen resolution (explicit \"AI-generated\" notice in the first 2 s, implicit notice in the file metadata), a matching .srt subtitle file and a clip-manifest JSON with scores, reasons and timecodes."
         }
       ]
     },
     {
       "id": "free-vs-cloud",
-      "title": "On-device vs cloud processing",
-      "body": "The free tier runs the whole flow on your device at no cost to you; the paid cloud lane swaps in a faster cloud pipeline for the whole video and is sold by the minute — see [how ClippingAI prices its plans](/pricing/) before you compare. Comparing tools rather than plans? [How ClippingAI compares with Opus Clip](/opus-clip-alternatives/) lays out watermark, import and privacy side by side.",
+      "title": "Free on-device vs paid cloud transcription",
+      "body": "The free tier runs the whole flow on your device — the site spends nothing on your clips. Cloud transcription swaps in a stronger, faster speech-recognition model and is sold by the minute.",
       "table": {
-        "caption": "Free on-device lane vs paid cloud video lane",
-        "columns": [
-          "",
-          "Free (on-device)",
-          "Cloud video lane (paid tiers)"
-        ],
+        "caption": "Free on-device lane vs paid cloud transcription lane",
+        "columns": ["", "Free (on-device)", "Cloud transcription (paid tiers)"],
         "rows": [
           {
-            "cells": [
-              "Where it runs",
-              "Free results are produced on the visitor's own device; the file never leaves it",
-              "The whole video uploads by direct transfer to cloud storage (up to 90 minutes per file)"
-            ],
-            "recordKey": "upload",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Where the work runs", "Free results are produced on your own device; the file never leaves your machine", "Every cloud transcription sends your input to our servers"],
+            "recordKey": "upload"
           },
           {
-            "cells": [
-              "Transcription model",
-              "Browser-based on-device model; wait time depends on your computer",
-              "A more accurate, faster cloud model with steadier punctuation"
-            ],
-            "recordKey": "model",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Transcription model", "A local model in your own browser; wait time depends on your machine", "A stronger, faster cloud model with steadier punctuation"],
+            "recordKey": "model"
           },
           {
-            "cells": [
-              "How it is billed",
-              "Free; no cloud minutes used",
-              "Cloud video minutes, counted by the input video's duration, are deducted from the month's allowance"
-            ],
-            "recordKey": "billing",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["How it is billed", "Free — no cloud minutes used", "Metered against your monthly cloud transcription minutes"],
+            "recordKey": "billing"
           },
           {
-            "cells": [
-              "When to use it",
-              "When you want to try the result first or the material cannot leave the device",
-              "For long material or several clips every week"
-            ],
-            "recordKey": "when",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["When to use it", "You want to see the result first, or the file should stay on your device", "The material is long and you publish several clips a week"],
+            "recordKey": "when"
           },
           {
-            "cells": [
-              "Exported video",
-              "720p watermark-free MP4",
-              "1080p watermark-free MP4"
-            ],
-            "recordKey": "export",
-            "observedAt": "2026-11-30T07:03:43.428Z"
+            "cells": ["Exported video", "720p watermark-free MP4", "1080p watermark-free MP4"],
+            "recordKey": "export"
           }
-        ],
+        ]
       }
     },
     {
       "id": "limits",
       "title": "What it does not do",
-      "body": "Knowing what you get — and what you don't — saves more time than a feature list.",
+      "body": "Knowing what you get — and what you don't — saves more time than any feature list.",
       "items": [
         {
           "title": "Not a multi-track timeline editor",
-          "body": "No tracks, transitions or color grading. It picks the segments worth posting from a long video and makes them vertical; fine cutting stays in your editor, and the clip manifest JSON carries the plan straight over."
+          "body": "No tracks, transitions or colour grading. It picks the publish-worthy segments out of a long video and makes them vertical; the fine cut still belongs to your editing software, and the clip-manifest JSON carries straight over."
         },
         {
           "title": "It does not publish for you",
-          "body": "The exported clip, .srt and manifest are files. Where and when you post them is your call; the tool suggests a posting order, it does not schedule posts, and anything involving an account follows each platform's own rules."
+          "body": "The exported clips, .srt files and manifests are files; which platform you upload to and when is your call. The tool suggests a publish order, not automatic scheduling, and anything involving an account follows each platform's own rules."
         },
         {
-          "title": "On-device transcription takes patience",
-          "body": "The free tier's speech recognition runs in your browser; a 20-minute file usually takes a while. Resolution tops out at 720p and punctuation can break in odd places, so expect to touch up the caption timeline."
+          "title": "On-device transcription takes time",
+          "body": "The free tier's speech recognition runs in your browser, so a 20-minute source usually takes a while. Output is 720p and the punctuation occasionally breaks in the wrong place — you may need to tidy the subtitle timeline."
         },
         {
           "title": "Phones may struggle",
-          "body": "The on-device model is hungry for memory and compute; desktop Chrome and Edge are the most reliable. For phones or very old computers use the paid cloud video lane instead."
+          "body": "The local model is memory- and compute-hungry; desktop Chrome and Edge are the most reliable. On a phone or an old laptop, the paid cloud transcription is the safer lane."
         },
         {
-          "title": "No watermark — and a clear AI label",
-          "body": "The exported MP4 carries no watermark, and carries an 'AI-generated' label: burned into the picture for the first 2 seconds and written into the file's metadata. Details: [free without a watermark](/free-no-watermark/)."
+          "title": "No AI-notice removal",
+          "body": "The explicit and implicit AI-generated notices in exported files are kept. This site does not sell a stripped version, and we won't show you how to remove one; what gets labelled and where is set out in the export-file section of the [privacy policy](/privacy/)."
         }
       ]
     }
@@ -130,70 +93,54 @@
   "faq": [
     {
       "question": "Do I need an account to use this AI video clipper?",
-      "answer": "No. Choose a file on the home page and the whole flow — transcription, scoring, 9:16 reframing and export — runs without an account and without any usage counter. Only the paid cloud lane needs a session, and that comes with the purchase."
+      "answer": "No. Open a file on the home page and the whole flow — transcription, scoring, vertical crop and export — runs without an account or any usage counter. A sign-in is only needed for the paid cloud transcription lane, and it comes with the purchase."
     },
     {
       "question": "Is my video uploaded?",
-      "answer": "Free results are produced on your own device and the file never leaves it; closing the tab clears everything. Only the paid cloud lane uploads — see the table above for exactly what it sends, bills and deletes."
+      "answer": "Free results are produced on your own device; the file never leaves the machine and is cleared when you close the tab. Cloud transcription is a separate paid lane: it sends your input to our servers, is billed by audio minutes, and is sold only with the paid tiers."
     },
     {
       "question": "Can I still use a low-scoring clip?",
-      "answer": "Yes. Scores only set the posting order; they never block an export. The more specific the selection reason, the easier it is to judge whether a low-scoring clip is worth keeping as a backup — that is why every score carries timecodes."
+      "answer": "Yes. The score only sets the order — it never blocks an export. The more specific the pick reason, the easier it is to judge whether a low-scoring clip is worth keeping as a backup, which is why each score carries timecodes."
     },
     {
-      "question": "Do exported clips carry a watermark?",
-      "answer": "No watermark. The exported MP4 does carry an 'AI-generated' label — burned into the picture for the first 2 seconds and written into the metadata. What the label covers and what is yours to declare: [free without a watermark](/free-no-watermark/)."
+      "question": "Do the exported clips have a watermark?",
+      "answer": "No watermark. Exported files keep the explicit AI-generated notice, and this site does not offer a version with the notice removed."
     },
     {
-      "question": "What does \"cloud\" scoring mean?",
-      "answer": "In the free on-device lane, scoring happens on your own device. In the paid cloud lane, transcription and segment selection run in our cloud pipeline; you can still switch or adjust segments afterwards. Scores, reasons and timecodes stay checkable clip by clip."
+      "question": "What does cloud scoring mean?",
+      "answer": "Scoring always happens on your own device. \"Cloud\" refers to the transcription: the audio is transcribed first, then returns to your browser, where the same four factors score it. Scores, reasons and timecodes stay verifiable line by line, and you can re-pick afterwards."
     },
     {
-      "question": "Which clip should I post first?",
-      "answer": "The viral-score order, highest first. It is only a suggestion: rearrange it in the manifest to fit your account's rhythm, and push back a high scorer that repeats an earlier topic."
+      "question": "Which clip should I publish first?",
+      "answer": "The order ranked by composite score is the suggested publish order. It is only a suggestion: adjust it to your own posting rhythm in the manifest JSON, and move a high-scoring clip that repeats an earlier topic further back. Scores, reasons and timecodes travel together in the manifest."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "ClippingAI",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "name": "ClippingAI",
-        "url": "https://site.example/",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
         "name": "ClippingAI",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "url": "https://site.example/",
-        "inLanguage": "en",
-        "description": "Drop a 20-minute-plus long video into your browser: this AI video clipper for podcast-to-shorts and video repurposing transcribes with timecodes, scores every candidate segment, and returns 5–10 ready-to-post 9:16 vertical clips — no upload, no watermark, no sign-up.",
-        "featureList": [
-          "On-device speech transcription with per-sentence timecodes to 0.1 s",
-          "Four-criteria viral score with a written reason per clip",
-          "9:16 vertical crop tracking with auto captions",
-          "Speaker tracking keeps the crop on the speaker through the clip",
-          "Podcast-to-shorts: one episode becomes ready-to-post vertical clips",
-          "Watermark-free MP4, same-named .srt and clip manifest JSON export"
+        "operatingSystem": "Web browser",
+        "offers": [
+          { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+          { "@type": "Offer", "price": "9", "priceCurrency": "USD", "name": "Pro" },
+          { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Studio" }
         ],
-        "offers": {
-          "@type": "Offer",
-          "name": "Free",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "description": "AI video clipper for long videos: on-device transcription with sentence timecodes, four-factor segment scoring, 9:16 vertical crop, subtitle export. Free tier watermark-free; paid tiers add cloud transcription minutes."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do I need an account to use this AI video clipper?", "acceptedAnswer": { "@type": "Answer", "text": "No. Open a file on the home page and the whole flow — transcription, scoring, vertical crop and export — runs without an account or any usage counter. A sign-in is only needed for the paid cloud transcription lane, and it comes with the purchase." } },
+          { "@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "Free results are produced on your own device; the file never leaves the machine and is cleared when you close the tab. Cloud transcription is a separate paid lane: it sends your input to our servers, is billed by audio minutes, and is sold only with the paid tiers." } },
+          { "@type": "Question", "name": "Can I still use a low-scoring clip?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The score only sets the order — it never blocks an export. The more specific the pick reason, the easier it is to judge whether a low-scoring clip is worth keeping as a backup." } },
+          { "@type": "Question", "name": "Do the exported clips have a watermark?", "acceptedAnswer": { "@type": "Answer", "text": "No watermark. Exported files keep the explicit AI-generated notice, and this site does not offer a version with the notice removed." } },
+          { "@type": "Question", "name": "What does cloud scoring mean?", "acceptedAnswer": { "@type": "Answer", "text": "Scoring always happens on your own device. Cloud refers to the transcription: the audio is transcribed first, then returns to your browser, where the same four factors score it." } },
+          { "@type": "Question", "name": "Which clip should I publish first?", "acceptedAnswer": { "@type": "Answer", "text": "The order ranked by composite score is the suggested publish order. It is only a suggestion: adjust it in the manifest JSON and move a high-scoring clip that repeats an earlier topic further back." } }
+        ]
       }
     ]
   }
