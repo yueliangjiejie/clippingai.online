@@ -8,9 +8,11 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-10 · 2026-12-10 站主指令：「AI video clipper」关键词改动只是 SEO/文案修复；真正整合（分支边界差异与路由方案、PR 合入主仓库、接通处理服务与账号任务归属、真实视频端到端验收、域名/Worker 路由冲突排查并从正式域名复测）在关键词运行结束后单独做，此指令即冻结规则要求的站主明确指令，范围以上列整合步骤为限。 — owner's words: "站主纠正：当前正在做的「AI video clipper 关键词改动重做到线上版本」只是 SEO/文案修复，绝不等于 WorkBuddy 与 Shipsite 融合。……请在当前关键词运行结束后，单独完成真正整合：先出两个分支的文件/服务边界差异与路由方案，PR 合入主仓库；接通实际处理服务与账号任务归属；用真实视频测上传→转写→候选→字幕→MP4/SRT/ZIP下载及失败恢复；查 clippingai.online 的 DNS/两个 Worker 路由冲突，最后从正式域名复测。未通过前明确标记未完成，别只改官网文字或把本地浏览器导出称为云剪辑。" — why: 此前 [md3ia0] 冻结要求任何仓库写入、生产域名路由都须站主明确指令；2026-12-10 消息就是该指令，但只授权整合所需步骤，其余仍守冻结。 (from dijiang:turn_cd8694164cb542e3a916)
 - 2026-12-08 · 站点保持冻结：不写 GitHub 主仓库 yueliangjiejie/clippingai.online、不路由或部署到生产域名 clippingai.online、不自动上线；只在 workers.dev 上做预览、调研、规划和检查。任何上线、路由或仓库写入都要站主明确指令，包括此前「授权整合+上生产域名」的消息在内，以这条最新指令为准。 — owner's words: "while keeping the standing freeze (no writes to github.com/yueliangjiejie/clippingai.online, no routing or deploy to clippingai.online, no automatic go-live; owner instruction required)" — why: 站主最新指令要求保持冻结，且两边同用 clippingai.online 有互相覆盖的风险；解除冻结只能由站主本人再下指令。 (from dijiang:turn_c327b9e6b32040249bff)
 
 ## Never do
+- 2026-12-10 · 不要把 chg_d71bf17861d24a5ca648 的 released 状态当作 WorkBuddy×Shipsite 整合的验收：它没有 integration_branch、PR、merge_commit_sha，checks 为空。真正的整合验收 = PR 合入主仓库 + 真实视频端到端（上传→转写→候选→字幕→MP4/SRT/ZIP 下载及失败恢复）+ 从正式域名 clippingai.online 复测。 — why: 站主 2026-12-10 纠正：该改动只是关键词/文案层面的发布，不代表引擎已接入；未通过前必须明确标记未完成，不得只改官网文字或把本地浏览器导出称为云剪辑。 (from dijiang:turn_cd8694164cb542e3a916)
 - 2026-12-02 · 导出 MP4 必须编码访客文件里解码出的真实帧：WebCodecs 编码 + mp4 封装，mediabunny 只能当封装器；用 CanvasSource 画渐变/竖条/「9:16」「AI 生成」字样的合成卡片、文件只有 0.0 MB，都算没做导出。 — why: QA 连续两轮判 tool.export-clips.format：encodeMp4 只画合成卡片，clip-01.mp4 0.0 MB、.srt/.json 0 KB，下载按钮也点不动；prd.md:73 已写死 WebCodecs + mp4 封装。 (from run_0a79a716-978)
 - 2026-11-30 · 不要用 #3F5468 做未就绪按钮的填充：它与卡面 #234A74 只有约 1.2:1，控件边界不达 3:1。未就绪态用 #2A5482 填充 + 2px #8FC3D9 描边 + #D9E2EA 字。 — why: QA 以像素测量控件边界（WCAG 1.4.11）；填充本身几乎与卡面同色时，按钮在建成页面上会被判为不够可见。 (from run_fea6c9f2-23e)
 
