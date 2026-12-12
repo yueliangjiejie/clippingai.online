@@ -1,8 +1,8 @@
 {
   "title": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
-  "description": "Bring a 20-minute-plus long video into the browser: on-device transcription with sentence timecodes, per-segment scoring and reasoning, 5–10 finished 9:16 clips with a publish order. Free tier: transcription, scoring and 720p watermark-free export all on your device; paid tiers add cloud transcription minutes.",
+  "description": "Clip a long video into 9:16 vertical shorts in your browser: on-device transcription with timecodes, segment scoring and watermark-free 720p export. Free, no sign-up.",
   "h1": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
-  "heroText": "Pick a talk, interview or podcast of 20 minutes or more and open it in the browser. The AI video clipper first transcribes it into a sentence-by-sentence transcript with timecodes, scores each candidate segment and writes a reason for each pick, then hands you 5–10 finished 9:16 vertical clips with a suggested publish order. The free tier runs the whole flow on your own machine — no sign-up, and the file never leaves your device.",
+  "heroText": "Bring in a talk, interview or podcast of 20 minutes or more. The clipper transcribes it on your device with sentence timecodes, scores each candidate segment with a written reason, and hands you 5–10 finished 9:16 clips in a suggested publish order. Free, no sign-up — the file never leaves your machine.",
   "ctas": [
     { "label": "Start clipping free", "href": "#tool" },
     { "label": "See pricing", "href": "/pricing/" }
@@ -11,23 +11,23 @@
     {
       "id": "how-it-works",
       "title": "Four steps to finished clips",
-      "body": "There is one path from choosing a file to finished clips. Each step's result stays on the page, and you can go back and pick a different segment at any time.",
+      "body": "One path from file to finished clips — go back and re-pick at any time. Full walkthrough with real exports: the [step-by-step guide](/free-no-watermark/).",
       "steps": [
         {
           "title": "1. Pick your long video",
-          "body": "Choose a video or audio file on your own machine. The free tier decodes it with your own browser — the file never leaves the device — and for longer material, the flow still completes without the cloud step."
+          "body": "Choose a video or audio file on your own machine — the free tier decodes it in your browser, and the file never leaves the device."
         },
         {
           "title": "2. On-device transcription with sentence timecodes",
-          "body": "In-browser speech recognition turns the long video into a sentence-by-sentence transcript, each sentence with a start and end timecode to 0.1 s. While it runs you see the percentage finished and a remaining-time estimate that corrects itself to the actual speed."
+          "body": "In-browser speech recognition turns it into a sentence-by-sentence transcript with start and end timecodes to 0.1 s, plus a progress and remaining-time estimate as it runs."
         },
         {
           "title": "3. Scored 0–25 on four factors, with a reason for each pick",
-          "body": "Once the transcript is split into sentences, each candidate is scored 0–25 on opening hook, information density, complete expression and emotional peak, giving a 0–100 composite score. Each candidate gets a written pick reason plus start and end timecodes, ranked highest to lowest."
+          "body": "Each candidate is scored 0–25 on opening hook, information density, complete expression and emotional peak, for a 0–100 composite — with a written pick reason and timecodes, ranked highest to lowest."
         },
         {
           "title": "4. Vertical crop, subtitles and watermark-free export",
-          "body": "The 9:16 crop track follows the face or main subject, with the subject's centre x-position marked per timecode; the original and vertical previews sit side by side and you can fine-tune and reorder. For each chosen clip it generates a sentence-level subtitle timeline, then exports a watermark-free MP4 at your chosen resolution (explicit \"AI-generated\" notice in the first 2 s, implicit notice in the file metadata), a matching .srt subtitle file and a clip-manifest JSON with scores, reasons and timecodes."
+          "body": "The 9:16 crop track follows the face or main subject; original and vertical previews sit side by side for fine-tuning and reordering. Each clip exports as a watermark-free MP4 (explicit \"AI-generated\" notice in the first 2 s, implicit notice in metadata) with a sentence-level .srt and a clip-manifest JSON of scores, reasons and timecodes. Full details in the [step-by-step guide](/free-no-watermark/)."
         }
       ]
     },
@@ -65,27 +65,27 @@
     {
       "id": "limits",
       "title": "What it does not do",
-      "body": "Knowing what you get — and what you don't — saves more time than any feature list.",
+      "body": "Knowing what you get — and what you don't — saves more time than any feature list. Deep detail lives on the [pricing](/pricing/) and [privacy policy](/privacy/) pages.",
       "items": [
         {
           "title": "Not a multi-track timeline editor",
-          "body": "No tracks, transitions or colour grading. It picks the publish-worthy segments out of a long video and makes them vertical; the fine cut still belongs to your editing software, and the clip-manifest JSON carries straight over."
+          "body": "No tracks, transitions or colour grading — it picks the publish-worthy segments and makes them vertical; the fine cut stays in your editing software, with the clip-manifest JSON carrying straight over."
         },
         {
           "title": "It does not publish for you",
-          "body": "The exported clips, .srt files and manifests are files; which platform you upload to and when is your call. The tool suggests a publish order, not automatic scheduling, and anything involving an account follows each platform's own rules."
+          "body": "The clips, .srt files and manifests are files; where and when you upload is your call. It suggests a publish order, not automatic scheduling."
         },
         {
           "title": "On-device transcription takes time",
-          "body": "The free tier's speech recognition runs in your browser, so a 20-minute source usually takes a while. Output is 720p and the punctuation occasionally breaks in the wrong place — you may need to tidy the subtitle timeline."
+          "body": "A 20-minute source usually takes a while to transcribe in-browser; output is 720p, and punctuation occasionally needs tidying in the subtitle timeline."
         },
         {
           "title": "Phones may struggle",
-          "body": "The local model is memory- and compute-hungry; desktop Chrome and Edge are the most reliable. On a phone or an old laptop, the paid cloud transcription is the safer lane."
+          "body": "The local model is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."
         },
         {
           "title": "No AI-notice removal",
-          "body": "The explicit and implicit AI-generated notices in exported files are kept. This site does not sell a stripped version, and we won't show you how to remove one; what gets labelled and where is set out in the export-file section of the [privacy policy](/privacy/)."
+          "body": "The explicit and implicit AI-generated notices in exported files are kept — this site sells no stripped version. What gets labelled and where: the [privacy policy](/privacy/)."
         }
       ]
     }
