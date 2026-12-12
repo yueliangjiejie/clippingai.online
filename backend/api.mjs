@@ -7,11 +7,15 @@
 //   POST /api/_site/contact      the contact form's message, kept in the site's D1
 //   POST /api/_site/events       the site's own event route (analytics the owner connected)
 //   POST /api/cloud/transcribe   the paid cloud video lane; 503 until the keys exist
+//   POST /api/pay/webhook        the provider's (Waffo) webhook: verify, store, grant the plan
+//   GET  /api/pay/portal         the provider's billing portal for a signed-in subscriber
 //
 // Anything else under /api answers 404 as JSON, never as a page's HTML.
 
 /** The tiers the pricing page sells, with the allowances its copy states. */
 import { cloudApiResponse } from "./cloud.mjs";
+import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
+import { randomUUID } from "node:crypto";
 
 export const PLANS = [
   {
@@ -210,6 +214,155 @@ async function transcribe(request, env) {
   return json({ ok: false, error: "sign_in_required", message: "云端转写需要登录付费档账户" }, 401);
 }
 
+// ── Payments: provider webhook and billing portal ────────────────────────────
+// The provider is Waffo (the owner's store on Pancake). Webhook requests are
+// signed; the SDK's own verification helper checks the raw body against the
+// environment's webhook public key. Nothing unsigned is ever processed.
+
+/** Event types that carry a successful payment for a plan (or its renewal). */
+const GRANTING_EVENT_TYPES = new Set([
+  "order.completed",
+  "order.succeeded",
+  "payment.succeeded",
+  "subscription.activated",
+  "subscription.payment_succeeded",
+  "subscription.renewed",
+  "subscription.recovered",
+  "subscription.plan_changed",
+]);
+
+/** The webhook public key for the environment this Worker runs in. */
+function webhookKeyFor(env) {
+  const production = String(env.SHIPSITE_ENVIRONMENT ?? "").trim().toLowerCase() === "production";
+  const preferred = production ? env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY : env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
+  return preferred || env.PAYMENT_WEBHOOK_PUBLIC_KEY || "";
+}
+
+/** The customer/account id an event names: the buyer identity, else the buyer email. */
+function customerIdOf(data) {
+  const identity = data?.merchantProvidedBuyerIdentity;
+  if (typeof identity === "string" && identity.trim()) return identity.trim();
+  const id = identity && typeof identity === "object"
+    ? identity.id ?? identity.buyerIdentityId ?? identity.customerId
+    : undefined;
+  if (typeof id === "string" && id.trim()) return id.trim();
+  const email = String(data?.buyerEmail ?? data?.customerEmail ?? "").trim();
+  return email || null;
+}
+
+/** The tier id the purchase tagged: orderMetadata.shipsite_tier_id, else a scan of the payload. */
+function tierIdOf(event, raw) {
+  const meta = event?.data?.orderMetadata ?? event?.data?.metadata;
+  const direct = typeof meta?.shipsite_tier_id === "string" ? meta.shipsite_tier_id.trim() : "";
+  if (direct) return direct;
+  const match = raw.match(/"shipsite_tier_id"\s*:\s*"([^"]+)"/);
+  return match ? match[1] : null;
+}
+
+async function payWebhook(request, env) {
+  // The raw body is read before anything parses it: the signature covers these exact bytes.
+  const raw = await request.text();
+  const signature = request.headers.get("x-waffo-signature") ?? "";
+  if (!signature) return json({ ok: false, error: "unsigned" }, 401);
+  const publicKey = webhookKeyFor(env);
+  if (!publicKey) return json({ ok: false, error: "webhook_key_missing" }, 503);
+  const environment = String(env.SHIPSITE_ENVIRONMENT ?? "").trim().toLowerCase() === "production" ? "prod" : "test";
+  let event;
+  try {
+    event = verifyWebhook(raw, signature, { environment, publicKey });
+  } catch {
+    return json({ ok: false, error: "invalid_signature" }, 401);
+  }
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+
+  const body = (() => { try { return JSON.parse(raw); } catch { return {}; } })();
+  const envelope = event && typeof event === "object" ? event : body;
+  const eventType = String(envelope.eventType ?? envelope.type ?? envelope.name ?? "").trim();
+  const eventId = String(envelope.id ?? envelope.eventId ?? body.id ?? "").trim() || crypto.randomUUID();
+  const occurredAt = envelope.timestamp ? new Date(Number(envelope.timestamp) < 1e12 ? Number(envelope.timestamp) * 1000 : Number(envelope.timestamp)).toISOString()
+    : new Date().toISOString();
+
+  let stored = false;
+  try {
+    const existing = await env.DB.prepare("SELECT id FROM shipsite_payment_events WHERE id = ?1").bind(eventId).first();
+    if (existing) {
+      // Replay of an event already processed: acknowledge, do not grant twice.
+      return json({ ok: true, duplicate: true });
+    }
+    await env.DB.prepare(
+      "INSERT INTO shipsite_payment_events (id, provider, event_type, payload, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    ).bind(eventId, "waffo", eventType, raw, occurredAt).run();
+    stored = true;
+  } catch (error) {
+    return json({ ok: false, error: "storage_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
+  }
+
+  if (!GRANTING_EVENT_TYPES.has(eventType)) {
+    // Unknown event type: 200 so the provider does not retry forever.
+    return json({ ok: true, stored, granted: false });
+  }
+
+  const customerId = customerIdOf(envelope.data);
+  const tier = tierIdOf(envelope, raw);
+  if (!customerId || !tier) return json({ ok: true, stored, granted: false, reason: "no_customer_or_tier" });
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO shipsite_entitlements (customer_id, tier, status, order_id, updated_at)
+       VALUES (?1, ?2, 'active', ?3, ?4)
+       ON CONFLICT(customer_id) DO UPDATE SET tier = ?2, status = 'active', order_id = ?3, updated_at = ?4`,
+    ).bind(customerId, tier, String(envelope.data?.orderId ?? ""), new Date().toISOString()).run();
+  } catch (error) {
+    return json({ ok: false, error: "entitlement_write_failed", message: String(error?.message ?? error).slice(0, 200) }, 500);
+  }
+  return json({ ok: true, stored, granted: true, tier });
+}
+
+/** The signed-in subscriber's identity: bearer token or the session cookie's value. */
+function subscriberIdentity(request) {
+  const auth = request.headers.get("authorization") ?? "";
+  if (auth.toLowerCase().startsWith("bearer ")) {
+    const token = auth.slice(7).trim();
+    if (token) return token;
+  }
+  const cookies = request.headers.get("cookie") ?? "";
+  const match = cookies.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function payPortal(request, env) {
+  // Auth first: an anonymous caller is 401 sign_in_required even when storage or
+  // the provider keys are missing, consistent with the site's other auth gates.
+  const identity = subscriberIdentity(request);
+  if (!identity) return json({ ok: false, error: "sign_in_required" }, 401);
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
+  const merchantId = env.WAFFO_MERCHANT_ID ?? "";
+  const privateKey = env.WAFFO_PRIVATE_KEY ?? "";
+  const storeId = env.WAFFO_STORE_ID ?? "";
+  if (!merchantId || !privateKey || !storeId) return json({ ok: false, error: "portal_unavailable" }, 503);
+  let row = null;
+  try {
+    row = await env.DB.prepare(
+      "SELECT customer_id, tier, status FROM shipsite_entitlements WHERE customer_id = ?1 AND status = 'active'",
+    ).bind(identity).first();
+  } catch (error) {
+    return json({ ok: false, error: "storage_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
+  }
+  if (!row) return json({ ok: false, error: "no_active_subscription" }, 403);
+  let portalUrl;
+  try {
+    const client = new WaffoPancake({ merchantId, privateKey });
+    const link = await client.auth.createCustomerPortalLink({ storeId, buyerIdentity: row.customer_id });
+    portalUrl = link?.portalUrl ?? link?.url;
+  } catch (error) {
+    return json({ ok: false, error: "portal_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
+  }
+  if (!portalUrl) return json({ ok: false, error: "portal_unavailable" }, 503);
+  if (wantsJson) return json({ ok: true, portalUrl });
+  return new Response(null, { status: 302, headers: { Location: portalUrl, "Cache-Control": "no-store" } });
+}
+
 export async function apiResponse(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
@@ -246,6 +399,16 @@ export async function apiResponse(request, env, url) {
     // No sale is open. A visitor who opens this address gets a page explaining
     // the tiers and how to use the free lane, never raw JSON.
     return new Response(null, { status: 303, headers: { Location: "/pricing/#plans", "Cache-Control": "no-store" } });
+  }
+
+  if (path === "/api/pay/webhook") {
+    if (method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return payWebhook(request, env);
+  }
+
+  if (path === "/api/pay/portal") {
+    if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
+    return payPortal(request, env);
   }
 
   if (path === "/api/_site/contact" || path === "/api/contact") {
