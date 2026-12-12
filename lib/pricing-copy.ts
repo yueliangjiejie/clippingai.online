@@ -60,7 +60,7 @@ export const PRICING_PLANS: PlanCard[] = [
     name: "Pro",
     badge: "Most popular",
     figure: {
-      month: { amount: "$4", was: "$9", per: "first month", note: "Then $9/month. First-month price: once per customer" },
+      month: { amount: "$4", was: "$9", per: "first month", note: "Then $9/month." },
       year: { amount: "$7.50", per: "/mo", note: "Billed $90/year" },
     },
     ctas: {

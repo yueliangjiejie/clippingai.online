@@ -129,6 +129,8 @@
   .ss-body[data-aside] { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .ss-body[data-aside] > :first-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
   .ss-body[data-aside] > :last-child { flex-basis: 20rem; flex-grow: 1; }
+  /* Closing: its one line and its one action read as one block, closer than two parts of a section. */
+  .ss-closing > .ss-container { gap: var(--space-s-m); }
   .ss-closing-action { display: flex; flex-wrap: wrap; gap: var(--ss-related); }
 
   /* ── Points and Cards: the count rule by their own width, rows aligned by subgrid ─────────────────────── */
@@ -231,7 +233,11 @@
   :where(label, .ss-drop:has(label, button)) :where(input[type="file"]) { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; opacity: 0; }
   :where(label:has(input[type="file"]:focus-visible)) { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
   .ss-file { position: relative; }
-  .ss-brand { display: inline-flex; align-items: center; gap: var(--space-2xs); color: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ss-brand { display: inline-flex; align-items: center; gap: var(--space-2xs); min-inline-size: 0; color: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  /* The name: one line beside its mark; a name longer than a phone's header row ends in an ellipsis instead of pushing
+     the account off the row (Pitch Changer, 2026-12-11: ss-brand-name was rendered by Brand and styled by nothing). */
+  .ss-brand-name { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .ss-header-row > .ss-brand { flex: 0 1 auto; }
   .ss-brand-mark { display: inline-flex; flex: none; }
   .ss-brand-mark > :where(img, svg) { display: block; block-size: 32px; inline-size: auto; }
   .ss-faq { display: flex; flex-direction: column; border-block-start: 1px solid var(--line, color-mix(in srgb, currentColor 15%, transparent)); }

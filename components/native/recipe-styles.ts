@@ -107,7 +107,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn-primary:active{background:var(--accent-press);border-color:var(--accent-press);transform:translateY(1px)}
 .btn-primary[aria-disabled="true"]{background:var(--raise);border-color:var(--steel);color:#D9E2EA;cursor:pointer;transform:none}
-.btn-primary[data-state="not-ready"]{background:#2A5482;border-color:#8FC3D9;color:#D9E2EA;cursor:pointer;transform:none}
+.btn-primary[data-state="not-ready"]{background:var(--accent);border-color:var(--accent);color:var(--deep);cursor:pointer;transform:none}
 .btn-primary[data-state="working"]{cursor:progress;transform:none}
 .btn-secondary{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn-secondary:hover{background:rgba(244,241,232,.1)}
