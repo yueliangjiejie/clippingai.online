@@ -1275,9 +1275,9 @@
       "Builds a per-sentence subtitle timeline and exports a watermark-free MP4 at the chosen quality (720p free, 1080p paid, 'AI-generated' label), a matching .srt subtitle file and an edit-manifest JSON with scores and timecodes."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1620,13 +1620,6 @@
   "brandLogo": "/brand/logo.svg",
   "footerNote": "ClippingAI is an independently operated website with no affiliation or partnership with OpusClip, VIDIO, Vizard or CapCut; product names are used only for identification and comparison. Scores, timecodes and clarity are produced by the tool from your input and your machine's compute, with no promise of platform reach or revenue.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-5R93FPK5B4",
     "cloudflare": "a89eafefb03641fcb355a6a091cb80c2",

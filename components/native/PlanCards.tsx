@@ -7,9 +7,8 @@ import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-
  * The three plan cards with the monthly/annual billing toggle. Both periods'
  * prices are always in the HTML (shown or hidden by data-billing / data-period
  * rules in app/pages.css), so the page carries the full price set without
- * JavaScript too. The site launches free first: the paid tiers show their
- * prices as "coming soon" and carry nothing to buy today — no checkout control
- * until the owner turns payments on.
+ * JavaScript too. Every paid tier carries its own checkout link, for both
+ * periods: the toggle only shows and hides which set is visible.
  */
 
 function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" | "year" }) {
@@ -23,18 +22,18 @@ function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" 
   );
 }
 
-function SoonCta({ period }: { period: "month" | "year" }) {
+function CheckoutCta({ plan, period }: { plan: PlanCard; period: "month" | "year" }) {
+  const cta = plan.ctas[period];
   return (
-    <button
-      type="button"
+    <a
       className="btn btn-primary plan-cta"
       data-period={period}
-      data-state="soon"
-      aria-disabled="true"
-      title={PRICING_COPY.soonHint}
+      data-shipsite-checkout
+      data-product={cta.href.split("plan=")[1]}
+      href={cta.href}
     >
-      {PRICING_COPY.soonCta}
-    </button>
+      {cta.label}
+    </a>
   );
 }
 
@@ -56,8 +55,8 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
         </div>
       ) : (
         <div className="plan-buys">
-          <SoonCta period="month" />
-          <SoonCta period="year" />
+          <CheckoutCta plan={plan} period="month" />
+          <CheckoutCta plan={plan} period="year" />
         </div>
       )}
     </li>

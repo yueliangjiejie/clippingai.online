@@ -60,6 +60,13 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       })
                     )}
                   />
+                  <p className="pg-section-body">
+                    Already subscribed?{" "}
+                    <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                      Manage or cancel your subscription
+                    </a>{" "}
+                    in the billing portal — you keep access for the rest of the paid period.
+                  </p>
                 </section>
               ) : section.id === "faq" ? (
                 <section key={section.id} id="faq" className="pg-section">
