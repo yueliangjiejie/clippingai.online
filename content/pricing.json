@@ -53,33 +53,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing and cancellation",
-      "body": "These are the billing questions we hear most before a purchase. The [refund policy](/refund/) and [terms of service](/terms/) spell out the details, and [the privacy policy](/privacy/) covers the data side.",
-      "items": [
-        {
-          "title": "How are cloud transcription minutes counted?",
-          "body": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted."
-        },
-        {
-          "title": "What happens when I run out?",
-          "body": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, the allowance restores itself at the start of the next billing period, and you can upgrade to Studio if you need more now."
-        },
-        {
-          "title": "How does the $4 first month work?",
-          "body": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer."
-        },
-        {
-          "title": "Can I cancel any time?",
-          "body": "Yes — one click in account settings. You keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like."
-        },
-        {
-          "title": "How do refunds work?",
-          "body": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the [refund policy](/refund/); if anything is unclear, leave a message on the [contact page](/contact/) with your order number and plan."
-        }
-      ]
     }
   ],
   "faq": [

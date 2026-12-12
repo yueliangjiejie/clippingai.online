@@ -1629,6 +1629,7 @@
   },
   "analyticsTags": {
     "ga4": "G-5R93FPK5B4",
+    "cloudflare": "a89eafefb03641fcb355a6a091cb80c2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "clippingai.online"
