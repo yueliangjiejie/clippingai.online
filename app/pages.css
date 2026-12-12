@@ -50,12 +50,9 @@ a.focus\:text-on-accent:focus {
 }
 .pg-section {
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.5vw, 48px);
   align-items: start;
-}
-.pg-section > :not(.pg-section-head) {
-  grid-column: 2;
 }
 .pg-section-head h2,
 .pg-section-head h3 {
@@ -68,7 +65,7 @@ a.focus\:text-on-accent:focus {
   margin: 10px 0 0;
   font-size: 17px;
   line-height: 1.75;
-  max-width: 34em;
+  max-width: 80ch;
   text-wrap: pretty;
 }
 
@@ -241,7 +238,7 @@ a.focus\:text-on-accent:focus {
   font-size: 14px;
   line-height: 1.7;
   color: #3e5872;
-  max-width: 34em;
+  max-width: 80ch;
 }
 
 .pg-steps {
@@ -279,7 +276,7 @@ a.focus\:text-on-accent:focus {
   margin: 2px 0 0;
   font-size: 16px;
   line-height: 1.7;
-  max-width: 34em;
+  max-width: 80ch;
   text-wrap: pretty;
 }
 
@@ -355,7 +352,7 @@ a.focus\:text-on-accent:focus {
 .pg-faq {
   margin-top: clamp(40px, 5vw, 64px);
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.5vw, 48px);
   align-items: start;
 }
@@ -558,7 +555,7 @@ a.focus\:text-on-accent:focus {
 .plan-switch[aria-pressed="true"]:hover{background:#0e2c48}
 .plan-switch-note{font-size:13px;font-weight:600;opacity:.9}
 .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-.plan-card{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px;background:#fff;color:#0e2033;min-width:0}
+.plan-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;background:#fff;color:#0e2033;min-width:0}
 .plan-card-lead{background:#fffdf6;box-shadow:inset 0 4px 0 #f5c84b}
 .plan-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .plan-name{font-size:19px;font-weight:700;color:#0e2033}
@@ -566,7 +563,7 @@ a.focus\:text-on-accent:focus {
 .plan-figure{display:flex;align-items:baseline;gap:6px}
 .plan-amount{font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .plan-per{font-size:15px;font-weight:600;color:#3f566d}
-.plan-note{margin-top:6px;font-size:14px;color:#4a6076;line-height:1.5}
+.plan-note{margin-top:2px;font-size:14px;color:#4a6076;line-height:1.5}
 .plan-was{color:#5c7186;text-decoration:line-through}
 .plan-desc{font-size:15px;line-height:1.6;color:#33475c}
 .plan-desc a{color:#0f4c7e}
