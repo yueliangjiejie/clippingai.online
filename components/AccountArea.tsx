@@ -230,3 +230,5 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     </div>
   );
 }
+
+export default AccountArea;

@@ -21,6 +21,10 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8769103f-79c-ai.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8769103f-79c"
+# The site's one Waffo store (found by the owner-accounts.md store command,
+# name carries the project id): same id in all three vars tables.
+WAFFO_STORE_ID = "STO_6JXr4ipcYKGRcc7jYULWYl"
 
 [env.preview]
 name = "shipsite-site-prj-8769103f-79c-ai-preview"
@@ -41,6 +45,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8769103f-79c-ai.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8769103f-79c"
+WAFFO_STORE_ID = "STO_6JXr4ipcYKGRcc7jYULWYl"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -76,6 +82,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://clippingai.online"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8769103f-79c"
+WAFFO_STORE_ID = "STO_6JXr4ipcYKGRcc7jYULWYl"
 
 [[env.production.d1_databases]]
 binding = "DB"

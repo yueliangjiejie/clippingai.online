@@ -9,8 +9,6 @@ export const PRICING_COPY = {
   monthly: "Monthly",
   yearly: "Yearly",
   yearlySaving: "Yearly billing saves about 17% vs monthly",
-  soonCta: "Checkout coming soon",
-  soonHint: "Paid plans are priced and ready; checkout opens soon. The free tier works today.",
   freeCta: "Start clipping free",
   comingSoon: "Coming soon",
   terms:
