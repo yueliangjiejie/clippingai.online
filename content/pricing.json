@@ -2,7 +2,7 @@
   "title": "AI Video Clipper Pricing: Free On-Device, Cloud Transcription from $9/mo",
   "description": "The free tier covers on-device transcription, scoring and 720p watermark-free export. Pro is $9/mo (first month $4 for new customers) with 300 cloud transcription minutes and 1080p; Studio is $19/mo with 900 minutes. Compared with OpusClip and VIDIO pricing.",
   "h1": "AI video clipper pricing",
-  "heroText": "The free tier runs transcription, scoring and 720p watermark-free export on your own device, with no account and no charge. The paid tiers add the cloud transcription lane, priced from $9/mo; annual billing saves 17% on both. Each plan's minutes, jobs and prices are below.",
+  "heroText": "The free tier runs transcription, scoring and 720p watermark-free export on your own device, with no account and no charge. The paid tiers add the cloud transcription lane; annual billing saves 17% on both. Each plan's price, minutes and jobs are listed below.",
   "ctas": [
     { "label": "Start free", "href": "/" },
     { "label": "See what the free tier includes", "href": "/#free-vs-cloud" }
@@ -19,11 +19,11 @@
         },
         {
           "title": "Pro · most popular",
-          "body": "Includes 300 cloud transcription minutes a month, 2 concurrent jobs, 1080p export and matching .srt files."
+          "body": "Best for solo creators splitting one or two long videos a week; the full spec is in the comparison below."
         },
         {
           "title": "Studio",
-          "body": "Includes 900 cloud transcription minutes a month, 4 concurrent jobs, 1080p export and matching .srt files — for teams splitting four or more long videos a week."
+          "body": "Best for teams splitting four or more long videos a week; the full spec is in the comparison below."
         }
       ]
     },
