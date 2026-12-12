@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
+import AccountArea from "../AccountArea";
 
 type ChromeLink = {
   id?: string;
@@ -123,6 +124,7 @@ export function SiteHeader({
             <Link className="head-cta" href="/#workbench">
               {word("headerCta", "Start clipping")}
             </Link>
+            <AccountArea />
           </div>
         </div>
       </div>
