@@ -15,7 +15,6 @@
 /** The tiers the pricing page sells, with the allowances its copy states. */
 import { cloudApiResponse } from "./cloud.mjs";
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
-import { randomUUID } from "node:crypto";
 
 export const PLANS = [
   {
@@ -261,17 +260,18 @@ function tierIdOf(event, raw) {
 
 async function payWebhook(request, env) {
   // The raw body is read before anything parses it: the signature covers these exact bytes.
+  // The signature is checked first and always against Waffo's own public key
+  // (the SDK carries the test/prod keys): a body that does not verify is 400,
+  // never a 5xx the provider would keep retrying.
   const raw = await request.text();
   const signature = request.headers.get("x-waffo-signature") ?? "";
-  if (!signature) return json({ ok: false, error: "unsigned" }, 401);
-  const publicKey = webhookKeyFor(env);
-  if (!publicKey) return json({ ok: false, error: "webhook_key_missing" }, 503);
+  if (!signature) return json({ ok: false, error: "invalid_signature" }, 400);
   const environment = String(env.SHIPSITE_ENVIRONMENT ?? "").trim().toLowerCase() === "production" ? "prod" : "test";
   let event;
   try {
-    event = verifyWebhook(raw, signature, { environment, publicKey });
+    event = verifyWebhook(raw, signature, { environment });
   } catch {
-    return json({ ok: false, error: "invalid_signature" }, 401);
+    return json({ ok: false, error: "invalid_signature" }, 400);
   }
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
 
@@ -318,29 +318,191 @@ async function payWebhook(request, env) {
   return json({ ok: true, stored, granted: true, tier });
 }
 
-/** The signed-in subscriber's identity: bearer token or the session cookie's value. */
-function subscriberIdentity(request) {
+// ── Sign-in: Google OAuth and the signed session cookie it grants ────────────
+// The session value is base64url(JSON {email, exp}) + "." + base64url(HMAC-
+// SHA256) keyed by the Google client credentials, so a cookie is only valid
+// on the Worker whose client id/secret issued it and cannot be forged.
+
+function b64url(bytes) {
+  const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let binary = "";
+  for (const byte of view) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function b64urlJson(value) {
+  return b64url(new TextEncoder().encode(JSON.stringify(value)));
+}
+
+function b64urlParse(value) {
+  return JSON.parse(
+    new TextDecoder().decode(
+      Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)),
+    ),
+  );
+}
+
+async function hmac(secret, data) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data)));
+}
+
+function sessionSecret(env) {
+  return `${String(env.GOOGLE_CLIENT_SECRET ?? "")}|${String(env.GOOGLE_CLIENT_ID ?? "")}`;
+}
+
+async function sessionCookieValueFor(email, env) {
+  const payload = b64urlJson({ email, exp: Date.now() + 30 * 24 * 3600 * 1000 });
+  return `${payload}.${b64url(await hmac(sessionSecret(env), payload))}`;
+}
+
+async function sessionEmailOf(value, env) {
+  if (typeof value !== "string" || !value.includes(".")) return null;
+  const dot = value.lastIndexOf(".");
+  const payload = value.slice(0, dot);
+  const signature = value.slice(dot + 1);
+  let expected;
+  try {
+    expected = b64url(await hmac(sessionSecret(env), payload));
+  } catch {
+    return null;
+  }
+  if (expected.length !== signature.length) return null;
+  let difference = 0;
+  for (let i = 0; i < expected.length; i++) difference |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
+  if (difference !== 0) return null;
+  try {
+    const data = b64urlParse(payload);
+    if (typeof data?.email === "string" && Number(data.exp) > Date.now()) return data.email;
+  } catch {
+    // a malformed cookie is simply not signed in
+  }
+  return null;
+}
+
+/** The signed-in subscriber's identity: bearer token or the signed session cookie. */
+async function subscriberIdentity(request, env) {
   const auth = request.headers.get("authorization") ?? "";
   if (auth.toLowerCase().startsWith("bearer ")) {
     const token = auth.slice(7).trim();
     if (token) return token;
   }
+  const match = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)shipsite_session=([^;]+)/);
+  return match ? sessionEmailOf(decodeURIComponent(match[1]), env) : null;
+}
+
+/** A browser opening a link (navigation), as opposed to the page's own fetch. */
+function isBrowserNavigation(request) {
+  const mode = (request.headers.get("sec-fetch-mode") ?? "").toLowerCase();
+  if (mode === "navigate") return true;
+  const accept = (request.headers.get("accept") ?? "").toLowerCase();
+  return accept.includes("text/html") && !accept.includes("application/json");
+}
+
+/** A same-origin path a redirect may return to; anything else lands on "/". */
+function sameOriginPath(value) {
+  const path = typeof value === "string" ? value : "";
+  return path.startsWith("/") && !path.startsWith("//") ? path.slice(0, 300) : "/";
+}
+
+function redirectWithCookies(location, cookies = []) {
+  const headers = new Headers({ Location: location, "Cache-Control": "no-store" });
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status: 302, headers });
+}
+
+function cookieHeader(name, value, maxAge) {
+  return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+const OAUTH_STATE_COOKIE = "shipsite_oauth_state";
+const OAUTH_RETURN_COOKIE = "shipsite_oauth_return";
+
+function googleStart(request, env, url) {
+  const clientId = String(env.GOOGLE_CLIENT_ID ?? "");
+  if (!clientId || !env.GOOGLE_CLIENT_SECRET) return json({ ok: false, error: "sign_in_not_ready" }, 503);
+  const returnTo = sameOriginPath(url.searchParams.get("returnTo"));
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", clientId);
+  authorize.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("prompt", "select_account");
+  return redirectWithCookies(authorize.toString(), [
+    cookieHeader(OAUTH_STATE_COOKIE, state, 600),
+    cookieHeader(OAUTH_RETURN_COOKIE, returnTo, 600),
+  ]);
+}
+
+async function googleCallback(request, env, url) {
+  const code = url.searchParams.get("code") ?? "";
+  const state = url.searchParams.get("state") ?? "";
   const cookies = request.headers.get("cookie") ?? "";
-  const match = cookies.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
+  const readCookie = (name) => {
+    const match = cookies.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+    try {
+      return match ? decodeURIComponent(match[1]) : "";
+    } catch {
+      return "";
+    }
+  };
+  const expectedState = readCookie(OAUTH_STATE_COOKIE);
+  const returnTo = sameOriginPath(readCookie(OAUTH_RETURN_COOKIE));
+  const back = () => redirectWithCookies("/?sign_in=failed", [cookieHeader(OAUTH_STATE_COOKIE, "", 0)]);
+  if (!code || !state || state !== expectedState) return back();
+  let email = null;
+  try {
+    const answer = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: String(env.GOOGLE_CLIENT_ID ?? ""),
+        client_secret: String(env.GOOGLE_CLIENT_SECRET ?? ""),
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!answer.ok) return back();
+    const grant = await answer.json();
+    const claims = b64urlParse(String(grant.id_token ?? "").split(".")[1] ?? "");
+    email = typeof claims?.email === "string" ? claims.email : null;
+  } catch {
+    return back();
+  }
+  if (!email) return back();
+  return redirectWithCookies(returnTo, [
+    cookieHeader("shipsite_session", await sessionCookieValueFor(email, env), 30 * 24 * 3600),
+    cookieHeader(OAUTH_STATE_COOKIE, "", 0),
+    cookieHeader(OAUTH_RETURN_COOKIE, "", 0),
+  ]);
 }
 
 async function payPortal(request, env) {
-  // Auth first: an anonymous caller is 401 sign_in_required even when storage or
-  // the provider keys are missing, consistent with the site's other auth gates.
-  const identity = subscriberIdentity(request);
-  if (!identity) return json({ ok: false, error: "sign_in_required" }, 401);
+  // Auth first, answered by how the caller asked: a browser opening the
+  // manage-billing link is sent to sign-in (and comes back here afterwards);
+  // the page's own fetch call keeps its JSON 401.
+  const browser = isBrowserNavigation(request);
+  const identity = await subscriberIdentity(request, env);
+  if (!identity) {
+    if (browser) return redirectWithCookies(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`);
+    return json({ ok: false, error: "sign_in_required" }, 401);
+  }
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
+  const toPricingPage = () => redirectWithCookies("/pricing/#plans");
   const merchantId = env.WAFFO_MERCHANT_ID ?? "";
   const privateKey = env.WAFFO_PRIVATE_KEY ?? "";
   const storeId = env.WAFFO_STORE_ID ?? "";
-  if (!merchantId || !privateKey || !storeId) return json({ ok: false, error: "portal_unavailable" }, 503);
+  if ((!merchantId || !privateKey || !storeId)) return browser ? toPricingPage() : json({ ok: false, error: "portal_unavailable" }, 503);
   let row = null;
   try {
     row = await env.DB.prepare(
@@ -349,7 +511,7 @@ async function payPortal(request, env) {
   } catch (error) {
     return json({ ok: false, error: "storage_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
   }
-  if (!row) return json({ ok: false, error: "no_active_subscription" }, 403);
+  if (!row) return browser ? toPricingPage() : json({ ok: false, error: "no_active_subscription" }, 403);
   let portalUrl;
   try {
     const client = new WaffoPancake({ merchantId, privateKey });
@@ -406,12 +568,23 @@ export async function apiResponse(request, env, url) {
     // on this Worker (its client id and secret bound as vars/secrets).
     if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
     const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
-    return json({ ok: true, sign_in_ready: ready, provider: "google" }, 200, { "Cache-Control": "no-store" });
+    // The public answer carries readiness flags only.
+    return json({ sign_in_ready: ready }, 200, { "Cache-Control": "no-store" });
   }
 
   if (path === "/api/pay/webhook") {
     if (method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
     return payWebhook(request, env);
+  }
+
+  if (path === "/api/auth/google/start") {
+    if (method !== "GET") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+    return googleStart(request, env, url);
+  }
+
+  if (path === "/api/auth/google/callback") {
+    if (method !== "GET") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+    return googleCallback(request, env, url);
   }
 
   if (path === "/api/pay/portal") {
