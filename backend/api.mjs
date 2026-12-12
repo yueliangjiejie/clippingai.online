@@ -401,6 +401,14 @@ export async function apiResponse(request, env, url) {
     return new Response(null, { status: 303, headers: { Location: "/pricing/#plans", "Cache-Control": "no-store" } });
   }
 
+  if (path === "/api/auth/config") {
+    // The header's sign-in control reads this: whether Google sign-in is set up
+    // on this Worker (its client id and secret bound as vars/secrets).
+    if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
+    const ready = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+    return json({ ok: true, sign_in_ready: ready, provider: "google" }, 200, { "Cache-Control": "no-store" });
+  }
+
   if (path === "/api/pay/webhook") {
     if (method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
     return payWebhook(request, env);
