@@ -1,120 +1,261 @@
 {
-  "title": "AI Video Clipper Pricing: Free On-Device, Cloud Transcription from $9/mo",
-  "description": "The free tier covers on-device transcription, scoring and 720p watermark-free export. Pro is $9/mo (first month $4 for new customers) with 300 cloud transcription minutes and 1080p; Studio is $19/mo with 900 minutes. Compared with OpusClip and VIDIO pricing.",
-  "h1": "AI video clipper pricing",
-  "heroText": "The free tier runs transcription, scoring and 720p watermark-free export on your own device, with no account and no charge. The paid tiers add the cloud transcription lane; annual billing saves 17% on both. Each plan's price, minutes and jobs are listed below.",
+  "title": "Pricing — ClippingAI",
+  "description": "ClippingAI pricing: free clipping on your own device, Pro from $12 a month for 300 cloud source minutes, Studio $29 for 1000, or a $15 pack that never expires.",
+  "h1": "ClippingAI pricing",
+  "heroText": "Clip on your own device for free as long as you like. When a job needs server power, buy cloud source minutes: the input minutes a job sends our way. Start on a monthly plan, save with yearly billing, or grab a one-time pack that never expires.",
   "ctas": [
-    { "label": "Start free", "href": "/" },
-    { "label": "See what the free tier includes", "href": "/#free-vs-cloud" }
+    {
+      "label": "Start clipping free",
+      "href": "/",
+      "primary": true
+    }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Three plans",
-      "body": "Pick by how many long videos you split per week. Cloud minutes are issued monthly: when they run out the cloud lane pauses for the rest of the month and resumes at the start of the next.",
+      "title": "Plans",
+      "body": "Three ways to buy, each for a different kind of month.",
       "items": [
         {
-          "title": "Free · $0",
-          "body": "The whole flow on-device: transcription, scoring, vertical crop and subtitles, with 720p watermark-free export. No account, no cloud minutes used."
+          "title": "Free — $0",
+          "body": "The full clipper on your own device, for as long as you like. No sign-up, no watermark, no cloud minutes. The right starting point for most videos."
         },
         {
-          "title": "Pro · most popular",
-          "body": "Best for solo creators splitting one or two long videos a week; the full spec is in the comparison below."
+          "title": "Pro — $6 for your first month, then $12 a month",
+          "body": "For creators clipping a few long videos a week in the cloud. 300 source minutes a month, no waiting on your own hardware. New customers only on the intro month."
         },
         {
-          "title": "Studio",
-          "body": "Best for teams splitting four or more long videos a week; 4 jobs run at once, so a batch of clips finishes in one pass instead of queuing one by one."
+          "title": "Pro yearly — $10 a month equivalent",
+          "body": "Same 300 source minutes a month, billed $120 a year. Saves 17 percent against paying monthly. For anyone staying past the intro month."
+        },
+        {
+          "title": "Studio — $29 a month",
+          "body": "For teams and heavy repurposing: 1000 source minutes a month to turn webinars, streams and courses into a posting pipeline."
+        },
+        {
+          "title": "Studio yearly — $24.17 a month equivalent",
+          "body": "Same 1000 source minutes a month, billed $290 a year. Saves 17 percent against monthly."
+        },
+        {
+          "title": "300-Minute Pack — $15 once",
+          "body": "One project, one season, or a client batch: 300 source minutes you buy once and spend whenever you like. They never expire, and there is no subscription."
         }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "How the plans differ",
-      "body": "Each row is a real difference between the three plans. For market prices, see [OpusClip's pricing page](https://www.opus.pro/pricing) and [VIDIO's pricing page](https://vidio.ai/pricing), both read on 30 November 2026. This site is not affiliated with OpusClip, VIDIO or any other product named; the names are used only for identification and comparison.",
+      ],
       "table": {
-        "caption": "Free, Pro and Studio compared",
-        "columns": ["", "Free", "Pro", "Studio"],
+        "caption": "What each plan includes",
+        "columns": [
+          "Plan",
+          "Price",
+          "Cloud source minutes",
+          "Billing",
+          "Minutes expire"
+        ],
         "rows": [
           {
-            "cells": ["Cloud transcription audio minutes a month", "0", "300", "900"],
-            "recordKey": "cloud-minutes"
+            "cells": [
+              "Free",
+              "$0",
+              "None, clips on your device",
+              "None",
+              "Never applies"
+            ],
+            "status": "working"
           },
           {
-            "cells": ["Export resolution", "720p", "1080p", "1080p"],
-            "recordKey": "resolution"
+            "cells": [
+              "Pro monthly",
+              "$12 a month",
+              "300 a month",
+              "Monthly, cancel anytime",
+              "End of each month"
+            ],
+            "status": "working"
           },
           {
-            "cells": ["Concurrent jobs", "1", "2", "4"],
-            "recordKey": "concurrency"
+            "cells": [
+              "Pro yearly",
+              "$120 a year",
+              "300 a month",
+              "Yearly, cancel anytime",
+              "End of each month"
+            ],
+            "status": "working"
           },
           {
-            "cells": ["Annual vs monthly saving", "—", "17%", "17%"],
-            "recordKey": "annual-saving"
+            "cells": [
+              "Studio monthly",
+              "$29 a month",
+              "1000 a month",
+              "Monthly, cancel anytime",
+              "End of each month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$290 a year",
+              "1000 a month",
+              "Yearly, cancel anytime",
+              "End of each month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "300-Minute Pack",
+              "$15 once",
+              "300 in total",
+              "One-time purchase",
+              "Never"
+            ],
+            "status": "working"
           }
         ]
       }
+    },
+    {
+      "id": "comparison",
+      "title": "Which plan fits",
+      "body": "The rows below are everything that differs between the plans.",
+      "table": {
+        "caption": "Free, Pro, Studio and the pack, compared",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "300-Minute Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$12/mo or $120/yr",
+              "$29/mo or $290/yr"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Cloud source minutes",
+              "None",
+              "300 a month",
+              "1000 a month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Runs on",
+              "Your device",
+              "Our servers",
+              "Our servers"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sign-up",
+              "None",
+              "At checkout",
+              "At checkout"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "First-month offer",
+              "Not applicable",
+              "$6, new customers only",
+              "Not applicable"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Unused minutes",
+              "Not applicable",
+              "Reset monthly",
+              "Reset monthly"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How paying, cancelling and refunds work here. Each answer stands on its own."
     }
   ],
   "faq": [
     {
-      "question": "Are the cloud minutes counted by video length?",
-      "answer": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted."
+      "question": "How does billing work if I subscribe?",
+      "answer": "Pro and Studio renew automatically each month or year until you cancel. Pro has a first-month price of $6 for new customers, then $12 a month. Yearly plans are billed once: $120 for Pro, $290 for Studio."
     },
     {
-      "question": "What happens when this month's minutes run out?",
-      "answer": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, and the allowance restores itself at the start of the next billing period."
+      "question": "Can I cancel, and what happens to my minutes?",
+      "answer": "Yes, cancel anytime. Your plan and its minutes stay active to the end of the period you have paid for, and it does not renew after that. Full terms are on the [refund and cancellation page](/refund/)."
     },
     {
-      "question": "What are the rules on the $4 first month?",
-      "answer": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer."
+      "question": "What if I only need cloud minutes once?",
+      "answer": "Buy the 300-Minute Pack for $15. It is a one-time purchase with no subscription, and the minutes never expire, so you can spend them across several projects over months."
     },
     {
-      "question": "Can I cancel at any time?",
-      "answer": "Yes. Sign in, then use Manage subscription in the account menu at the top right of any page (or the Manage or cancel link beside the plans here): it opens the payment provider's billing portal, where the subscription ends in one click. You keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like."
+      "question": "Do I have to pay to try the clipper?",
+      "answer": "No. The clipper is free on your own device with no sign-up and no watermark, and no card is asked for. Payment only comes in if you choose cloud source minutes. See the [free, no watermark page](/free-no-watermark/) for what that includes."
     },
     {
-      "question": "How do I get a refund?",
-      "answer": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the [refund policy](/refund/); for questions, use the [contact page](/contact/) with your order number and plan."
+      "question": "What happens when my monthly minutes run out?",
+      "answer": "You will see an honest message, never a broken export. You can move up to Studio, buy a 300-Minute Pack, or keep clipping free on your own device until the next month brings your allowance back."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "ClippingAI",
+    "brand": {
+      "@type": "Brand",
+      "name": "ClippingAI"
+    },
+    "description": "AI video clipper: free on your own device, cloud processing from $15 for 300 source minutes.",
+    "offers": [
       {
-        "@type": "Product",
-        "name": "ClippingAI Pro",
-        "description": "Cloud transcription lane for the AI video clipper: 300 cloud transcription minutes a month, 2 concurrent jobs, 1080p export and matching .srt files.",
-        "brand": { "@type": "Brand", "name": "ClippingAI" },
-        "offers": {
-          "@type": "Offer",
-          "price": "9",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "category": "SoftwareSubscription"
-        }
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "12.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
       },
       {
-        "@type": "Product",
-        "name": "ClippingAI Studio",
-        "description": "Team tier: 900 cloud transcription minutes a month, 4 concurrent jobs, 1080p export and matching .srt files.",
-        "brand": { "@type": "Brand", "name": "ClippingAI" },
-        "offers": {
-          "@type": "Offer",
-          "price": "19",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "category": "SoftwareSubscription"
-        }
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "120.00",
+        "priceCurrency": "USD",
+        "category": "yearly subscription"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Are the cloud minutes counted by video length?", "acceptedAnswer": { "@type": "Answer", "text": "By the audio duration sent to cloud transcription — a 20-minute source uses 20 minutes. On-device transcription never touches the allowance and is never counted." } },
-          { "@type": "Question", "name": "What happens when this month's minutes run out?", "acceptedAnswer": { "@type": "Answer", "text": "The cloud lane stops accepting new jobs for the rest of the month. On-device transcription, scoring and 720p export keep working, and the allowance restores itself at the start of the next billing period." } },
-          { "@type": "Question", "name": "What are the rules on the $4 first month?", "acceptedAnswer": { "@type": "Answer", "text": "New Pro customers pay $4 for the first month, then $9/mo from month two. Once per customer — cancelling and resubscribing does not bring it back. Studio has no first-month offer." } },
-          { "@type": "Question", "name": "Can I cancel at any time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Sign in, then use Manage subscription in the account menu at the top right of any page: it opens the payment provider's billing portal, where the subscription ends in one click. You keep access for the rest of the paid period, nothing is charged after it ends, and you can resubscribe whenever you like." } },
-          { "@type": "Question", "name": "How do I get a refund?", "acceptedAnswer": { "@type": "Answer", "text": "A digital service cannot be refunded in full once cloud minutes have been consumed. Unused portions and post-cancellation settlement follow the refund policy; for questions, use the contact page with your order number and plan." } }
-        ]
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "290.00",
+        "priceCurrency": "USD",
+        "category": "yearly subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "300-Minute Pack",
+        "price": "15.00",
+        "priceCurrency": "USD",
+        "category": "one-time pack"
       }
     ]
   }

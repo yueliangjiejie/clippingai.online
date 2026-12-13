@@ -1,160 +1,196 @@
 {
-  "title": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
-  "description": "Clip a long video into 9:16 vertical shorts in your browser: on-device transcription with timecodes, segment scoring and watermark-free 720p export. Free, no sign-up.",
-  "h1": "AI Video Clipper: Turn Long Videos into Free Vertical Clips",
-  "heroText": "Bring in a talk, interview or podcast of 20 minutes or more. The clipper transcribes it on your device with sentence timecodes, scores each candidate segment with a written reason, and hands you 5–10 finished 9:16 clips in a suggested publish order. Free, no sign-up — the file never leaves your machine.",
+  "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
+  "description": "A free AI video clipper that turns long videos into 9:16 vertical shorts in your browser: highlight scoring, speaker tracking, captions, watermark-free MP4. Nothing uploaded.",
+  "h1": "AI Video Clipper",
+  "heroText": "ClippingAI is a browser-based AI video clipper for the job people call long video to shorts: drop in an interview, an online course or a live stream replay, and it finds the strongest moments, reframes each to 9:16 with speaker tracking, burns in captions and exports a watermark-free MP4. It is [free online clipping](/free-no-watermark/) that runs on your own device, so your file is never uploaded, and no sign-up is needed to start.",
   "ctas": [
-    { "label": "Start clipping free", "href": "#tool" },
-    { "label": "See pricing", "href": "/pricing/" }
+    {
+      "label": "Clip a video now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "Four steps to finished clips",
-      "body": "One path from file to finished clips — go back and re-pick at any time. Full walkthrough with real exports: the [step-by-step guide](/free-no-watermark/).",
-      "steps": [
+      "id": "tool",
+      "title": "What you get from one long video",
+      "body": "One upload in, several publish-ready clips out. The tool reads the whole recording, then hands you a ranked list of moments with a score each, so you pick by merit instead of scrubbing the timeline.",
+      "items": [
         {
-          "title": "1. Pick your long video",
-          "body": "Choose a video or audio file on your own machine — the free tier decodes it in your browser, and the file never leaves the device."
+          "title": "Highlight detection",
+          "body": "Each candidate moment is scored on how well it stands alone: a complete thought, a hook in the first seconds, a payoff at the end. You see the score before you commit."
         },
         {
-          "title": "2. On-device transcription with sentence timecodes",
-          "body": "In-browser speech recognition turns it into a sentence-by-sentence transcript, with a progress and remaining-time estimate as it runs.",
-          "points": [
-            "Start and end timecodes to 0.1 s for every sentence"
-          ]
+          "title": "9:16 vertical clips",
+          "body": "Every clip you export is framed for shorts platforms. A wide talking-head recording becomes a vertical video with the speaker kept in frame."
         },
         {
-          "title": "3. Scored 0–25 on four factors, with a reason for each pick",
-          "body": "Each candidate is scored 0–25 on four factors, for a 0–100 composite — with a written pick reason and timecodes, ranked highest to lowest.",
-          "points": [
-            "Opening hook",
-            "Information density",
-            "Complete expression",
-            "Emotional peak"
-          ]
+          "title": "Burned-in captions",
+          "body": "Captions are rendered into the video itself, so the clip reads correctly in feeds where sound starts muted. No caption editor pass afterwards."
         },
         {
-          "title": "4. Vertical crop, subtitles and watermark-free export",
-          "body": "The 9:16 crop track follows the face or main subject; original and vertical previews sit side by side for fine-tuning and reordering. Each clip exports as:",
-          "points": [
-            "A watermark-free MP4 (explicit \"AI-generated\" notice in the first 2 s, implicit notice in metadata)",
-            "A sentence-level .srt",
-            "A clip-manifest JSON of scores, reasons and timecodes",
-            "Full details in the [step-by-step guide](/free-no-watermark/)."
-          ]
+          "title": "Watermark-free MP4 export",
+          "body": "The free export carries no watermark, no expiry on the download and no sign-up. The file is a finished MP4, ready to post. See the [full comparison with the paid tools](/opus-clip-alternatives/) for how watermark and upload policies differ."
         }
       ]
     },
     {
-      "id": "free-vs-cloud",
-      "title": "Free on-device vs paid cloud transcription",
-      "body": "The free tier runs the whole flow on your device — the site spends nothing on your clips. Cloud transcription swaps in a stronger, faster speech-recognition model and is sold by the minute.",
-      "table": {
-        "caption": "Free on-device lane vs paid cloud transcription lane",
-        "columns": ["", "Free (on-device)", "Cloud transcription (paid tiers)"],
-        "lastCheckedAt": "2026-12-02",
-        "rows": [
-          {
-            "cells": ["Where the work runs", "Free results are produced on your own device; the file never leaves your machine", "Every cloud transcription sends your input to our servers"],
-            "recordKey": "upload"
-          },
-          {
-            "cells": ["Transcription model", "A local model in your own browser; wait time depends on your machine", "A stronger, faster cloud model with steadier punctuation"],
-            "recordKey": "model"
-          },
-          {
-            "cells": ["How it is billed", "Free — no cloud minutes used", "Metered against your monthly cloud transcription minutes"],
-            "recordKey": "billing"
-          },
-          {
-            "cells": ["When to use it", "You want to see the result first, or the file should stay on your device", "The material is long and you publish several clips a week"],
-            "recordKey": "when"
-          },
-          {
-            "cells": ["Exported video", "720p watermark-free MP4", "1080p watermark-free MP4"],
-            "recordKey": "export"
-          }
-        ]
-      }
+      "id": "how-it-works",
+      "title": "From long video to shorts in four steps",
+      "body": "The whole pipeline runs in your browser, on your machine, in one session.",
+      "steps": [
+        {
+          "title": "1. Add your video",
+          "body": "Drop in your own recording, up to the formats your browser plays: an interview, a course module, a webinar, a stream replay. Nothing leaves your device at this step or any other."
+        },
+        {
+          "title": "2. Wait for the transcript",
+          "body": "The tool transcribes the audio on your device and marks where sentences start and end. On a laptop this takes a few minutes for an hour of footage; the [paid plans](/pricing/) run the same step on a faster cloud engine when you need it."
+        },
+        {
+          "title": "3. Review the ranked highlights",
+          "body": "You get a scored list of candidate clips. Preview any of them, then keep the ones that work and discard the rest."
+        },
+        {
+          "title": "4. Reframe, caption, export",
+          "body": "Each kept clip is reframed to 9:16 with speaker tracking, captions are burned in, and you export a watermark-free MP4. Repeat for every clip you kept in the same session."
+        }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What it does not do",
-      "body": "Knowing what you get — and what you don't — saves more time than any feature list. Deep detail lives on the [pricing](/pricing/) and [privacy policy](/privacy/) pages.",
-      "table": {
-        "caption": "What it does not do — and what happens instead",
-        "columns": ["It is not", "What happens instead"],
-        "rows": [
-          {
-            "cells": ["A multi-track timeline editor", "No tracks, transitions or colour grading — it picks the publish-worthy segments and makes them vertical; the fine cut stays in your editing software, with the clip-manifest JSON carrying straight over."]
-          },
-          {
-            "cells": ["An automatic publisher", "The clips, .srt files and manifests are files; where and when you upload is your call. It suggests a publish order, not automatic scheduling."]
-          },
-          {
-            "cells": ["Instant on-device transcription", "A 20-minute source usually takes a while to transcribe in-browser; output is 720p, and punctuation occasionally needs tidying in the subtitle timeline."]
-          },
-          {
-            "cells": ["A phone-first tool", "The local model is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."]
-          },
-          {
-            "cells": ["Sold without the AI notice", "The explicit and implicit AI-generated notices in exported files are kept — this site sells no stripped version. What gets labelled and where: the [privacy policy](/privacy/)."]
-          }
-        ]
-      }
+      "id": "video-repurposing",
+      "title": "Who clips with it",
+      "body": "Video repurposing means turning one long recording into a week of short posts, and the people who do it weekly are the ones this tool is built around.",
+      "items": [
+        {
+          "title": "Podcasters",
+          "body": "One episode becomes several short vertical clips, each standing alone, each captioned, so every episode feeds your shorts channel without an editing session."
+        },
+        {
+          "title": "Coaches and course creators",
+          "body": "A lesson or webinar yields clips you can post as teasers, with the strongest explanation picked out for you instead of chosen by guesswork."
+        },
+        {
+          "title": "Marketing teams",
+          "body": "A webinar recording becomes testimonial-style clips and talking-point shorts for social, cut from footage you already paid to produce."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Six answers people want before their first export, from cost and watermark to where the footage goes."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to use this AI video clipper?",
-      "answer": "No. Open a file on the home page and the whole flow — transcription, scoring, vertical crop and export — runs without an account or any usage counter. A sign-in is only needed for the paid cloud transcription lane, and it comes with the purchase."
+      "question": "Is it really free, and is there a watermark?",
+      "answer": "The browser tool is free with no watermark on the export and no expiry on your downloads, because the work happens on your own device and costs nothing to run. What is paid: faster cloud transcription and large batch jobs, billed per output clip — the number of clips produced — as stated on the pricing page. The free path is a complete clipper, not a demo."
     },
     {
-      "question": "Is my video uploaded?",
-      "answer": "Free results are produced on your own device; the file never leaves the machine and is cleared when you close the tab. Cloud transcription is a separate paid lane: it sends your input to our servers, is billed by audio minutes, and is sold only with the paid tiers."
+      "question": "What videos can I clip, and what do I get back?",
+      "answer": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back 9:16 vertical MP4 clips with burned-in captions, watermark-free."
     },
     {
-      "question": "Can I still use a low-scoring clip?",
-      "answer": "Yes. The score only sets the order — it never blocks an export. The more specific the pick reason, the easier it is to judge whether a low-scoring clip is worth keeping as a backup, which is why each score carries timecodes."
+      "question": "How does speaker tracking work?",
+      "answer": "A long recording is usually filmed wide, with one or more people in frame. When a clip is reframed to vertical, speaker tracking follows whoever is talking at that moment and keeps them centred, so the vertical crop does not cut the wrong person out. It runs on your device as part of the same export."
     },
     {
-      "question": "Do the exported clips have a watermark?",
-      "answer": "No watermark. Exported files keep the explicit AI-generated notice, and this site does not offer a version with the notice removed."
+      "question": "Where does my footage go?",
+      "answer": "Nowhere, on the free path. Transcription, scoring, reframing and export all run in your browser, and your file is never uploaded. Your input reaches a server only when you buy a paid plan and its faster cloud transcription is what you chose. The [architecture page](/architecture/) explains exactly what moves and what stays, and the [privacy policy](/privacy/) is the legal version of the same promise."
     },
     {
-      "question": "What does cloud scoring mean?",
-      "answer": "Scoring always happens on your own device. \"Cloud\" refers to the transcription: the audio is transcribed first, then returns to your browser, where the same four factors score it. Scores, reasons and timecodes stay verifiable line by line, and you can re-pick afterwards."
+      "question": "How does this compare with Opus Clip?",
+      "answer": "Opus Clip is a cloud tool: its free tier adds a watermark and downloads expire after 3 days, and paid plans start around $15 a month (as of 6 Dec 2026, from [Opus Clip's pricing page](https://www.opus.pro/pricing)). ClippingAI's free tier runs locally with no watermark and no expiry, while its paid plans sell speed and batch volume. The [full comparison page](/opus-clip-alternatives/) lines up watermark, upload and price side by side."
     },
     {
-      "question": "Which clip should I publish first?",
-      "answer": "The order ranked by composite score is the suggested publish order. It is only a suggestion: adjust it to your own posting rhythm in the manifest JSON, and move a high-scoring clip that repeats an earlier topic further back. Scores, reasons and timecodes travel together in the manifest."
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No install: the clipper opens in a current desktop browser such as Chrome or Edge, and you can run it and see scored results without an account. You do need to log in at the download and save point, so saving an exported clip requires an account even on the free path. A paid plan is what buys the faster cloud transcription. If the tool cannot play a format, converting the file first on your own machine is the honest fix."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
+        "@id": "https://clippingai.online/#app",
         "name": "ClippingAI",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
+        "url": "https://clippingai.online/",
+        "description": "Browser-based AI video clipper that turns long videos into 9:16 vertical shorts with highlight scoring, speaker tracking, burned-in captions and watermark-free MP4 export on the visitor's own device.",
         "offers": [
-          { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
-          { "@type": "Offer", "price": "9", "priceCurrency": "USD", "name": "Pro" },
-          { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Studio" }
-        ],
-        "description": "AI video clipper for long videos: on-device transcription with sentence timecodes, four-factor segment scoring, 9:16 vertical crop, subtitle export. Free tier watermark-free; paid tiers add cloud transcription minutes."
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free browser clipping with watermark-free exports"
+          },
+          {
+            "@type": "Offer",
+            "price": "12",
+            "priceCurrency": "USD",
+            "description": "Pro plan, 300 source minutes a month"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
+        "@id": "https://clippingai.online/#faq",
         "mainEntity": [
-          { "@type": "Question", "name": "Do I need an account to use this AI video clipper?", "acceptedAnswer": { "@type": "Answer", "text": "No. Open a file on the home page and the whole flow — transcription, scoring, vertical crop and export — runs without an account or any usage counter. A sign-in is only needed for the paid cloud transcription lane, and it comes with the purchase." } },
-          { "@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "Free results are produced on your own device; the file never leaves the machine and is cleared when you close the tab. Cloud transcription is a separate paid lane: it sends your input to our servers, is billed by audio minutes, and is sold only with the paid tiers." } },
-          { "@type": "Question", "name": "Can I still use a low-scoring clip?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The score only sets the order — it never blocks an export. The more specific the pick reason, the easier it is to judge whether a low-scoring clip is worth keeping as a backup." } },
-          { "@type": "Question", "name": "Do the exported clips have a watermark?", "acceptedAnswer": { "@type": "Answer", "text": "No watermark. Exported files keep the explicit AI-generated notice, and this site does not offer a version with the notice removed." } },
-          { "@type": "Question", "name": "What does cloud scoring mean?", "acceptedAnswer": { "@type": "Answer", "text": "Scoring always happens on your own device. Cloud refers to the transcription: the audio is transcribed first, then returns to your browser, where the same four factors score it." } },
-          { "@type": "Question", "name": "Which clip should I publish first?", "acceptedAnswer": { "@type": "Answer", "text": "The order ranked by composite score is the suggested publish order. It is only a suggestion: adjust it in the manifest JSON and move a high-scoring clip that repeats an earlier topic further back." } }
+          {
+            "@type": "Question",
+            "name": "Is it really free, and is there a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The browser tool is free with no watermark on the export and no expiry on your downloads, because the work happens on your own device and costs nothing to run. What is paid: faster cloud transcription and large batch jobs, billed per output clip — the number of clips produced — as stated on the pricing page. The free path is a complete clipper, not a demo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What videos can I clip, and what do I get back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back 9:16 vertical MP4 clips with burned-in captions, watermark-free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does speaker tracking work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A long recording is usually filmed wide, with one or more people in frame. When a clip is reframed to vertical, speaker tracking follows whoever is talking at that moment and keeps them centred, so the vertical crop does not cut the wrong person out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my footage go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere, on the free path. Transcription, scoring, reframing and export all run in your browser, and your file is never uploaded. Your input reaches a server only when you buy a paid plan and choose its faster cloud transcription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this compare with Opus Clip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Opus Clip is a cloud tool: its free tier adds a watermark and downloads expire after 3 days, and paid plans start around $15 a month. ClippingAI's free tier runs locally with no watermark and no expiry, while its paid plans sell speed and batch volume."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No install: the clipper opens in a current desktop browser such as Chrome or Edge, and you can run it and see scored results without an account. You do need to log in at the download and save point, so saving an exported clip requires an account even on the free path. A paid plan is what buys the faster cloud transcription. If the tool cannot play a format, converting the file first on your own machine is the honest fix."
+            }
+          }
         ]
       }
     ]
