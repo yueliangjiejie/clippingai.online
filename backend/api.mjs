@@ -37,7 +37,7 @@ export const PLANS = [
   {
     id: "pro-monthly",
     name: "Pro (monthly)",
-    price_usd: 9,
+    price_usd: 12,
     period: "month",
     billing: "monthly",
     entitlements: {
@@ -54,9 +54,9 @@ export const PLANS = [
   {
     id: "pro-yearly",
     name: "Pro (yearly)",
-    price_usd: 90,
+    price_usd: 120,
     period: "year",
-    monthly_usd: 7.5,
+    monthly_usd: 10,
     billing: "yearly",
     entitlements: {
       local_pipeline: "unlimited",
@@ -72,12 +72,12 @@ export const PLANS = [
   {
     id: "studio-monthly",
     name: "Studio (monthly)",
-    price_usd: 19,
+    price_usd: 29,
     period: "month",
     billing: "monthly",
     entitlements: {
       local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 900,
+      cloud_transcribe_minutes: 1000,
       concurrency: 4,
       export_resolution: "1080p",
       export_watermark: false,
@@ -89,13 +89,13 @@ export const PLANS = [
   {
     id: "studio-yearly",
     name: "Studio (yearly)",
-    price_usd: 190,
+    price_usd: 290,
     period: "year",
-    monthly_usd: 15.83,
+    monthly_usd: 24.17,
     billing: "yearly",
     entitlements: {
       local_pipeline: "unlimited",
-      cloud_transcribe_minutes: 900,
+      cloud_transcribe_minutes: 1000,
       concurrency: 4,
       export_resolution: "1080p",
       export_watermark: false,

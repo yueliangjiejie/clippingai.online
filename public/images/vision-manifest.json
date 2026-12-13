@@ -1,7 +1,73 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T11:16:23.693Z",
+  "updatedAt": "2026-12-06T12:49:16.334Z",
   "assets": {
+    "/images/clips-editing-timeline.png": {
+      "path": "/images/clips-editing-timeline.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181519",
+        "#07050b",
+        "#130e12",
+        "#242021",
+        "#221e1d"
+      ],
+      "contentDescription": "Close-up of a video editing software interface at an angle, showing a dark preview monitor, timecode readout, and colored timeline tracks with audio waveforms.",
+      "subjectTags": [
+        "video editing",
+        "timeline",
+        "software",
+        "screen",
+        "workspace"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "some",
+      "qualityScore": 65,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T12:49:16.334Z",
+      "sourceEtag": "a4b2eadbf0afd6725bdf078589e696f4"
+    },
+    "/images/contact-studio.png": {
+      "path": "/images/contact-studio.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#868889",
+        "#787877",
+        "#959799",
+        "#7a7e82",
+        "#9da1a7"
+      ],
+      "contentDescription": "Several black podcast microphones on desk stands and boom arms arranged on a light wooden table, with grey curtains and a yellow chair in the background.",
+      "subjectTags": [
+        "microphone",
+        "podcast",
+        "studio",
+        "audio",
+        "equipment"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T12:49:16.334Z",
+      "sourceEtag": "1c5f4031a92dbd5e97e990bdb0001194"
+    },
     "/images/home-workbench-hero.png": {
       "path": "/images/home-workbench-hero.png",
       "width": 1880,
@@ -113,9 +179,43 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-30T11:16:23.693Z",
       "sourceEtag": "cf76d7d48d67c2c4a183569bd12d8661"
+    },
+    "/images/pricing-laptop-review.png": {
+      "path": "/images/pricing-laptop-review.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#261805",
+        "#171203",
+        "#050d02",
+        "#361c06",
+        "#643719"
+      ],
+      "contentDescription": "A sticker-covered laptop on a dark wooden desk at night, lit by an angled desk lamp, with books, notebooks, and shelves blurred in warm background light.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "night",
+        "lamp",
+        "workspace",
+        "cozy"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T12:49:16.334Z",
+      "sourceEtag": "46b5d1b17cd5d3965bbe335d8438a6e4"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-11-30T11:16:23.693Z"
+    "lastVlmSuccessAt": "2026-12-06T12:49:16.334Z"
   }
 }

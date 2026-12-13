@@ -6,13 +6,10 @@ import StudioBench from "./StudioBench";
 import type { PageProps } from "./page-props";
 
 /**
- * The home page is the product. One grid holds the first screen: the headline
- * branch (7) and the 21:9 launch photo (5) share the top edge, the lede sits
- * under the headline, and the workbench card runs the full width beneath them.
- * On a phone the same grid reflows to headline → workbench → lede → photo, so
- * the tool's first action lands inside the first screen, not under the photo.
- * The approved copy follows on the paper band in the order content.home.json
- * gives it.
+ * The home page is the product. The first screen is one compact headline line
+ * and the workbench card itself (the tool is the display); the lede and its
+ * links sit under the tool, and the approved copy follows on the band in the
+ * order content.home.json gives it, ending on an action back to the tool.
  */
 export default function HomePage({ route, content, config }: PageProps) {
   const strings = uiStringsFor(config.language);
@@ -28,18 +25,6 @@ export default function HomePage({ route, content, config }: PageProps) {
               {content.h1 ?? content.title}
             </h1>
           </div>
-
-          <figure className="hero-figure">
-            <img
-              src="/images/home-workbench-hero.png"
-              alt="At night an editor sits at a dark desk: the monitor shows a timeline-based editing interface, a laptop beside it shows indoor footage, and a desk lamp lights the tabletop."
-              width={1880}
-              height={1106}
-            />
-            <figcaption className="hero-cap">
-              A late-night workbench: timeline, reframing and the finished clip all happen in one sitting.
-            </figcaption>
-          </figure>
 
           <div className="home-tool" id="workbench">
             <StudioBench strings={strings} />
@@ -67,6 +52,9 @@ export default function HomePage({ route, content, config }: PageProps) {
           <div className="wrap">
             <PageSections sections={content.sections} />
             <PageFaq faq={content.faq} />
+            <p className="pg-closing">
+              <a href="#workbench">Clip another video</a>
+            </p>
           </div>
         </div>
       </main>

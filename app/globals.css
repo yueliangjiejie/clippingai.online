@@ -3,7 +3,7 @@
 /* Token values for the pages that render Tailwind alias utilities directly
    (the legal and contact pages). Same palette as recipe-styles.ts. */
 :root {
-  --background: #1b3b5f;
+  --background: #f5c84b;
   --surface: #234a74;
   --surface-alt: #2a5482;
   --text: #f4f1e8;
@@ -69,8 +69,8 @@
    ground the page sits on. Prefix pg-: the workbench owns the tool classes. */
 
 .pg-paper {
-  background: #f4f7fa;
-  color: #0e2033;
+  background: #1f446a;
+  color: #f4f1e8;
   padding-block: clamp(40px, 6vw, 72px);
 }
 .pg-paper + .pg-paper {
@@ -89,7 +89,7 @@
   font-size: 17px;
   line-height: 1.65;
   text-wrap: pretty;
-  color: #24405c;
+  color: #d7e0ea;
 }
 
 .pg-sections {
@@ -110,7 +110,7 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  color: #0e2033;
+  color: #f4f1e8;
 }
 .pg-sec-head h2 + .pg-sec-lede {
   margin-top: 10px;
@@ -126,7 +126,7 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 .pg-cards li {
-  background: #ffffff;
+  background: #234a74;
   border-radius: 12px;
   padding: 18px 20px 20px;
 }
@@ -134,13 +134,13 @@
   margin: 0 0 6px;
   font-size: 17px;
   line-height: 1.35;
-  color: #0e2033;
+  color: #f4f1e8;
 }
 .pg-cards p {
   margin: 0;
   font-size: 16px;
   line-height: 1.6;
-  color: #24405c;
+  color: #d7e0ea;
   text-wrap: pretty;
 }
 
@@ -167,8 +167,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #1b3b5f;
-  color: #ffffff;
+  background: #f5c84b;
+  color: #234a74;
   font-size: 14px;
   font-weight: 600;
   line-height: 26px;
@@ -179,13 +179,13 @@
   margin: 0 0 4px;
   font-size: 17px;
   line-height: 1.35;
-  color: #0e2033;
+  color: #f4f1e8;
 }
 .pg-steps p {
   margin: 0;
   font-size: 16px;
   line-height: 1.6;
-  color: #24405c;
+  color: #d7e0ea;
   text-wrap: pretty;
 }
 
@@ -198,7 +198,7 @@
 }
 .pg-tablebox {
   overflow-x: auto;
-  background: #ffffff;
+  background: #234a74;
   border-radius: 12px;
 }
 .pg-table {
@@ -214,12 +214,12 @@
   text-align: left;
   padding: 14px 16px 10px;
   font-weight: 600;
-  color: #0e2033;
+  color: #f4f1e8;
   font-size: 16px;
 }
 .pg-table thead th {
-  background: #e4ebf2;
-  color: #0e2033;
+  background: #2a5482;
+  color: #f4f1e8;
   text-align: left;
   font-weight: 600;
   padding: 11px 16px;
@@ -230,11 +230,11 @@
   padding: 12px 16px;
   text-align: left;
   vertical-align: top;
-  color: #24405c;
-  border-bottom: 1px solid #dce5ee;
+  color: #d7e0ea;
+  border-bottom: 1px solid #3a628c;
 }
 .pg-table tbody th {
-  color: #0e2033;
+  color: #f4f1e8;
   font-weight: 600;
   min-width: 190px;
 }
@@ -243,12 +243,12 @@
   border-bottom: 0;
 }
 .pg-table a {
-  color: #1b3b5f;
+  color: #f5c84b;
   text-underline-offset: 3px;
 }
 .pg-checked {
   font-size: 13.5px;
-  color: #4a6076;
+  color: #b9c7d6;
 }
 
 .pg-figure {
@@ -262,12 +262,12 @@
   width: 100%;
   height: auto;
   border-radius: 12px;
-  background: #e4ebf2;
+  background: #2a5482;
 }
 .pg-figure figcaption {
   font-size: 13.5px;
   line-height: 1.5;
-  color: #4a6076;
+  color: #b9c7d6;
   max-width: 72ch;
 }
 .pg-video video {
@@ -286,7 +286,7 @@
   max-width: 880px;
 }
 .pg-faq-item {
-  background: #ffffff;
+  background: #234a74;
   border-radius: 12px;
 }
 .pg-faq-item summary {
@@ -294,7 +294,7 @@
   padding: 16px 20px;
   font-size: 16.5px;
   font-weight: 600;
-  color: #0e2033;
+  color: #f4f1e8;
   list-style: none;
   display: flex;
   gap: 12px;
@@ -306,7 +306,7 @@
 }
 .pg-faq-item summary::before {
   content: "+";
-  color: #1b3b5f;
+  color: #f5c84b;
   font-weight: 700;
   flex: none;
 }
@@ -314,7 +314,7 @@
   content: "–";
 }
 .pg-faq-item summary:focus-visible {
-  outline: 3px solid #1b3b5f;
+  outline: 3px solid #f5c84b;
   outline-offset: 2px;
   border-radius: 12px;
 }
@@ -323,12 +323,12 @@
   padding: 0 20px 18px 44px;
   font-size: 16px;
   line-height: 1.65;
-  color: #24405c;
+  color: #d7e0ea;
   max-width: 68ch;
   text-wrap: pretty;
 }
 .pg-faq-item p a {
-  color: #1b3b5f;
+  color: #f5c84b;
 }
 
 /* The first screen of a page that carries the tool: the title column and the

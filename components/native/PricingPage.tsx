@@ -55,7 +55,13 @@ export default function PricingPage({ route, content, config }: PageProps) {
                     bodies={Object.fromEntries(
                       (section.items ?? []).map((plan) => {
                         const name = (plan.title ?? "").split(" · ")[0]?.trim() ?? "";
-                        const id = /pro/i.test(name) ? "pro" : /studio/i.test(name) ? "studio" : "free";
+                        const id = /pack|credit|minute/i.test(name)
+                          ? "credits-300"
+                          : /studio/i.test(name)
+                            ? "studio"
+                            : /pro/i.test(name)
+                              ? "pro"
+                              : "free";
                         return [id, plan.body];
                       })
                     )}

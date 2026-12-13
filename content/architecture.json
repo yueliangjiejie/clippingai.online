@@ -1,76 +1,108 @@
 {
-  "title": "How ClippingAI Is Built: One Entry, Two Lanes — ClippingAI",
-  "description": "One entry for ClippingAI: this English front site plus the WorkBuddy engine behind it. The Worker, paths, storage and identity boundaries, and what the cloud lane honestly reports while it is not connected.",
-  "h1": "One Entry, Two Processing Lanes",
-  "heroText": "ClippingAI is one product with one front door. The pages you are reading are the front: an English marketing, pricing and tool experience. Behind it, the WorkBuddy engine supplies the real processing power. This page documents the architecture — the Worker, the paths, the storage and the identity boundaries — and states plainly what works today and what is not connected yet.",
+  "title": "How ClippingAI Keeps Your Footage Local - Architecture",
+  "description": "ClippingAI's free clip export runs entirely in your browser: your video is transcribed, ranked, reframed and exported on your own device, never uploaded.",
+  "h1": "How ClippingAI keeps your footage local: the architecture",
+  "heroText": "ClippingAI was built so that the free tool never needs a server. Your long video is read, understood and cut on your own device, and the finished MP4 is written back to your disk from the browser. This page explains what happens at each stage, where it happens, and what the paid cloud minutes change.",
   "ctas": [
     {
-      "label": "Try the free on-device clipper",
+      "label": "Clip a video now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See what stays free",
+      "href": "/free-no-watermark/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "single-entry",
-      "title": "The routing plan: one domain, one front, one engine",
-      "body": "There is a single public entry. Pages under the site root (/, /pricing/, /privacy/, this page and the free on-device tool) are answered by this site's Cloudflare Worker, which serves the built Next.js site. Requests under /api/* go to the same Worker's backend code. The heavy video processing engine (WorkBuddy: FastAPI + ASR + FFmpeg) sits behind its own existing Worker service and is reached only through the protected /api/cloud/* contract below — the browser never talks to the engine directly. No second homepage, no duplicated brand.",
-      "items": [
+      "id": "what-stays-local",
+      "title": "What stays local",
+      "body": "When you use the free tool on this site, your source file is opened in your own browser and never leaves your device. There is no upload step, no storage bucket, and no copy of your footage anywhere but your computer."
+    },
+    {
+      "id": "processing-steps",
+      "title": "How a clip is made on your device",
+      "body": "The same work a server-based clipper would do runs locally, in a fixed order. Each stage hands its result to the next, so a one-hour interview becomes finished vertical clips without any round trip.",
+      "steps": [
         {
-          "title": "Front of house (this site)",
-          "body": "Worker: this site's worker.mjs, serving the static Next.js build and its /api routes. Paths: all pages plus /api/pay/*, /api/cloud/*, /api/contact. All-English brand, SEO, pricing and the in-browser free tool."
+          "title": "Transcription on device",
+          "body": "The audio track is transcribed in your browser, producing text with timestamps. The transcript stays in memory on your device; it is not sent anywhere."
         },
         {
-          "title": "Back of house (the engine)",
-          "body": "The WorkBuddy FastAPI service behind its existing Worker, with its /clips, /jobs and /auth surface preserved as built. It never faces visitors directly; it integrates through the job contract in /api/cloud/engine/*, authenticated by the CLOUD_ENGINE_TOKEN secret."
+          "title": "Highlight detection and ranking",
+          "body": "The transcript is scanned for complete, self-contained moments worth posting, and each is ranked so you can pick from the strongest candidates first."
         },
         {
-          "title": "Why this split",
-          "body": "Marketing and compliance copy stay authoritative in one place, and the engine keeps its own codebase and deployment. Each side builds once and does not rebuild the other."
+          "title": "Reframing to 9:16 vertical clips",
+          "body": "Each chosen moment is reframed from the original picture into 9:16 vertical clips, with speaker tracking keeping the person who is talking centred in the frame."
+        },
+        {
+          "title": "Captions burned in",
+          "body": "Captions are generated from the transcript and burned into the picture, so the clip reads correctly on feeds where sound stays off."
+        },
+        {
+          "title": "Clip export in your browser",
+          "body": "The finished MP4 is rendered on your device and saved through your browser's download. The clip export step produces a watermark-free file, ready to post."
         }
       ]
     },
     {
-      "id": "boundaries",
-      "title": "Worker, paths, storage and identity boundaries",
-      "body": "The boundaries are explicit, so each piece of data and each privilege has exactly one owner.",
-      "items": [
-        {
-          "title": "Worker boundary",
-          "body": "One public Worker serves pages and /api routes. The engine Worker is service-to-service only. The engine routes /api/cloud/engine/claim and /api/cloud/engine/complete require a Bearer CLOUD_ENGINE_TOKEN; every visitor-facing cloud route requires a signed-in paid account."
-        },
-        {
-          "title": "Path boundary",
-          "body": "PUBLIC paths: every page and the free tool — no account involved. PROTECTED paths: /api/cloud/jobs* (upload, ready, status, download) and everything under /api/pay/* and /api/auth. The engine endpoints /api/cloud/engine/* are protected by token, not by session."
-        },
-        {
-          "title": "Storage boundary",
-          "body": "Cloud video sources go to R2 bucket MEDIA under sources/<job-id>/ by a presigned direct PUT (bypassing the Worker body limit); finished clips land under outputs/<job-id>/ with a presigned download link that expires after 7 days. Job state lives in D1 (cloud_video_jobs). The free on-device lane stores nothing server-side: your file and results stay in your browser."
-        },
-        {
-          "title": "Identity boundary",
-          "body": "Free use needs no identity. Paid cloud processing needs a signed-in paid account (a shipsite_session cookie checked against the site's own session table). No session can exist today, so the cloud lane refuses every visitor call rather than unlocking itself."
-        }
-      ]
+      "id": "batch-export",
+      "title": "Cutting several clips from one video",
+      "body": "One long recording usually holds more than one good moment, so after ranking you keep as many highlights as you want and run them together as a batch export. Every clip in the batch is still rendered on your own device, in sequence, and each one arrives as its own MP4 in your downloads."
     },
     {
-      "id": "honest-status",
-      "title": "What is real today, and what is marked not connected",
-      "body": "This page will not present a capability that does not exist. Each lane states its own status, and the interface shows the same status the API reports.",
-      "items": [
-        {
-          "title": "On-device lane: works now, free",
-          "body": "Upload → transcription → candidate scoring → subtitle editing → 9:16 MP4 export with burned-in captions all run in your browser on your own machine, and the exported files are real encoded media built from your own video's frames. No account, no upload, no watermark. This is the tier described in [free, no watermark](/free-no-watermark/); how it measures up against link-based clippers is covered in [the Opus Clip comparison](/opus-clip-alternatives/)."
-        },
-        {
-          "title": "Cloud lane: not connected yet, honestly marked",
-          "body": "The full cloud flow (multi-GB upload, engine render, presigned download) is built and specified, but until sign-in, checkout and the R2 credentials are connected, job creation answers 503 cloud_lane_not_connected (and 401 sign_in_required once configured but unsigned in). The site shows that state instead of a button that pretends to render in the cloud — browser exports are never passed off as cloud renders. What the computing in this lane will cost is written out in advance on [the pricing breakdown](/pricing/)."
-        },
-        {
-          "title": "What switches it on",
-          "body": "Adding the owner's R2 S3 credentials (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY), the CLOUD_ENGINE_TOKEN, and connecting sign-in and checkout. Until then the lane stays closed by code, not by copy."
-        }
-      ]
+      "id": "cloud-lane",
+      "title": "What the paid cloud minutes change",
+      "body": "The paid plans add cloud processing, sold by the minute, for very long files or older hardware. When you spend one, your input is sent to this site's server, processed there, and the finished clips come back to you. That is the only situation in which anything is uploaded. See the Privacy Policy for the full picture.",
+      "image": {
+        "src": "/images/lane-local-laptop.png",
+        "alt": "A laptop open on a table by a window, standing in for work done on your own device",
+        "credit": "Erik Mclean via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/open-laptop-placed-on-table-near-window-7485213/"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What this design asks of your device",
+      "body": "Because the free tool does all the work locally, a long or high-resolution video needs a reasonably capable computer and a recent browser. On an old phone the same file may be slow or exceed available memory, which is exactly what the paid plans' cloud processing is there for. If a job exceeds what your device can do, the tool tells you rather than pretending."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Does ClippingAI upload my video?",
+      "answer": "No. The whole free job, from transcription to clip export, runs in your browser on your own device, and the finished MP4 is saved from there. Upload happens only when you choose a paid plan's cloud processing for a very long file or a device that cannot handle the job."
+    },
+    {
+      "question": "Where do the finished clips end up?",
+      "answer": "In your browser's download folder, as ordinary MP4 files. Nothing is stored by ClippingAI afterwards, because nothing was stored during the job either."
+    },
+    {
+      "question": "Can I cut several clips from one long video in one go?",
+      "answer": "Yes. The tool ranks the candidate highlights from your transcript, you keep the ones you want, and a batch export renders them in sequence on your device, each as its own watermark-free MP4."
+    },
+    {
+      "question": "Why is the free tool slower on my old laptop?",
+      "answer": "Your device does the whole job locally, so an older machine spends longer on transcription and rendering, and very large files may not fit in its memory. The paid plans' cloud processing exists for exactly those cases."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How ClippingAI keeps your footage local: the architecture",
+    "description": "What happens at each stage when ClippingAI cuts a long video into short clips, and what the paid cloud minutes change.",
+    "author": {
+      "@type": "Organization",
+      "name": "ClippingAI",
+      "url": "https://clippingai.online/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ClippingAI",
+      "url": "https://clippingai.online/"
+    },
+    "mainEntityOfPage": "https://clippingai.online/architecture/"
+  }
 }

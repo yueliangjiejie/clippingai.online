@@ -78,21 +78,21 @@ export default function NotFound() {
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
-      <body>
+      <body style={{ background: "#1B3B5F", color: "#D9E2EA", margin: 0, padding: "48px 24px", fontFamily: "system-ui, sans-serif" }}>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
             The brand link sits in a header, so a visitor can go on from it (shared/not-found-page.ts). */}
         <header>
-          <a href="/">{siteConfig.brandName}</a>
+          <a href="/" style={{ color: "#F5C84B", fontWeight: 700 }}>{siteConfig.brandName}</a>
         </header>
-        <main id="main">
-          <h1>{copy.heading}</h1>
+        <main id="main" style={{ maxWidth: "60ch", margin: "24px auto 0" }}>
+          <h1 style={{ color: "#F4F1E8", fontSize: "clamp(28px, 5vw, 40px)" }}>{copy.heading}</h1>
           <p>{copy.body}</p>
-          <p><a href="/">{copy.home}</a></p>
+          <p><a href="/" style={{ color: "#F5C84B" }}>{copy.home}</a></p>
           {siteConfig.nav.filter((item) => item.href !== "/").length > 0 ? (
             <nav aria-label={copy.heading}>
-              <ul>
+              <ul style={{ padding: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: "12px 20px" }}>
                 {siteConfig.nav.filter((item) => item.href !== "/").slice(0, 6).map((item) => (
-                  <li key={item.href}><a href={item.href}>{item.label}</a></li>
+                  <li key={item.href}><a href={item.href} style={{ color: "#8FC3D9" }}>{item.label}</a></li>
                 ))}
               </ul>
             </nav>
