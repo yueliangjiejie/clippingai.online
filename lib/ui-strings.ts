@@ -18,6 +18,8 @@ const EN: UiStrings = {
   footerTitle: "ClippingAI",
   footerNote:
     "The free tier runs entirely in your browser; nothing is uploaded. Paid cloud plans are not on sale yet — see the pricing page for details.",
+  freeStatusStrip:
+    "Free tier: everything runs in this browser. Nothing is uploaded. No sign-up, no watermark, exports never expire.",
   footerLegal: "Policies & contact",
   footPolicies: "Policies & privacy",
   footCredit: "Built with Shipsite",

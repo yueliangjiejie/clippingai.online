@@ -5,13 +5,11 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import CookiesPage from "./CookiesPage";
-import PricingPage from "./PricingPage";
-import PrivacyPage from "./PrivacyPage";
-import RefundPage from "./RefundPage";
-import TermsPage from "./TermsPage";
 import GuidePage from "./GuidePage";
+import ContactPage from "./ContactPage";
+import { DocPage } from "./DocPage";
+import FreeNoWatermarkPage from "./FreeNoWatermarkPage";
+import PricingPage from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -27,12 +25,12 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/architecture/": GuidePage,
   "/contact/": ContactPage,
-  "/cookies/": CookiesPage,
-  "/free-no-watermark/": GuidePage,
+  "/cookies/": DocPage,
+  "/free-no-watermark/": FreeNoWatermarkPage,
   "/opus-clip-alternatives/": GuidePage,
   "/pricing/": PricingPage,
-  "/privacy/": PrivacyPage,
-  "/refund/": RefundPage,
-  "/terms/": TermsPage,
+  "/privacy/": DocPage,
+  "/refund/": DocPage,
+  "/terms/": DocPage,
 };
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { uiStringsFor } from "../../lib/ui-strings";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ContactForm } from "./ContactForm";
 import { TableBlock } from "./PageBlocks";
 import type { PageProps } from "./page-props";
@@ -8,11 +9,8 @@ import type { PageProps } from "./page-props";
 /**
  * The contact page's job: get the visitor's question into the owner's inbox.
  * So the form is the first thing on the page, beside what to send and how soon
- * an answer comes; the approved copy follows it.
- *
- * This route draws its own chrome and copy blocks instead of the shared
- * SiteChrome/PageBlocks, which on a paid build would carry a buy control the
- * free-first launch must not show on /contact/.
+ * an answer comes; the approved copy follows it. The shared chrome serves
+ * every route, so the header and footer come from SiteChrome.
  */
 
 function renderCopy(text: string): ReactNode[] {
@@ -37,57 +35,6 @@ function renderCopy(text: string): ReactNode[] {
   });
 }
 
-function ContactHeader({ config, currentPath }: { config: PageProps["config"]; currentPath: PageProps["route"] }) {
-  return (
-    <header className="site-header bg-background text-foreground">
-      <div className="wrap">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:h-16 sm:flex-nowrap sm:gap-6 sm:py-0">
-          <a href="/" className="site-brand whitespace-nowrap text-lg font-semibold tracking-wide">
-            {config.brandName}
-          </a>
-          <nav aria-label="Main navigation" className="site-nav flex items-center gap-4">
-            {config.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="site-nav-link text-sm hover:opacity-90"
-                aria-current={item.href === currentPath.path ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="/"
-            className="site-start inline-flex h-12 items-center justify-center whitespace-nowrap rounded-control border-2 border-foreground px-3 text-sm font-medium text-foreground hover:opacity-90 sm:px-5"
-          >
-            Start clipping
-          </a>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function ContactFooter({ config }: { config: PageProps["config"] }) {
-  return (
-    <footer className="site-footer border-t border-line bg-background text-foreground">
-      <div className="wrap">
-        <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="site-footer-brand text-sm">{config.brandName}</p>
-          <nav aria-label="Footer navigation" className="site-footer-nav flex flex-wrap gap-4">
-            {config.nav.map((item) => (
-              <a key={item.href} href={item.href} className="site-footer-link text-sm hover:opacity-90">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function ContactPage({ content, config, route }: PageProps) {
   const strings = uiStringsFor();
   return (
@@ -98,7 +45,7 @@ export default function ContactPage({ content, config, route }: PageProps) {
       >
         Skip to main content
       </a>
-      <ContactHeader config={config} currentPath={route} />
+      <SiteHeader config={config} currentPath={route} />
       <main className="pg-doc" id="main">
         <div className="wrap">
           <div className="page-head">
@@ -143,7 +90,7 @@ export default function ContactPage({ content, config, route }: PageProps) {
           </div>
         </div>
       </main>
-      <ContactFooter config={config} />
+      <SiteFooter config={config} currentPath={route} />
     </div>
   );
 }
