@@ -13,7 +13,15 @@ type Cta = { label?: string; href?: string };
  */
 export default function GuidePage({ route, content, config }: PageProps) {
   const ctas = ((content as unknown as { ctas?: Cta[] }).ctas ?? []).filter((cta) => cta.href);
-  const sections = (content as unknown as { sections?: never[] }).sections ?? [];
+  const rawSections = (content as unknown as { sections?: never[] }).sections ?? [];
+  const order = (content as unknown as { order?: string[] }).order;
+  const sections =
+    order && order.length
+      ? [...rawSections].sort(
+          (a, b) =>
+            order.indexOf((a as { id?: string }).id ?? "") - order.indexOf((b as { id?: string }).id ?? "")
+        )
+      : rawSections;
 
   return (
     <div className="page">

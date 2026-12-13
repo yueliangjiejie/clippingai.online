@@ -36,6 +36,16 @@
       "body": "Rather than a list of features, judge by the real thing: this site publishes the input and the export for the same public long video. The input is the full source file; the output is the finished 9:16 clip produced by this tool. Every exported clip carries its score, its reason and its time codes, and each one can be swapped for the next candidate in one click — the sample exports show exactly that."
     },
     {
+      "id": "browser-vs-desktop",
+      "title": "Browser-based vs desktop video clippers: when each makes sense",
+      "body": "A browser-based video clipper runs entirely in the tab you already have: no installer, no account, and on ClippingAI's free tier no upload either — decoding, transcription, scoring, 9:16 reframing and export all happen on your own machine. That is a real difference from desktop clippers, which still need a download and an install step before the first clip, and from online tools that quietly upload your source video to their servers. The trade-off is compute: because your device does the work, a long video takes as long as your machine needs, and the free tier makes no speed promise. If speed matters more than privacy, that is exactly what the paid cloud lane adds."
+    },
+    {
+      "id": "when-browser",
+      "title": "When a browser-based clipper is the right choice",
+      "body": "Use a browser-based clipper like ClippingAI when the video is sensitive (client footage, unreleased content), when you are on a machine you cannot install software on, or when you want to test whether AI clipping fits your workflow before committing to a tool. Reach for a desktop app when you need to batch dozens of hours overnight on a fixed schedule. The free tier here covers the first case end to end — drag a video in and judge the output, watermark-free."
+    },
+    {
       "id": "free-and-limits",
       "title": "What's free, and what the free tier doesn't promise",
       "body": "The free tier is the complete on-device flow: local transcription or pasting a transcript, scoring, 9:16 reframing with burned-in captions, and watermark-free export. Because it all runs on your machine, the free tier makes no speed promise — jobs queue per device and wait their turn. What money buys is computing, not unlocked features — [what the money buys, in plain terms](/pricing/): paid plans add cloud transcription with speaker separation, batch concurrency and higher-resolution rendering. Amounts and allowances live on the plan contract at [pricing](/pricing/); this page doesn't restate them. Still weighing one up? See [how ClippingAI compares with Opus Clip](/opus-clip-alternatives/) — watermark, resolution and privacy, feature by feature."
@@ -45,6 +55,14 @@
       "title": "Run your first export now",
       "body": "The fastest way to check everything above is to do it: drag a long video into the [tool](/) and let it produce your first vertical clip. The moment your export finishes — a real, watermark-free file on your disk — is exactly the moment to decide whether cloud transcription, concurrency or higher resolution would help. That decision can wait: [pricing](/pricing/) will be there when you need it."
     }
+  ],
+  "order": [
+    "how-it-works",
+    "before-after",
+    "browser-vs-desktop",
+    "when-browser",
+    "free-and-limits",
+    "run-your-first-export"
   ],
   "faq": [
     {
