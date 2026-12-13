@@ -96,7 +96,25 @@
     {
       "id": "rights",
       "title": "Your rights and how to use them (GDPR/CCPA)",
-      "body": "You can access, correct, export or delete the account data and cloud job records we hold. This covers the rights the GDPR and the CCPA/CPRA give you: access, deletion, portability and the right not to be discriminated against for exercising them. Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. We never sell or share personal information for cross-context behavioral advertising as those laws define it."
+      "body": "Submit requests from the message form on the [contact page](/contact/), stating the scope you want handled. These are the rights the GDPR and the CCPA/CPRA give you:",
+      "items": [
+        {
+          "title": "Access, correction and export",
+          "body": "Ask for a copy of the account data and cloud job records we hold, a correction to them, or an export you can take elsewhere."
+        },
+        {
+          "title": "Deletion",
+          "body": "Ask to have the account data and cloud job records deleted — the whole account or just one job."
+        },
+        {
+          "title": "No discrimination",
+          "body": "Exercising these rights never costs you features: the laws' right not to be discriminated against for exercising them is honoured."
+        },
+        {
+          "title": "No sale for ad targeting",
+          "body": "We never sell or share personal information for cross-context behavioral advertising as those laws define it."
+        }
+      ]
     },
     {
       "id": "retention",
@@ -121,7 +139,7 @@
     },
     {
       "question": "How long is cloud processing kept?",
-      "answer": "The uploaded video exists only for that one job and is deleted the moment processing finishes. Finished clips you have not downloaded yet stay in cloud storage for 7 days, then are deleted automatically. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
+      "answer": "The uploaded video exists only for that one job and is deleted the moment processing finishes. How long clips you have not downloaded stay retrievable is set out in “How long we keep things” above. No training, no analysis, no other use. What stays on the account is billing data such as this month's used minutes — never your media content."
     },
     {
       "question": "How do I delete my account data?",
@@ -129,7 +147,7 @@
     },
     {
       "question": "Do you sell my material to third parties?",
-      "answer": "No. ClippingAI does not sell personal information and does not give media content to advertisers or data brokers. Apart from the payment provider handling checkout, no other party receives your data."
+      "answer": "No — and that position is a stated policy, not a marketing line: see “Do we share anything with third parties” above, which names the payment provider as the only external party to any data."
     },
     {
       "question": "Do exported clips carry a watermark or AI label?",

@@ -80,6 +80,11 @@
       ]
     },
     {
+      "id": "staying-signed-in",
+      "title": "Why a sign-in survives closing the browser",
+      "body": "The shipsite_session_hint item keeps a paid account's sign-in hint after you close the browser, so the page can draw the sign-in entry before the session is confirmed. Keeping your subscription state and remaining allowance across visits needs it, so it is a necessary item and cannot be switched off in a preference; clearing it is the same as signing out."
+    },
+    {
       "id": "clear",
       "title": "How to clear this storage",
       "body": "Delete this site's data in your browser settings. Both items go with it: the sign-in hint disappears and you sign in again, and the interface seed re-randomizes — neither touches your subscription, your allowance, or files you have already exported.",

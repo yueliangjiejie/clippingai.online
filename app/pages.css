@@ -65,8 +65,14 @@ a.focus\:text-on-accent:focus {
   margin: 10px 0 0;
   font-size: 17px;
   line-height: 1.75;
-  max-width: 80ch;
+  max-width: 72ch;
   text-wrap: pretty;
+}
+.pg-section-head h2,
+.pg-section-head h3,
+.pg-section-title,
+.pg-faq-question {
+  max-width: 62ch;
 }
 
 .pg-items {
@@ -95,7 +101,20 @@ a.focus\:text-on-accent:focus {
   margin: 6px 0 0;
   font-size: 16px;
   line-height: 1.7;
+  max-width: 72ch;
   text-wrap: pretty;
+}
+.pg-points {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 2px;
+}
+.pg-points li::marker {
+  color: #3e5872;
+}
+.pg-steps .pg-points {
+  grid-column: 2;
 }
 
 /* the pricing cards ------------------------------------------------------- */
@@ -238,7 +257,7 @@ a.focus\:text-on-accent:focus {
   font-size: 14px;
   line-height: 1.7;
   color: #3e5872;
-  max-width: 80ch;
+  max-width: 72ch;
 }
 
 .pg-steps {
@@ -276,7 +295,7 @@ a.focus\:text-on-accent:focus {
   margin: 2px 0 0;
   font-size: 16px;
   line-height: 1.7;
-  max-width: 80ch;
+  max-width: 72ch;
   text-wrap: pretty;
 }
 
@@ -478,6 +497,7 @@ a.focus\:text-on-accent:focus {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
+  max-width: 72ch;
   color: #3f5468;
 }
 

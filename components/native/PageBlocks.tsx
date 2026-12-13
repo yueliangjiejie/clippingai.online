@@ -55,7 +55,7 @@ function CheckedDate({ value }: { value: string }) {
   );
 }
 
-function TableBlock({ table }: { table: TableShape }) {
+export function TableBlock({ table }: { table: TableShape }) {
   const columns = table.columns ?? [];
   const rows = table.rows ?? [];
   return (
@@ -125,6 +125,15 @@ export function PageSectionBlock({
               <p className="pg-item-body">
                 <InlineText text={item.body} />
               </p>
+              {item.points?.length ? (
+                <ul className="pg-points">
+                  {item.points.map((p, pi) => (
+                    <li key={`p${pi}`}>
+                      <InlineText text={p} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -138,6 +147,15 @@ export function PageSectionBlock({
                 <p className="pg-step-body">
                   <InlineText text={step.body} />
                 </p>
+              ) : null}
+              {step.points?.length ? (
+                <ul className="pg-points">
+                  {step.points.map((p, pi) => (
+                    <li key={`p${pi}`}>
+                      <InlineText text={p} />
+                    </li>
+                  ))}
+                </ul>
               ) : null}
             </li>
           ))}

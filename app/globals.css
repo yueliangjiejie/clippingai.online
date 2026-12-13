@@ -236,6 +236,7 @@
 .pg-table tbody th {
   color: #0e2033;
   font-weight: 600;
+  min-width: 190px;
 }
 .pg-table tbody tr:last-child th,
 .pg-table tbody tr:last-child td {
