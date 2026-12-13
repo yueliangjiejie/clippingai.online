@@ -51,7 +51,7 @@ export const BENCH_COPY = {
 
   workingProbe: "Reading media info",
   workingDecode: "Decoding the audio track",
-  workingModel: "On-device transcription (first run downloads the model)",
+  workingModel: "On-device transcription — OpenAI Whisper tiny (ONNX, first run downloads the model)",
   workingScore: "Scoring sentences",
   workingCrop: "Computing the crop track",
   workingExport: "Building captions and the clip manifest",

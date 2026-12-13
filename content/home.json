@@ -49,7 +49,7 @@
     {
       "id": "free-vs-cloud",
       "title": "Free on-device vs paid cloud transcription",
-      "body": "The free tier runs the whole flow on your device — the site spends nothing on your clips. Cloud transcription swaps in a stronger, faster speech-recognition model and is sold by the minute.",
+      "body": "The free tier runs the whole flow on your device — the site spends nothing on your clips. Cloud transcription moves recognition to the paid lane's server engine and is sold by the minute; the exact model that engine runs is named on the Terms page.",
       "table": {
         "caption": "Free on-device lane vs paid cloud transcription lane",
         "columns": ["", "Free (on-device)", "Cloud transcription (paid tiers)"],
@@ -60,7 +60,7 @@
             "recordKey": "upload"
           },
           {
-            "cells": ["Transcription model", "A local model in your own browser; wait time depends on your machine", "A stronger, faster cloud model with steadier punctuation"],
+            "cells": ["Transcription model", "OpenAI Whisper tiny (open source, Apache-2.0), quantized to ONNX and running in your own browser; wait time depends on your machine", "The paid cloud lane's server engine (FastAPI + FFmpeg) transcribes with its own server-side model; its name is published on the Terms page when the lane opens"],
             "recordKey": "model"
           },
           {
@@ -96,7 +96,7 @@
             "cells": ["Instant on-device transcription", "A 20-minute source usually takes a while to transcribe in-browser; output is 720p, and punctuation occasionally needs tidying in the subtitle timeline."]
           },
           {
-            "cells": ["A phone-first tool", "The local model is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."]
+            "cells": ["A phone-first tool", "On-device Whisper tiny is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."]
           },
           {
             "cells": ["Sold without the AI notice", "The explicit and implicit AI-generated notices in exported files are kept — this site sells no stripped version. What gets labelled and where: the [privacy policy](/privacy/)."]

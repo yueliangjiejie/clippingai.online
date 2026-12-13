@@ -79,13 +79,52 @@
       ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Prohibited uses",
-      "body": "ClippingAI serves lawful editing work only. The uses below are prohibited and can end an account without refunding the balance.",
+      "id": "ai-models",
+      "title": "The AI models behind the service",
+      "body": "Speech recognition on the free, on-device lane is OpenAI Whisper tiny: the open-source Apache-2.0 model OpenAI publishes as openai/whisper-tiny, converted to ONNX (the onnx-community/whisper-tiny build) and quantized to 8 bit, executed entirely in your browser through transformers.js. Clip encoding and caption burning on-device use your browser's own WebCodecs video encoders with the Mediabunny MP4 muxer — no third-party processing service is involved. The paid cloud lane runs on the operator's own server engine, a FastAPI service that processes video with FFmpeg; the exact speech-recognition model of that engine is named on this page when the cloud lane opens to new accounts, so every model that touches your material is always named here.",
       "items": [
         {
-          "title": "Unlawful or infringing content",
-          "body": "Including non-consensual face swaps, impersonation, or republishing third-party material you do not have the rights to."
+          "title": "License and attribution",
+          "body": "Whisper tiny is Apache-2.0 licensed; the license and attribution are preserved in the runtime files that ship the model to your browser (see the media runtime notice in this site's repository)."
+        },
+        {
+          "title": "Why this model",
+          "body": "Whisper tiny was chosen so transcription completes on an ordinary laptop without uploading anything; a larger server-side model is what the paid cloud lane is for."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use policy: prohibited content and uses",
+      "body": "ClippingAI serves lawful editing work only. You may not create, process or distribute any of the six content categories below with the tool, in any lane, nor the uses that follow them. Breaking this policy can end an account without refunding the balance.",
+      "items": [
+        {
+          "title": "Sexual or NSFW content",
+          "body": "Pornography, sexually explicit material or content advertising sexual services, in any form."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "Graphic violence, gore, mutilation or torture, or content that glorifies or incites violent acts."
+        },
+        {
+          "title": "Hate speech",
+          "body": "Content that attacks or demeans people for their race, ethnicity, national origin, religion, gender, gender identity, sexual orientation, disability or another protected characteristic."
+        },
+        {
+          "title": "Child safety (CSAM)",
+          "body": "Any sexualized, abusive or exploitative content involving minors, without exception. Suspected material is preserved and reported to the relevant authorities."
+        },
+        {
+          "title": "Deepfakes and impersonation",
+          "body": "Non-consensual face swaps, impersonating a real person, or synthetic media made to look like a real person's appearance, voice, statement or action without their consent."
+        },
+        {
+          "title": "Copyright and trademark infringement",
+          "body": "Republishing third-party material — footage, music, logos or brands — you do not hold the rights to."
+        },
+        {
+          "title": "Unlawful content",
+          "body": "Beyond the categories above, anything illegal in the place you publish it: non-consensual intimate imagery, fraud, threats or incitement."
         },
         {
           "title": "Stripping provenance",
@@ -98,6 +137,18 @@
         {
           "title": "Circumventing payment",
           "body": "Using someone else's account for the paid cloud lane, or reselling or sharing the tool's output as a service."
+        },
+        {
+          "title": "How violations are handled",
+          "body": "On a violation we can suspend or terminate the account, reset its remaining allowance to zero, and remove or refuse further processing of the content involved — without refunding a subscription period already consumed by the violation. Unlawful material, CSAM above all, is preserved and reported to the relevant authorities."
+        },
+        {
+          "title": "How to report violating content",
+          "body": "Report suspected violations through the [contact page](/contact/) or by email from that page; include the clip name or account email and what the content shows. Every report is read by a person; we answer with what we found and what we did, and we remove content that breaks this policy."
+        },
+        {
+          "title": "How content is reviewed",
+          "body": "Reports are reviewed by a human moderator, who checks the reported material against this policy before anything is removed; an account holder is told the decision and can reply once to appeal. Repeated violations end the account permanently."
         }
       ]
     },

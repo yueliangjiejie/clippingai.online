@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "Why a second lane exists",
-          "body": "The cloud model is more accurate and faster than the in-browser model, but every minute costs server compute, so this channel ships only with the paid plans."
+          "body": "The cloud engine runs a server-side model that is faster than the browser's Whisper tiny, but every minute costs server compute, so this channel ships only with the paid plans."
         },
         {
           "title": "Account and billing data",
