@@ -46,7 +46,10 @@ export default function GuidePage({ route, content, config }: PageProps) {
         </div>
 
         <div className="wrap">
-          <PageFaq faq={(content as unknown as { faq?: { question: string; answer: string }[] }).faq} />
+          <PageFaq
+            title={(content as unknown as { faqTitle?: string }).faqTitle ?? "FAQ"}
+            faq={(content as unknown as { faq?: { question: string; answer: string }[] }).faq}
+          />
         </div>
       </main>
       <SiteFooter config={config} currentPath={route} />
