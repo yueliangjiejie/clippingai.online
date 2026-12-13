@@ -36,8 +36,10 @@ export type PlanCard = {
   id: string;
   name: string;
   badge?: string;
-  figure: { month: PlanPeriod; year: PlanPeriod };
-  ctas: { month: { label: string; href: string }; year: { label: string; href: string } };
+  /** A one-time pack is not a subscription: one price, one checkout link. */
+  pack?: boolean;
+  figure: { month: PlanPeriod; year?: PlanPeriod };
+  ctas: { month: { label: string; href: string }; year?: { label: string; href: string } };
 };
 
 export const PRICING_PLANS: PlanCard[] = [
@@ -58,8 +60,8 @@ export const PRICING_PLANS: PlanCard[] = [
     name: "Pro",
     badge: "Most popular",
     figure: {
-      month: { amount: "$4", was: "$9", per: "first month", note: "Then $9/month." },
-      year: { amount: "$7.50", per: "/mo", note: "Billed $90/year" },
+      month: { amount: "$6", was: "$12", per: "first month", note: "Then $12/month." },
+      year: { amount: "$10", per: "/mo", note: "Billed $120/year" },
     },
     ctas: {
       month: { label: "Subscribe to Pro", href: "/api/pay/checkout?plan=pro" },
@@ -70,12 +72,23 @@ export const PRICING_PLANS: PlanCard[] = [
     id: "studio",
     name: "Studio",
     figure: {
-      month: { amount: "$19", per: "/mo" },
-      year: { amount: "$15.83", per: "/mo", note: "Billed $190/year" },
+      month: { amount: "$29", per: "/mo" },
+      year: { amount: "$24.17", per: "/mo", note: "Billed $290/year" },
     },
     ctas: {
       month: { label: "Subscribe to Studio", href: "/api/pay/checkout?plan=studio" },
       year: { label: "Subscribe to Studio yearly", href: "/api/pay/checkout?plan=studio-annual" },
+    },
+  },
+  {
+    id: "credits-300",
+    name: "300-Minute Pack",
+    pack: true,
+    figure: {
+      month: { amount: "$15", per: "once", note: "Never expires." },
+    },
+    ctas: {
+      month: { label: "Buy 300 cloud minutes", href: "/api/pay/checkout?plan=credits-300" },
     },
   },
 ];

@@ -11,7 +11,7 @@ import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-
  * periods: the toggle only shows and hides which set is visible.
  */
 
-function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" | "year" }) {
+function Figure({ period, periodKey }: { period: PlanPeriod; periodKey?: "month" | "year" }) {
   return (
     <div className="plan-figure" data-period={periodKey}>
       <span className="plan-amount">{period.amount}</span>
@@ -24,6 +24,7 @@ function Figure({ period, periodKey }: { period: PlanPeriod; periodKey: "month" 
 
 function CheckoutCta({ plan, period }: { plan: PlanCard; period: "month" | "year" }) {
   const cta = plan.ctas[period];
+  if (!cta) return null;
   return (
     <a
       className="btn btn-primary plan-cta"
@@ -44,21 +45,26 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
         <h3 className="plan-name">{plan.name}</h3>
         {plan.badge ? <span className="plan-badge">{plan.badge}</span> : null}
       </div>
-      <Figure period={plan.figure.month} periodKey="month" />
-      <Figure period={plan.figure.year} periodKey="year" />
+      <Figure period={plan.figure.month} periodKey={plan.figure.year ? "month" : undefined} />
+      {plan.figure.year ? <Figure period={plan.figure.year} periodKey="year" /> : null}
       {body ? <p className="plan-desc">{body}</p> : null}
-      {plan.id === "free" ? (
-        <div className="plan-buys">
-          <a className="btn btn-primary plan-cta" href={plan.ctas.month.href}>
+      <div className="plan-buys">
+        {plan.ctas.year ? (
+          <>
+            <CheckoutCta plan={plan} period="month" />
+            <CheckoutCta plan={plan} period="year" />
+          </>
+        ) : (
+          <a
+            className="btn btn-primary plan-cta"
+            data-shipsite-checkout
+            data-product={plan.id}
+            href={plan.ctas.month.href}
+          >
             {plan.ctas.month.label}
           </a>
-        </div>
-      ) : (
-        <div className="plan-buys">
-          <CheckoutCta plan={plan} period="month" />
-          <CheckoutCta plan={plan} period="year" />
-        </div>
-      )}
+        )}
+      </div>
     </li>
   );
 }
