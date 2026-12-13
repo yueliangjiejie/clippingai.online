@@ -558,6 +558,15 @@ export async function apiResponse(request, env, url) {
   }
 
   if (path === "/api/pay/checkout") {
+    // A signed-out visitor who presses buy first signs in, with this same
+    // plan's checkout as the address to come back to, so the purchase they
+    // started is not lost after the account step. Without sign-in on this
+    // Worker (or for a non-browser caller) it answers as before.
+    const identity = await subscriberIdentity(request, env);
+    if (!identity && isBrowserNavigation(request) && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
+      const back = `${path}${url.search || ""}`;
+      return redirectWithCookies(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`);
+    }
     // No sale is open. A visitor who opens this address gets a page explaining
     // the tiers and how to use the free lane, never raw JSON.
     return new Response(null, { status: 303, headers: { Location: "/pricing/#plans", "Cache-Control": "no-store" } });
