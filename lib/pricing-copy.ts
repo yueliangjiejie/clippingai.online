@@ -62,8 +62,8 @@ export const PRICING_PLANS: PlanCard[] = [
       year: { amount: "$7.50", per: "/mo", note: "Billed $90/year" },
     },
     ctas: {
-      month: { label: "Subscribe to Pro", href: "/api/pay/checkout?plan=pro" },
-      year: { label: "Subscribe to Pro yearly", href: "/api/pay/checkout?plan=pro-annual" },
+      month: { label: "Get Pro — $4 first month, then $9/month", href: "/api/pay/checkout?plan=pro" },
+      year: { label: "Get Pro yearly — $90/year ($7.50/mo)", href: "/api/pay/checkout?plan=pro-annual" },
     },
   },
   {
@@ -74,8 +74,8 @@ export const PRICING_PLANS: PlanCard[] = [
       year: { amount: "$15.83", per: "/mo", note: "Billed $190/year" },
     },
     ctas: {
-      month: { label: "Subscribe to Studio", href: "/api/pay/checkout?plan=studio" },
-      year: { label: "Subscribe to Studio yearly", href: "/api/pay/checkout?plan=studio-annual" },
+      month: { label: "Get Studio — $19/month", href: "/api/pay/checkout?plan=studio" },
+      year: { label: "Get Studio yearly — $190/year ($15.83/mo)", href: "/api/pay/checkout?plan=studio-annual" },
     },
   },
 ];
