@@ -110,7 +110,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn-quiet:hover{color:var(--accent-hover)}
 
 /* tool card */
-.tool-card{margin-top:var(--s5);background:var(--card);border-radius:var(--r-card);padding:var(--s5)}
+.tool-card{margin-top:var(--s5);background:var(--card);border:1px solid rgba(143,195,217,.55);box-shadow:0 2px 10px rgba(11,27,46,.35);border-radius:var(--r-card);padding:var(--s5)}
 .tool-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
 .tool-title{font-size:var(--t-h3);font-weight:600}
 .tool-sub{font-size:var(--t-small);color:var(--ink-dim)}
@@ -339,7 +339,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   .drop-icon{display:none}
   .tool-flow{gap:10px}
   .step-head{margin-bottom:6px}
-  .drop-btn{width:100%}
+  .drop .drop-btn{width:100%}
+  .input-pick{flex-wrap:wrap}
   .textarea{height:62px;min-height:62px;padding-block:10px}
   .home-stage{gap:12px}
   .home-tool{margin-top:0}

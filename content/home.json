@@ -38,6 +38,7 @@
       "table": {
         "caption": "Free on-device lane vs paid cloud transcription lane",
         "columns": ["", "Free (on-device)", "Cloud transcription (paid tiers)"],
+        "lastCheckedAt": "2026-12-02",
         "rows": [
           {
             "cells": ["Where the work runs", "Free results are produced on your own device; the file never leaves your machine", "Every cloud transcription sends your input to our servers"],
