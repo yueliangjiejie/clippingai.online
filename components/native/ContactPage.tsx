@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { uiStringsFor } from "../../lib/ui-strings";
 import { ContactForm } from "./ContactForm";
+import { TableBlock } from "./PageBlocks";
 import type { PageProps } from "./page-props";
 
 /**
@@ -111,6 +112,7 @@ export default function ContactPage({ content, config, route }: PageProps) {
                 <section key={section.id} id={section.id} className="pg-section py-5">
                   <h2 className="pg-section-title text-title font-medium">{section.title}</h2>
                   <p className="pg-section-body mt-2 leading-7">{renderCopy(section.body)}</p>
+                  {section.table ? <TableBlock table={section.table} /> : null}
                   {section.items && section.items.length > 0 ? (
                     <ul className="pg-section-items mt-4 space-y-3">
                       {section.items.map((item, index) => (

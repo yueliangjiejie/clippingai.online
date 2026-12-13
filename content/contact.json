@@ -31,24 +31,24 @@
       "id": "what-to-include",
       "title": "What to include",
       "body": "The more specific the attachments, the likelier the first reply solves it. Below are the points for each kind of problem.",
-      "items": [
-        {
-          "title": "Wrong result: input and expectation",
-          "body": "Say whether you used on-device processing or the paid cloud lane, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."
-        },
-        {
-          "title": "Send the clip along",
-          "body": "Timecodes and scores often need the clip itself to check. If the original holds private footage you would rather not send, send just the part with the problem."
-        },
-        {
-          "title": "Billing: the charge record",
-          "body": "The charge date, the amount, the email on the account, and the order number on your payment provider's statement; please never type card numbers into the form."
-        },
-        {
-          "title": "Deletion: the exact scope",
-          "body": "Say whether you want the account and its cloud job history deleted, or only one cloud job; files processed on-device have always stayed only on your own device."
-        }
-      ]
+      "table": {
+        "caption": "What to send, by kind of message",
+        "columns": ["Kind", "What to include"],
+        "rows": [
+          {
+            "cells": ["Wrong result", "Say whether you used on-device processing or the paid cloud lane, the timecode where it went wrong, what you expected and what you saw; paste any error message in full."]
+          },
+          {
+            "cells": ["The clip itself", "Timecodes and scores often need the clip itself to check. If the original holds private footage you would rather not send, send just the part with the problem."]
+          },
+          {
+            "cells": ["Billing", "The charge date, the amount, the email on the account, and the order number on your payment provider's statement; please never type card numbers into the form."]
+          },
+          {
+            "cells": ["Deletion", "Say whether you want the account and its cloud job history deleted, or only one cloud job; files processed on-device have always stayed only on your own device."]
+          }
+        ]
+      }
     },
     {
       "id": "response-time",

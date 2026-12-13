@@ -58,11 +58,11 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: string; points?: string[] }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
-  steps?: { title: string; body: string; image?: PageImage }[];
+  steps?: { title: string; body: string; points?: string[]; image?: PageImage }[];
 };
 
 export type PageContent = {

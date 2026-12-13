@@ -19,15 +19,30 @@
         },
         {
           "title": "2. On-device transcription with sentence timecodes",
-          "body": "In-browser speech recognition turns it into a sentence-by-sentence transcript with start and end timecodes to 0.1 s, plus a progress and remaining-time estimate as it runs."
+          "body": "In-browser speech recognition turns it into a sentence-by-sentence transcript, with a progress and remaining-time estimate as it runs.",
+          "points": [
+            "Start and end timecodes to 0.1 s for every sentence"
+          ]
         },
         {
           "title": "3. Scored 0–25 on four factors, with a reason for each pick",
-          "body": "Each candidate is scored 0–25 on opening hook, information density, complete expression and emotional peak, for a 0–100 composite — with a written pick reason and timecodes, ranked highest to lowest."
+          "body": "Each candidate is scored 0–25 on four factors, for a 0–100 composite — with a written pick reason and timecodes, ranked highest to lowest.",
+          "points": [
+            "Opening hook",
+            "Information density",
+            "Complete expression",
+            "Emotional peak"
+          ]
         },
         {
           "title": "4. Vertical crop, subtitles and watermark-free export",
-          "body": "The 9:16 crop track follows the face or main subject; original and vertical previews sit side by side for fine-tuning and reordering. Each clip exports as a watermark-free MP4 (explicit \"AI-generated\" notice in the first 2 s, implicit notice in metadata) with a sentence-level .srt and a clip-manifest JSON of scores, reasons and timecodes. Full details in the [step-by-step guide](/free-no-watermark/)."
+          "body": "The 9:16 crop track follows the face or main subject; original and vertical previews sit side by side for fine-tuning and reordering. Each clip exports as:",
+          "points": [
+            "A watermark-free MP4 (explicit \"AI-generated\" notice in the first 2 s, implicit notice in metadata)",
+            "A sentence-level .srt",
+            "A clip-manifest JSON of scores, reasons and timecodes",
+            "Full details in the [step-by-step guide](/free-no-watermark/)."
+          ]
         }
       ]
     },
@@ -67,28 +82,27 @@
       "id": "limits",
       "title": "What it does not do",
       "body": "Knowing what you get — and what you don't — saves more time than any feature list. Deep detail lives on the [pricing](/pricing/) and [privacy policy](/privacy/) pages.",
-      "items": [
-        {
-          "title": "Not a multi-track timeline editor",
-          "body": "No tracks, transitions or colour grading — it picks the publish-worthy segments and makes them vertical; the fine cut stays in your editing software, with the clip-manifest JSON carrying straight over."
-        },
-        {
-          "title": "It does not publish for you",
-          "body": "The clips, .srt files and manifests are files; where and when you upload is your call. It suggests a publish order, not automatic scheduling."
-        },
-        {
-          "title": "On-device transcription takes time",
-          "body": "A 20-minute source usually takes a while to transcribe in-browser; output is 720p, and punctuation occasionally needs tidying in the subtitle timeline."
-        },
-        {
-          "title": "Phones may struggle",
-          "body": "The local model is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."
-        },
-        {
-          "title": "No AI-notice removal",
-          "body": "The explicit and implicit AI-generated notices in exported files are kept — this site sells no stripped version. What gets labelled and where: the [privacy policy](/privacy/)."
-        }
-      ]
+      "table": {
+        "caption": "What it does not do — and what happens instead",
+        "columns": ["It is not", "What happens instead"],
+        "rows": [
+          {
+            "cells": ["A multi-track timeline editor", "No tracks, transitions or colour grading — it picks the publish-worthy segments and makes them vertical; the fine cut stays in your editing software, with the clip-manifest JSON carrying straight over."]
+          },
+          {
+            "cells": ["An automatic publisher", "The clips, .srt files and manifests are files; where and when you upload is your call. It suggests a publish order, not automatic scheduling."]
+          },
+          {
+            "cells": ["Instant on-device transcription", "A 20-minute source usually takes a while to transcribe in-browser; output is 720p, and punctuation occasionally needs tidying in the subtitle timeline."]
+          },
+          {
+            "cells": ["A phone-first tool", "The local model is memory-hungry; desktop Chrome and Edge are the most reliable. On a phone or old laptop, the [paid cloud transcription](/pricing/) is the safer lane."]
+          },
+          {
+            "cells": ["Sold without the AI notice", "The explicit and implicit AI-generated notices in exported files are kept — this site sells no stripped version. What gets labelled and where: the [privacy policy](/privacy/)."]
+          }
+        ]
+      }
     }
   ],
   "faq": [
