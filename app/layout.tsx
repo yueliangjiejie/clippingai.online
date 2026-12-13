@@ -6,6 +6,7 @@
 import "./globals.css";
 import "./pages.css";
 import AnalyticsTags from "@/components/AnalyticsTags";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "ClippingAI — AI video clipper: turn long videos into vertical shorts",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <AnalyticsTags />
+      <SiteEvents />
       {children}
     </>
   );

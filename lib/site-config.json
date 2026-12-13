@@ -256,14 +256,14 @@
       "href": "/opus-clip-alternatives/"
     },
     {
-  "label": "Pricing",
-  "href": "/pricing/"
- },
- {
-  "label": "Contact",
-  "href": "/contact/"
- }
-],
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "footerGroups": [
     {
       "title": "Product",
@@ -1626,6 +1626,7 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-5R93FPK5B4",
+    "clarity": "zsf7jo8d6w",
     "cloudflare": "a89eafefb03641fcb355a6a091cb80c2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

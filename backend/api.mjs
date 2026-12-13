@@ -312,6 +312,23 @@ async function payWebhook(request, env) {
        VALUES (?1, ?2, 'active', ?3, ?4)
        ON CONFLICT(customer_id) DO UPDATE SET tier = ?2, status = 'active', order_id = ?3, updated_at = ?4`,
     ).bind(customerId, tier, String(envelope.data?.orderId ?? ""), new Date().toISOString()).run();
+    // The revenue funnel lands in the same event log the page writes to, so the
+    // owner sees the whole path (cta_click → checkout → paid) in one table.
+    // Only the Worker writes purchase: it never comes from a page.
+    const amountUsd = Number(envelope.data?.amountUsd ?? envelope.data?.amount_usd ?? envelope.data?.amount ?? NaN);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    ).bind(
+      "evs_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16),
+      eventType === "purchase" || eventType.endsWith("purchase") ? "purchase" : eventType,
+      null,
+      JSON.stringify({
+        plan: tier,
+        ...(Number.isFinite(amountUsd) ? { amount_usd: amountUsd } : {}),
+        ...(String(envelope.data?.orderId ?? "") ? { order_id: String(envelope.data.orderId) } : {}),
+      }).slice(0, 4000),
+      occurredAt,
+    ).run();
   } catch (error) {
     return json({ ok: false, error: "entitlement_write_failed", message: String(error?.message ?? error).slice(0, 200) }, 500);
   }
