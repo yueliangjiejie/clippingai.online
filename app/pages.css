@@ -56,8 +56,34 @@ a.focus\:text-on-accent:focus {
   margin-top: clamp(28px, 3.5vw, 44px);
   font-size: 1rem;
 }
-.free-strip{margin:-6px 0 0;color:var(--muted);font-size:13px;text-align:center}
+.free-strip{margin:-6px 0 0;color:#b9c7d6;font-size:13px;text-align:center}
 .hero-cta{display:inline-block;margin-top:10px}
+
+/* The first screen's stage: one dark ground behind the title, the tool and
+   the lede (the same band colour as .pg-band), so the light ink always sits
+   on its dark ground at every width. Full-bleed like .pg-band, content kept
+   on the shared .wrap measure. */
+.home-stage {
+  background: #1f446a;
+  color: #f4f1e8;
+  margin: 0 calc(50% - 50vw);
+  padding: clamp(24px, 3.5vw, 44px) max(20px, calc(50vw - 540px)) clamp(24px, 3vw, 36px);
+}
+.home-stage a:not(.btn) {
+  color: #f5c84b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.home-stage a.btn,
+.home-stage button {
+  color: var(--on-accent);
+  text-decoration: none;
+}
+.hero-lede {
+  max-width: 80ch;
+  margin-block: 0 0.9em;
+  line-height: 1.6;
+}
 
 .pg-doc {
   background: #1f446a;

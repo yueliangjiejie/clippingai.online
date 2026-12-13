@@ -1,6 +1,6 @@
 {
   "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
-  "description": "A free AI video clipper that turns long videos into 9:16 vertical shorts in your browser: highlight scoring, speaker tracking, captions, watermark-free MP4. Nothing uploaded.",
+  "description": "A free AI video clipper that turns long videos into 9:16 vertical shorts in your browser: highlight scoring, captions, watermark-free MP4. Nothing uploaded.",
   "h1": "AI Video Clipper",
   "heroText": "ClippingAI is a browser-based AI video clipper for the job people call long video to shorts: drop in an interview, an online course or a live stream replay, and it finds the strongest moments, reframes each to 9:16 with speaker tracking, burns in captions and exports a watermark-free MP4. It is [free online clipping](/free-no-watermark/) that runs on your own device, so your file is never uploaded, and no sign-up is needed to start.",
   "ctas": [
@@ -37,7 +37,17 @@
           "title": "Watermark-free MP4 export",
           "body": "The free export carries no watermark, no expiry on the download and no sign-up. The file is a finished MP4, ready to post. See the [full comparison with the paid tools](/opus-clip-alternatives/) for how watermark and upload policies differ."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["What every clip carries", "What that means for you"],
+        "rows": [
+          ["Highlight score", "Each moment is scored on hook, completeness and payoff — you see the score before you commit"],
+          ["9:16 vertical frame", "Speaker tracking keeps whoever is talking centred in the vertical crop"],
+          ["Burned-in captions", "Captions are rendered into the MP4, so the clip reads with sound muted"],
+          ["Watermark-free MP4", "A finished file, no watermark, no expiry, no sign-up to download"]
+        ],
+        "caption": "One long video in, four guarantees on every clip out."
+      }
     },
     {
       "id": "how-it-works",
