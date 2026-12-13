@@ -36,6 +36,9 @@ export const BENCH_COPY = {
   res1080: "1080p · Coming soon",
 
   primaryNotReady: "Add a video or paste a transcript first",
+  exampleBtn: "Try a sample transcript",
+  pasteToggle: "Paste a transcript instead",
+  exampleCredit: "Sample transcript adapted from Sintel (Blender Foundation), CC BY 3.0",
   primaryFromFile: "Transcribe and split",
   primaryFromText: "Pick highlights from this transcript",
   primaryRerun: "Run the split again",

@@ -44,6 +44,11 @@ type Phase = "empty" | "working" | "done" | "error";
 /** A file no browser decoder can read still gets a timeline to work on. */
 const PLACEHOLDER_SECONDS = 2;
 
+/** Real example input for the transcript-only path (step 2), marked with the
+ *  data-shipsite-example control below the primary button. */
+const SAMPLE_TRANSCRIPT =
+  "In the far north, a lone messenger crosses the frozen ice. Her journey is long, and the storm is closing in behind her. Every step takes her closer to the ruins of an ancient city. What she carries will decide the fate of everyone who remains.";
+
 /** Refresh recovery: a finished run's text work is kept here for this tab only. */
 const SESSION_KEY = "clippingai-bench-v1";
 
@@ -110,6 +115,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [resolution, setResolution] = useState("720p");
 
   const [phase, setPhase] = useState<Phase>("empty");
+  // Steps 2-4 stay out of the first screen until the run has something for
+  // them (the empty screen carries only step 1 and the primary button).
+  const [showSteps, setShowSteps] = useState(false);
   const [stageText, setStageText] = useState("");
   const [progress, setProgress] = useState(0);
   const [notice, setNotice] = useState("");
@@ -718,6 +726,32 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             {phase === "working" ? stageText || C.workingProbe : primaryLabel}
           </button>
 
+          {phase === "empty" && !showSteps ? (
+            <div className="bench-example">
+              <button
+                type="button"
+                className="btn-quiet"
+                data-shipsite-example
+                onClick={() => {
+                  setTranscript(SAMPLE_TRANSCRIPT);
+                  setShowSteps(true);
+                }}
+              >
+                {C.exampleBtn}
+              </button>
+              <button
+                type="button"
+                className="btn-paste"
+                onClick={() => setShowSteps(true)}
+              >
+                {C.pasteToggle}
+              </button>
+              <span className="bench-example-credit" data-shipsite-example-credit>
+                {C.exampleCredit}
+              </span>
+            </div>
+          ) : null}
+
           {phase === "working" ? (
             <div className="progress">
               <p className="progress-label">
@@ -761,6 +795,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           ) : null}
           </div>
 
+          {showSteps || phase !== "empty" ? (
+          <>
           <div className="spec-holder" data-tool="score-highlights" data-capability="score-highlights" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="transcript">
             <div className="step-head">
@@ -1068,6 +1104,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             </div>
           ) : null}
             </div>
+          </>
+          ) : null}
           </div>
 
         {file ? (
