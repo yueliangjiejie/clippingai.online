@@ -14,7 +14,7 @@
     {
       "id": "free-path",
       "title": "The free tool runs on your device",
-      "body": "When you use the free tool, your video file is processed in your own browser. It is never uploaded to ClippingAI or to anyone else: the transcription, the highlight detection, the 9:16 reframing and the caption burn-in all happen on your machine, and the exported MP4 is written by your browser to your own disk."
+      "body": "When you use the free tool, your video file is processed in your own browser. It is never uploaded to ClippingAI or to anyone else: the transcription, the highlight detection, the 9:16 reframing and the caption burn-in all happen on your machine, and the exported MP4 is written by your browser to your own disk. The tab keeps a recovery copy of your edits. If you choose Save project, the transcript, source file details, framing positions, clip choices and caption settings stay in this browser profile until you delete the project or clear site data. Other people using this profile can open saved projects. The video itself is not saved with them. Optional English topic ranking downloads MiniLM and runs locally."
     },
     {
       "id": "cloud-path",

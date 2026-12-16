@@ -1,5 +1,5 @@
 export type Layout = "original" | "smart" | "manual" | "fit" | "split" | "speaker";
-export type Face = { center: number; width: number; mouth?: number };
+export type Face = { center: number; width: number; score?: number; mouth?: number };
 export type Sample = { time: number; faces: Face[]; cut: boolean };
 export type Frame = { time: number; centerPct: number; pair?: [number,number]; speaker?: number; mode: "face" | "group" | "fit" };
 
@@ -16,8 +16,9 @@ export function outputSize(aspect: number, layout: Layout, short: number) {
 
 // A shot with several subjects stays wide, even if one turns away briefly.
 // Restart the follow position on cuts instead of panning across a new scene.
-export function framePlan(samples: Sample[], aspect: number): Frame[] {
+export function framePlan(samples: Sample[], aspect: number, words: {start:number;end:number}[]=[]): Frame[] {
   const plan: Frame[] = [];
+  let word=0;
   const width = Math.min(1, 9/16/aspect);
   for (let a=0; a<samples.length;) {
     let b=a+1;
@@ -30,7 +31,11 @@ export function framePlan(samples: Sample[], aspect: number): Frame[] {
     let center = shot.find(s=>s.faces.length)?.faces[0].center ?? .5;
     // A stable two-shot can be stacked. Only isolate a speaker on sustained,
     // unambiguous lip motion. Otherwise preserve the context of the full shot.
-    const pairs=shot.map(s=>s.faces.length===2 ? [...s.faces].sort((a,b)=>a.center-b.center) : null);
+    // Weak detections can keep the frame wide but must not become isolated crops.
+    const detected=shot.map(s=>s.faces.length===2 && s.faces.every(f=>(f.score ?? 1)>=.83)
+      ? [...s.faces].sort((a,b)=>a.center-b.center) : null);
+    const pairs=detected.map((p,i)=>p && [detected[i-1],detected[i+1]].some(neighbor=>
+      neighbor?.every((f,k)=>Math.abs(f.center-p[k].center)<.09)) ? p : null);
     for (const [i,s] of shot.entries()) {
       const face = s.faces[0];
       if (face) {
@@ -44,11 +49,14 @@ export function framePlan(samples: Sample[], aspect: number): Frame[] {
       const pair=pairs[i];
       if (pair && pair[1].center-pair[0].center>.28 && pair.every(f=>f.width*1.16<width*2)) {
         frame.pair=[pair[0].center,pair[1].center];
+        while (word<words.length && words[word].end<s.time-.08) word++;
+        const speaking=words[word]?.start<=s.time+.08;
         const window=pairs.slice(Math.max(0,i-3),i+4);
-        if (!wide && window.length>=4 && window.every(Boolean)) {
+        if (speaking && !wide && window.length>=4 && window.every(p=>p && p.every((f,k)=>Math.abs(f.center-pair[k].center)<.09))) {
           const motion=[0,1].map(k=>window.reduce((sum,p)=>sum+(p?.[k].mouth ?? 0),0)/window.length);
           const k=motion[0]>motion[1] ? 0 : 1;
-          if (motion[k]>5 && motion[k]>2*motion[1-k]) frame.speaker=clamp(pair[k].center);
+          const active=window.filter(p=>(p?.[k].mouth ?? 0)>5).length;
+          if (active>=3 && motion[k]>5 && motion[k]>2*motion[1-k]) frame.speaker=clamp(pair[k].center);
         }
       }
       plan.push(frame);
@@ -69,4 +77,14 @@ export function frameAt(plan: Frame[], time: number): Frame {
   // Near a cut to a group, widen early instead of holding a stale face crop.
   if (frame?.mode==="face" && next && next.mode!=="face" && next.time-time<.16) return next;
   return frame && time-frame.time<.25 ? frame : {time,mode:"fit",centerPct:50};
+}
+
+// A manual choice applies only to detected pairs inside the reviewed clip.
+export function speakerCenter(frame:Frame, focus?:"left"|"right"|"wide") {
+  if (focus==="wide") return undefined;
+  if (focus) {
+    const position=frame.pair?.[focus==="left"?0:1];
+    return position===undefined ? undefined : position*100;
+  }
+  return frame.speaker;
 }

@@ -33,7 +33,7 @@ function facesIn(outputs: Record<string,{data:unknown}>, w:number, h:number) {
   return faces.filter(f=>f.width>=biggest*.4);
 }
 
-export async function followFaces(file: File, clips: Candidate[], aspect:number, progress:(p:number)=>void) {
+export async function followFaces(file: File, clips: Candidate[], aspect:number, progress:(p:number)=>void, words:{start:number;end:number}[]) {
   const ort=await import("onnxruntime-web/wasm");
   ort.env.wasm.numThreads=1;
   ort.env.wasm.wasmPaths=new URL("/models/",location.href).href;
@@ -85,7 +85,7 @@ export async function followFaces(file: File, clips: Candidate[], aspect:number,
       samples.push({time,faces,cut});
       if (samples.length%5===0) progress(samples.length/times.length);
     }
-    return framePlan(samples,aspect);
+    return framePlan(samples,aspect,words);
   } finally {
     input.dispose();
     await session.release();

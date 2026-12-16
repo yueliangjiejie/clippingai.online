@@ -69,3 +69,20 @@ assert.equal(db.prepare("SELECT count(*) AS n FROM cloud_minutes_ledger").get().
 await call(path,undefined,"other",404);
 assert.equal((await call(path)).job.download.size_bytes,120);
 console.log("PASS signed identity, owner isolation, upload checks, atomic claim, output verification, single ledger entry, download");
+// 30 minutes left. A failed reservation frees its minutes. The ledger stays intact.
+db.prepare("INSERT INTO cloud_minutes_ledger(job_id,owner_email,minutes) VALUES ('prior','owner',269)").run();
+const hour={...source,durationSeconds:3600};
+const denied=await call("jobs",hour,"owner",409);
+assert.deepEqual([denied.remaining,denied.required,denied.shortfall],[30,60,30]);
+const half={...source,durationSeconds:1800};
+const pending=await call("jobs",half);
+await call("jobs",source,"owner",409);
+db.prepare("UPDATE cloud_video_jobs SET created_at=datetime('now','-25 hours') WHERE id=?").run(pending.job.id);
+await call("jobs/"+pending.job.id+"/ready",{},"owner",410);
+const retry=await call("jobs",half);
+db.prepare("UPDATE cloud_video_jobs SET status='processing' WHERE id=?").run(retry.job.id);
+await call("engine/complete",{jobId:retry.job.id,ok:false},"engine");
+await call("jobs",half);
+await call("jobs",hour,"other");
+assert.equal(db.prepare("SELECT sum(minutes) AS n FROM cloud_minutes_ledger").get().n,270);
+console.log("PASS quota, pending uploads, expiry, release and isolation");

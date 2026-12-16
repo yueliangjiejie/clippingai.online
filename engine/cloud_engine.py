@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -232,13 +233,16 @@ def _pick_clip(transcript: dict, duration: float, target: int) -> tuple[float, f
     return best
 
 
-def process(source: Path, workdir: Path, language: str, target: int) -> tuple[Path, dict]:
+def process(source: Path, workdir: Path, language: str, target: int, reserved_seconds: float | None = None) -> tuple[Path, dict]:
     """Real pipeline: transcribe -> pick a window -> tracked 9:16 render at 1080p."""
     info = probe(source)
     from motion_clips import clip_transcript, motion_candidates
     duration = float(info.get("duration", 0))
     if duration <= 0:
         raise EngineError("source video has no duration")
+
+    if reserved_seconds is not None and math.ceil(duration / 60) != math.ceil(reserved_seconds / 60):
+        raise EngineError("source duration differs from reserved minutes")
 
     transcript, _ = clip_transcript(source, info, workdir / "asr-cache", language or None)
     visual = not transcript["segments"]
@@ -301,7 +305,7 @@ def run_one(base: str, token: str) -> bool:
     try:
         source = workdir / "source.mp4"
         download(job["source"]["url"], source)
-        result, report = process(source, workdir, str(job.get("language") or ""), CLIP_SECONDS)
+        result, report = process(source, workdir, str(job.get("language") or ""), CLIP_SECONDS, float(job["duration_seconds"]))
         size = upload(job["output"]["put_url"], result)
         complete(base, token, job_id, ok=True, output_size_bytes=size)
         print(f"[engine] job {job_id} done: {size} bytes "

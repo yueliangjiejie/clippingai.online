@@ -41,13 +41,32 @@ export function clipSrt(clip: Candidate, sentences: Sentence[]) {
   ).join("\n");
 }
 
-export function drawCaption(ctx: CanvasRenderingContext2D, cues: ReturnType<typeof clipCues>, time: number) {
+export const captionLooks = {
+  Classic: {font:"bold", family:"sans-serif", accent:"#ffda56", y:.85},
+  Studio: {font:"900", family:"Arial, sans-serif", accent:"#67f5d0", y:.78},
+  Editorial: {font:"bold", family:"Georgia, serif", accent:"#ffbbae", y:.68},
+};
+export type Brand = {look:keyof typeof captionLooks; accent:string; name:string};
+
+export function drawCaption(ctx: CanvasRenderingContext2D, cues: ReturnType<typeof clipCues>, time: number, brand:Brand) {
+  const { width, height } = ctx.canvas;
+  const look=captionLooks[brand.look];
+  if (brand.name.trim()) {
+    ctx.save();
+    const size=Math.round(Math.min(width,height)*.035);
+    ctx.font=look.font+" "+size+"px "+look.family;
+    ctx.lineWidth=size*.14;
+    ctx.strokeStyle="#08111c";
+    ctx.fillStyle=brand.accent;
+    ctx.strokeText(brand.name,width*.05,height*.09,width*.8);
+    ctx.fillText(brand.name,width*.05,height*.09,width*.8);
+    ctx.restore();
+  }
   const cue = cues.find(c => time >= c.start && time < c.end);
   if (!cue) return;
-  const { width, height } = ctx.canvas;
   ctx.save();
   const size = Math.round(Math.min(width,height)*.054);
-  ctx.font = "bold " + size + "px sans-serif";
+  ctx.font = look.font+" "+size+"px "+look.family;
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   ctx.lineWidth = size*.17;
@@ -55,11 +74,11 @@ export function drawCaption(ctx: CanvasRenderingContext2D, cues: ReturnType<type
   const words=cue.text.split(" ");
   const active=cue.words?.findIndex(w=>time>=w.start && time<w.end);
   const scale=Math.min(1,width*.9/ctx.measureText(cue.text).width);
-  ctx.translate(width/2,height*(width>height ? .85 : .76));
+  ctx.translate(width/2,height*(look.y-(width>height ? 0 : .09)));
   ctx.scale(scale,1);
   let x=-ctx.measureText(cue.text).width/2;
   for (const [i,word] of words.entries()) {
-    ctx.fillStyle=i===active ? "#ffda56" : "#fff";
+    ctx.fillStyle=i===active ? brand.accent : "#fff";
     ctx.strokeText(word,x,0);
     ctx.fillText(word,x,0);
     x+=ctx.measureText(word+" ").width;

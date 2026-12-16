@@ -230,13 +230,6 @@ const GRANTING_EVENT_TYPES = new Set([
   "subscription.plan_changed",
 ]);
 
-/** The webhook public key for the environment this Worker runs in. */
-function webhookKeyFor(env) {
-  const production = String(env.SHIPSITE_ENVIRONMENT ?? "").trim().toLowerCase() === "production";
-  const preferred = production ? env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY : env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
-  return preferred || env.PAYMENT_WEBHOOK_PUBLIC_KEY || "";
-}
-
 /** The customer/account id an event names: the buyer identity, else the buyer email. */
 function customerIdOf(data) {
   const identity = data?.merchantProvidedBuyerIdentity;
@@ -269,53 +262,53 @@ async function payWebhook(request, env) {
   const environment = String(env.SHIPSITE_ENVIRONMENT ?? "").trim().toLowerCase() === "production" ? "prod" : "test";
   let event;
   try {
-    event = verifyWebhook(raw, signature, { environment });
+    event = verifyWebhook(raw, signature, {
+      environment,
+      publicKey: environment === "test" ? env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY : undefined,
+    });
   } catch {
     return json({ ok: false, error: "invalid_signature" }, 400);
   }
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
 
-  const body = (() => { try { return JSON.parse(raw); } catch { return {}; } })();
-  const envelope = event && typeof event === "object" ? event : body;
-  const eventType = String(envelope.eventType ?? envelope.type ?? envelope.name ?? "").trim();
-  const eventId = String(envelope.id ?? envelope.eventId ?? body.id ?? "").trim() || crypto.randomUUID();
-  const occurredAt = envelope.timestamp ? new Date(Number(envelope.timestamp) < 1e12 ? Number(envelope.timestamp) * 1000 : Number(envelope.timestamp)).toISOString()
-    : new Date().toISOString();
-
-  let stored = false;
+  const eventType = String(event?.eventType ?? event?.type ?? "").trim();
+  const eventId = String(event?.eventId ?? event?.id ?? "").trim();
+  const time = Number(event?.timestamp);
+  const ms = Number.isFinite(time) ? (time < 1e12 ? time * 1000 : time) : Date.parse(event?.timestamp);
+  if (!eventType || !eventId || !Number.isFinite(new Date(ms).getTime()) || (event.mode && event.mode !== environment)) {
+    return json({ok:false,error:"invalid_event"},400);
+  }
+  const occurredAt = new Date(ms).toISOString();
+  const customerId = customerIdOf(event.data);
+  const tier = tierIdOf(event,raw);
+  const order = String(event.data?.orderId ?? "");
+  const grant = GRANTING_EVENT_TYPES.has(eventType) && PLANS.some(p=>p.id===tier && p.entitlements.cloud_transcribe_minutes);
+  // A payment and a cancellation can share the same entity ID. Keep the
+  // receipt and the entitlement in one transaction, including on retries.
+  const statements = [env.DB.prepare(
+    "INSERT INTO shipsite_payment_events (id,provider,event_type,payload,occurred_at) VALUES (?,'waffo',?,?,?) ON CONFLICT(id) DO NOTHING"
+  ).bind(eventType+":"+eventId,eventType,raw,occurredAt)];
+  if (customerId && order && grant) {
+    statements.push(env.DB.prepare(
+      `INSERT INTO shipsite_entitlements (customer_id,tier,status,order_id,updated_at)
+       SELECT ?,?,'active',?,? WHERE changes()=1
+       ON CONFLICT(customer_id) DO UPDATE SET tier=excluded.tier,status='active',
+         order_id=excluded.order_id,updated_at=excluded.updated_at
+       WHERE excluded.updated_at > shipsite_entitlements.updated_at`
+    ).bind(customerId,tier,order,occurredAt));
+  } else if (order && eventType==="subscription.canceled") {
+    statements.push(env.DB.prepare(
+      `UPDATE shipsite_entitlements SET status='canceled',updated_at=?
+       WHERE order_id=? AND updated_at<=? AND changes()=1`
+    ).bind(occurredAt,order,occurredAt));
+  }
   try {
-    const existing = await env.DB.prepare("SELECT id FROM shipsite_payment_events WHERE id = ?1").bind(eventId).first();
-    if (existing) {
-      // Replay of an event already processed: acknowledge, do not grant twice.
-      return json({ ok: true, duplicate: true });
-    }
-    await env.DB.prepare(
-      "INSERT INTO shipsite_payment_events (id, provider, event_type, payload, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
-    ).bind(eventId, "waffo", eventType, raw, occurredAt).run();
-    stored = true;
-  } catch (error) {
-    return json({ ok: false, error: "storage_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
+    const [receipt,effect] = await env.DB.batch(statements);
+    if (!receipt.meta.changes) return json({ok:true,duplicate:true});
+    return json({ok:true,stored:true,granted:grant && !!effect?.meta.changes});
+  } catch {
+    return json({ok:false,error:"storage_unavailable"},503);
   }
-
-  if (!GRANTING_EVENT_TYPES.has(eventType)) {
-    // Unknown event type: 200 so the provider does not retry forever.
-    return json({ ok: true, stored, granted: false });
-  }
-
-  const customerId = customerIdOf(envelope.data);
-  const tier = tierIdOf(envelope, raw);
-  if (!customerId || !tier) return json({ ok: true, stored, granted: false, reason: "no_customer_or_tier" });
-
-  try {
-    await env.DB.prepare(
-      `INSERT INTO shipsite_entitlements (customer_id, tier, status, order_id, updated_at)
-       VALUES (?1, ?2, 'active', ?3, ?4)
-       ON CONFLICT(customer_id) DO UPDATE SET tier = ?2, status = 'active', order_id = ?3, updated_at = ?4`,
-    ).bind(customerId, tier, String(envelope.data?.orderId ?? ""), new Date().toISOString()).run();
-  } catch (error) {
-    return json({ ok: false, error: "entitlement_write_failed", message: String(error?.message ?? error).slice(0, 200) }, 500);
-  }
-  return json({ ok: true, stored, granted: true, tier });
 }
 
 // ── Sign-in: Google OAuth and the signed session cookie it grants ────────────
@@ -542,7 +535,7 @@ export async function apiResponse(request, env, url) {
       "SELECT tier FROM shipsite_entitlements WHERE customer_id = ? AND status = 'active'"
     ).bind(email).first();
     const plan = PLANS.find(p => p.id === row?.tier);
-    return plan?.entitlements.cloud_transcribe_minutes ? { email, tier: plan.id } : null;
+    return plan?.entitlements.cloud_transcribe_minutes ? { email, tier: plan.id, minutes: plan.entitlements.cloud_transcribe_minutes } : null;
   });
   if (cloudAnswer) return cloudAnswer;
 

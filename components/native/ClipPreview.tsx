@@ -1,11 +1,11 @@
 import {useEffect,useRef,useState} from "react";
 import type {Candidate, Sentence} from "../../lib/clip-core";
-import {frameAt,outputSize,type Frame,type Layout} from "../../lib/framing";
+import {frameAt,speakerCenter,outputSize,type Frame,type Layout} from "../../lib/framing";
 import {cropBox} from "../../lib/visual";
-import {clipCues,drawCaption} from "../../lib/clip-captions";
+import {clipCues,drawCaption,type Brand} from "../../lib/clip-captions";
 
 export function clipRenderer(ctx:CanvasRenderingContext2D,target:Candidate,sentences:Sentence[],
-  layout:Layout,frames:Frame[],centerPct:number) {
+  layout:Layout,frames:Frame[],centerPct:number,brand:Brand) {
   const {canvas}=ctx;
   const {width,height}=canvas;
   // Alternate a gentle punch-in every four beats. Keep audio continuous.
@@ -14,8 +14,9 @@ export function clipRenderer(ctx:CanvasRenderingContext2D,target:Candidate,sente
   backdrop.height=86;
   const drawFrame = (w:number,h:number,t:number,draw:(x:number,y:number,sw:number,sh:number,dy:number,dh:number)=>void) => {
     const point=frameAt(frames,target.start+t);
-    if (layout==="speaker" && point.speaker!==undefined) {
-      draw(...cropBox(w,h,point.speaker,1),0,height);
+    const speaker=speakerCenter(point,target.pairFocus);
+    if (layout==="speaker" && speaker!==undefined) {
+      draw(...cropBox(w,h,speaker,1),0,height);
       return;
     }
     if (layout==="split" && point.pair && w/h>=1.5) {
@@ -58,7 +59,7 @@ export function clipRenderer(ctx:CanvasRenderingContext2D,target:Candidate,sente
   };
   const cues = clipCues(target, sentences);
   const drawOverlay = (t: number) => {
-    drawCaption(ctx, cues, t);
+    drawCaption(ctx, cues, t,brand);
     // AI label: burned into the picture for the first 2 seconds of the clip.
     if (t >= 2) return;
     const pad = Math.round(Math.min(width,height) * 0.02);
@@ -81,9 +82,9 @@ export function clipRenderer(ctx:CanvasRenderingContext2D,target:Candidate,sente
   return {drawFrame,drawOverlay};
 }
 
-type Props={clip:Candidate;url:string;lines:Sentence[];layout:Layout;frames:Frame[];center:number;aspect:number};
+type Props={brand:Brand;clip:Candidate;url:string;lines:Sentence[];layout:Layout;frames:Frame[];center:number;aspect:number};
 
-export function ClipPreview({clip,url,lines,layout,frames,center,aspect}:Props) {
+export function ClipPreview({brand,clip,url,lines,layout,frames,center,aspect}:Props) {
   const video=useRef<HTMLVideoElement>(null);
   const canvas=useRef<HTMLCanvasElement>(null);
   const [playing,setPlaying]=useState(false);
@@ -94,7 +95,7 @@ export function ClipPreview({clip,url,lines,layout,frames,center,aspect}:Props) 
   },[clip.start,url]);
   useEffect(()=>{
     const v=video.current!,ctx=canvas.current!.getContext("2d")!;
-    const {drawFrame,drawOverlay}=clipRenderer(ctx,clip,lines,layout,frames,center);
+    const {drawFrame,drawOverlay}=clipRenderer(ctx,clip,lines,layout,frames,center,brand);
     let handle=0;
     function draw() {
       if (v.currentTime>=clip.end || v.ended) {
@@ -120,7 +121,7 @@ export function ClipPreview({clip,url,lines,layout,frames,center,aspect}:Props) 
       v.removeEventListener("seeked",draw);
       v.removeEventListener("loadeddata",draw);
     };
-  },[clip,layout,lines,frames,center,width,height]);
+  },[clip,layout,lines,frames,center,width,height,brand]);
   return <>
     <video ref={video} src={url} playsInline preload="auto" hidden
       onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
