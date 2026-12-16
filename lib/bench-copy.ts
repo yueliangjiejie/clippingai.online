@@ -39,7 +39,7 @@ export const BENCH_COPY = {
   exampleBtn: "Try a sample transcript",
   pasteToggle: "Paste a transcript instead",
   exampleCredit: "Sample transcript adapted from Sintel (Blender Foundation), CC BY 3.0",
-  primaryFromFile: "Transcribe and split",
+  primaryFromFile: "Find highlights automatically",
   primaryFromText: "Pick highlights from this transcript",
   primaryRerun: "Run the split again",
   scoreRun: "Pick highlights from this transcript",
@@ -47,7 +47,7 @@ export const BENCH_COPY = {
 
   stageEmpty: "Once media is added, the 9:16 vertical framing appears here",
   stageTag: "9:16",
-  stageNote: "The crop follows the subject center automatically and cuts frame by frame on export.",
+  stageNote: "Adjust the crop center for wide footage. Vertical clips keep their natural proportions.",
   playLabel: "Play",
   pauseLabel: "Pause",
   seekLabel: "Playback position",

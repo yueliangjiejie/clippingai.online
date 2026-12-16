@@ -71,7 +71,26 @@ export async function transcribeOnDevice(
   sampleRate: number,
   onProgress: AsrProgress,
 ): Promise<AsrResult> {
-  const asr = await loadPipeline(onProgress);
+  // Don't block a local video on a stalled model download. Only time out
+  // inactivity during loading, never a long transcription. A late download
+  // can still populate the cache but must not update a subsequent run's UI.
+  let loading = true;
+  let timer: number | undefined;
+  const asr = await new Promise<Pipeline>((resolve, reject) => {
+    const watch = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => reject(new Error("asr_load_stalled")), 30000);
+    };
+    watch();
+    loadPipeline((stage, progress, detail) => {
+      if (!loading) return;
+      watch();
+      onProgress(stage, progress, detail);
+    }).then(resolve, reject);
+  }).finally(() => {
+    loading = false;
+    window.clearTimeout(timer);
+  });
   const chunkSize = sampleRate * 30;
   const total = Math.max(1, Math.ceil(pcm.length / chunkSize));
   const segments: AsrSegment[] = [];

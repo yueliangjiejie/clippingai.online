@@ -51,3 +51,22 @@ R2 credentials, CLOUD_ENGINE_TOKEN and a separately hosted
 `python cloud_engine.py --loop` process with SHIPSITE_CLOUD_BASE and the same
 token. A Worker release does not start Python. Keep this path disabled until
 storage, processing, recovery and download have passed a live end-to-end test.
+
+## Clips without dialogue
+
+The browser automatically falls back to visual ranking when it finds no usable
+speech. For a song with recognizable vocals choose **Find motion highlights &
+sync to music** to bypass recognition. The tool scores motion and detail across
+sampled frames. When the pulse is consistent, both cut points follow the music
+and the browser alternates a slight punch-in every four beats. It does not
+recognize gestures, expressions or the meaning of events. No speech means no
+automatic SRT. A source with no audio track stays silent.
+
+For regression testing run `node --experimental-strip-types checks/visual.mjs`
+and `python -m unittest test_motion` from the repo root and engine directory
+respectively. With the local preview and Playwright available, run
+`node checks/motion-export.mjs /path/to/motion-with-music.mp4 /tmp/clip-results`
+from the root. Use a moving vertical clip with a steady beat and no speech.
+The test exports the first suggestion without entering any text or timestamps.
+Use CLIP_DIRECT=1 for the manual mode selection, CLIP_MOBILE=1 for a phone
+viewport, or CLIP_SILENT=1 with a source without an audio track.
