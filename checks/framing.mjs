@@ -25,7 +25,7 @@ const pair=Array.from({length:20},(_,i)=>({
   time:i/5,cut:i===0,
   faces:[{...left,mouth:i<9?12:1},{...right,mouth:i<9?1:12}]
 }));
-const speaking=framePlan(pair,16/9);
+const speaking=framePlan(pair,16/9,[{start:0,end:4}]);
 assert.deepEqual(speaking[4].pair,[left.center,right.center]);
 assert.ok(speaking[4].speaker<25 && speaking[14].speaker>75);
 assert.equal(speaking[8].speaker,undefined);
@@ -45,3 +45,19 @@ const lecture=["Can you hear me?", "Let me find my slides.", "Why does context m
 const [first]=buildCandidates(lecture,{maxCount:1});
 assert.ok(first.text.startsWith("Why does context"));
 console.log("PASS word timing, talk focus, two-up and uncertain speaker fallback");
+const speech=[{start:.3,end:1.3},{start:2.4,end:3.2}];
+assert.equal(framePlan(pair,16/9,[])[4].speaker,undefined);
+const gated=framePlan(pair,16/9,speech);
+assert.ok(gated[4].speaker<25 && gated[14].speaker>75);
+assert.equal(gated[10].speaker,undefined);
+assert.equal(framePlan(pair.map((s,i)=>({...s,faces:[{...left,mouth:i===4?80:0},right]})),16/9,speech)[4].speaker,undefined);
+console.log("PASS pause, speech alignment, isolated motion rejection");
+const {speakerCenter}=await import("../lib/framing.ts");
+assert.equal(speakerCenter(gated[4],"right"),80);
+assert.equal(speakerCenter(gated[4],"wide"),undefined);
+assert.equal(speakerCenter(plan[0],"left"),undefined);
+assert.equal(speakerCenter(gated[4]),gated[4].speaker);
+// A round prop near a close-up scored up to .80; never isolate it as a second person.
+const prop=pair.map(s=>({...s,faces:[{...left,score:.80},{...right,score:.94}]}));
+assert.ok(framePlan(prop,16/9,speech).every(f=>!f.pair && f.speaker===undefined));
+assert.equal(framePlan([pair[0]],16/9,speech)[0].pair,undefined);

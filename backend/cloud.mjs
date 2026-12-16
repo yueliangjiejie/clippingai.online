@@ -192,13 +192,27 @@ async function createJob(request, env, account) {
   const id = crypto.randomUUID();
   const sourceKey = sourceKeyFor(id, body.filename);
   const outputKey = outputKeyFor(id);
-  await env.DB.prepare(
-    `INSERT INTO cloud_video_jobs (id, status, owner_email, tier_id, filename, size_bytes, duration_seconds, language, source_key, output_key)
-     VALUES (?, 'awaiting_upload', ?, ?, ?, ?, ?, ?, ?, ?)`
-  )
-    .bind(id, account.email, account.tier, String(body.filename), Math.round(sizeBytes), durationSeconds, language, sourceKey, outputKey)
-    .run();
   const uploadUrl = await presignUrl("PUT", sourceKey, UPLOAD_URL_TTL, env);
+  const required = Math.ceil(durationSeconds / 60);
+  // Count settled minutes for the UTC month and reserve every pending job.
+  // Test and reserve in a single statement so parallel uploads cannot overspend.
+  const balance = `SELECT ?
+    - COALESCE((SELECT SUM(minutes) FROM cloud_minutes_ledger
+      WHERE owner_email = ? AND created_at >= datetime('now','start of month')),0)
+    - COALESCE((SELECT SUM(CAST(duration_seconds/60 AS INTEGER) + (duration_seconds > CAST(duration_seconds/60 AS INTEGER)*60))
+      FROM cloud_video_jobs WHERE owner_email = ? AND (status IN ('queued','processing')
+        OR (status='awaiting_upload' AND created_at > datetime('now','-24 hours')))),0) AS remaining`;
+  const args = [account.minutes, account.email, account.email];
+  const inserted = await env.DB.prepare(
+    `INSERT INTO cloud_video_jobs (id, status, owner_email, tier_id, filename, size_bytes, duration_seconds, language, source_key, output_key)
+     SELECT ?, 'awaiting_upload', ?, ?, ?, ?, ?, ?, ?, ? FROM (${balance}) WHERE remaining >= ? RETURNING id`
+  ).bind(id, account.email, account.tier, String(body.filename), Math.round(sizeBytes), durationSeconds, language,
+    sourceKey, outputKey, ...args, required).first();
+  if (!inserted) {
+    const remaining = Math.max(0, (await env.DB.prepare(balance).bind(...args).first()).remaining);
+    return json({ok:false, error:"insufficient_minutes", required, remaining, shortfall:Math.max(0,required-remaining),
+      message:`This video needs ${required} minutes. You have ${remaining} available. No charge. Try a shorter video or process locally.`},409);
+  }
   return json({
     ok: true,
     job: {
@@ -213,13 +227,14 @@ async function createJob(request, env, account) {
 }
 
 async function markReady(request, env, id, account) {
-  const row = await env.DB.prepare(`SELECT id, status, source_key, size_bytes FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
+  const row = await env.DB.prepare(`SELECT id, status, source_key, size_bytes, created_at <= datetime('now','-24 hours') AS expired FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   if (row.status !== "awaiting_upload") return json({ ok: false, error: "invalid_state", status: row.status }, 409);
+  if (row.expired) return json({ok:false,error:"upload_expired"},410);
   const object = await env.MEDIA.head(row.source_key);
   if (!object || object.size !== row.size_bytes) return json({ ok: false, error: "upload_incomplete" }, 409);
   const queued = await env.DB.prepare(`UPDATE cloud_video_jobs SET status = 'queued', updated_at = datetime('now')
-    WHERE id = ? AND owner_email = ? AND status = 'awaiting_upload' RETURNING id`).bind(id, account.email).first();
+    WHERE id = ? AND owner_email = ? AND status = 'awaiting_upload' AND created_at > datetime('now','-24 hours') RETURNING id`).bind(id, account.email).first();
   if (!queued) return json({ ok: false, error: "invalid_state" }, 409);
   return json({ ok: true, id, status: "queued" });
 }

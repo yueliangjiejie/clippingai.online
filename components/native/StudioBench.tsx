@@ -14,7 +14,9 @@ import { motionClips } from "../../lib/motion-clips";
 import { isSpeech } from "../../lib/visual";
 import CloudClip from "./CloudClip";
 import { ClipPreview, clipRenderer } from "./ClipPreview";
-import { clipCues, clipSrt } from "../../lib/clip-captions";
+import { ClipProjects } from "./ClipProjects";
+import { rankByMeaning } from "../../lib/semantic-rank";
+import { captionLooks, type Brand, clipCues, clipSrt } from "../../lib/clip-captions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   SCORE_KEYS,
@@ -58,7 +60,15 @@ const SAMPLE_TRANSCRIPT =
 /** Refresh recovery: a finished run's text work is kept here for this tab only. */
 const SESSION_KEY = "clippingai-bench-v1";
 
-type KeptSession = {
+const defaultBrand:Brand={look:"Classic",accent:captionLooks.Classic.accent,name:""};
+
+export type KeptSession = {
+  layout?:Layout;
+  frames?:Frame[];
+  brand?:Brand;
+  aspect?:number;
+  duration?:number;
+  rankedFor?:string;
   v: 1;
   size?: number;
   modified?: number;
@@ -147,33 +157,83 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [encodePct, setEncodePct] = useState(0);
   const [encodeNote, setEncodeNote] = useState("");
 
-  // Refresh recovery: after a reload the transcript, highlight candidates and
-  // subtitle edits come back from this browser's sessionStorage. The media file
-  // itself is not kept (a browser cannot hold a File across a reload), so a new
-  // MP4 needs the file re-added — the notice says that honestly.
-  useEffect(() => {
-    const kept = loadKeptSession();
-    if (!kept) return;
-    setFileName(kept.fileName || "");
-    setTranscript(kept.transcript || "");
-    setSentences(Array.isArray(kept.sentences) ? kept.sentences : []);
-    setCandidates(kept.candidates);
-    setPickedId(typeof kept.pickedId === "string" ? kept.pickedId : "");
-    if (typeof kept.offset === "number") setOffset(kept.offset);
-    if (kept.resolution) setResolution(kept.resolution);
-    setPhase("done");
-    setNotice(C.sessionRestored);
-  }, []);
+  const [brand,setBrand]=useState<Brand>(defaultBrand);
+  const [topic,setTopic]=useState("");
+  const [rankedFor,setRankedFor]=useState<string>();
+  const [ranking,setRanking]=useState(false);
+  const [rankError,setRankError]=useState("");
+  const pending=useRef<KeptSession|null>(null);
 
-  useEffect(() => {
-    if (phase !== "done" || !file) return;
+  function restore(kept:KeptSession) {
+    setFileName(kept.fileName);
+    setTranscript(kept.transcript);
+    setSentences(kept.sentences);
+    setCandidates(kept.candidates);
+    setPickedId(kept.pickedId);
+    setOffset(kept.offset);
+    setResolution(kept.resolution);
+    setBatch(kept.batch ?? []);
+    setBrand(kept.brand ?? defaultBrand);
+    setAspect(kept.aspect ?? 16/9);
+    setDuration(kept.duration ?? 0);
+    setLayout(kept.layout ?? "original");
+    setFrames(kept.frames ?? []);
+    setTopic(kept.rankedFor ?? "");
+    setRankedFor(kept.rankedFor);
+    setPhase("done");
+  }
+
+  function openProject(kept:KeptSession) {
+    pending.current=kept;
+    setFile(null);
+    if (fileInput.current) fileInput.current.value="";
+    setMediaUrl(null);
+    setReview("");
+    setMp4Url(null);
+    setExportedId("");
+    setEncodeNote("");
+    setRankError("");
+    setFind("");
+    setReplacement("");
+    setTrackingFailed(false);
+    restore(kept);
+    setNotice(C.sessionRestored);
+    try {sessionStorage.setItem(SESSION_KEY,JSON.stringify(kept));} catch { /* reattach from memory */ }
+  }
+
+  useEffect(()=>{
+    const kept=loadKeptSession();
+    if (kept) openProject(kept);
+  },[]);
+
+  const draft=useMemo<KeptSession|null>(()=>phase==="done" && file ? {
+    v:1,size:file.size,modified:file.lastModified,batch,fileName,transcript,sentences,candidates,pickedId,
+    offset,resolution,brand,layout,frames,aspect,duration,rankedFor
+  }:null,[phase,file,batch,fileName,transcript,sentences,candidates,pickedId,offset,resolution,brand,layout,frames,aspect,duration,rankedFor]);
+  useEffect(()=>{
+    if (!draft) return;
+    try {sessionStorage.setItem(SESSION_KEY,JSON.stringify(draft));} catch { /* manual save still available */ }
+  },[draft]);
+
+  function changeBrand(next:Brand) {
+    setBrand(next);
+    setExportedId("");
+    setMp4Url(null);
+  }
+
+  async function rank() {
+    setRanking(true);
+    setRankError("");
     try {
-      const kept: KeptSession = { v: 1, size:file.size, modified:file.lastModified, batch, fileName, transcript, sentences, candidates, pickedId, offset, resolution };
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(kept));
+      const order=await rankByMeaning(candidates,topic.trim());
+      setCandidates(current=>order.map(c=>current.find(x=>x.id===c.id) ?? c));
+      setRankedFor(topic.trim());
     } catch {
-      // storage closed — the run still works, a reload just does not recover it
+      setRankError("Semantic model unavailable. Your current order is unchanged.");
+    } finally {
+      setRanking(false);
     }
-  }, [phase, file, batch, fileName, transcript, sentences, candidates, pickedId, offset, resolution]);
+  }
 
   const [review,setReview]=useState("");
   const [find,setFind]=useState("");
@@ -210,7 +270,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setEncodeNote("");
     setTrackingFailed(false);
     try {
-      setFrames(await followFaces(file,candidates,aspect,setTracking));
+      setFrames(await followFaces(file,candidates,aspect,setTracking,sentences.flatMap(s=>s.words ?? [])));
     } catch (error) {
       console.warn("Face analysis unavailable",error);
       setTrackingFailed(true);
@@ -261,6 +321,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       durationSeconds: Number(visibleDuration.toFixed(2)),
       resolution,
       aspect: frameLabel,
+      brand,
+      rankedFor,
       dimensions: outputSize(aspect,layout,resolution==="1080p"?1080:720),
       layout,
       crop: layout==="original" || layout==="fit" ? {widthPct:100} : layout!=="manual" ? {keyframes:frames} : {
@@ -273,6 +335,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       },
       order: candidates.map((c, i) => ({
         order: i + 1,
+        pairFocus:c.pairFocus,
         start: Number(c.start.toFixed(2)),
         end: Number(c.end.toFixed(2)),
         timecode: `${formatTimecode(c.start)}–${formatTimecode(c.end)}`,
@@ -286,13 +349,19 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       transcript: transcript || null,
     };
     return JSON.stringify(manifest, null, 2);
-  }, [phase, fileName, visibleDuration, resolution, track, candidates, picked, transcript, aspect, frameLabel, frames, layout]);
+  }, [phase, fileName, visibleDuration, resolution, track, candidates, picked, transcript, aspect, frameLabel, frames, layout, brand, rankedFor]);
 
   const srtUrl = useBlobUrl(srtText, "application/x-subrip");
   const jsonUrl = useBlobUrl(manifestText, "application/json");
 
   function pickFile(next: File | null, from: "media" | "crop" = "media") {
-    if (!next || phase === "working" || encoding || tracking!==null) return;
+    if (!next || ranking || phase === "working" || encoding || tracking!==null) return;
+    const expected=pending.current;
+    if (expected && (expected.fileName!==next.name || expected.size!==next.size || expected.modified!==next.lastModified)
+      && !confirm("This file does not match "+expected.fileName+". Start a new edit instead?")) {
+      if (fileInput.current) fileInput.current.value="";
+      return;
+    }
     setReview("");
     setFrames([]);
     setLayout("original");
@@ -309,23 +378,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setExportedId("");
     setMp4Url(null);
     setEncodeNote("");
-    // The media file is the one thing a reload cannot keep. When this file is
-    // the one whose recovered analysis sits in sessionStorage, re-attaching it
-    // continues that run (the visitor re-adds the video to encode); any other
-    // file is a new input, and the pasted transcript belonged to the previous
-    // run and must not be reused as ASR input for this one.
-    const kept = loadKeptSession();
-    if (kept && kept.fileName === next.name && kept.size===next.size && kept.modified===next.lastModified) {
-      setBatch(kept.batch ?? []);
-      setTranscript(kept.transcript || "");
-      setSentences(Array.isArray(kept.sentences) ? kept.sentences : []);
-      setCandidates(kept.candidates);
-      setPickedId(typeof kept.pickedId === "string" ? kept.pickedId : "");
-      if (typeof kept.offset === "number") setOffset(kept.offset);
-      if (kept.resolution) setResolution(kept.resolution);
-      setPhase("done");
+    const kept = pending.current ?? loadKeptSession();
+    pending.current=null;
+    setRankError("");
+    if (kept && kept.fileName===next.name && kept.size===next.size && kept.modified===next.lastModified) {
+      restore(kept);
+      setNotice("");
       return;
     }
+    setBrand(defaultBrand);
+    setRankedFor(undefined);
+    setTopic("");
     setTranscript("");
     setPlaceholder(false);
     setSentences([]);
@@ -344,7 +407,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   }
 
   async function run(useMotion = false) {
-    if (encoding || tracking!==null) return;
+    if (ranking || encoding || tracking!==null) return;
     setReview("");
     setFrames([]);
     setLayout("original");
@@ -357,6 +420,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       return;
     }
 
+    setRankedFor(undefined);
+    setRankError("");
     setPhase("working");
     videoRef.current?.pause();
     setNotice("");
@@ -602,7 +667,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       await output.start();
 
       const fps = 24;
-      const {drawFrame,drawOverlay}=clipRenderer(ctx,target,sentences,layout,frames,track.centerPct);
+      const {drawFrame,drawOverlay}=clipRenderer(ctx,target,sentences,layout,frames,track.centerPct,brand);
       const frameCount = Math.max(1, Math.round(clipLength * fps));
       v.pause();
       const maxT = Math.max(0, (v.duration || 0) - 0.05);
@@ -691,7 +756,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
   // Preserve completed renders in this tab when a later item fails.
   const partial=useRef(new Map<string,Uint8Array>());
-  useEffect(()=>{ partial.current.clear(); },[file,layout,offset,frames,resolution,candidates,sentences]);
+  useEffect(()=>{ partial.current.clear(); },[file,brand,layout,offset,frames,resolution,candidates,sentences]);
 
   async function exportSelection() {
     if (!file || encoding || !batch.length) return;
@@ -747,6 +812,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
       <div className="tool-body">
         <div className="tool-flow">
+          <ClipProjects draft={draft} open={openProject} busy={encoding || ranking || tracking!==null || phase==="working"}/>
+
           <div className="spec-holder" data-tool="transcribe-file" data-capability="transcribe-file" data-operation="tool-spec" data-state={specState}>
           <div className="step-block" data-tool-step="media">
             <div className="step-head">
@@ -960,7 +1027,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     <option value="smart">9:16 · follow faces and fit groups</option>
                     <option value="fit">9:16 · keep slides and full frame</option>
                     <option value="split">9:16 · stack two faces</option>
-                    <option value="speaker">9:16 · follow lip motion (beta)</option>
+                    <option value="speaker">9:16 · follow speaker (beta)</option>
                     <option value="manual">9:16 · fixed crop</option>
                   </select>
                   <p role="status" className="field-hint" data-framing={tracking!==null ? "loading" : layout}>
@@ -969,7 +1036,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                       layout==="fit" ? "Keep every edge of a slide or screen recording visible." :
                       trackingFailed ? "Face tracking unavailable. The full frame will be kept." :
                       layout==="split" ? "Check Preview & trim for the stacked view. Uncertain shots stay wide." :
-                      layout==="speaker" ? "Estimates the speaker from lip movement. Check each shot. Uncertain pairs stay wide." :
+                      layout==="speaker" ? (frames.some(f=>f.speaker!==undefined)
+                        ? "Speech timing and lip motion suggest a speaker. Check two-person shots in Preview & trim."
+                        : "No clear speaker in pairs. Auto keeps both visible. Choose a side in Preview & trim.") :
                       layout==="manual" ? "Adjust the position in step 3." :
                       "Single faces are followed. Group shots and uncertain frames stay wide with a blurred background."}
                   </p>
@@ -979,6 +1048,27 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   <input value={replacement} placeholder="Replace with" aria-label="Replacement" onChange={e=>setReplacement(e.target.value)}/>
                   <button type="button" className="btn btn-secondary" disabled={encoding || !find.trim() || !replacement.trim() || !sentences.some(s=>s.text.includes(find.trim()))}
                     onClick={replaceTerms}>Replace all</button>
+                </div>}
+                {file && <div className="step-block">
+                  <strong>Brand & captions</strong>
+                  <div className="clip-controls">
+                    {Object.entries(captionLooks).map(([look,style])=><button key={look} type="button" disabled={encoding}
+                      aria-pressed={brand.look===look} className={brand.look===look?"btn btn-primary":"btn btn-secondary"}
+                      onClick={()=>changeBrand({...brand,look:look as Brand["look"],accent:style.accent})}>{look}</button>)}
+                    <label>Accent <input type="color" value={brand.accent} disabled={encoding} onChange={e=>changeBrand({...brand,accent:e.target.value})}/></label>
+                    <input aria-label="Brand text" maxLength={32} placeholder="Brand text (optional)" value={brand.name} disabled={encoding} onChange={e=>changeBrand({...brand,name:e.target.value})}/>
+                  </div>
+                  <p className="field-hint">Check Preview &amp; trim. This style applies to every MP4. SRT files stay plain.</p>
+                </div>}
+                {!picked?.visual && candidates.length>1 && <div className="step-block">
+                  <strong>Find clips by meaning · English</strong>
+                  <div className="clip-controls">
+                    <input aria-label="Topic" placeholder="Optional topic or question" maxLength={160} disabled={ranking} value={topic} onChange={e=>setTopic(e.target.value)}/>
+                    <button className="btn btn-secondary" disabled={encoding||ranking} onClick={rank}>{ranking?"Ranking…":"Rank by meaning"}</button>
+                    {rankedFor!==undefined && <button className="btn btn-secondary" disabled={encoding||ranking} onClick={()=>{setCandidates(publishOrder(candidates));setRankedFor(undefined);setRankError("");}}>Restore score order</button>}
+                  </div>
+                  <p role="status" className="field-hint">{rankError || (rankedFor===undefined ? "Downloads MiniLM once. Compares clips on this device. Leave blank for common themes." :
+                    "Sorted by meaning and variety · "+(rankedFor || "common themes")+". Original scores shown.")}</p>
                 </div>}
                 <ol className="clip-list">
                   {candidates.map((clip, index) => (
@@ -1004,7 +1094,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                           setReview(review===clip.id ? "" : clip.id);
                         }}>{review===clip.id ? "Close preview" : "Preview & trim"}</button>}
                       {review===clip.id && mediaUrl && <div className="clip-editor">
-                        <ClipPreview clip={clip} url={mediaUrl} lines={sentences} layout={layout} frames={frames} center={track.centerPct} aspect={aspect} />
+                        {layout==="speaker" && frames.some(f=>f.pair && f.time>=clip.start && f.time<clip.end) &&
+                          <label className="field-hint">Two-person shots in this clip
+                            <select className="select" aria-label="Two-person focus" disabled={encoding} value={clip.pairFocus ?? ""}
+                              onChange={e=>revise(candidates.map(c=>c.id===clip.id?{...c,pairFocus:(e.target.value||undefined) as Candidate["pairFocus"]}:c))}>
+                              <option value="">Auto · speech &amp; lip motion</option>
+                              <option value="wide">Keep both visible</option>
+                              <option value="left">Follow left person</option>
+                              <option value="right">Follow right person</option>
+                            </select>
+                          </label>}
+                        <ClipPreview brand={brand} clip={clip} url={mediaUrl} lines={sentences} layout={layout} frames={frames} center={track.centerPct} aspect={aspect} />
                         <div className="clip-controls">
                           {(["start","end"] as const).map(edge=><div key={edge}>
                             <strong>{edge==="start" ? "Start" : "End"} · {clip[edge].toFixed(2)}s</strong>

@@ -25,6 +25,7 @@ export type Sentence = {
 };
 
 export type Candidate = {
+  pairFocus?: "left" | "right" | "wide";
   original?: { start: number; end: number };
   visual?: { bpm?: number; silent: boolean; activity: number };
   id: string;
