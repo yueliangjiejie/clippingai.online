@@ -7,8 +7,7 @@ import { PRICING_COPY, type PlanCard, type PlanPeriod } from "../../lib/pricing-
  * The three plan cards with the monthly/annual billing toggle. Both periods'
  * prices are always in the HTML (shown or hidden by data-billing / data-period
  * rules in app/pages.css), so the page carries the full price set without
- * JavaScript too. Every paid tier carries its own checkout link, for both
- * periods: the toggle only shows and hides which set is visible.
+ * JavaScript too. Cloud checkout stays closed until service and billing are ready.
  */
 
 function Figure({ period, periodKey }: { period: PlanPeriod; periodKey?: "month" | "year" }) {
@@ -19,22 +18,6 @@ function Figure({ period, periodKey }: { period: PlanPeriod; periodKey?: "month"
       {period.per ? <span className="plan-per">{period.per}</span> : null}
       {period.note ? <span className="plan-note">{period.note}</span> : null}
     </div>
-  );
-}
-
-function CheckoutCta({ plan, period }: { plan: PlanCard; period: "month" | "year" }) {
-  const cta = plan.ctas[period];
-  if (!cta) return null;
-  return (
-    <a
-      className="btn btn-primary plan-cta"
-      data-period={period}
-      data-shipsite-checkout
-      data-product={cta.href.split("plan=")[1]}
-      href={cta.href}
-    >
-      {cta.label}
-    </a>
   );
 }
 
@@ -49,21 +32,9 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
       {plan.figure.year ? <Figure period={plan.figure.year} periodKey="year" /> : null}
       {body ? <p className="plan-desc">{body}</p> : null}
       <div className="plan-buys">
-        {plan.ctas.year ? (
-          <>
-            <CheckoutCta plan={plan} period="month" />
-            <CheckoutCta plan={plan} period="year" />
-          </>
-        ) : (
-          <a
-            className="btn btn-primary plan-cta"
-            data-shipsite-checkout
-            data-product={plan.id}
-            href={plan.ctas.month.href}
-          >
-            {plan.ctas.month.label}
-          </a>
-        )}
+        {plan.id==="free"
+          ? <a className="btn btn-primary plan-cta" href="/">{PRICING_COPY.freeCta}</a>
+          : <span className="plan-note">Cloud sales closed</span>}
       </div>
     </li>
   );

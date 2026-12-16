@@ -14,7 +14,10 @@ export type ClipScores = {
   emotion: number;
 };
 
+export type Word = { start: number; end: number; text: string };
+
 export type Sentence = {
+  words?: Word[];
   id: string;
   start: number;
   end: number;
@@ -22,6 +25,7 @@ export type Sentence = {
 };
 
 export type Candidate = {
+  original?: { start: number; end: number };
   visual?: { bpm?: number; silent: boolean; activity: number };
   id: string;
   start: number;
@@ -405,6 +409,14 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
   const maxCount = options.maxCount ?? 10;
   if (!sentences.length) return [];
 
+  // Recurring, specific words anchor a highlight in the recording's subject.
+  // Ignore conversational filler and count each term once per sentence.
+  const filler=/^(?:about|above|again|another|because|before|being|could|doing|every|going|gonna|having|hello|maybe|really|right|should|something|start|still|thank|thanks|their|there|these|thing|things|think|those|through|today|using|we're|where|which|while|would|youre|yourself)$/;
+  const terms=sentences.map(s=>new Set((s.text.toLowerCase().match(/\p{L}{5,}/gu) ?? []).filter(w=>!filler.test(w))));
+  const frequency=new Map<string,number>();
+  for (const line of terms) for (const term of line) frequency.set(term,(frequency.get(term)??0)+1);
+  const topics=new Set([...frequency].filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([w])=>w));
+
   const scored = sentences.map((s) => ({
     sentence: s,
     scores: scoreSentence(s.text, Math.max(0.6, s.end - s.start)),
@@ -430,7 +442,25 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
       const continuation = /^(?:and|but|because|then|or|which|that)\b/i;
       const brokenStart = i>0 && from-sentences[i-1].end<4 &&
         (/[?？]$/.test(sentences[i-1].text) || continuation.test(sentences[i].text));
-      const boundary = (tail ? 7 : 0) + (i===0 || from-sentences[i-1].end>=1.2 ? 5 : 0)
+      // Prefer a standalone takeaway, question with answer, or example with its conclusion.
+      const opening = sentences[i].text;
+      const question = opening.length>=15 && /[?？]$/.test(opening);
+      const relevant=new Set(terms.slice(i,j+1).flatMap(t=>[...t].filter(w=>topics.has(w))));
+      const talk=sentences.slice(i,j+1).map(s=>s.text).join(" ");
+      const aside=/\b(sound check|hear me|my (screen|slides|laptop)|the microphone|technical difficulties|disclaimer|legal advice|(?:repeat|hear|heard|catch) (?:your|the) question|thanks? (you )?for (coming|listening)|next speaker)\b/i.test(talk);
+      const takeaway=/^(?:how|why|what|when|the (?:key|first|main|reason|problem|difference)|there (?:is|are)|imagine|if you)\b/i.test(opening);
+      const fragment=/^[a-z]|^(?:Okay|Well|Yeah|Yes|No)[,?.!]/.test(opening);
+      const focus=Math.min(14,4*relevant.size)+(takeaway ? 7 : 0)
+        -(aside ? 25 : 0)-(fragment ? 16 : 0)-(opening.length<10 ? 9 : 0)
+        -(/\b(?:the|a|an|and|of|for|is|or|to|with|that)[.?!]?$/i.test(last) ? 12 : 0);
+      const evidence = sentences.slice(i+1,j+1).some(s=>
+        /\b(for example|because|instead|here's|means|result|so we|therefore|that's why)\b|例如|所以|原因/i.test(s.text));
+      const incomplete = /[,;:…\-，]$/.test(last) || (next && !tail && !/[.!?。！？]["']?$/.test(last));
+      const context = (question && i<j ? 8 : 0) + (evidence ? 5 : 0)
+        - (incomplete ? 13 : 0) - (/^(it|they|this|he|she|also|yeah|so)\b/i.test(opening) ? 5 : 0)
+        - (/\b(thank you|thanks for|welcome to|subscribe to|any questions)\b/i.test(opening) ? 16 : 0);
+      const mainTopic = relevant.size>=2 && /^(?:as |we |for |in |a |the )/i.test(opening);
+      const boundary = (mainTopic ? 3 : 0) + focus + context + (tail ? 7 : 0) + (i===0 || from-sentences[i-1].end>=1.2 ? 5 : 0)
         - (brokenStart ? 14 : 0) - (next && !tail && continuation.test(next.text) ? 9 : 0)
         - (next && !/[.!?。！？]$/.test(last) ? 7 : 0)
         - Math.min(7,Math.abs(span-22)*.48);
@@ -450,7 +480,7 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
         ),
       );
       windows.push({ start: from, end: to, first: i, last: j, total, scores });
-      if (tail || span >= 30) break;
+      if (tail || (span >= 30 && !incomplete)) break;
     }
   }
 
@@ -459,6 +489,14 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
   for (const win of windows) {
     if (picked.length >= maxCount) break;
     if (picked.some((p) => win.first <= p.last && p.first <= win.last)) continue;
+    // Skip nearly identical repeated takes even at disjoint timestamps.
+    const windowTerms = (w: Window) => new Set(sentences.slice(w.first,w.last+1)
+      .flatMap(s=>s.text.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []));
+    const words=windowTerms(win);
+    if (words.size>=5 && picked.some(p=>{
+      const other=windowTerms(p);
+      return [...words].filter(w=>other.has(w)).length >= .8*Math.max(words.size,other.size);
+    })) continue;
     picked.push(win);
   }
   picked.sort((a, b) => a.first - b.first);
@@ -471,8 +509,8 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
     const why = explain(win.scores);
     return {
       id: `c${index + 1}`,
-      start: win.start,
-      end: win.end,
+      start: !sentences[win.first].words ? win.start : Math.max(0,win.start-Math.min(.12,Math.max(0,win.start-(sentences[win.first-1]?.end ?? 0))/2)),
+      end: !sentences[win.last].words ? win.end : win.end+Math.min(.12,Math.max(0,(sentences[win.last+1]?.start ?? win.end)-win.end)/2),
       scores: win.scores,
       total: win.total,
       reason: why.reason,

@@ -70,3 +70,14 @@ from the root. Use a moving vertical clip with a steady beat and no speech.
 The test exports the first suggestion without entering any text or timestamps.
 Use CLIP_DIRECT=1 for the manual mode selection, CLIP_MOBILE=1 for a phone
 viewport, or CLIP_SILENT=1 with a source without an audio track.
+
+### Long recording regression
+
+Use a real English talk of at least 20 minutes. Run
+`CLIP_BROWSER_CHANNEL=chrome node checks/long-review.mjs /path/to/talk.mp4 /private/tmp/clip-review`
+against the local Worker. Set `CLIP_LIVE_VERSION` to a verified Worker version UUID
+to test the production domain. The check allows read-only requests for the site and model files.
+It exercises on-device ASR, preview playback, trim/reset, term replacement, mobile width,
+refresh with the same source, 1080p ZIP and closed cloud sales. Review the three MP4s and
+SRTs locally. Stream durations alone cannot establish lip sync or subtitle accuracy.
+Keep the media, manifests and temporary browser profile out of the repository.

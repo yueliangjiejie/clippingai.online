@@ -1,7 +1,7 @@
-export type Layout = "original" | "smart" | "manual";
-export type Face = { center: number; width: number };
+export type Layout = "original" | "smart" | "manual" | "fit" | "split" | "speaker";
+export type Face = { center: number; width: number; mouth?: number };
 export type Sample = { time: number; faces: Face[]; cut: boolean };
-export type Frame = { time: number; centerPct: number; mode: "face" | "group" | "fit" };
+export type Frame = { time: number; centerPct: number; pair?: [number,number]; speaker?: number; mode: "face" | "group" | "fit" };
 
 export function faceConfidence(classification:number, objectness:number) {
   // YuNet objectness can be negative outside faces.
@@ -28,7 +28,10 @@ export function framePlan(samples: Sample[], aspect: number): Frame[] {
     const wide = shot.some(s=>s.faces.some(f=>f.width*1.16>width));
     const missing = shot.filter(s=>!s.faces.length).length;
     let center = shot.find(s=>s.faces.length)?.faces[0].center ?? .5;
-    for (const s of shot) {
+    // A stable two-shot can be stacked. Only isolate a speaker on sustained,
+    // unambiguous lip motion. Otherwise preserve the context of the full shot.
+    const pairs=shot.map(s=>s.faces.length===2 ? [...s.faces].sort((a,b)=>a.center-b.center) : null);
+    for (const [i,s] of shot.entries()) {
       const face = s.faces[0];
       if (face) {
         const slack = Math.max(0, (width-face.width*1.16)/2);
@@ -36,7 +39,19 @@ export function framePlan(samples: Sample[], aspect: number): Frame[] {
         center += Math.sign(delta)*Math.max(0,Math.abs(delta)-slack,Math.abs(delta)*.45-.006);
       }
       const mode = group ? "group" : wide || missing>shot.length*.25 || !face ? "fit" : "face";
-      plan.push({time:s.time, mode, centerPct:mode==="face" ? 100*Math.max(width/2,Math.min(1-width/2,center)) : 50});
+      const clamp=(x:number)=>100*Math.max(width/2,Math.min(1-width/2,x));
+      const frame:Frame={time:s.time, mode, centerPct:mode==="face" ? clamp(center) : 50};
+      const pair=pairs[i];
+      if (pair && pair[1].center-pair[0].center>.28 && pair.every(f=>f.width*1.16<width*2)) {
+        frame.pair=[pair[0].center,pair[1].center];
+        const window=pairs.slice(Math.max(0,i-3),i+4);
+        if (!wide && window.length>=4 && window.every(Boolean)) {
+          const motion=[0,1].map(k=>window.reduce((sum,p)=>sum+(p?.[k].mouth ?? 0),0)/window.length);
+          const k=motion[0]>motion[1] ? 0 : 1;
+          if (motion[k]>5 && motion[k]>2*motion[1-k]) frame.speaker=clamp(pair[k].center);
+        }
+      }
+      plan.push(frame);
     }
   }
   return plan;

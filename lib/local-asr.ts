@@ -6,7 +6,8 @@
  * is cut into 30-second chunks so the page can paint progress between them.
  */
 
-export type AsrSegment = { start: number; end: number; text: string };
+import type { Word } from "./clip-core";
+export type AsrSegment = Word & { words?: Word[] };
 
 export type AsrResult = {
   segments: AsrSegment[];
@@ -47,22 +48,29 @@ async function loadPipeline(onProgress: AsrProgress): Promise<Pipeline> {
   return asr;
 }
 
-function readSegments(output: unknown, offset: number): AsrSegment[] {
-  const segments: AsrSegment[] = [];
+export function readSegments(output: unknown, offset: number, duration:number, wordMode:boolean) {
   const record = output as { chunks?: { timestamp?: [number, number | null]; text?: string }[]; text?: string };
-  if (record && Array.isArray(record.chunks) && record.chunks.length) {
-    for (const chunk of record.chunks) {
-      const stamp = chunk.timestamp;
-      const text = (chunk.text || "").trim();
-      if (!text) continue;
-      const start = typeof stamp?.[0] === "number" ? stamp[0] : 0;
-      const end = typeof stamp?.[1] === "number" ? stamp[1] : start + 2;
-      segments.push({ start: start + offset, end: end + offset, text });
-    }
-    return segments;
+  const segments: AsrSegment[]=[];
+  let words:Word[]=[];
+  function flush() {
+    if (!words.length) return;
+    segments.push({start:words[0].start,end:words.at(-1)!.end,text:words.map(w=>w.text).join(" "),words});
+    words=[];
   }
-  const text = (record && record.text ? record.text : "").trim();
-  if (text) segments.push({ start: offset, end: offset + 3, text });
+  for (const chunk of record.chunks ?? []) {
+    const text=chunk.text?.trim();
+    if (!text || !chunk.timestamp) continue;
+    const [a,b]=chunk.timestamp;
+    if (!Number.isFinite(a) || a>=duration) continue;
+    const start=offset+Math.max(0,a);
+    const end=offset+Math.min(duration,Math.max(a+.02,b ?? a+.45));
+    if (!wordMode) { segments.push({start,end,text}); continue; }
+    if (words.length && (start-words.at(-1)!.end>.85 || start-words[0].start>11)) flush();
+    words.push({start,end,text});
+    if (/[.!?。！？]["']?$/.test(text)) flush();
+  }
+  flush();
+  if (!segments.length && record.text?.trim()) segments.push({start:offset,end:offset+duration,text:record.text.trim()});
   return segments;
 }
 
@@ -91,23 +99,34 @@ export async function transcribeOnDevice(
     loading = false;
     window.clearTimeout(timer);
   });
+  // Prefer a low-energy break in the last three seconds of each Whisper window.
+  let wordMode=true;
   const chunkSize = sampleRate * 30;
-  const total = Math.max(1, Math.ceil(pcm.length / chunkSize));
   const segments: AsrSegment[] = [];
-  for (let index = 0; index < total; index += 1) {
-    const from = index * chunkSize;
-    const to = Math.min(pcm.length, from + chunkSize);
-    const chunk = pcm.slice(from, to);
-    const offset = from / sampleRate;
-    const output = await asr(chunk, {
-      chunk_length_s: 30,
-      stride_length_s: 5,
-      return_timestamps: true,
-      language: null,
-      task: "transcribe",
-    });
-    segments.push(...readSegments(output, offset));
-    onProgress("transcribing", 0.25 + (0.72 * (index + 1)) / total, "");
+  for (let from=0; from<pcm.length;) {
+    let to=Math.min(pcm.length,from+chunkSize);
+    if (to<pcm.length) {
+      let best=Infinity;
+      const step=Math.round(sampleRate*.12);
+      for (let i=to-step; i>from+chunkSize*.9; i-=step) {
+        let energy=0;
+        for (let j=i;j<i+step;j++) energy+=pcm[j]*pcm[j];
+        if (energy<best) { best=energy; to=i+Math.floor(step/2); }
+      }
+    }
+    const chunk=pcm.slice(from,to);
+    const infer=()=>asr(chunk,{return_timestamps:wordMode ? "word" : true,language:null,task:"transcribe"});
+    let output;
+    try { output=await infer(); }
+    catch (error) {
+      if (!wordMode) throw error;
+      wordMode=false;
+      output=await infer();
+    }
+    segments.push(...readSegments(output,from/sampleRate,chunk.length/sampleRate,wordMode));
+    from=to;
+    await new Promise(resolve=>setTimeout(resolve,0));
+    onProgress("transcribing",.25+.72*from/pcm.length,"");
   }
   onProgress("done", 1, "");
   return { segments, model: MODEL };

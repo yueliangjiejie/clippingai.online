@@ -240,17 +240,12 @@ async function simplePages(page) {
     if (!h1 || !h1.trim()) fail(`page ${p}`, "no h1");
     else pass(`page ${p}`, `h1: ${h1.trim().slice(0, 60)}`);
     await noOverflow(page, p);
-    // pricing: every tier's checkout link present and pointing at its own plan
     if (p === "/pricing/") {
-      const links = await page.locator("[data-shipsite-checkout]").evaluateAll((els) =>
-        els.map((e) => ({ href: e.getAttribute("href"), product: e.getAttribute("data-product") }))
-      );
-      if (!links.length) fail("pricing checkout", "no data-shipsite-checkout links");
-      else {
-        const bad = links.filter((l) => !l.href || !l.href.includes(`plan=${l.product}`));
-        if (bad.length) fail("pricing checkout", JSON.stringify(bad));
-        else pass("pricing checkout", `${links.length} checkout links, each to its own plan`);
-      }
+      const sales=await (await page.request.get(new URL("/api/pay/plan",page.url()).href)).json();
+      const links=await page.locator('a[href*="/api/pay/checkout"]').count();
+      if (sales.sales_open!==false || links || !await page.getByText("Cloud sales closed").count())
+        fail("pricing", "Cloud sales and public CTAs disagree");
+      else pass("pricing", "Free downloads open, cloud sales closed");
     }
   }
 }

@@ -70,7 +70,7 @@ try {
       assert.ok(files[base+".mp4"].length && files[base+".srt"].length);
     }
   }
-  await save(page.locator(".clip-list .clip button").first(),"single.mp4");
+  await save(page.getByRole("button",{name:"Export this clip"}).first(),"single.mp4");
   await page.locator("video.clip-result").evaluate(async v=>{await v.play();v.pause()});
   await page.locator('video.clip-result').screenshot({path:join(folder,'preview.png')});
   console.log('PASS');

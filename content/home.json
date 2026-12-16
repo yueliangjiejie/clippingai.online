@@ -2,7 +2,7 @@
   "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
   "description": "A free AI video clipper that turns long videos into landscape or vertical shorts in your browser: highlight scoring, captions, watermark-free MP4. Nothing uploaded.",
   "h1": "AI Video Clipper",
-  "heroText": "ClippingAI is a browser-based AI video clipper for the job people call long video to shorts: drop in an interview, an online course or a live stream replay, and it finds the strongest moments, keeps your original framing or adapts it for vertical video, burns in captions and exports a watermark-free MP4. It is [free online clipping](/free-no-watermark/) that runs on your own device, so your file is never uploaded, and no sign-up is needed to start.",
+  "heroText": "Turn an interview, podcast or class into captioned clips. Review the picks, trim each one and export a ZIP in your browser. No upload or sign-up for local downloads.",
   "ctas": [
     {
       "label": "Clip a video now",
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "See what the paid plans add",
+      "label": "Compare local and planned cloud options",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What you get from one long video",
-      "body": "One upload in, several publish-ready clips out. The tool reads the whole recording, then hands you a ranked list of moments with a score each, so you pick by merit instead of scrubbing the timeline.",
+      "body": "Choose a recording to see suggested moments. Play each one on a loop and check the cut before exporting.",
       "items": [
         {
           "title": "Highlight detection",
@@ -31,11 +31,11 @@
         },
         {
           "title": "Burned-in captions",
-          "body": "Captions are rendered into the video itself, so the clip reads correctly in feeds where sound starts muted. No caption editor pass afterwards."
+          "body": "Review word highlights, fix names across the recording and export captions as SRT alongside your MP4."
         },
         {
           "title": "Watermark-free MP4 export",
-          "body": "The free export carries no watermark, no expiry on the download and no sign-up. The file is a finished MP4, ready to post. See the [full comparison with the paid tools](/opus-clip-alternatives/) for how watermark and upload policies differ."
+          "body": "Download MP4 and SRT without signing in. There is no brand watermark. A small AI-generated label appears for the first two seconds."
         }
       ],
       "table": {
@@ -43,7 +43,7 @@
         "rows": [
           ["Highlight score", "Each moment is scored on hook, completeness and payoff — you see the score before you commit"],
           ["Original or 9:16", "Keep the source aspect ratio or follow faces in portrait mode"],
-          ["Burned-in captions", "Captions are rendered into the MP4, so the clip reads with sound muted"],
+          ["Burned-in captions", "Review word highlights, fix names across the recording and export captions as SRT alongside your MP4."],
           ["Watermark-free MP4", "A finished file, no watermark, no expiry, no sign-up to download"]
         ],
         "caption": "One long video in, four guarantees on every clip out."
@@ -60,7 +60,7 @@
         },
         {
           "title": "2. Wait for the transcript",
-          "body": "The tool transcribes the audio on your device and marks where sentences start and end. On a laptop this takes a few minutes for an hour of footage; the [paid plans](/pricing/) run the same step on a faster cloud engine when you need it."
+          "body": "Keep the tab open while the speech model runs on your device. The first run downloads model files. Processing time varies with your device and recording."
         },
         {
           "title": "3. Review the ranked highlights",
@@ -100,7 +100,7 @@
   "faq": [
     {
       "question": "Is it really free, and is there a watermark?",
-      "answer": "The browser tool is free with no watermark on the export and no expiry on your downloads, because the work happens on your own device and costs nothing to run. What is paid: faster cloud transcription and large batch jobs, billed per output clip — the number of clips produced — as stated on the pricing page. The free path is a complete clipper, not a demo."
+      "answer": "Local processing and downloads are free without an account. Cloud plans are not on sale. Planned usage is measured in source minutes, so a 30-minute recording counts as 30 minutes regardless of the number of clips."
     },
     {
       "question": "What videos can I clip, and what do I get back?",
@@ -108,11 +108,11 @@
     },
     {
       "question": "How does portrait framing work?",
-      "answer": "Choose 9:16 with face tracking for on-device face detection. The crop follows a single visible face. Group shots and uncertain detections keep the full frame against a blurred background. The tool does not identify speakers by voice."
+      "answer": "Keep the original aspect ratio or select a vertical layout. Follow a face, stack two people or preserve slides. Lip motion tracking is experimental and can pick the wrong person. Check the clip preview before export."
     },
     {
       "question": "Where does my footage go?",
-      "answer": "Nowhere, on the free path. Transcription, scoring, reframing and export all run in your browser, and your file is never uploaded. Your input reaches a server only when you buy a paid plan and its faster cloud transcription is what you chose. The [architecture page](/architecture/) explains exactly what moves and what stays, and the [privacy policy](/privacy/) is the legal version of the same promise."
+      "answer": "Local mode keeps the recording and transcript on this device. The browser downloads the speech model on first use. Cloud processing is not available yet."
     },
     {
       "question": "How does this compare with Opus Clip?",
@@ -120,7 +120,7 @@
     },
     {
       "question": "Do I need to install anything or create an account?",
-      "answer": "No install: the clipper opens in a current desktop browser such as Chrome or Edge, and you can run it and see scored results without an account. You do need to log in at the download and save point, so saving an exported clip requires an account even on the free path. A paid plan is what buys the faster cloud transcription. If the tool cannot play a format, converting the file first on your own machine is the honest fix."
+      "answer": "Use a current desktop Chrome or Edge browser. Preview, save and download locally without signing in. For unsupported video, try H.264 MP4 with AAC audio."
     }
   ],
   "schema": {
@@ -144,6 +144,7 @@
           {
             "@type": "Offer",
             "price": "12",
+            "availability": "https://schema.org/OutOfStock",
             "priceCurrency": "USD",
             "description": "Pro plan, 300 source minutes a month"
           }
@@ -158,7 +159,7 @@
             "name": "Is it really free, and is there a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The browser tool is free with no watermark on the export and no expiry on your downloads, because the work happens on your own device and costs nothing to run. What is paid: faster cloud transcription and large batch jobs, billed per output clip — the number of clips produced — as stated on the pricing page. The free path is a complete clipper, not a demo."
+              "text": "Local processing and downloads are free without an account. Cloud plans are not on sale. Planned usage is measured in source minutes, so a 30-minute recording counts as 30 minutes regardless of the number of clips."
             }
           },
           {
@@ -174,7 +175,7 @@
             "name": "How does portrait framing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose 9:16 with face tracking for on-device face detection. The crop follows a single visible face. Group shots and uncertain detections keep the full frame against a blurred background. The tool does not identify speakers by voice."
+              "text": "Keep the original aspect ratio or select a vertical layout. Follow a face, stack two people or preserve slides. Lip motion tracking is experimental and can pick the wrong person. Check the clip preview before export."
             }
           },
           {
@@ -182,7 +183,7 @@
             "name": "Where does my footage go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nowhere, on the free path. Transcription, scoring, reframing and export all run in your browser, and your file is never uploaded. Your input reaches a server only when you buy a paid plan and choose its faster cloud transcription."
+              "text": "Local mode keeps the recording and transcript on this device. The browser downloads the speech model on first use. Cloud processing is not available yet."
             }
           },
           {
@@ -198,7 +199,7 @@
             "name": "Do I need to install anything or create an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No install: the clipper opens in a current desktop browser such as Chrome or Edge, and you can run it and see scored results without an account. You do need to log in at the download and save point, so saving an exported clip requires an account even on the free path. A paid plan is what buys the faster cloud transcription. If the tool cannot play a format, converting the file first on your own machine is the honest fix."
+              "text": "Use a current desktop Chrome or Edge browser. Preview, save and download locally without signing in. For unsupported video, try H.264 MP4 with AAC audio."
             }
           }
         ]

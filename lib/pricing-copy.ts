@@ -20,12 +20,11 @@ export const PRICING_COPY = {
     "Real counts from this site's own event log — no estimates, no bought reviews.",
   endTitle: "Clip one video free, then decide about cloud minutes",
   endBody:
-    "The free tier runs the whole flow on your device: transcribe, score, 9:16 reframing and watermark-free 720p export.",
+    "The free tier runs the whole flow on your device: transcribe, score, 9:16 reframing and MP4 export up to 1080p.",
   endCta: "Clip your first long video",
 };
 
-/** The price rows, from the pricing contract: what the buyer pays today, what
-    it becomes afterwards, and each tier's own checkout link. */
+/** Preview prices only. No active cloud offers. */
 export type PlanPeriod = {
   amount: string;
   was?: string;
@@ -36,10 +35,8 @@ export type PlanCard = {
   id: string;
   name: string;
   badge?: string;
-  /** A one-time pack is not a subscription: one price, one checkout link. */
   pack?: boolean;
   figure: { month: PlanPeriod; year?: PlanPeriod };
-  ctas: { month: { label: string; href: string }; year?: { label: string; href: string } };
 };
 
 export const PRICING_PLANS: PlanCard[] = [
@@ -50,22 +47,14 @@ export const PRICING_PLANS: PlanCard[] = [
       month: { amount: "$0" },
       year: { amount: "$0" },
     },
-    ctas: {
-      month: { label: "Start clipping free", href: "/" },
-      year: { label: "Start clipping free", href: "/" },
-    },
   },
   {
     id: "pro",
     name: "Pro",
-    badge: "Most popular",
+    badge: "Planned",
     figure: {
       month: { amount: "$6", was: "$12", per: "first month", note: "Then $12/month." },
       year: { amount: "$10", per: "/mo", note: "Billed $120/year" },
-    },
-    ctas: {
-      month: { label: "Subscribe to Pro", href: "/api/pay/checkout?plan=pro" },
-      year: { label: "Subscribe to Pro yearly", href: "/api/pay/checkout?plan=pro-annual" },
     },
   },
   {
@@ -75,10 +64,6 @@ export const PRICING_PLANS: PlanCard[] = [
       month: { amount: "$29", per: "/mo" },
       year: { amount: "$24.17", per: "/mo", note: "Billed $290/year" },
     },
-    ctas: {
-      month: { label: "Subscribe to Studio", href: "/api/pay/checkout?plan=studio" },
-      year: { label: "Subscribe to Studio yearly", href: "/api/pay/checkout?plan=studio-annual" },
-    },
   },
   {
     id: "credits-300",
@@ -86,9 +71,6 @@ export const PRICING_PLANS: PlanCard[] = [
     pack: true,
     figure: {
       month: { amount: "$15", per: "once", note: "Never expires." },
-    },
-    ctas: {
-      month: { label: "Buy 300 cloud minutes", href: "/api/pay/checkout?plan=credits-300" },
     },
   },
 ];
