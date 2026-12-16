@@ -43,6 +43,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+MEDIA_BUCKET_NAME = "clippingai-media-preview"
 NEXT_PUBLIC_SITE_URL = "https://prj-8769103f-79c-ai.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_8769103f-79c"
@@ -80,6 +81,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+MEDIA_BUCKET_NAME = "clippingai-media-prod"
 NEXT_PUBLIC_SITE_URL = "https://clippingai.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8769103f-79c"

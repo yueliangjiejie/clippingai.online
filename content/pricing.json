@@ -1,5 +1,5 @@
 {
-  "title": "Pricing — ClippingAI",
+  "title": "AI Video Clipper Pricing — ClippingAI",
   "description": "ClippingAI pricing: free clipping on your own device, Pro from $12 a month for 300 cloud source minutes, Studio $29 for 1000, or a $15 pack that never expires.",
   "h1": "ClippingAI pricing",
   "heroText": "Clip on your own device for free as long as you like. When a job needs server power, buy cloud source minutes: the input minutes a job sends our way. Start on a monthly plan, save with yearly billing, or grab a one-time pack that never expires.",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly — $10 a month equivalent",
-          "body": "Same 300 source minutes a month, billed $120 a year. Saves 17 percent against paying monthly. For anyone staying past the intro month."
+          "body": "One invoice a year instead of twelve monthly charges, and the price is locked for that year. Minutes still reset on the first of each month; cancelling stops the next renewal, not the year you already paid for."
         },
         {
           "title": "Studio — $29 a month",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio yearly — $24.17 a month equivalent",
-          "body": "Same 1000 source minutes a month, billed $290 a year. Saves 17 percent against monthly."
+          "body": "One renewal a year instead of twelve, with the rate locked for that year. Cancelling keeps Studio until the end of the year you paid for; the 1000 minutes still reset monthly."
         },
         {
           "title": "300-Minute Pack — $15 once",

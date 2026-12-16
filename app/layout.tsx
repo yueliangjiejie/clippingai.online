@@ -6,6 +6,7 @@
 import "./globals.css";
 import "./pages.css";
 import AnalyticsTags from "@/components/AnalyticsTags";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "ClippingAI — AI video clipper: turn long videos into vertical shorts",
@@ -17,6 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <AnalyticsTags />
+      {/* The measurement kit's watcher: PageRenderer's chrome (components/site/SiteChrome.tsx) is not
+          components/Layout.tsx, so the root layout mounts it once for every page. */}
+      <SiteEvents />
       {children}
     </>
   );

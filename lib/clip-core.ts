@@ -418,7 +418,8 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
       const to = scored[j].sentence.end;
       const span = to - from;
       if (span > maxDuration) break;
-      if (span < minDuration && j < scored.length - 1) continue;
+      // A short recording can stand alone, but a trailing fragment cannot.
+      if (span < minDuration && (i > 0 || j < scored.length - 1)) continue;
       const slice = scored.slice(i, j + 1);
       const scores = averageScores(slice.map((x) => x.scores));
       const strongest = Math.max(...slice.map((x) => x.scores.emotion));

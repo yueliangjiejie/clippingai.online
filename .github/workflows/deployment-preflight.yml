@@ -20,19 +20,25 @@ jobs:
           python-version: "3.11"
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.23.0"
+          node-version: "22.x"
           cache: npm
-      - name: Prepare Python dependencies and public ASR weights
+      - name: Test timing, delivery and the Python engine locally
+        working-directory: engine
         run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
           python -m venv .venv
           .venv/bin/python -m pip install -r requirements-local.txt
-          .venv/bin/python scripts/setup_models.py
-      - name: Check login, recovery and delivery locally
-        run: |
-          .venv/bin/python scripts/verify_deployment_readiness.py
-          .venv/bin/python scripts/verify_r2_storage.py
+          .venv/bin/python -m unittest test_sync
           .venv/bin/python scripts/verify_short_clip_delivery.py
-      - name: Build Worker and Linux container without deploying
+          .venv/bin/python scripts/verify_link_import.py
+          .venv/bin/python scripts/test_cloud_engine.py
+      - name: Verify cloud job ownership and build the site without deploying
+        env:
+          NEXT_PUBLIC_BUILD_ENV: production
+          NEXT_PUBLIC_SITE_URL: https://clippingai.online
         run: |
           npm ci
-          npm run build
+          node checks/cloud-engine.mjs
+          npm run build -- --webpack
+          npx wrangler deploy --env production --dry-run --keep-vars

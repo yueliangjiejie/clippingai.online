@@ -1,0 +1,53 @@
+# ClippingAI editing engine
+
+GitHub `yueliangjiejie/clippingai.online` main is the integration source.
+Keep the Shipsite app at the repository root and WorkBuddy in `engine/`.
+Based on WorkBuddy 647c30f and the link import and service changes from
+d9c3eec. The site also retains the live Shipsite changes from run_06f7291b-95e.
+Rebase future Shipsite edits onto current main and review the diff before publishing.
+Preserve the browser export path, cloud contracts, engine and regression checks.
+
+## Local processing
+
+With Python 3.11, FFmpeg and ffprobe installed, run from this directory.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-local.txt
+python -m unittest test_sync
+python scripts/verify_short_clip_delivery.py
+python scripts/verify_link_import.py
+python scripts/test_cloud_engine.py
+```
+
+For real speech, set `AI_CUT_ASR_MODEL` to the existing local faster-whisper
+model directory or run `python scripts/setup_models.py` to download base.
+For loopback development run
+`AI_CUT_STORAGE=local AI_CUT_AUTH_MODE=local uvicorn app:app --host 127.0.0.1`.
+Keep credentials, model weights and customer files out of Git.
+
+## Site and release checks
+
+From the repository root, use Node 22.13+ and npm ci.
+Run `node checks/cloud-engine.mjs` for local queue and access checks.
+Build with `NEXT_PUBLIC_BUILD_ENV=production NEXT_PUBLIC_SITE_URL=https://clippingai.online NEXT_PUBLIC_SHIPSITE_VERSION_ID=git-$(git rev-parse --short HEAD) npm run build -- --webpack`.
+Use `npx wrangler dev --local --env preview --ip 127.0.0.1 --port 8794`
+and, with Playwright and Chromium installed, run
+`node checks/batch-clip.mjs /path/to/64-second-video-with-audio.mp4`.
+Repeat with `CLIP_MOBILE=1` to exercise a phone viewport. This test supplies
+a fixed transcript. Separately verify actual speech recognition using English audio.
+
+The production target is project `prj_8769103f-79c`, Worker
+`shipsite-site-prj-8769103f-79c-ai`. Check the deployment history for concurrent
+changes first. Use Wrangler with `--env production --keep-vars --dry-run`
+before an approved release. Verify both hosts and the Worker with
+`node checks/verify-domain.mjs <deployed-worker-version-uuid>`.
+Manage the domain through this Shipsite project only.
+
+The browser workflow runs on-device. The optional upload path requires a
+signed-in eligible account, D1, a private R2 bucket matching MEDIA_BUCKET_NAME,
+R2 credentials, CLOUD_ENGINE_TOKEN and a separately hosted
+`python cloud_engine.py --loop` process with SHIPSITE_CLOUD_BASE and the same
+token. A Worker release does not start Python. Keep this path disabled until
+storage, processing, recovery and download have passed a live end-to-end test.
