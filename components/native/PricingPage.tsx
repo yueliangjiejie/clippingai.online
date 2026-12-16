@@ -53,7 +53,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                   <PlanCards
                     plans={PRICING_PLANS}
                     bodies={Object.fromEntries(
-                      (section.items ?? []).map((plan) => {
+                      (section.items ?? []).filter(plan=>!/yearly/i.test(plan.title ?? "")).map((plan) => {
                         const name = (plan.title ?? "").split(" · ")[0]?.trim() ?? "";
                         const id = /pack|credit|minute/i.test(name)
                           ? "credits-300"
@@ -66,13 +66,6 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       })
                     )}
                   />
-                  <p className="pg-section-body">
-                    Already subscribed?{" "}
-                    <a href="/api/pay/portal" data-shipsite-billing-portal="true">
-                      Manage or cancel your subscription
-                    </a>{" "}
-                    in the billing portal — you keep access for the rest of the paid period.
-                  </p>
                 </section>
               ) : section.id === "faq" ? (
                 <section key={section.id} id="faq" className="pg-section">

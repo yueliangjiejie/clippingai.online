@@ -823,6 +823,13 @@ a.focus\:text-on-accent:focus {
 .notice{background:var(--surface-raised);border-left:3px solid var(--accent);border-radius:var(--radius-ctl);padding:12px 14px;color:var(--text);font-size:13px}
 .spec-out .file-meta{white-space:normal;overflow-wrap:anywhere}
 [data-jtbd-output="crop-track"] span{display:inline-block;margin-right:8px}
+.clip-editor video[hidden]{display:none}
+.clip-editor{padding:12px;background:var(--surface-raised);border-radius:12px;margin:8px 0}
+.clip-editor canvas{display:block;max-width:100%;max-height:45vh;margin:0 auto 10px;background:#111}
+.clip-editor textarea,.clip-controls input{min-width:0;flex:1 1 120px;padding:9px;border-radius:8px;background:var(--surface);color:var(--text);font:inherit;border:1px solid var(--muted)}
+.clip-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.clip-controls .btn{padding:8px;min-height:40px}
+.clip-controls strong{display:block;font-size:13px;margin:0 0 5px}
 .clip-list label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .clip-list input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent)}
 .clip-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}

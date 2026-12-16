@@ -7,11 +7,12 @@ import type { Candidate } from "./clip-core";
 const size=640;
 const area=size*size;
 function facesIn(outputs: Record<string,{data:unknown}>, w:number, h:number) {
-  const boxes: (Face & {score:number; y:number})[]=[];
+  const boxes: (Face & {score:number; y:number; lipX:number; lipY:number})[]=[];
   for (const stride of [8,16,32]) {
     const cls=outputs["cls_"+stride].data as Float32Array;
     const obj=outputs["obj_"+stride].data as Float32Array;
     const box=outputs["bbox_"+stride].data as Float32Array;
+    const points=outputs["kps_"+stride]?.data as Float32Array | undefined;
     const cols=size/stride;
     for (let i=0;i<cls.length;i++) {
       const score=faceConfidence(cls[i],obj[i]);
@@ -19,7 +20,9 @@ function facesIn(outputs: Record<string,{data:unknown}>, w:number, h:number) {
       const center=(i%cols+box[i*4])*stride/w;
       const y=(Math.floor(i/cols)+box[i*4+1])*stride/h;
       const width=Math.exp(box[i*4+2])*stride/w;
-      if (center>0 && center<1 && y>0 && y<1 && width>.036) boxes.push({center,width,y,score});
+      const lipX=points ? (i%cols+(points[i*10+6]+points[i*10+8])/2)*stride : center*w;
+      const lipY=points ? (Math.floor(i/cols)+(points[i*10+7]+points[i*10+9])/2)*stride : y*h;
+      if (center>0 && center<1 && y>0 && y<1 && width>.036) boxes.push({center,width,y,score,lipX,lipY});
     }
   }
   const faces: typeof boxes=[];
@@ -44,6 +47,7 @@ export async function followFaces(file: File, clips: Candidate[], aspect:number,
     const times=[...clips].sort((a,b)=>a.start-b.start).flatMap(c=>
       Array.from({length:Math.ceil((c.end-c.start)*5)},(_,i)=>c.start+i/5));
     const samples:Sample[]=[];
+    let previous:{center:number;patch:number[]}[]=[];
     const pixels=new Float32Array(area*3);
     for await (const frame of sink.canvasesAtTimestamps(times)) {
       const data=frame?.canvas.getContext("2d")?.getImageData(0,0,w,h).data;
@@ -63,6 +67,21 @@ export async function followFaces(file: File, clips: Candidate[], aspect:number,
       const time=times[samples.length], prev=samples.at(-1);
       const cut=!prev || time-prev.time>.3 || change/(w*h)>24 ||
         (faces.length===1 && prev.faces.length===1 && Math.abs(faces[0].center-prev.faces[0].center)>.18);
+      previous=faces.map(f=>{
+        // Compare face-relative patches around YuNet mouth corners and
+        // subtract cheek motion so camera movements don't nominate a speaker.
+        const patch:number[]=[];
+        for (const band of [0,-.23]) for(let y=-2;y<=2;y++) for(let x=-4;x<=4;x++) {
+          const px=Math.round(f.lipX+x*f.width*w*.04), py=Math.round(f.lipY+(band+y*.04)*f.width*w);
+          patch.push(px<0||px>=w||py<0||py>=h ? 0 : pixels[area+py*size+px]);
+        }
+        const last=previous.find(p=>Math.abs(p.center-f.center)<.06);
+        if (last && !cut && f.width*w>=34) {
+          const diff=patch.map((v,i)=>Math.abs(v-last.patch[i]));
+          f.mouth=Math.max(0,diff.reduce((a,v,i)=>a+(i<45 ? v : -v),0)/45);
+        }
+        return {center:f.center,patch};
+      });
       samples.push({time,faces,cut});
       if (samples.length%5===0) progress(samples.length/times.length);
     }

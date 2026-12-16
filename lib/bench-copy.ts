@@ -3,18 +3,15 @@
  * lib/ui-strings.ts is) so no raw literal lives in a component, and so the
  * tool's labels, states and errors are read in one place.
  *
- * Payments note: the site sells nothing yet (no checkout control, /api/pay
- * untouched); the 1080p option names a paid tier only as "Coming soon" style
- * labelling allowed on the pricing page, kept here as the plan's own wording.
  */
 
 export const BENCH_COPY = {
   toolTitle: "Video Clip Workbench",
-  toolSub: "Transcribe, score, reframe and export in your browser; on the free plan your media and transcript never leave your computer.",
+  toolSub: "Your recording stays on this device. Preview and download free without an account. MP4s show an AI-generated label for the first two seconds.",
 
   step1: "Add a long video or audio file",
   dropTitle: "Drop your full video here",
-  dropHint: "MP4, MOV, WebM, MP3, M4A; 20+ minutes handled as one pass",
+  dropHint: "MP4, MOV, WebM, MP3, M4A; Desktop Chrome or Edge recommended. Keep this tab open.",
   chooseFile: "Choose file",
   filePicked: "Added",
 
@@ -33,7 +30,7 @@ export const BENCH_COPY = {
   offsetLabel: "Subject center",
   resolutionLabel: "Export resolution",
   res720: "720p · Free",
-  res1080: "1080p · Coming soon",
+  res1080: "1080p · Local beta",
 
   primaryNotReady: "Add a video or paste a transcript first",
   exampleBtn: "Try a sample transcript",
@@ -58,7 +55,7 @@ export const BENCH_COPY = {
   workingScore: "Scoring sentences",
   workingCrop: "Computing the crop track",
   workingExport: "Building captions and the clip manifest",
-  workingHint: "This step runs on your machine; you can step away and come back.",
+  workingHint: "Keep this tab open. Your first run downloads model files. Longer videos take more time.",
 
   outMedia: "Media",
   outDuration: "Duration read",

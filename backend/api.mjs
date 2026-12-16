@@ -27,7 +27,7 @@ export const PLANS = [
       local_pipeline: "unlimited",
       cloud_transcribe_minutes: 0,
       concurrency: 1,
-      export_resolution: "720p",
+      export_resolution: "1080p",
       export_watermark: false,
       srt_export: true,
       clips_json_export: true,

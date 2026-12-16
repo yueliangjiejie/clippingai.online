@@ -1,8 +1,8 @@
 {
   "title": "AI Video Clipper Pricing — ClippingAI",
-  "description": "ClippingAI pricing: free clipping on your own device, Pro from $12 a month for 300 cloud source minutes, Studio $29 for 1000, or a $15 pack that never expires.",
+  "description": "Compare free local clip exports and planned cloud source minutes. Cloud checkout is closed.",
   "h1": "ClippingAI pricing",
-  "heroText": "Clip on your own device for free as long as you like. When a job needs server power, buy cloud source minutes: the input minutes a job sends our way. Start on a monthly plan, save with yearly billing, or grab a one-time pack that never expires.",
+  "heroText": "Free local editing is available now. Download without signing in. Cloud plans are previews only. Cloud processing and checkout are not available.",
   "ctas": [
     {
       "label": "Start clipping free",
@@ -14,11 +14,11 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three ways to buy, each for a different kind of month.",
+      "body": "Planned cloud usage counts input minutes, rounded up for each source. A 30-minute video would use 30 minutes whether you make one clip or ten. Local editing never uses cloud minutes.",
       "items": [
         {
           "title": "Free — $0",
-          "body": "The full clipper on your own device, for as long as you like. No sign-up, no watermark, no cloud minutes. The right starting point for most videos."
+          "body": "Local MP4 up to 1080p, SRT and ZIP downloads. No brand watermark. An AI-generated label appears for the first two seconds."
         },
         {
           "title": "Pro — $6 for your first month, then $12 a month",
@@ -201,15 +201,15 @@
     },
     {
       "question": "What if I only need cloud minutes once?",
-      "answer": "Buy the 300-Minute Pack for $15. It is a one-time purchase with no subscription, and the minutes never expire, so you can spend them across several projects over months."
+      "answer": "The proposed one-time pack would include 300 source minutes for $15. Sales are closed."
     },
     {
       "question": "Do I have to pay to try the clipper?",
-      "answer": "No. The clipper is free on your own device with no sign-up and no watermark, and no card is asked for. Payment only comes in if you choose cloud source minutes. See the [free, no watermark page](/free-no-watermark/) for what that includes."
+      "answer": "No. You can process and download on this device without signing in or providing a card."
     },
     {
       "question": "What happens when my monthly minutes run out?",
-      "answer": "You will see an honest message, never a broken export. You can move up to Studio, buy a 300-Minute Pack, or keep clipping free on your own device until the next month brings your allowance back."
+      "answer": "Local editing stays free. Cloud jobs are currently unavailable, so no allowance can be spent. If a recording is longer than your planned allowance, choose local processing."
     }
   ],
   "schema": {
@@ -220,10 +220,11 @@
       "@type": "Brand",
       "name": "ClippingAI"
     },
-    "description": "AI video clipper: free on your own device, cloud processing from $15 for 300 source minutes.",
+    "description": "Free local editing and downloads. Cloud plans are not on sale.",
     "offers": [
       {
         "@type": "Offer",
+        "availability": "https://schema.org/OutOfStock",
         "name": "Pro",
         "price": "12.00",
         "priceCurrency": "USD",
@@ -231,6 +232,7 @@
       },
       {
         "@type": "Offer",
+        "availability": "https://schema.org/OutOfStock",
         "name": "Pro yearly",
         "price": "120.00",
         "priceCurrency": "USD",
@@ -238,6 +240,7 @@
       },
       {
         "@type": "Offer",
+        "availability": "https://schema.org/OutOfStock",
         "name": "Studio",
         "price": "29.00",
         "priceCurrency": "USD",
@@ -245,6 +248,7 @@
       },
       {
         "@type": "Offer",
+        "availability": "https://schema.org/OutOfStock",
         "name": "Studio yearly",
         "price": "290.00",
         "priceCurrency": "USD",
@@ -252,6 +256,7 @@
       },
       {
         "@type": "Offer",
+        "availability": "https://schema.org/OutOfStock",
         "name": "300-Minute Pack",
         "price": "15.00",
         "priceCurrency": "USD",

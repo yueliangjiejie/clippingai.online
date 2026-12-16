@@ -1,14 +1,22 @@
-import { formatSrtClock, type Candidate, type Sentence } from "./clip-core";
+import { formatSrtClock, type Candidate, type Sentence, type Word } from "./clip-core";
 
-// Both exports use the same clipped cues. Within a long ASR segment, line
-// breaks are timed proportionally, never advertised as aligned word times.
+// Keep original word boundaries for corrections with the same number of words.
+// A pasted transcript or a changed word count only has estimated timing.
+export function timedWords(s: Sentence): Word[] {
+  const tokens=s.text.trim().split(/\s+/);
+  const step=(s.end-s.start)/tokens.length;
+  return tokens.map((text,i)=>s.words?.length===tokens.length
+    ? {...s.words[i],text}
+    : {text,start:s.start+i*step,end:s.start+(i+1)*step});
+}
+
 export function clipCues(clip: Candidate, sentences: Sentence[]) {
   const cues: Omit<Sentence, "id">[] = [];
   for (const s of sentences) {
-    const start = Math.max(s.start, clip.start) - clip.start;
-    const end = Math.min(s.end, clip.end) - clip.start;
-    if (end <= start || !s.text.trim()) continue;
-    const words = s.text.trim().split(/\s+/);
+    if (s.end<=clip.start || s.start>=clip.end || !s.text.trim()) continue;
+    const aligned=timedWords(s).filter(w=>w.end>clip.start && w.start<clip.end)
+      .map(w=>({...w,start:Math.max(0,w.start-clip.start),end:Math.min(clip.end,w.end)-clip.start}));
+    const words=aligned.map(w=>w.text);
     let first = 0;
     while (first < words.length) {
       let last=first+1;
@@ -20,8 +28,7 @@ export function clipCues(clip: Candidate, sentences: Sentence[]) {
         if (stop>=0) last=stop+1;
         else if (words.length-last<3 && last-first>=4) last=first+Math.ceil((words.length-first)/2);
       }
-      const step=(end-start)/words.length;
-      cues.push({start:start+first*step, end:start+last*step, text:words.slice(first,last).join(" ")});
+      cues.push({start:aligned[first].start,end:aligned[last-1].end,words:aligned.slice(first,last),text:words.slice(first,last).join(" ")});
       first=last;
     }
   }
@@ -46,7 +53,7 @@ export function drawCaption(ctx: CanvasRenderingContext2D, cues: ReturnType<type
   ctx.lineWidth = size*.17;
   ctx.strokeStyle = "#08111c";
   const words=cue.text.split(" ");
-  const active=Math.floor((time-cue.start)*words.length/(cue.end-cue.start));
+  const active=cue.words?.findIndex(w=>time>=w.start && time<w.end);
   const scale=Math.min(1,width*.9/ctx.measureText(cue.text).width);
   ctx.translate(width/2,height*(width>height ? .85 : .76));
   ctx.scale(scale,1);

@@ -11,9 +11,10 @@
 import { frameAt, outputSize, type Frame, type Layout } from "../../lib/framing";
 import { followFaces } from "../../lib/face-track";
 import { motionClips } from "../../lib/motion-clips";
-import { cropBox, isSpeech } from "../../lib/visual";
+import { isSpeech } from "../../lib/visual";
 import CloudClip from "./CloudClip";
-import { clipCues, clipSrt, drawCaption } from "../../lib/clip-captions";
+import { ClipPreview, clipRenderer } from "./ClipPreview";
+import { clipCues, clipSrt } from "../../lib/clip-captions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   SCORE_KEYS,
@@ -28,7 +29,7 @@ import {
   type Candidate,
   type Sentence,
 } from "../../lib/clip-core";
-import { decodeAudio, decodeAudioBuffer, envelopeOf, probeMedia } from "../../lib/media-probe";
+import { decodeAudio, clipAudio, envelopeOf, probeMedia } from "../../lib/media-probe";
 import {
   ALL_FORMATS,
   AudioBufferSource,
@@ -59,6 +60,9 @@ const SESSION_KEY = "clippingai-bench-v1";
 
 type KeptSession = {
   v: 1;
+  size?: number;
+  modified?: number;
+  batch?: string[];
   fileName: string;
   transcript: string;
   sentences: Sentence[];
@@ -162,15 +166,18 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   }, []);
 
   useEffect(() => {
-    if (phase !== "done") return;
+    if (phase !== "done" || !file) return;
     try {
-      const kept: KeptSession = { v: 1, fileName, transcript, sentences, candidates, pickedId, offset, resolution };
+      const kept: KeptSession = { v: 1, size:file.size, modified:file.lastModified, batch, fileName, transcript, sentences, candidates, pickedId, offset, resolution };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(kept));
     } catch {
       // storage closed — the run still works, a reload just does not recover it
     }
-  }, [phase, fileName, transcript, sentences, candidates, pickedId, offset, resolution]);
+  }, [phase, file, batch, fileName, transcript, sentences, candidates, pickedId, offset, resolution]);
 
+  const [review,setReview]=useState("");
+  const [find,setFind]=useState("");
+  const [replacement,setReplacement]=useState("");
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
 
@@ -189,8 +196,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const visibleDuration = duration > 0 ? duration : PLACEHOLDER_SECONDS;
   const track = useMemo(() => buildCropTrack(offset, visibleDuration, aspect), [offset, visibleDuration, aspect]);
   const preview = frameAt(frames,currentTime);
-  const preserve = layout==="original" || (layout==="smart" && preview.mode!=="face");
-  const position = layout==="smart" ? preview.centerPct : track.centerPct;
+  const preserve = layout==="original" || layout==="fit" || layout==="split" || (layout==="smart" && preview.mode!=="face") || (layout==="speaker" && !preview.speaker && preview.mode!=="face");
+  const position = layout==="speaker" ? preview.speaker ?? preview.centerPct : layout==="smart" ? preview.centerPct : track.centerPct;
   const ratio = layout==="original" ? aspect : 9/16;
   const frameStyle = {aspectRatio:String(ratio),width:"min(100%, "+(64*ratio)+"vh)"};
   const frameLabel = layout==="original" ? "Original" : "9:16";
@@ -198,7 +205,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setLayout(value);
     setMp4Url(null);
     setExportedId("");
-    if (value!=="smart" || !file || frames.length || !candidates.length) return;
+    if (!["smart","speaker","split"].includes(value) || !file || frames.length || !candidates.length) return;
     setTracking(0);
     setEncodeNote("");
     setTrackingFailed(false);
@@ -216,6 +223,30 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     [candidates, pickedId],
   );
 
+  function revise(next:Candidate[], lines=sentences) {
+    setMp4Url(null);
+    setExportedId("");
+    setEncodeNote("");
+    setCandidates(next.map(c=>c.visual ? c : {...c,text:clipCues(c,lines).map(q=>q.text).join(" ")}));
+    if (lines!==sentences) {
+      setSentences(lines);
+      setTranscript(lines.map(l=>l.text).join("\n"));
+    }
+  }
+
+  function trim(clip:Candidate,start:number,end:number) {
+    if (start<0 || end>duration || end-start<.5) return;
+    const original=clip.original ?? {start:clip.start,end:clip.end};
+    revise(candidates.map(c=>c===clip ? {...clip,original,start,end} : c));
+  }
+
+  function replaceTerms() {
+    if (!find.trim() || !replacement.trim()) return;
+    revise(candidates,sentences.map(s=>({...s,text:s.text.split(find.trim()).join(replacement.trim())})));
+    setFind("");
+    setReplacement("");
+  }
+
   const srtText = useMemo(() => {
     if (phase !== "done") return "";
     if (!picked || picked.visual) return "";
@@ -232,7 +263,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       aspect: frameLabel,
       dimensions: outputSize(aspect,layout,resolution==="1080p"?1080:720),
       layout,
-      crop: layout==="original" ? {widthPct:100} : layout==="smart" ? {keyframes:frames} : {
+      crop: layout==="original" || layout==="fit" ? {widthPct:100} : layout!=="manual" ? {keyframes:frames} : {
         centerPct: Math.round(track.centerPct),
         widthPct: Number(track.cropWidthPct.toFixed(2)),
         keyframes: track.keyframes.map((k) => ({
@@ -251,6 +282,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         text: c.text,
       })),
       picked: picked ? picked.id : null,
+      wordTimestamps: sentences.reduce((n,s)=>n+(s.words?.length===s.text.trim().split(/\s+/).length ? s.words.length : 0),0),
       transcript: transcript || null,
     };
     return JSON.stringify(manifest, null, 2);
@@ -261,10 +293,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
   function pickFile(next: File | null, from: "media" | "crop" = "media") {
     if (!next || phase === "working" || encoding || tracking!==null) return;
+    setReview("");
     setFrames([]);
     setLayout("original");
     setTrackingFailed(false);
     setCropPick(from === "crop" ? next.name : "");
+    setFind("");
+    setReplacement("");
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
@@ -280,7 +315,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     // file is a new input, and the pasted transcript belonged to the previous
     // run and must not be reused as ASR input for this one.
     const kept = loadKeptSession();
-    if (kept && kept.fileName === next.name) {
+    if (kept && kept.fileName === next.name && kept.size===next.size && kept.modified===next.lastModified) {
+      setBatch(kept.batch ?? []);
       setTranscript(kept.transcript || "");
       setSentences(Array.isArray(kept.sentences) ? kept.sentences : []);
       setCandidates(kept.candidates);
@@ -309,6 +345,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
   async function run(useMotion = false) {
     if (encoding || tracking!==null) return;
+    setReview("");
     setFrames([]);
     setLayout("original");
     setTrackingFailed(false);
@@ -366,7 +403,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         setStageText(C.workingModel);
         setProgress(0.16);
         try {
-          const decoded = await decodeAudio(file);
+          const decoded = await decodeAudio(file,seconds);
           pcm = decoded.pcm;
           // A silent file has no speech to find: skip the model so it cannot
           // hallucinate a segment out of silence (the output then reads the
@@ -396,7 +433,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
               const p = Math.max(0, Math.min(1, Number(ratio) || 0));
               setProgress(0.16 + p * 0.58);
-              if (stage) setStageText(C.workingModel);
+              setStageText(stage==="transcribing" ? "Transcribing on device · "+Math.round((p-.25)/.72*100)+"%" : C.workingModel);
             });
             const segments = heard.segments.map(s=>({...s,text:s.text
               .replace(/^(?:>>|[-–])\s*/,"").replace(/\bOpen AI\b/g,"OpenAI").trim()}))
@@ -404,9 +441,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             body = segments.map((s) => s.text.trim()).join("\n").trim();
             if (segments.length) {
               spokenFromAsr = segments.map((s, i: number) => ({
+                words:s.words,
                 id: `asr-${i}`,
                 start: Math.max(0, s.start),
-                end: Math.max(s.start + 0.2, s.end),
+                end: Math.min(seconds,Math.max(s.start + 0.02, s.end)),
                 text: s.text.trim(),
               }));
             }
@@ -509,6 +547,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     const [width,height] = outputSize(v.videoWidth && v.videoHeight ? v.videoWidth/v.videoHeight : aspect,
       layout,resolution==="1080p" ? 1080 : 720);
 
+    setReview("");
     setEncoding(true);
     setEncodePct(0);
     setEncodeNote("");
@@ -535,16 +574,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       let audioSource: AudioBufferSource | undefined;
       let audioCut: AudioBuffer | undefined;
       if (!target.visual?.silent) {
-        const full = await getAudioBuffer(file);
-        if (!full) throw new Error("audio_unavailable");
-        const sr = full.sampleRate;
-        const s0 = Math.max(0, Math.floor(target.start * sr));
-        const s1 = Math.min(full.length, Math.ceil(target.end * sr));
-        if (s1 <= s0) throw new Error("audio_unavailable");
-        const ch = Math.min(2, full.numberOfChannels);
-        audioCut = new AudioBuffer({length: s1 - s0, sampleRate: sr, numberOfChannels: ch});
-        for (let c = 0; c < ch; c++) {
-          audioCut.copyToChannel(full.getChannelData(c).subarray(s0, s1), c);
+        audioCut=await clipAudio(file,target.start,target.end);
+        const sr=audioCut.sampleRate, ch=audioCut.numberOfChannels;
+        for (let c=0;c<ch;c++) {
           if (target.visual) {
             // Taper a cut through music without moving its beat.
             const samples = audioCut.getChannelData(c);
@@ -561,7 +593,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         if (!codec) throw new Error("audio_unavailable");
         audioSource = new AudioBufferSource({codec, bitrate: options.bitrate});
         output.addAudioTrack(audioSource);
-        clipLength = (s1-s0)/sr;
+        clipLength = audioCut.duration;
       }
 
       // Metadata tags must be set before the output starts (mediabunny refuses
@@ -570,67 +602,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       await output.start();
 
       const fps = 24;
-      // Alternate a gentle punch-in every four beats. Keep audio continuous.
-      const backdrop = document.createElement("canvas");
-      backdrop.width=48;
-      backdrop.height=86;
-      const drawFrame = (w:number,h:number,t:number,draw:(x:number,y:number,sw:number,sh:number,dy:number,dh:number)=>void) => {
-        const point=frameAt(frames,target.start+t);
-        if (layout==="smart" && point.mode!=="face") {
-          const dh=h*width/w;
-          if (dh<height-1) {
-            // Fill the surrounding bars from a small, softened copy of this same frame.
-            draw(...cropBox(w,h,50,1),0,height);
-            backdrop.getContext("2d")!.drawImage(canvas,0,0,48,86);
-            ctx.save();
-            ctx.filter="blur(18px) brightness(55%)";
-            ctx.drawImage(backdrop,-48,-48,width+96,height+96);
-            ctx.restore();
-          }
-          if (dh>height) {
-            ctx.fillStyle="#111";
-            ctx.fillRect(0,0,width,height);
-            ctx.save();
-            ctx.translate((width-w*height/h)/2,0);
-            ctx.scale(w*height/(h*width),1);
-            draw(0,0,w,h,0,height);
-            ctx.restore();
-          } else draw(0,0,w,h,(height-dh)/2,dh);
-          return;
-        }
-        const bpm=target.visual?.bpm;
-        const zoom=bpm && layout!=="smart" && Math.floor(t*bpm/240)%2 ? 1.065 : 1;
-        if (layout==="original") {
-          draw((w-w/zoom)/2,(h-h/zoom)/2,w/zoom,h/zoom,0,height);
-        } else {
-          draw(...cropBox(w,h,layout==="smart" ? point.centerPct : track.centerPct,zoom),0,height);
-        }
-      };
+      const {drawFrame,drawOverlay}=clipRenderer(ctx,target,sentences,layout,frames,track.centerPct);
       const frameCount = Math.max(1, Math.round(clipLength * fps));
       v.pause();
       const maxT = Math.max(0, (v.duration || 0) - 0.05);
-
-      const cues = clipCues(target, sentences);
-      const drawOverlay = (t: number) => {
-        drawCaption(ctx, cues, t);
-        // AI label: burned into the picture for the first 2 seconds of the clip.
-        if (t >= 2) return;
-        const pad = Math.round(Math.min(width,height) * 0.02);
-        const fs = Math.round(Math.min(width,height) * 0.04);
-        ctx.font = `${fs}px sans-serif`;
-        const text = "AI-generated";
-        const tw = ctx.measureText(text).width;
-        const boxW = tw + pad * 2;
-        const boxH = fs + pad * 1.5;
-        const bx = width - boxW - pad;
-        const by = height - boxH - pad;
-        ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-        ctx.fillRect(bx, by, boxW, boxH);
-        ctx.fillStyle = "#fff";
-        ctx.textBaseline = "middle";
-        ctx.fillText(text, bx + pad, by + boxH / 2);
-        ctx.textBaseline = "alphabetic";
-      };
 
       // Fast path: decode the visitor's file directly with WebCodecs
       // (mediabunny's sink) instead of seeking the <video> element once per
@@ -714,6 +689,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     }
   }
 
+  // Preserve completed renders in this tab when a later item fails.
+  const partial=useRef(new Map<string,Uint8Array>());
+  useEffect(()=>{ partial.current.clear(); },[file,layout,offset,frames,resolution,candidates,sentences]);
+
   async function exportSelection() {
     if (!file || encoding || !batch.length) return;
     setEncoding(true);
@@ -722,8 +701,12 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const files: Record<string, Uint8Array> = {};
       let index = 0;
       for (const clip of candidates.filter(c => batch.includes(c.id))) {
-        const bytes = await exportMp4(clip, true);
-        if (!bytes) return;
+        const bytes = partial.current.get(clip.id) ?? await exportMp4(clip, true);
+        if (!bytes) {
+          setEncodeNote(note=>note+" "+partial.current.size+" rendered. Retry the selection to resume, or uncheck the failed clip.");
+          return;
+        }
+        partial.current.set(clip.id,bytes);
         const name = "clip-" + String(++index).padStart(2, "0");
         files[name + ".mp4"] = bytes;
         if (!clip.visual) files[name + ".srt"] = strToU8(clipSrt(clip, sentences));
@@ -732,6 +715,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const zip = new Uint8Array(zipSync(files, { level: 0 }));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
+      partial.current.clear();
       a.download = "clippingai.zip";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
@@ -908,7 +892,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   {asrNote && !picked.visual.silent ? "Speech recognition unavailable. " : ""}
                   Motion analysis · {picked.visual.silent ? "Silent video" : "Original soundtrack"} · No captions
                 </p> : !sentences.length ? <p className="notice" data-tone="warn">{asrNote ? "Speech recognition could not run. Retry or paste a transcript below." : C.noSpeech}</p> : null}
-                {sentences.length ? <p className="field-hint">{C.estimateNote} Word highlights use estimated timing within each line.</p> : null}
+                {sentences.length ? <p className="field-hint">{C.estimateNote} {sentences.every(s=>s.words?.length===s.text.trim().split(/\s+/).length) ? "Word timing from speech recognition." : "Lines without word timestamps use estimated timing."}</p> : null}
               </div>
             </div>
           ) : null}
@@ -974,15 +958,27 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     onChange={e=>void chooseLayout(e.target.value as Layout)}>
                     <option value="original">Original · keep full frame</option>
                     <option value="smart">9:16 · follow faces and fit groups</option>
+                    <option value="fit">9:16 · keep slides and full frame</option>
+                    <option value="split">9:16 · stack two faces</option>
+                    <option value="speaker">9:16 · follow lip motion (beta)</option>
                     <option value="manual">9:16 · fixed crop</option>
                   </select>
                   <p role="status" className="field-hint" data-framing={tracking!==null ? "loading" : layout}>
                     {tracking!==null ? "Tracking faces on this device… "+Math.round(tracking*100)+"%" :
                       layout==="original" ? "Landscape stays landscape. The original aspect ratio is preserved." :
-                      layout==="manual" ? "Adjust the position in step 3." :
+                      layout==="fit" ? "Keep every edge of a slide or screen recording visible." :
                       trackingFailed ? "Face tracking unavailable. The full frame will be kept." :
+                      layout==="split" ? "Check Preview & trim for the stacked view. Uncertain shots stay wide." :
+                      layout==="speaker" ? "Estimates the speaker from lip movement. Check each shot. Uncertain pairs stay wide." :
+                      layout==="manual" ? "Adjust the position in step 3." :
                       "Single faces are followed. Group shots and uncertain frames stay wide with a blurred background."}
                   </p>
+                </div>}
+                {file && !picked?.visual && <div className="clip-controls">
+                  <input value={find} placeholder="Find a name" aria-label="Find term" onChange={e=>setFind(e.target.value)}/>
+                  <input value={replacement} placeholder="Replace with" aria-label="Replacement" onChange={e=>setReplacement(e.target.value)}/>
+                  <button type="button" className="btn btn-secondary" disabled={encoding || !find.trim() || !replacement.trim() || !sentences.some(s=>s.text.includes(find.trim()))}
+                    onClick={replaceTerms}>Replace all</button>
                 </div>}
                 <ol className="clip-list">
                   {candidates.map((clip, index) => (
@@ -1001,6 +997,34 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                         </span>}
                       </div>
                       <p className="clip-text">{clip.text}</p>
+                      {file && mediaUrl && <button type="button" className="btn btn-secondary" disabled={encoding || tracking!==null}
+                        aria-expanded={review===clip.id} onClick={()=>{
+                          videoRef.current?.pause();
+                          setPickedId(clip.id);
+                          setReview(review===clip.id ? "" : clip.id);
+                        }}>{review===clip.id ? "Close preview" : "Preview & trim"}</button>}
+                      {review===clip.id && mediaUrl && <div className="clip-editor">
+                        <ClipPreview clip={clip} url={mediaUrl} lines={sentences} layout={layout} frames={frames} center={track.centerPct} aspect={aspect} />
+                        <div className="clip-controls">
+                          {(["start","end"] as const).map(edge=><div key={edge}>
+                            <strong>{edge==="start" ? "Start" : "End"} · {clip[edge].toFixed(2)}s</strong>
+                            <div>{[-.5,.5].map(delta=>{
+                              const start=edge==="start" ? Math.max(0,clip.start+delta) : clip.start;
+                              const end=edge==="end" ? Math.min(duration,clip.end+delta) : clip.end;
+                              return <button type="button" className="btn btn-secondary" key={delta}
+                                aria-label={edge+(delta<0?" earlier":" later")} disabled={end-start<.5 || (start===clip.start && end===clip.end)}
+                                onClick={()=>trim(clip,start,end)}>{delta<0?"−0.5":"+0.5"}</button>;
+                            })}</div>
+                          </div>)}
+                          <button className="btn btn-secondary" type="button" disabled={!clip.original}
+                            onClick={()=>clip.original && trim(clip,clip.original.start,clip.original.end)}>Reset trim</button>
+                        </div>
+                        {!clip.visual && sentences.filter(l=>l.end>clip.start && l.start<clip.end).map(l=>
+                          <label key={l.id}>{formatTimecode(l.start)}
+                            <textarea rows={2} value={l.text} onChange={e=>revise(candidates,sentences.map(s=>
+                              s===l ? {...s,text:e.target.value.replace(/\n/g," ")} : s))}/>
+                          </label>)}
+                      </div>}
                       {file && <label className="field-hint">
                         <input type="checkbox" checked={batch.includes(clip.id)} disabled={encoding}
                           onChange={() => setBatch(ids => ids.includes(clip.id)
@@ -1149,11 +1173,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 className="select"
                 data-tool-input="resolution"
                 value={resolution}
-                onChange={(e) => setResolution(e.target.value)}
+                disabled={encoding}
+                onChange={(e) => {setMp4Url(null); setResolution(e.target.value);}}
               >
                 <option value="720p">{C.res720}</option>
                 <option value="1080p">{C.res1080}</option>
               </select>
+              {resolution==="1080p" && <p className="field-hint">Lower-resolution footage is scaled to fit. Exporting at 1080p cannot restore missing detail.</p>}
             </div>
             <button
               type="button"
@@ -1259,7 +1285,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           <div style={frameStyle} className="stage-frame" data-state={mediaUrl ? "ready" : "empty"}>
             {mediaUrl ? (
               <video
-                onLoadedMetadata={e => {const v=e.currentTarget; if(v.videoHeight) setAspect(v.videoWidth/v.videoHeight);}}
+                onLoadedMetadata={e => {const v=e.currentTarget; if(Number.isFinite(v.duration)) setDuration(v.duration); if(v.videoHeight) setAspect(v.videoWidth/v.videoHeight);}}
                 ref={videoRef}
                 src={mediaUrl}
                 playsInline
@@ -1318,16 +1344,6 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       </div>
     </div>
   );
-}
-
-const audioBuffers = new WeakMap<File, Promise<AudioBuffer | null>>();
-function getAudioBuffer(file: File): Promise<AudioBuffer | null> {
-  let p = audioBuffers.get(file);
-  if (!p) {
-    p = decodeAudioBuffer(file).catch(() => null);
-    audioBuffers.set(file, p);
-  }
-  return p;
 }
 
 function useBlobUrl(text: string, type: string): string | null {
