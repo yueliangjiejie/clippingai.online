@@ -44,6 +44,10 @@ def available(language=None):
     return (model_path_for(language) / "model.bin").is_file()
 
 
+class NoSpeech(ValueError):
+    """Audio decoded without a usable spoken transcript."""
+
+
 def transcribe(video: Path, cache_dir: Path, language="zh"):
     path = model_path_for(language)
     if not (path / "model.bin").is_file():
@@ -76,7 +80,7 @@ def transcribe(video: Path, cache_dir: Path, language="zh"):
         result = {"source": f"{model_name(path)}-cpu-int8", "model": model_name(path),
                   "language": info.language, "precision": "word", "segments": rows}
         if not any(row["text"] for row in rows):
-            raise ValueError("未识别到可用语音，请检查口播声音")
+            raise NoSpeech("未识别到可用语音，请检查口播声音")
         pending = target.with_suffix(".tmp")
         pending.write_text(json.dumps(result, ensure_ascii=False, indent=2))
         pending.replace(target)

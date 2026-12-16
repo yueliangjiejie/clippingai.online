@@ -22,6 +22,7 @@ export type Sentence = {
 };
 
 export type Candidate = {
+  visual?: { bpm?: number; silent: boolean; activity: number };
   id: string;
   start: number;
   end: number;
@@ -402,7 +403,7 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
   const minDuration = options.minDuration ?? 12;
   const maxDuration = options.maxDuration ?? 45;
   const maxCount = options.maxCount ?? 10;
-  if (sentences.length < 2) return [];
+  if (!sentences.length) return [];
 
   const scored = sentences.map((s) => ({
     sentence: s,
@@ -473,13 +474,10 @@ export function publishOrder(candidates: Candidate[]): Candidate[] {
   return [...candidates].sort((a, b) => b.total - a.total);
 }
 
-/**
- * The 9:16 crop track. A 16:9 frame keeps 56.25% of its width; the visitor's
- * subject position decides where that window sits.
- */
-export function buildCropTrack(centerPct: number, durationSeconds: number): CropTrack {
+/** Fit a 9:16 crop inside the input without stretching the subject. */
+export function buildCropTrack(centerPct: number, durationSeconds: number, aspect = 16/9): CropTrack {
   const safe = clamp(Math.round(centerPct), 0, 100);
-  const cropWidthPct = 56.25;
+  const cropWidthPct = Math.min(100, 100 * 9 / 16 / aspect);
   const half = cropWidthPct / 2;
   const clamped = clamp(safe, Math.ceil(half), Math.floor(100 - half));
   const duration = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : 0;

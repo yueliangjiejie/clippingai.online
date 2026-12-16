@@ -8,6 +8,8 @@
  * asks how it runs: the model and the lane are the product's business.
  */
 
+import { motionClips } from "../../lib/motion-clips";
+import { cropBox, isSpeech } from "../../lib/visual";
 import CloudClip from "./CloudClip";
 import { clipCues, clipSrt, drawCaption } from "../../lib/clip-captions";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -84,10 +86,6 @@ function fitToMedia(list: Sentence[], totalSeconds: number): Sentence[] {
   return list.map((s) => ({ ...s, start: s.start * k, end: s.end * k }));
 }
 
-function emptySrt(): string {
-  return `1\n00:00:00,000 --> 00:00:02,000\n${C.noSpeech}\n`;
-}
-
 function fileSizeText(bytes: number): string {
   if (!bytes) return "";
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -124,6 +122,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const [notice, setNotice] = useState("");
   const [asrNote, setAsrNote] = useState(false);
 
+  const [aspect, setAspect] = useState(16/9);
   const [duration, setDuration] = useState(0);
   const [placeholder, setPlaceholder] = useState(false);
   const [sentences, setSentences] = useState<Sentence[]>([]);
@@ -182,7 +181,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   }, [mp4Url]);
 
   const visibleDuration = duration > 0 ? duration : PLACEHOLDER_SECONDS;
-  const track = useMemo(() => buildCropTrack(offset, visibleDuration), [offset, visibleDuration]);
+  const track = useMemo(() => buildCropTrack(offset, visibleDuration, aspect), [offset, visibleDuration, aspect]);
   const picked = useMemo(
     () => candidates.find((c) => c.id === pickedId) ?? candidates[0] ?? null,
     [candidates, pickedId],
@@ -190,7 +189,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
   const srtText = useMemo(() => {
     if (phase !== "done") return "";
-    if (!picked) return emptySrt();
+    if (!picked || picked.visual) return "";
     return clipSrt(picked, sentences);
   }, [phase, picked, sentences]);
 
@@ -215,8 +214,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         start: Number(c.start.toFixed(2)),
         end: Number(c.end.toFixed(2)),
         timecode: `${formatTimecode(c.start)}–${formatTimecode(c.end)}`,
-        scores: c.scores,
-        total: c.total,
+        ...(c.visual ? {visual:c.visual} : {scores:c.scores,total:c.total}),
         reason: c.reason,
         caution: c.caution,
         text: c.text,
@@ -231,12 +229,17 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
   const jsonUrl = useBlobUrl(manifestText, "application/json");
 
   function pickFile(next: File | null, from: "media" | "crop" = "media") {
-    if (!next) return;
+    if (!next || phase === "working" || encoding) return;
     setCropPick(from === "crop" ? next.name : "");
     setFile(next);
     setFileName(next.name);
     setFileSize(next.size);
     setMediaUrl(URL.createObjectURL(next));
+    setDuration(0);
+    setBatch([]);
+    setExportedId("");
+    setMp4Url(null);
+    setEncodeNote("");
     // The media file is the one thing a reload cannot keep. When this file is
     // the one whose recovered analysis sits in sessionStorage, re-attaching it
     // continues that run (the visitor re-adds the video to encode); any other
@@ -254,15 +257,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       return;
     }
     setTranscript("");
-    setDuration(0);
     setPlaceholder(false);
     setSentences([]);
-    setBatch([]);
     setCandidates([]);
     setPickedId("");
-    setExportedId("");
-    setMp4Url(null);
-    setEncodeNote("");
     try {
       sessionStorage.removeItem(SESSION_KEY);
     } catch {
@@ -275,8 +273,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setCurrentTime(0);
   }
 
-  async function run() {
-    const given = transcript.trim();
+  async function run(useMotion = false) {
+    const given = useMotion && file ? "" : transcript.trim();
     if (!file && !given) {
       setPhase("error");
       setNotice(C.errNoInput);
@@ -285,6 +283,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     }
 
     setPhase("working");
+    videoRef.current?.pause();
     setNotice("");
     setAsrNote(false);
     setEncodeNote("");
@@ -295,16 +294,20 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
 
     try {
       let seconds = duration;
+      let hasVideo = !!videoRef.current?.videoWidth;
       let usedPlaceholder = false;
       let body = given;
+      let pcm: Float32Array | undefined;
       let spokenFromAsr: Sentence[] | null = null;
 
 
       if (file) {
         if (!seconds) {
-          let info: { duration?: number } | null = null;
+          let info: Awaited<ReturnType<typeof probeMedia>> | null = null;
           try {
-            info = (await (probeMedia as unknown as (f: File) => Promise<{ duration?: number }>)(file)) ?? null;
+            info = await probeMedia(file);
+            hasVideo = !!info.width;
+            if (info.height) setAspect(info.width / info.height);
           } catch {
             info = null;
           }
@@ -326,6 +329,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         setProgress(0.16);
         try {
           const decoded = await decodeAudio(file);
+          pcm = decoded.pcm;
           // A silent file has no speech to find: skip the model so it cannot
           // hallucinate a segment out of silence (the output then reads the
           // no-speech note instead of one invented sentence). A plain peak
@@ -350,13 +354,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           const quiet = sorted[Math.floor(sorted.length * 0.1)] || 0;
           const loud = sorted[Math.floor(sorted.length * 0.9)] || 0;
           const varied = loud >= 3 * quiet && loud > 0.02;
-          if (audible && env.length >= 4 && varied && speechWindows / env.length >= 0.04) {
+          if (!useMotion && audible && env.length >= 4 && varied && speechWindows / env.length >= 0.04) {
             const heard = await transcribeOnDevice(decoded.pcm, 16000, (stage, ratio) => {
               const p = Math.max(0, Math.min(1, Number(ratio) || 0));
               setProgress(0.16 + p * 0.58);
               if (stage) setStageText(C.workingModel);
             });
-            const segments = (heard.segments || []).filter((s) => s.text && s.text.trim());
+            const segments = (heard.segments || []).filter(s => isSpeech(s.text));
             body = segments.map((s) => s.text.trim()).join(" ").trim();
             if (segments.length) {
               spokenFromAsr = segments.map((s, i: number) => ({
@@ -371,9 +375,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           // On-device ASR failed to run (model not loaded, unsupported browser):
           // fall through and keep the pipeline alive — warn in the output and let
           // the visitor paste their transcript into step 2.
-          setAsrNote(true);
+          setAsrNote(!useMotion);
         }
-        if (body) setTranscript(body);
+        setTranscript(body);
       }
 
       setStageText(C.workingScore);
@@ -381,7 +385,11 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       const spoken = body
         ? spokenFromAsr ?? fitToMedia(sentencesFromText(body, 0), seconds || 0)
         : [];
-      const ranked = spoken.length ? publishOrder(buildCandidates(spoken)) : [];
+      let ranked = spoken.length ? publishOrder(buildCandidates(spoken)) : [];
+      if (!ranked.length && file && !usedPlaceholder && hasVideo) {
+        setStageText("Finding motion and music beats…");
+        ranked = await motionClips(file, seconds, pcm, p => setProgress(0.8+p*0.14));
+      }
       setSentences(spoken);
       setBatch([]);
       setCandidates(ranked);
@@ -395,7 +403,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       setPhase("done");
     } catch {
       setPhase("error");
-      setNotice(C.errTranscribe);
+      setNotice(file ? "Unable to analyse this file. Try a playable H.264 MP4 or paste a transcript." : C.errTranscribe);
     }
   }
 
@@ -448,7 +456,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     // clip while encoding and only set it again once the MP4 blob is written.
     setExportedId("");
     if (!v || !target || encoding || !file) {
-      if (!target || !file) setEncodeNote(C.needVideo);
+      setEncodeNote(!file ? C.needVideo : "No clip selected. Run the analysis first.");
       return;
     }
     if (typeof VideoEncoder === "undefined") {
@@ -476,26 +484,42 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         codec: "avc",
         bitrate: resolution === "1080p" ? 6_000_000 : 3_000_000,
       });
-      output.addVideoTrack(videoSource, { frameRate: 30 });
+      // Preserve source timestamps, including 24 fps and variable-rate footage.
+      output.addVideoTrack(videoSource);
 
       // Never silently publish a mute clip when the browser rejects audio.
-      const full = await getAudioBuffer(file);
-      if (!full) throw new Error("audio_unavailable");
-      const sr = full.sampleRate;
-      const s0 = Math.max(0, Math.floor(target.start * sr));
-      const s1 = Math.min(full.length, Math.ceil(target.end * sr));
-      if (s1 <= s0) throw new Error("audio_unavailable");
-      const ch = Math.min(2, full.numberOfChannels);
-      const audioCut = new AudioBuffer({length: s1 - s0, sampleRate: sr, numberOfChannels: ch});
-      for (let c = 0; c < ch; c++) {
-        audioCut.copyToChannel(full.getChannelData(c).subarray(s0, s1), c);
+      let clipLength = target.end-target.start;
+      let audioSource: AudioBufferSource | undefined;
+      let audioCut: AudioBuffer | undefined;
+      if (!target.visual?.silent) {
+        const full = await getAudioBuffer(file);
+        if (!full) throw new Error("audio_unavailable");
+        const sr = full.sampleRate;
+        const s0 = Math.max(0, Math.floor(target.start * sr));
+        const s1 = Math.min(full.length, Math.ceil(target.end * sr));
+        if (s1 <= s0) throw new Error("audio_unavailable");
+        const ch = Math.min(2, full.numberOfChannels);
+        audioCut = new AudioBuffer({length: s1 - s0, sampleRate: sr, numberOfChannels: ch});
+        for (let c = 0; c < ch; c++) {
+          audioCut.copyToChannel(full.getChannelData(c).subarray(s0, s1), c);
+          if (target.visual) {
+            // Taper a cut through music without moving its beat.
+            const samples = audioCut.getChannelData(c);
+            const ramp = Math.min(Math.floor(samples.length/2), Math.round(sr * 0.04));
+            for (let i=0; i<ramp; i++) {
+              samples[i] *= Math.min(1, i*5/ramp);
+              samples[samples.length-1-i] *= i/ramp;
+            }
+          }
+        }
+        const options = {sampleRate: sr, numberOfChannels: ch, bitrate: 128000};
+        const codec = await canEncodeAudio("aac", options) ? "aac"
+          : await canEncodeAudio("opus", options) ? "opus" : null;
+        if (!codec) throw new Error("audio_unavailable");
+        audioSource = new AudioBufferSource({codec, bitrate: options.bitrate});
+        output.addAudioTrack(audioSource);
+        clipLength = (s1-s0)/sr;
       }
-      const options = {sampleRate: sr, numberOfChannels: ch, bitrate: 128000};
-      const codec = await canEncodeAudio("aac", options) ? "aac"
-        : await canEncodeAudio("opus", options) ? "opus" : null;
-      if (!codec) throw new Error("audio_unavailable");
-      const audioSource = new AudioBufferSource({codec, bitrate: options.bitrate});
-      output.addAudioTrack(audioSource);
 
       // Metadata tags must be set before the output starts (mediabunny refuses
       // them once it has begun writing samples).
@@ -503,7 +527,12 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       await output.start();
 
       const fps = 24;
-      const clipLength = (s1 - s0) / sr;
+      // Alternate a gentle punch-in every four beats. Keep audio continuous.
+      const box = (w: number,h:number,t:number) => {
+        const bpm = target.visual?.bpm;
+        const zoom = bpm && Math.floor(t*bpm/240)%2 ? 1.065 : 1;
+        return cropBox(w,h,track.centerPct,zoom);
+      };
       const frameCount = Math.max(1, Math.round(clipLength * fps));
       v.pause();
       const maxT = Math.max(0, (v.duration || 0) - 0.05);
@@ -535,23 +564,20 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       // frame — same real frames, far less wall time.
       let decoded = false;
       let writtenFrames = 0;
+      const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
       try {
-        const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
         const vTrack = await input.getPrimaryVideoTrack();
         if (!vTrack || !(await vTrack.canDecode())) throw new Error("no-decodable-track");
         const sink = new VideoSampleSink(vTrack);
         const endAt = Math.min(target.end, maxT + 0.05, target.start + clipLength);
         let n = 0;
         for await (const sample of sink.samples(Math.max(0, target.start), endAt)) {
-          const sx = (sample.displayWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
-          const sw = (sample.displayWidth * track.cropWidthPct) / 100;
-          const sh = sample.displayHeight;
-          ctx.fillStyle = "#000";
-          ctx.fillRect(0, 0, width, height);
-          if (sx >= 0 && sw > 0 && sh > 0) sample.draw(ctx, sx, 0, sw, sh, 0, 0, width, height);
           const t = Math.max(0, sample.timestamp - target.start);
+          const [sx,sy,sw,sh] = box(sample.displayWidth,sample.displayHeight,t);
+          sample.draw(ctx, sx, sy, sw, sh, 0, 0, width, height);
           drawOverlay(t);
-          if (t < clipLength) await videoSource.add(t, Math.min(sample.duration || 1 / fps, clipLength - t));
+          const end = Math.min(clipLength, sample.timestamp + (sample.duration || 1 / fps) - target.start);
+          if (end > t) await videoSource.add(t, end - t);
           writtenFrames++;
           sample.close();
           n++;
@@ -563,6 +589,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         if (writtenFrames) throw e;
         console.warn("direct-decode-failed, falling back to seek loop", e);
         decoded = false;
+      } finally {
+        input.dispose();
       }
 
       // Fallback: pipeline seeks through the <video> element, one frame at a
@@ -575,12 +603,8 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           i + 1 < frameCount
             ? seekVideo(v, Math.min(target.start + (i + 1) / fps, maxT))
             : null;
-        const sx = (v.videoWidth * (track.centerPct - track.cropWidthPct / 2)) / 100;
-        const sw = (v.videoWidth * track.cropWidthPct) / 100;
-        const sh = v.videoHeight;
-        ctx.fillStyle = "#000";
-        ctx.fillRect(0, 0, width, height);
-        if (sx >= 0 && sw > 0 && sh > 0) ctx.drawImage(v, sx, 0, sw, sh, 0, 0, width, height);
+        const [sx,sy,sw,sh] = box(v.videoWidth,v.videoHeight,i/fps);
+        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, width, height);
         drawOverlay(i / fps);
         await videoSource.add(i / fps, 1 / fps);
         setEncodePct((i + 1) / frameCount);
@@ -588,7 +612,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       if (pending) await pending;
       }
 
-      await audioSource.add(audioCut);
+      if (audioSource && audioCut) await audioSource.add(audioCut);
       await output.finalize();
       const bytes = (output.target as BufferTarget).buffer;
       if (!bytes || !bytes.byteLength) throw new Error("empty_mp4");
@@ -629,7 +653,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
         if (!bytes) return;
         const name = "clip-" + String(++index).padStart(2, "0");
         files[name + ".mp4"] = bytes;
-        files[name + ".srt"] = strToU8(clipSrt(clip, sentences));
+        if (!clip.visual) files[name + ".srt"] = strToU8(clipSrt(clip, sentences));
       }
       if (!index) return;
       const zip = new Uint8Array(zipSync(files, { level: 0 }));
@@ -731,13 +755,19 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
             data-jtbd-action="start"
             data-state={phase === "working" ? "working" : notReady ? "not-ready" : "ready"}
             onClick={() => {
-              if (phase === "working") return;
+              if (phase === "working" || encoding) return;
               void run();
             }}
           >
             {phase === "working" ? stageText || C.workingProbe : primaryLabel}
           </button>
 
+          {file?.type.startsWith("video/") && (
+            <button type="button" className="btn btn-secondary" disabled={phase==="working" || encoding}
+              onClick={() => {void run(true);}}>
+              Find motion highlights &amp; sync to music
+            </button>
+          )}
           <CloudClip file={file} duration={duration} />
           {phase === "empty" && !showSteps ? (
             <div className="bench-example">
@@ -801,7 +831,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   {sentences.length ? ` · ${C.outSentences(sentences.length)}` : ""}
                 </p>
                 {placeholder ? <p className="notice" data-tone="warn">{C.unreadable}</p> : null}
-                {!sentences.length ? <p className="notice" data-tone="warn">{asrNote ? "Speech recognition could not run. Retry or paste a transcript below." : C.noSpeech}</p> : null}
+                {picked?.visual ? <p className="field-hint">
+                  {asrNote && !picked.visual.silent ? "Speech recognition unavailable. " : ""}
+                  Motion analysis · {picked.visual.silent ? "Silent video" : "Original soundtrack"} · No captions
+                </p> : !sentences.length ? <p className="notice" data-tone="warn">{asrNote ? "Speech recognition could not run. Retry or paste a transcript below." : C.noSpeech}</p> : null}
                 {sentences.length ? <p className="field-hint">{C.estimateNote}</p> : null}
               </div>
             </div>
@@ -814,9 +847,13 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           <div className="step-block" data-tool-step="transcript">
             <div className="step-head">
               <span className="step-num">2</span>
-              <span className="step-name">{C.step2}</span>
+              <span className="step-name">{picked?.visual ? "Review motion highlights" : C.step2}</span>
             </div>
-            <div className="field">
+            {picked?.visual && phase==="done" ? (
+              <p className="field-hint">Ranked by movement and image detail. {picked.visual.bpm
+                ? "The framing changes every four beats. The soundtrack stays continuous."
+                : "Cuts follow movement only."}</p>
+            ) : <div className="field">
               <label htmlFor="bench-transcript">{C.transcriptLabel}</label>
               <textarea
                 id="bench-transcript"
@@ -837,11 +874,11 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 data-jtbd-action="start"
                 data-state={phase === "working" ? "working" : "ready"}
                 disabled={phase === "working"}
-                onClick={run}
+                onClick={() => void run()}
               >
                 {C.scoreRun}
               </button>
-            </div>
+            </div>}
           </div>
           {phase === "error" && notice ? (
             <p className="notice" data-state="error" data-tone="error" role="alert">
@@ -853,10 +890,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
               <div className="out-block" data-capability="score-highlights" data-state="done">
                 <div className="out-head">
                   <h3 className="out-title">
-                    {C.scoreTotal} {candidates[0].total}
+                    {picked?.visual ? "Visual highlights" : C.scoreTotal + " " + candidates[0].total}
                   </h3>
                 </div>
-                <h4 className="out-sub">{C.orderLabel}</h4>
+                {!picked?.visual && <h4 className="out-sub">{C.orderLabel}</h4>}
                 <ol className="clip-list">
                   {candidates.map((clip, index) => (
                     <li
@@ -869,9 +906,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                         <span className="clip-tc">
                           {formatTimecode(clip.start)}–{formatTimecode(clip.end)}
                         </span>
-                        <span className="clip-total">
+                        {!clip.visual && <span className="clip-total">
                           {C.scoreTotal} {clip.total}
-                        </span>
+                        </span>}
                       </div>
                       <p className="clip-text">{clip.text}</p>
                       {file && <label className="field-hint">
@@ -879,7 +916,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                           onChange={() => setBatch(ids => ids.includes(clip.id)
                             ? ids.filter(id => id !== clip.id) : [...ids, clip.id])} /> Include in ZIP
                       </label>}
-                      <ul className="scores">
+                      {!clip.visual && <ul className="scores">
                         {SCORE_KEYS.map((key) => (
                           <li key={key} className="score">
                             <span className="score-key">{SCORE_LABELS[key]}</span>
@@ -889,12 +926,12 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                             </span>
                           </li>
                         ))}
-                      </ul>
+                      </ul>}
                       <p className="clip-text">
-                        {C.scoreReason}: {clip.reason}
+                        {!clip.visual && C.scoreReason + ": "}{clip.reason}
                         {clip.caution ? ` · ${C.caution}: ${clip.caution}` : ""}
                       </p>
-                      <p className="field-hint">{summariseScores(clip.scores)}</p>
+                      {!clip.visual && <p className="field-hint">{summariseScores(clip.scores)}</p>}
                       <button
                         type="button"
                         className="btn btn-secondary"
@@ -917,7 +954,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   ))}
                 </ol>
                 {file && <button type="button" className="btn btn-secondary" disabled={!batch.length || encoding}
-                  onClick={() => void exportSelection()}>Download selected MP4 + SRT ({batch.length})</button>}
+                  onClick={() => void exportSelection()}>Download selected MP4{picked?.visual ? "" : " + SRT"} ({batch.length})</button>}
               </div>
             </div>
           ) : null}
@@ -985,7 +1022,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
               data-jtbd-action="start"
               data-state={phase === "working" ? "working" : "ready"}
               disabled={phase === "working"}
-              onClick={run}
+              onClick={() => void run()}
             >
               {C.cropRun}
             </button>
@@ -1039,7 +1076,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
               data-jtbd-action="start"
               data-state={phase === "working" ? "working" : notReady ? "not-ready" : "ready"}
               onClick={() => {
-                if (phase === "working") return;
+                if (phase === "working" || encoding) return;
                 void run();
               }}
             >
@@ -1065,8 +1102,9 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                 <p className="file-meta" data-jtbd-output="export-files" hidden={false}>
                   <span>{picked ? `Clip ${formatTimecode(picked.start)}–${formatTimecode(picked.end)}` : ""}</span>
                 </p>
+                {mp4Url && <video className="clip-result" src={mp4Url} controls playsInline preload="metadata" aria-label="Exported clip" />}
                 <ul className="files">
-                  <li className="file-row">
+                  {srtText && <li className="file-row">
                     <span className="file-name">clip-01.srt</span>
                     <span className="file-meta">
                       {C.fileSrt} · {srtText ? `${srtText.length} characters` : C.noCues}
@@ -1076,7 +1114,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                         {C.downloadLabel}
                       </a>
                     ) : null}
-                  </li>
+                  </li>}
                   <li className="file-row">
                     <span className="file-name">clip-01.json</span>
                     <span className="file-meta">{C.fileJson}</span>
@@ -1109,7 +1147,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                     <button
                       type="button"
                       className="btn btn-secondary"
-                      disabled={!file || encoding || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
+                      disabled={!picked || !file || encoding || typeof window === "undefined" || typeof window.VideoEncoder === "undefined"}
                       onClick={() => void exportMp4()}
                     >
                       {encoding ? `${C.encodingHint} ${Math.round(encodePct * 100)}%` : C.exportMp4(resolution)}
@@ -1119,6 +1157,7 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
                   </li>
                   )}
                 </ul>
+                {!picked && <p className="notice" data-tone="warn">No highlight available. Check the source or add a transcript.</p>}
                 {encodeNote ? <p className="notice" data-tone="warn">{encodeNote}</p> : null}
               </div>
             </div>
@@ -1133,13 +1172,14 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
           <div className="stage-frame" data-state={mediaUrl ? "ready" : "empty"}>
             {mediaUrl ? (
               <video
+                onLoadedMetadata={e => {const v=e.currentTarget; if(v.videoHeight) setAspect(v.videoWidth/v.videoHeight);}}
                 ref={videoRef}
                 src={mediaUrl}
                 playsInline
                 preload="metadata"
                 style={{
                   objectFit: "cover",
-                  objectPosition: `${Math.round(offset)}% 50%`,
+                  objectPosition: `${track.cropWidthPct >= 100 ? 50 : (track.centerPct-track.cropWidthPct/2)*100/(100-track.cropWidthPct)}% 50%`,
                   width: "100%",
                   height: "100%",
                 }}

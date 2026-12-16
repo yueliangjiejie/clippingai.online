@@ -358,14 +358,13 @@ def analyze_short_clips(job_id):
         storage.restore_file(job["owner_id"], job_id, job["filename"], source)
     update(job_id, status="analyzing", progress=10, message="Checking video and transcribing speech")
     info = probe(source)
-    if not info["has_audio"]:
-        raise ValueError("This video has no audio track, so speech-based clips cannot be generated")
+    from motion_clips import clip_transcript, motion_candidates
     storage = get_storage()
     if storage and not job.get("object_storage"):
         update(job_id, progress=15, message="Saving source video to private storage")
         storage.upload(job["owner_id"], job_id, source)
         update(job_id, object_storage={"backend": "r2", "bucket": storage.bucket})
-    transcript, cached = asr_engine.transcribe(source, DATA / "cache/asr", job["language"])
+    transcript, cached = clip_transcript(source, info, DATA / "cache/asr", job["language"])
     (directory / "source_transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2))
     if storage:
         storage.upload(job["owner_id"], job_id, directory / "source_transcript.json")
@@ -373,7 +372,15 @@ def analyze_short_clips(job_id):
     own_key = ai_keys.take(job_id) if job.get("ai_key_source") == "byok" else ""
     if job.get("ai_key_source") == "byok" and not own_key:
         raise ValueError("Your API key was cleared when the service restarted. Submit the job again, or use local rule-based candidates.")
-    candidates, provider = suggest_short_clips(transcript, api_key=own_key)
+    if transcript["segments"]:
+        candidates, provider = suggest_short_clips(transcript, api_key=own_key)
+    else:
+        candidates, provider = motion_candidates(source, info), "visual"
+    if not candidates and info["duration"] < 12:
+        candidates = [{"id": "clip-01", "start": 0, "end": info["duration"], "hook": "other",
+                       "rationale": "Full short recording", "excerpt": "", "source": "full"}]
+    if not candidates:
+        raise ValueError("No complete clip was found in this transcript")
     update(job_id, status="review", progress=100, message="Candidates are ready. Preview and choose the clips to export.",
            source_info=info, asr_cache_hit=cached, timing_precision=transcript["precision"],
            candidates=candidates, candidate_provider=provider, selected_clip_ids=[])
@@ -407,6 +414,9 @@ def render_short_clips(job_id):
     width, height = presentation.output_size
     update(job_id, status="rendering", progress=60, message="Generating vertical clips with captions")
     transcript = json.loads((directory / "source_transcript.json").read_text())
+    visual = job.get("candidate_provider") == "visual"
+    if visual:
+        presentation = presentation.model_copy(update={"caption_mode":"off", "auto_packaging":False})
     candidates = {item["id"]: item for item in job["candidates"]}
     # BYOK keys are already gone by now; packaging may only use the shared key.
     platform_key = ai_keys.platform_key()
@@ -417,7 +427,8 @@ def render_short_clips(job_id):
         srt = directory / f"{stem}.srt"
         ass = directory / f"{stem}.ass"
         output = directory / f"{stem}.mp4"
-        write_clip_srt(srt, transcript, item["start"], item["end"])
+        if not visual:
+            write_clip_srt(srt, transcript, item["start"], item["end"])
         packaging = auto_packaging_for(transcript, item["start"], item["end"],
                                        presentation, api_key=platform_key)
         # A value the user typed always wins over anything the model wrote.
@@ -431,11 +442,12 @@ def render_short_clips(job_id):
                                     item["start"], item["end"], effective.framing,
                                     width=width, height=height, fade=effective.fade_seconds)
         measured = probe(output)
-        if not measured["has_audio"] or (measured["width"], measured["height"]) != (width, height):
+        if measured["has_audio"] != job.get("source_info", {}).get("has_audio", True) or (measured["width"], measured["height"]) != (width, height):
             raise ValueError(f"Clip {index} failed the audio or 9:16 aspect-ratio check")
         if storage:
             storage.upload(job["owner_id"], job_id, output)
-            storage.upload(job["owner_id"], job_id, srt)
+            if not visual:
+                storage.upload(job["owner_id"], job_id, srt)
         results.append({"id": clip_id, "filename": output.name, "duration": measured["duration"],
                         "width": measured["width"], "height": measured["height"],
                         "source_start": item["start"], "source_end": item["end"],
@@ -449,7 +461,8 @@ def render_short_clips(job_id):
         for result in results:
             path = directory / result["filename"]
             archive.write(path, path.name)
-            archive.write(path.with_suffix(".srt"), path.with_suffix(".srt").name)
+            if not visual:
+                archive.write(path.with_suffix(".srt"), path.with_suffix(".srt").name)
         archive.writestr("manifest.json", json.dumps({"clips": results,
                             "presentation": presentation.model_dump()}, ensure_ascii=False, indent=2))
     if storage:

@@ -235,16 +235,20 @@ def _pick_clip(transcript: dict, duration: float, target: int) -> tuple[float, f
 def process(source: Path, workdir: Path, language: str, target: int) -> tuple[Path, dict]:
     """Real pipeline: transcribe -> pick a window -> tracked 9:16 render at 1080p."""
     info = probe(source)
-    if not info.get("has_audio"):
-        raise EngineError("source video has no audio track")
+    from motion_clips import clip_transcript, motion_candidates
     duration = float(info.get("duration", 0))
     if duration <= 0:
         raise EngineError("source video has no duration")
 
-    transcript, _ = asr_engine.transcribe(source, workdir / "asr-cache", language or None)
+    transcript, _ = clip_transcript(source, info, workdir / "asr-cache", language or None)
+    visual = not transcript["segments"]
 
-    semantic = _semantic_candidate(transcript, duration)
-    if semantic is not None:
+    semantic = None if visual else _semantic_candidate(transcript, duration)
+    if visual:
+        candidate = motion_candidates(source, info, target)[0]
+        start, end = candidate["start"], candidate["end"]
+        selection = {"provider":"visual", "method":"motion", "bpm":candidate["bpm"]}
+    elif semantic is not None:
         (start, end), selection = semantic
         selection["method"] = "deepseek_semantic"
     else:
@@ -253,13 +257,13 @@ def process(source: Path, workdir: Path, language: str, target: int) -> tuple[Pa
                      "hook": "", "rationale": ""}
 
     packaging = (generate_packaging(transcript, start, end, width=OUT_W, height=OUT_H,
-                                    preset=PRESET) if AUTO_PACKAGING else
+                                    preset=PRESET) if AUTO_PACKAGING and not visual else
                  {"title": "", "badge": "", "cta": "", "source": "disabled"})
 
     # Word-level highlighted ASS at the real output resolution: this is what makes
     # the clip read as a finished short rather than a raw cut with plain text.
     ass = workdir / "clip.ass"
-    presentation = ClipPresentation(preset=PRESET, caption_mode="word", framing="center",
+    presentation = ClipPresentation(preset=PRESET, caption_mode="off" if visual else "word", framing="center",
                                     badge=packaging["badge"][:12])
     caption_report = write_clip_ass(ass, transcript, start, end, presentation,
                                     width=OUT_W, height=OUT_H,
@@ -280,6 +284,8 @@ def process(source: Path, workdir: Path, language: str, target: int) -> tuple[Pa
     if check.returncode != 0:
         raise EngineError(f"rendered MP4 failed decode check: {check.stderr[-500:]}")
     measured = probe(output)
+    if info["has_audio"] != measured["has_audio"]:
+        raise EngineError("rendered audio track does not match the source")
     if measured.get("width", 0) > measured.get("height", 1):
         raise EngineError("rendered clip is not vertical")
     return output, report
