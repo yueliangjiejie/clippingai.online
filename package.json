@@ -21,6 +21,7 @@
     "fflate": "0.8.3",
     "mediabunny": "^1.66.5",
     "next": "16.4.5",
+    "onnxruntime-web": "1.22.0",
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
     "react-dom": "19.2.7"

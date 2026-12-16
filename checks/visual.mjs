@@ -17,6 +17,7 @@ assert.equal(chooseWindows(frames, 16, null)[0].bpm, undefined);
 assert.ok(chooseWindows([0,0], 0.5, null)[0].end<=0.5);
 assert.ok(!isSpeech(" [music] ♪ "));
 assert.ok(!isSpeech("（音乐）"));
+assert.ok(!isSpeech("(dramatic music)"));
 assert.ok(isSpeech("How to make music"));
 for (const [w,h] of [[768,1376],[1920,1080],[720,1280]]) {
   const [x,y,cw,ch]=cropBox(w,h,90,1);

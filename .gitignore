@@ -15,3 +15,5 @@ engine/.runtime/
 .cache/
 engine/out/
 engine/.cache/
+
+public/models/ort-wasm-simd-threaded.*

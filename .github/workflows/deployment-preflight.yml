@@ -41,5 +41,6 @@ jobs:
           npm ci
           node checks/cloud-engine.mjs
           node --experimental-strip-types checks/visual.mjs
+          node --experimental-strip-types checks/framing.mjs
           npm run build -- --webpack
           npx wrangler deploy --env production --dry-run --keep-vars

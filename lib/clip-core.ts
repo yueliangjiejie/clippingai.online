@@ -351,9 +351,9 @@ export function totalScore(scores: ClipScores): number {
 }
 
 const REASON_LINES: Record<ScoreKey, string> = {
-  hook: "The opening line raises a question in the first three seconds, so a scrolling thumb stops here.",
-  density: "Every line carries one point, with no filler circling the same idea.",
-  completeness: "The arc is all here — it reads on its own without the clip before it.",
+  hook: "The wording suggests a strong opening.",
+  density: "The dialogue packs several words into a short time.",
+  completeness: "The transcript suggests a complete thought. Check the opening and ending in context.",
   emotion: "Dense with charged words, a natural emotional peak for a vertical clip.",
 };
 
@@ -374,7 +374,7 @@ export function explain(scores: ClipScores): { reason: string; caution: string }
   const second = order[1];
   const low = order[order.length - 1];
   return {
-    reason: `${REASON_LINES[top]}${scores[second] >= 60 ? REASON_LINES[second] : ""}`,
+    reason: `${REASON_LINES[top]}${scores[second] >= 60 ? " " + REASON_LINES[second] : ""}`,
     caution: CAUTION_LINES[low],
   };
 }
@@ -421,6 +421,19 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
       if (span > maxDuration) break;
       // A short recording can stand alone, but a trailing fragment cannot.
       if (span < minDuration && (i > 0 || j < scored.length - 1)) continue;
+      const next = sentences[j+1];
+      const last = sentences[j].text;
+      const pause = next ? next.start-to : Infinity;
+      // Keep the answer with a question and avoid starting mid-thought.
+      if (next && pause < 4 && /[?？]$/.test(last) && next.end-from<=maxDuration) continue;
+      const tail = !next || pause >= 1.2;
+      const continuation = /^(?:and|but|because|then|or|which|that)\b/i;
+      const brokenStart = i>0 && from-sentences[i-1].end<4 &&
+        (/[?？]$/.test(sentences[i-1].text) || continuation.test(sentences[i].text));
+      const boundary = (tail ? 7 : 0) + (i===0 || from-sentences[i-1].end>=1.2 ? 5 : 0)
+        - (brokenStart ? 14 : 0) - (next && !tail && continuation.test(next.text) ? 9 : 0)
+        - (next && !/[.!?。！？]$/.test(last) ? 7 : 0)
+        - Math.min(7,Math.abs(span-22)*.48);
       const slice = scored.slice(i, j + 1);
       const scores = averageScores(slice.map((x) => x.scores));
       const strongest = Math.max(...slice.map((x) => x.scores.emotion));
@@ -431,13 +444,13 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
             combined.density * 0.24 +
             combined.completeness * 0.26 +
             combined.emotion * 0.12 +
-            strongest * 0.1,
+            strongest * 0.1 + boundary,
           0,
           100,
         ),
       );
       windows.push({ start: from, end: to, first: i, last: j, total, scores });
-      if (span >= minDuration) break;
+      if (tail || span >= 30) break;
     }
   }
 
@@ -454,7 +467,7 @@ export function buildCandidates(sentences: Sentence[], options: CandidateOptions
     const text = sentences
       .slice(win.first, win.last + 1)
       .map((s) => s.text)
-      .join("");
+      .join(" ");
     const why = explain(win.scores);
     return {
       id: `c${index + 1}`,

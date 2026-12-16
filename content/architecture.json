@@ -35,8 +35,8 @@
           "body": "The transcript is scanned for complete, self-contained moments worth posting, and each is ranked so you can pick from the strongest candidates first."
         },
         {
-          "title": "Reframing to 9:16 vertical clips",
-          "body": "Each chosen moment is reframed from the original picture into 9:16 vertical clips, with speaker tracking keeping the person who is talking centred in the frame."
+          "title": "Original and vertical framing",
+          "body": "Keep the original aspect ratio or choose 9:16. Face detection runs on the device and group shots keep the full scene visible."
         },
         {
           "title": "Captions burned in",

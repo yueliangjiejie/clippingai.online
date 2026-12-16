@@ -35,6 +35,7 @@ try {
   if (process.env.CLIP_MOBILE) {
     assert.ok(await page.evaluate(() => document.body.scrollWidth <= document.documentElement.clientWidth));
   }
+  assert.equal(await page.locator("#bench-layout").inputValue(),"original");
   const n = Math.min(2, await options.count());
   assert.equal(n, 2);
   for (let i=0; i<n; i++) await options.nth(i).check();
@@ -51,7 +52,8 @@ try {
     assert.equal(streams.length, 2);
     assert.deepEqual(streams.map(s=>s.codec_type).sort(), ["audio","video"]);
     const video = streams.find(s=>s.codec_type === "video");
-    assert.equal(video.width * 16, video.height * 9);
+    const src=JSON.parse(execFileSync("ffprobe",["-v","error","-select_streams","v:0","-show_entries","stream=width,height","-of","json",process.argv[2]])).streams[0];
+    assert.ok(Math.abs(video.width/video.height-src.width/src.height)<.003);
     assert.ok(+video.duration >= 11.9);
     assert.ok(Math.abs(+streams[0].duration - +streams[1].duration) < 0.1);
     console.log(name, mp4.length, streams);

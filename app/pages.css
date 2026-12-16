@@ -802,6 +802,7 @@ a.focus\:text-on-accent:focus {
 .progress-track{height:8px;border-radius:999px;background:var(--surface-raised);overflow:hidden}
 .progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
 /* Stage / result */
+#bench-layout{max-width:100%;width:100%;padding:10px 12px;background:var(--surface-raised);color:var(--text);border:1px solid currentColor;border-radius:var(--radius-ctl);font:inherit}
 .stage{position:relative;background:#1A3550;border-radius:var(--radius);overflow:hidden}
 .stage-frame,.clip-result{display:block;aspect-ratio:9/16;width:min(100%,36vh);margin:auto;overflow:hidden;background:#111}
 .tool-card .btn-secondary,.tool-card .step-run{color:var(--text);border-radius:var(--radius-ctl);cursor:pointer}
