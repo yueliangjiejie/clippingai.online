@@ -65,12 +65,12 @@ function toMono16k(buffer: AudioBuffer): Float32Array {
   return out;
 }
 
-/** Full-quality decode for the export step: keeps the original sample rate and channels. */
+/** Full-quality decode for the export step: use a standard rate supported by both AAC and Opus. */
 export async function decodeAudioBuffer(file: File): Promise<AudioBuffer> {
   const Ctor: typeof AudioContext =
     window.AudioContext ||
     ((window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext as typeof AudioContext);
-  const ctx = new Ctor();
+  const ctx = new Ctor({ sampleRate: 48000 });
   try {
     const bytes = await file.arrayBuffer();
     return await ctx.decodeAudioData(bytes.slice(0));

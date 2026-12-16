@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.tsbuildinfo
+__pycache__/
+.venv/
+engine/models/
+engine/data/
+engine/.runtime/
+
+.cache/
+engine/out/
+engine/.cache/

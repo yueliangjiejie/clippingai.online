@@ -45,7 +45,7 @@ async function readJson(request) {
 
 export function cloudLaneConfigured(env) {
   return Boolean(
-    env.MEDIA && env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY
+    env.DB && env.MEDIA && env.MEDIA_BUCKET_NAME && env.CLOUD_ENGINE_TOKEN && env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY
   );
 }
 
@@ -86,7 +86,7 @@ function awsUriEncode(value, encodeSlash = true) {
 
 async function presignUrl(method, r2Key, expires, env, now = new Date()) {
   const host = `${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
-  const bucket = env.MEDIA.bucket_name || env.MEDIA.bucket;
+  const bucket = env.MEDIA_BUCKET_NAME;
   const amzDate = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); // YYYYMMDDTHHMMSSZ
   const dateStamp = amzDate.slice(0, 8);
   const scope = `${dateStamp}/auto/s3/aws4_request`;
@@ -145,15 +145,15 @@ function laneNotConnected() {
   );
 }
 
-function jobSpec() {
+function jobSpec(language) {
   return {
     aspect: "9:16",
     reframing: "face_or_subject_tracking",
-    per_segment_center_pct_adjustable: true,
+    per_segment_center_pct_adjustable: false,
     subtitles: "burn_in",
     resolution: "1080p",
     container: "mp4",
-    language: "en",
+    language,
   };
 }
 
@@ -166,36 +166,13 @@ function outputKeyFor(id) {
   return `outputs/${id}/clip-01-9x16.mp4`;
 }
 
-async function requireAccount(request, env) {
-  // Sign-in is not connected on this build: no session cookie can exist, so
-  // every visitor call is refused honestly instead of unlocking the paid lane.
-  const cookie = request.headers.get("Cookie") || "";
-  if (/(?:^|;\s*)shipsite_session=/.test(cookie) && env.SESSIONS) {
-    // When sign-in is connected, the site's own session table decides.
-    const email = cookie.match(/shipsite_session=([^;]+)/)[1];
-    return { email };
-  }
-  return null;
-}
-
-async function createJob(request, env) {
-  if (!cloudLaneConfigured(env)) return laneNotConnected();
-  const account = await requireAccount(request, env);
-  if (!account) {
-    return json(
-      {
-        ok: false,
-        error: "sign_in_required",
-        message:
-          "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account.",
-      },
-      401
-    );
-  }
+async function createJob(request, env, account) {
   const body = await readJson(request);
   if (!body || !body.filename || !Number.isFinite(+body.sizeBytes) || !Number.isFinite(+body.durationSeconds)) {
     return json({ ok: false, error: "invalid_request", message: "filename, sizeBytes and durationSeconds are required" }, 400);
   }
+  const language = body.language || "en";
+  if (!["en", "zh"].includes(language)) return json({ ok: false, error: "unsupported_language" }, 422);
   const durationSeconds = +body.durationSeconds;
   const sizeBytes = +body.sizeBytes;
   if (durationSeconds <= 0 || durationSeconds > MAX_INPUT_MINUTES * 60) {
@@ -219,7 +196,7 @@ async function createJob(request, env) {
     `INSERT INTO cloud_video_jobs (id, status, owner_email, tier_id, filename, size_bytes, duration_seconds, language, source_key, output_key)
      VALUES (?, 'awaiting_upload', ?, ?, ?, ?, ?, ?, ?, ?)`
   )
-    .bind(id, account.email, body.tierId || null, String(body.filename), Math.round(sizeBytes), durationSeconds, body.language || "zh", sourceKey, outputKey)
+    .bind(id, account.email, account.tier, String(body.filename), Math.round(sizeBytes), durationSeconds, language, sourceKey, outputKey)
     .run();
   const uploadUrl = await presignUrl("PUT", sourceKey, UPLOAD_URL_TTL, env);
   return json({
@@ -228,29 +205,27 @@ async function createJob(request, env) {
       id,
       status: "awaiting_upload",
       max_input_minutes_per_video: MAX_INPUT_MINUTES,
-      spec: jobSpec(),
+      spec: jobSpec(language),
       upload: { method: "PUT", url: uploadUrl, expires_in: UPLOAD_URL_TTL, bytes: Math.round(sizeBytes) },
       ready_url: `/api/cloud/jobs/${id}/ready`,
     },
   });
 }
 
-async function markReady(request, env, id) {
-  if (!cloudLaneConfigured(env)) return laneNotConnected();
-  const account = await requireAccount(request, env);
-  if (!account) return json({ ok: false, error: "sign_in_required", message: "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account." }, 401);
-  const row = await env.DB.prepare(`SELECT id, status FROM cloud_video_jobs WHERE id = ?`).bind(id).first();
+async function markReady(request, env, id, account) {
+  const row = await env.DB.prepare(`SELECT id, status, source_key, size_bytes FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   if (row.status !== "awaiting_upload") return json({ ok: false, error: "invalid_state", status: row.status }, 409);
-  await env.DB.prepare(`UPDATE cloud_video_jobs SET status = 'queued', updated_at = datetime('now') WHERE id = ?`).bind(id).run();
+  const object = await env.MEDIA.head(row.source_key);
+  if (!object || object.size !== row.size_bytes) return json({ ok: false, error: "upload_incomplete" }, 409);
+  const queued = await env.DB.prepare(`UPDATE cloud_video_jobs SET status = 'queued', updated_at = datetime('now')
+    WHERE id = ? AND owner_email = ? AND status = 'awaiting_upload' RETURNING id`).bind(id, account.email).first();
+  if (!queued) return json({ ok: false, error: "invalid_state" }, 409);
   return json({ ok: true, id, status: "queued" });
 }
 
-async function getJob(request, env, id) {
-  if (!cloudLaneConfigured(env)) return laneNotConnected();
-  const account = await requireAccount(request, env);
-  if (!account) return json({ ok: false, error: "sign_in_required", message: "The cloud lane needs a paid account. Sign-in and checkout are not connected yet; the on-device lane is free and needs no account." }, 401);
-  const row = await env.DB.prepare(`SELECT * FROM cloud_video_jobs WHERE id = ?`).bind(id).first();
+async function getJob(request, env, id, account) {
+  const row = await env.DB.prepare(`SELECT * FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   const out = {
     ok: true,
@@ -261,7 +236,7 @@ async function getJob(request, env, id) {
       duration_seconds: row.duration_seconds,
       billed_minutes: row.billed_minutes,
       error: row.error,
-      spec: jobSpec(),
+      spec: jobSpec(row.language),
     },
   };
   if (row.status === "done" && row.output_key) {
@@ -287,17 +262,19 @@ async function engineClaim(request, env) {
   if (!cloudLaneConfigured(env)) return laneNotConnected();
   if (!engineAuthorized(request, env)) return json({ ok: false, error: "unauthorized" }, 401);
   const row = await env.DB.prepare(
-    `SELECT * FROM cloud_video_jobs WHERE status = 'queued' ORDER BY created_at LIMIT 1`
+    `UPDATE cloud_video_jobs SET status = 'processing', updated_at = datetime('now')
+     WHERE id = (SELECT id FROM cloud_video_jobs WHERE status = 'queued' ORDER BY created_at LIMIT 1)
+       AND status = 'queued' RETURNING *`
   ).first();
   if (!row) return json({ ok: true, job: null });
-  await env.DB.prepare(`UPDATE cloud_video_jobs SET status = 'processing', updated_at = datetime('now') WHERE id = ?`).bind(row.id).run();
+
   return json({
     ok: true,
     job: {
       id: row.id,
       language: row.language,
       duration_seconds: row.duration_seconds,
-      spec: jobSpec(),
+      spec: jobSpec(row.language),
       source: { key: row.source_key, url: await presignUrl("GET", row.source_key, UPLOAD_URL_TTL, env) },
       output: { key: row.output_key, put_url: await presignUrl("PUT", row.output_key, UPLOAD_URL_TTL, env) },
     },
@@ -320,38 +297,51 @@ async function engineComplete(request, env) {
     if (!Number.isFinite(+body.outputSizeBytes) || +body.outputSizeBytes <= 0) {
       return json({ ok: false, error: "invalid_request", message: "ok=true requires outputSizeBytes" }, 400);
     }
+    const object = await env.MEDIA.head(row.output_key);
+    if (!object || object.size !== +body.outputSizeBytes) return json({ ok: false, error: "missing_output" }, 409);
     await env.DB.batch([
       env.DB.prepare(
-        `UPDATE cloud_video_jobs SET status = 'done', output_size_bytes = ?, billed_minutes = ?, error = NULL, updated_at = datetime('now') WHERE id = ?`
+        `UPDATE cloud_video_jobs SET status = 'done', output_size_bytes = ?, billed_minutes = ?, error = NULL, updated_at = datetime('now') WHERE id = ? AND status = 'processing'`
       ).bind(Math.round(+body.outputSizeBytes), billedMinutes, row.id),
       env.DB.prepare(
-        `INSERT INTO cloud_minutes_ledger (job_id, owner_email, tier_id, minutes) VALUES (?, ?, ?, ?)`
+        `INSERT INTO cloud_minutes_ledger (job_id, owner_email, tier_id, minutes) SELECT ?, ?, ?, ? WHERE changes() = 1`
       ).bind(row.id, row.owner_email, row.tier_id, billedMinutes),
     ]);
     return json({ ok: true, id: row.id, status: "done", billed_minutes: billedMinutes });
   }
 
   await env.DB.prepare(
-    `UPDATE cloud_video_jobs SET status = 'failed', error = ?, updated_at = datetime('now') WHERE id = ?`
+    `UPDATE cloud_video_jobs SET status = 'failed', error = ?, updated_at = datetime('now') WHERE id = ? AND status = 'processing'`
   ).bind(String(body.error || "engine_failed").slice(0, 500), row.id).run();
   return json({ ok: true, id: row.id, status: "failed", billed_minutes: 0 });
 }
 
-export async function cloudApiResponse(request, env, path, method) {
+export async function cloudApiResponse(request, env, path, method, identify) {
   if (!path.startsWith("/api/cloud/")) return null;
 
-  if (path === "/api/cloud/jobs" && method === "POST") return createJob(request, env);
+  let account;
+  if (path === "/api/cloud/jobs" || path.startsWith("/api/cloud/jobs/") || path === "/api/cloud/available") {
+    if (cloudLaneConfigured(env)) account = await identify?.();
+    if (path === "/api/cloud/available") return json({ available: !!account });
+    if (!cloudLaneConfigured(env)) return laneNotConnected();
+    if (!account) return json({ ok: false, error: "active_account_required" }, 401);
+    const origin = request.headers.get("origin");
+    if (method === "POST" && origin && origin !== new URL(request.url).origin) {
+      return json({ ok: false, error: "origin_mismatch" }, 403);
+    }
+  }
+  if (path === "/api/cloud/jobs" && method === "POST") return createJob(request, env, account);
 
   const readyMatch = path.match(/^\/api\/cloud\/jobs\/([^/]+)\/ready$/);
-  if (readyMatch && method === "POST") return markReady(request, env, readyMatch[1]);
+  if (readyMatch && method === "POST") return markReady(request, env, readyMatch[1], account);
 
   const jobMatch = path.match(/^\/api\/cloud\/jobs\/([^/]+)$/);
-  if (jobMatch && method === "GET") return getJob(request, env, jobMatch[1]);
+  if (jobMatch && method === "GET") return getJob(request, env, jobMatch[1], account);
 
   if (path === "/api/cloud/engine/ping" && method === "GET") {
     if (!cloudLaneConfigured(env)) return laneNotConnected();
     if (!engineAuthorized(request, env)) return json({ ok: false, error: "unauthorized" }, 401);
-    return json({ ok: true, engine: "cloud-video", max_input_minutes_per_video: MAX_INPUT_MINUTES, spec: jobSpec() });
+    return json({ ok: true, engine: "cloud-video", max_input_minutes_per_video: MAX_INPUT_MINUTES, spec: jobSpec("en") });
   }
   if (path === "/api/cloud/engine/claim" && method === "POST") return engineClaim(request, env);
   if (path === "/api/cloud/engine/complete" && method === "POST") return engineComplete(request, env);

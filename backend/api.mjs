@@ -363,6 +363,7 @@ async function sessionCookieValueFor(email, env) {
 }
 
 async function sessionEmailOf(value, env) {
+  if (!env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_CLIENT_ID) return null;
   if (typeof value !== "string" || !value.includes(".")) return null;
   const dot = value.lastIndexOf(".");
   const payload = value.slice(0, dot);
@@ -532,7 +533,17 @@ export async function apiResponse(request, env, url) {
   // The paid cloud video lane (R2 direct upload + engine jobs). Signed paths
   // like /api/cloud/jobs/:id/ready must not lose their last segment, so the
   // cloud router sees the raw path first.
-  const cloudAnswer = await cloudApiResponse(request, env, url.pathname, method);
+  const cloudAnswer = await cloudApiResponse(request, env, url.pathname, method, async () => {
+    const cookie = request.headers.get("cookie")?.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
+    if (!cookie) return null;
+    const email = await sessionEmailOf(cookie[1], env);
+    if (!email) return null;
+    const row = await env.DB.prepare(
+      "SELECT tier FROM shipsite_entitlements WHERE customer_id = ? AND status = 'active'"
+    ).bind(email).first();
+    const plan = PLANS.find(p => p.id === row?.tier);
+    return plan?.entitlements.cloud_transcribe_minutes ? { email, tier: plan.id } : null;
+  });
   if (cloudAnswer) return cloudAnswer;
 
   // The platform's payment status probe: whether checkout could charge, and
@@ -558,6 +569,15 @@ export async function apiResponse(request, env, url) {
   }
 
   if (path === "/api/pay/checkout") {
+    // A signed-out visitor who presses buy first signs in, with this same
+    // plan's checkout as the address to come back to, so the purchase they
+    // started is not lost after the account step. Without sign-in on this
+    // Worker (or for a non-browser caller) it answers as before.
+    const identity = await subscriberIdentity(request, env);
+    if (!identity && isBrowserNavigation(request) && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
+      const back = `${path}${url.search || ""}`;
+      return redirectWithCookies(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`);
+    }
     // No sale is open. A visitor who opens this address gets a page explaining
     // the tiers and how to use the free lane, never raw JSON.
     return new Response(null, { status: 303, headers: { Location: "/pricing/#plans", "Cache-Control": "no-store" } });

@@ -16,7 +16,7 @@ import type { PageProps } from "./page-props";
 function renderCopy(text: string): ReactNode[] {
   const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
   return parts.map((part, index) => {
-    const link = /^\[([^\]]+)\]\(([^)\s]+\))$/.exec(part);
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     if (!link) return part;
     const label = link[1];
     const href = link[2];
