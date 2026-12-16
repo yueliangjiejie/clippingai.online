@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {buildCandidates} from "../lib/clip-core.ts";
+const dialog = ["We have a decision to make.", "Can we finish today?", "Yes, we have enough time."]
+  .map((text,i)=>({text, id:String(i), start:i*6, end:i*6+6}));
+const [clip]=buildCandidates(dialog);
+assert.equal(clip.text,dialog.map(s=>s.text).join(" "));
+const {outputSize,framePlan,frameAt,faceConfidence}=await import("../lib/framing.ts");
+assert.equal(faceConfidence(.9,-.01),0);
+assert.deepEqual(outputSize(16/9,"original",720),[1280,720]);
+assert.deepEqual(outputSize(9/16,"original",720),[720,1280]);
+assert.deepEqual(outputSize(16/9,"smart",720),[720,1280]);
+const left={center:.19,width:.12},right={center:.8,width:.13};
+const samples=[[left],[left],[left,right],[left],[right],[right],[]].map((faces,i)=>({time:i/5,faces,cut:i===2||i===4||i===6}));
+const plan=framePlan(samples,16/9);
+assert.ok(frameAt(plan,.1).centerPct<25);
+assert.equal(frameAt(plan,.4).mode,"group");
+assert.equal(frameAt(plan,.6).mode,"group");
+assert.ok(frameAt(plan,.81).centerPct>75);
+assert.equal(frameAt(plan,1.2).mode,"fit");
+assert.equal(frameAt([],1).mode,"fit");
+assert.equal(framePlan([{time:0,faces:[{center:.33,width:.38}],cut:true}],16/9)[0].mode,"fit");
+console.log("PASS dialogue boundaries, native landscape, face changes and wide shots");

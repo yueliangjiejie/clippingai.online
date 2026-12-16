@@ -9,7 +9,7 @@
  */
 
 export const BENCH_COPY = {
-  toolTitle: "Vertical Clip Workbench",
+  toolTitle: "Video Clip Workbench",
   toolSub: "Transcribe, score, reframe and export in your browser; on the free plan your media and transcript never leave your computer.",
 
   step1: "Add a long video or audio file",
@@ -21,10 +21,10 @@ export const BENCH_COPY = {
   step2: "Sentence-by-sentence transcript",
   transcriptLabel: "Transcript (editable once transcription finishes)",
   transcriptPlaceholder: "No video yet? Paste a script here, one line per sentence",
-  transcriptHint: "One line per sentence. The tool splits it into segments and scores each one.",
+  transcriptHint: "Correct words in place, then rescore. Keep the same line count to preserve timing. Changing the number of lines estimates new timings.",
   transcriptHintReframe: "One line per sentence. Captions and the score order come from this transcript, so keep it in sync with the reframe source you pick in step 3.",
 
-  step3: "9:16 reframing",
+  step3: "Output framing",
   cropMediaLabel: "Reframe source (defaults to the video from step 1)",
   noFileChosen: "No file chosen",
   cropSourceInherit: "Using the step 1 file",
@@ -43,11 +43,11 @@ export const BENCH_COPY = {
   primaryFromText: "Pick highlights from this transcript",
   primaryRerun: "Run the split again",
   scoreRun: "Pick highlights from this transcript",
-  cropRun: "Start reframing",
+  cropRun: "Review framing",
 
-  stageEmpty: "Once media is added, the 9:16 vertical framing appears here",
-  stageTag: "9:16",
-  stageNote: "Adjust the crop center for wide footage. Vertical clips keep their natural proportions.",
+  stageEmpty: "Choose a video to preview the framing.",
+  stageTag: "Source preview",
+  stageNote: "Original framing is the default. Choose a vertical layout after finding highlights.",
   playLabel: "Play",
   pauseLabel: "Pause",
   seekLabel: "Playback position",
@@ -68,7 +68,7 @@ export const BENCH_COPY = {
   unreadable:
     "The audio track of this file could not be read (it may be damaged, or in a format the browser cannot decode); continuing with 2.0 s of empty media; the transcript and captions are empty.",
 
-  estimateNote: "Timecodes are estimated from speaking pace (on-device transcription returns text only); fine-tune against the preview before exporting.",
+  estimateNote: "Check names and timing before export. Pasted scripts use estimated times.",
   scoreTotal: "Overall score",
   orderLabel: "Publishing order",
   scoreReason: "Why this clip",
@@ -87,7 +87,7 @@ export const BENCH_COPY = {
 
   fileSrt: "Captions",
   fileJson: "Clip manifest",
-  fileMp4: "Vertical video",
+  fileMp4: "Video clip",
   download: "Download",
   downloadLabel: "Download",
   encoding: "Encoding MP4 on your machine",
@@ -95,7 +95,7 @@ export const BENCH_COPY = {
   aiLabelNote: "The exported MP4 carries an 'AI-generated' label — burned into the picture for the first 2 seconds of the clip and written into the file's metadata.",
   noCues: "No speech detected, captions are empty",
   exportMp4: (res: string) => `Encode ${res} MP4`,
-  encodingHint: "Encoding runs at playback speed, so a clip takes as long as its own length.",
+  encodingHint: "Encoding on this device…",
   encodingDone: "MP4 ready — download below.",
   noCodec: "This browser cannot encode MP4, so the MP4 export is unavailable; captions and the manifest still download.",
   exportFailed: "The MP4 export did not finish — the clip may be too long for this machine's memory. Try a shorter clip or a lower resolution, then press the encode button again.",

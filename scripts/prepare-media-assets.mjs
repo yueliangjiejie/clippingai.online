@@ -1,10 +1,14 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } from 'node:fs/promises';
+import { copyFile, readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
+// Keep the on-device face tracker and WASM binary on the same runtime version.
+for (const file of ["ort-wasm-simd-threaded.wasm","ort-wasm-simd-threaded.mjs"]) {
+  await copyFile(join("node_modules/onnxruntime-web/dist",file),join("public/models",file));
+}
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));

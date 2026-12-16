@@ -1,6 +1,6 @@
 {
   "title": "ClippingAI — Free AI Video Clipper, No Watermark",
-  "description": "Turn your own long videos into publishable 9:16 vertical clips right in your browser. Highlight scoring, burned-in captions, watermark-free MP4 export. No upload, free.",
+  "description": "Turn your own long videos into landscape or vertical clips right in your browser. Highlight scoring, burned-in captions, watermark-free MP4 export. No upload, free.",
   "brandName": "ClippingAI",
   "domain": "clippingai.online",
   "language": "en",
@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
-      "description": "A free AI video clipper that turns long videos into 9:16 vertical shorts in your browser: highlight scoring, speaker tracking, captions, watermark-free MP4. Nothing uploaded.",
+      "description": "A free AI video clipper that turns long videos into landscape or vertical shorts with face tracking, group framing and captions. Nothing uploaded.",
       "index": true,
       "canonical": "/",
       "navLabel": "Clip a video",
@@ -394,7 +394,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "Your long video, already cut.",
-      "lede": "Drop a long video and get scored, captioned, watermark-free 9:16 clips without leaving your browser."
+      "lede": "Drop a long video and get scored, captioned, landscape or vertical clips without leaving your browser."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -1000,7 +1000,7 @@
     {
       "id": "clip-video",
       "title": "Clip a video",
-      "jtbd": "Transcribes a visitor's own video file in-browser, ranks highlight moments, reframes to 9:16 with speaker tracking, burns captions and exports a watermark-free MP4 on device.",
+      "jtbd": "Transcribes a visitor's own video file in-browser, ranks highlight moments, keeps the original ratio or reframes to 9:16 with face tracking, burns captions and exports a watermark-free MP4 on device.",
       "inputs": [
         {
           "id": "source",
@@ -1037,8 +1037,8 @@
         }
       ],
       "output": {
-        "label": "Ranked vertical clips",
-        "description": "Scored 9:16 clips with burned-in captions shown in place; each exports a watermark-free MP4, and the export control stays disabled until the real file exists (never a fake file list)."
+        "label": "Ranked video clips",
+        "description": "Scored landscape or vertical clips with burned-in captions shown in place; each exports a watermark-free MP4, and the export control stays disabled until the real file exists (never a fake file list)."
       },
       "acceptance": [
         {
@@ -1090,7 +1090,7 @@
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Transcribes a visitor's own video file in-browser, ranks highlight moments, reframes to 9:16 with speaker tracking, burns captions and exports a watermark-free MP4 on device."
+      "Transcribes a visitor's own video file in-browser, ranks highlight moments, keeps the original ratio or reframes to 9:16 with face tracking, burns captions and exports a watermark-free MP4 on device."
     ],
     "requiresAuth": true,
     "requiresBilling": true

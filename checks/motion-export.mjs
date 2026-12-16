@@ -61,7 +61,7 @@ try {
   await preview.screenshot({path:join(folder,"preview.png")});
   const stream=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-of","json",join(folder,"clip-01.mp4")])).streams;
   const v=stream.find(s=>s.codec_type==="video"), a=stream.find(s=>s.codec_type==="audio");
-  assert.ok(v.width*16===v.height*9 && Math.abs(+v.duration-(best.end-best.start))<0.08);
+  assert.ok(manifest.layout==="original" && v.width===manifest.dimensions[0] && v.height===manifest.dimensions[1] && Math.abs(+v.duration-(best.end-best.start))<0.08);
   assert.ok(silent ? !a : a && Math.abs(+v.duration - +a.duration)<0.08);
   console.log("MP4",v.width,v.height,v.duration,a?.codec_name,a?.duration);
   await page.getByRole("checkbox",{name:"Include in ZIP"}).first().check();

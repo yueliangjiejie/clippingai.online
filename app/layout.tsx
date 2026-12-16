@@ -11,7 +11,7 @@ import { SiteEvents } from "@/components/SiteEvents";
 export const metadata = {
   title: "ClippingAI — AI video clipper: turn long videos into vertical shorts",
   description:
-    "Drop in a 20-minute podcast, interview or talking-head video. Transcribe and score it in your browser, get ranked 9:16 vertical clips with captions and no watermark. Free tier: nothing is uploaded.",
+    "Drop in a 20-minute podcast, interview or talking-head video. Transcribe and score it in your browser, get ranked landscape or vertical clips with captions and no watermark. Free tier: nothing is uploaded.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

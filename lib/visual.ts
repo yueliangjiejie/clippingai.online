@@ -1,5 +1,6 @@
 // All times are source seconds. No speech, file name or external service is needed.
 export function isSpeech(text: string) {
+  if (/^\s*(?:\([^)]*\)|\[[^\]]*\])\s*$/.test(text)) return false;
   return /[\p{L}\p{N}]/u.test(text.replace(/[\[(（【]\s*(?:music|instrumental|applause|silence|background music|音乐|音樂|掌声|伴奏)\s*[\])）】]/gi, ""));
 }
 

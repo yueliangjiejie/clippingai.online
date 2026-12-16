@@ -1,8 +1,8 @@
 {
   "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
-  "description": "A free AI video clipper that turns long videos into 9:16 vertical shorts in your browser: highlight scoring, captions, watermark-free MP4. Nothing uploaded.",
+  "description": "A free AI video clipper that turns long videos into landscape or vertical shorts in your browser: highlight scoring, captions, watermark-free MP4. Nothing uploaded.",
   "h1": "AI Video Clipper",
-  "heroText": "ClippingAI is a browser-based AI video clipper for the job people call long video to shorts: drop in an interview, an online course or a live stream replay, and it finds the strongest moments, reframes each to 9:16 with speaker tracking, burns in captions and exports a watermark-free MP4. It is [free online clipping](/free-no-watermark/) that runs on your own device, so your file is never uploaded, and no sign-up is needed to start.",
+  "heroText": "ClippingAI is a browser-based AI video clipper for the job people call long video to shorts: drop in an interview, an online course or a live stream replay, and it finds the strongest moments, keeps your original framing or adapts it for vertical video, burns in captions and exports a watermark-free MP4. It is [free online clipping](/free-no-watermark/) that runs on your own device, so your file is never uploaded, and no sign-up is needed to start.",
   "ctas": [
     {
       "label": "Clip a video now",
@@ -26,8 +26,8 @@
           "body": "Each candidate moment is scored on how well it stands alone: a complete thought, a hook in the first seconds, a payoff at the end. You see the score before you commit."
         },
         {
-          "title": "9:16 vertical clips",
-          "body": "Every clip you export is framed for shorts platforms. A wide talking-head recording becomes a vertical video with the speaker kept in frame."
+          "title": "Keep the full frame",
+          "body": "Landscape stays landscape by default. Choose 9:16 to follow a single face or keep the whole group visible."
         },
         {
           "title": "Burned-in captions",
@@ -42,7 +42,7 @@
         "columns": ["What every clip carries", "What that means for you"],
         "rows": [
           ["Highlight score", "Each moment is scored on hook, completeness and payoff — you see the score before you commit"],
-          ["9:16 vertical frame", "Speaker tracking keeps whoever is talking centred in the vertical crop"],
+          ["Original or 9:16", "Keep the source aspect ratio or follow faces in portrait mode"],
           ["Burned-in captions", "Captions are rendered into the MP4, so the clip reads with sound muted"],
           ["Watermark-free MP4", "A finished file, no watermark, no expiry, no sign-up to download"]
         ],
@@ -68,7 +68,7 @@
         },
         {
           "title": "4. Reframe, caption, export",
-          "body": "Each kept clip is reframed to 9:16 with speaker tracking, captions are burned in, and you export a watermark-free MP4. Repeat for every clip you kept in the same session."
+          "body": "Review your transcript, choose the original frame or 9:16, then download an MP4 or a ZIP of selected clips."
         }
       ]
     },
@@ -104,11 +104,11 @@
     },
     {
       "question": "What videos can I clip, and what do I get back?",
-      "answer": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back 9:16 vertical MP4 clips with burned-in captions, watermark-free."
+      "answer": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back landscape or vertical MP4 clips with burned-in captions, watermark-free."
     },
     {
-      "question": "How does speaker tracking work?",
-      "answer": "A long recording is usually filmed wide, with one or more people in frame. When a clip is reframed to vertical, speaker tracking follows whoever is talking at that moment and keeps them centred, so the vertical crop does not cut the wrong person out. It runs on your device as part of the same export."
+      "question": "How does portrait framing work?",
+      "answer": "Choose 9:16 with face tracking for on-device face detection. The crop follows a single visible face. Group shots and uncertain detections keep the full frame against a blurred background. The tool does not identify speakers by voice."
     },
     {
       "question": "Where does my footage go?",
@@ -133,7 +133,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "url": "https://clippingai.online/",
-        "description": "Browser-based AI video clipper that turns long videos into 9:16 vertical shorts with highlight scoring, speaker tracking, burned-in captions and watermark-free MP4 export on the visitor's own device.",
+        "description": "Browser-based AI video clipper that turns long videos into landscape or vertical shorts with highlight scoring, face tracking, burned-in captions and watermark-free MP4 export on the visitor's own device.",
         "offers": [
           {
             "@type": "Offer",
@@ -166,15 +166,15 @@
             "name": "What videos can I clip, and what do I get back?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back 9:16 vertical MP4 clips with burned-in captions, watermark-free."
+              "text": "Your own long recordings: interviews, podcasts, online courses, webinars and live stream replays. The tool cannot take a YouTube link; paste-in downloaders break platform terms, so you bring the file you have the rights to. You get back landscape or vertical MP4 clips with burned-in captions, watermark-free."
             }
           },
           {
             "@type": "Question",
-            "name": "How does speaker tracking work?",
+            "name": "How does portrait framing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A long recording is usually filmed wide, with one or more people in frame. When a clip is reframed to vertical, speaker tracking follows whoever is talking at that moment and keeps them centred, so the vertical crop does not cut the wrong person out."
+              "text": "Choose 9:16 with face tracking for on-device face detection. The crop follows a single visible face. Group shots and uncertain detections keep the full frame against a blurred background. The tool does not identify speakers by voice."
             }
           },
           {
