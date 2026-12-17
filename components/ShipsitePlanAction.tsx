@@ -51,6 +51,8 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
   // original navigation (the server shows its sign-in); any other failure
   // returns to the pricing page's existing "Checkout unavailable" message.
   useEffect(() => {
+    let opening = false;
+    const reset = () => { opening = false; };
     const go = (result: "opened" | "error" | "login_required", plan: string, target: string) => {
       track("checkout_open", plan ? { result, plan } : { result });
       window.location.assign(target);
@@ -63,19 +65,14 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
       try { url = new URL(link.href); } catch { return; }
       if (url.origin !== location.origin || !/^\/api\/pay\/checkout\/?$/.test(url.pathname)) return;
       event.preventDefault();
+      if (opening) return;
+      opening = true;
       const plan = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
       fetch(url.pathname + url.search, { redirect: "manual", headers: { accept: "application/json" } })
         .then(async (response) => {
-          if (response.type === "opaqueredirect" || response.status === 0) return go("opened", plan, url.pathname + url.search);
-          if (response.ok) {
-            let target: string | null = null;
-            if ((response.headers.get("content-type") ?? "").includes("application/json")) {
-              try {
-                const data = await response.json();
-                if (typeof data?.url === "string" && /^https:\/\//.test(data.url)) target = data.url;
-              } catch { /* keep the plain navigation */ }
-            }
-            return go("opened", plan, target ?? url.pathname + url.search);
+          if (response.ok && (response.headers.get("content-type") ?? "").includes("application/json")) {
+            const data = await response.json();
+            if (typeof data?.url === "string" && /^https:\/\//.test(data.url)) return go("opened", plan, data.url);
           }
           if (response.status === 401 || response.status === 403) return go("login_required", plan, url.pathname + url.search);
           return go("error", plan, "/pricing/?checkout=unavailable");
@@ -83,7 +80,11 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
         .catch(() => go("error", plan, "/pricing/?checkout=unavailable"));
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    window.addEventListener("pageshow", reset);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("pageshow", reset);
+    };
   }, []);
   useEffect(() => {
     const q = new URLSearchParams(location.search);

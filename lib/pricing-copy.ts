@@ -8,7 +8,7 @@ export const PRICING_COPY = {
   toggleLabel: "Billing period",
   monthly: "Monthly",
   yearly: "Yearly",
-  yearlySaving: "Yearly billing saves about 17% vs monthly",
+  yearlySaving: "Save about 17% vs standard monthly rates",
   freeCta: "Start clipping free",
   comingSoon: "Coming soon",
   terms:
@@ -52,16 +52,16 @@ export const PRICING_PLANS: PlanCard[] = [
     id: "pro",
     name: "Pro",
     figure: {
-      month: { amount: "$12", per: "/mo" },
-      year: { amount: "$10", per: "/mo", note: "Billed $120/year" },
+      month: { amount: "$4", per: "first 30 days", note: "New subscribers pay $4 today, then $9/month until canceled." },
+      year: { amount: "$90", per: "/year", note: "Equivalent to $7.50/month. Renews yearly." },
     },
   },
   {
     id: "studio",
     name: "Studio",
     figure: {
-      month: { amount: "$29", per: "/mo" },
-      year: { amount: "$24.17", per: "/mo", note: "Billed $290/year" },
+      month: { amount: "$19", per: "/mo" },
+      year: { amount: "$190", per: "/year", note: "Equivalent to $15.83/month. Renews yearly." },
     },
   },
 ];

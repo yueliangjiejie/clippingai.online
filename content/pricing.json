@@ -21,19 +21,19 @@
           "body": "Local MP4 up to 1080p, SRT and ZIP downloads. No brand watermark. An AI-generated label appears for the first two seconds."
         },
         {
-          "title": "Pro — $12 a month",
+          "title": "Pro — $4 for the first 30 days, then $9/month",
           "body": "300 source minutes each month for English talks and interviews."
         },
         {
-          "title": "Pro yearly — $10 a month equivalent",
+          "title": "Pro yearly — $7.50 a month equivalent",
           "body": "One invoice a year instead of twelve monthly charges, and the price is locked for that year. Minutes still reset on the first of each month; cancelling stops the next renewal, not the year you already paid for."
         },
         {
-          "title": "Studio — $29 a month",
+          "title": "Studio — $19 a month",
           "body": "For teams and heavy repurposing: 1000 source minutes a month to turn webinars, streams and courses into a posting pipeline."
         },
         {
-          "title": "Studio yearly — $24.17 a month equivalent",
+          "title": "Studio yearly — $15.83 a month equivalent",
           "body": "One renewal a year instead of twelve, with the rate locked for that year. Cancelling keeps Studio until the end of the year you paid for; the 1000 minutes still reset monthly."
         }
       ],
@@ -60,7 +60,7 @@
           {
             "cells": [
               "Pro monthly",
-              "$12 a month",
+              "$4 for the first 30 days, then $9/month",
               "300 a month",
               "Monthly, cancel anytime",
               "End of each month"
@@ -70,7 +70,7 @@
           {
             "cells": [
               "Pro yearly",
-              "$120 a year",
+              "$90 a year",
               "300 a month",
               "Yearly, cancel anytime",
               "End of each month"
@@ -80,7 +80,7 @@
           {
             "cells": [
               "Studio monthly",
-              "$29 a month",
+              "$19 a month",
               "1000 a month",
               "Monthly, cancel anytime",
               "End of each month"
@@ -90,7 +90,7 @@
           {
             "cells": [
               "Studio yearly",
-              "$290 a year",
+              "$190 a year",
               "1000 a month",
               "Yearly, cancel anytime",
               "End of each month"
@@ -117,8 +117,8 @@
             "cells": [
               "Price",
               "$0",
-              "$12/mo or $120/yr",
-              "$29/mo or $290/yr"
+              "$4 for 30 days, then $9/mo, or $90/yr",
+              "$19/mo or $190/yr"
             ],
             "status": "working"
           },
@@ -170,7 +170,7 @@
   "faq": [
     {
       "question": "How does billing work if I subscribe?",
-      "answer": "Pro and Studio renew monthly or yearly until canceled. Annual billing is $120 for Pro or $290 for Studio."
+      "answer": "New Pro monthly subscribers pay $4 for the first 30 days, then $9 each month. Studio costs $19 per month. Annual plans charge $90 for Pro or $190 for Studio upfront. All plans renew automatically until canceled."
     },
     {
       "question": "Can I cancel, and what happens to my minutes?",
@@ -199,7 +199,8 @@
         "@type": "Offer",
         "availability": "https://schema.org/OutOfStock",
         "name": "Pro",
-        "price": "12.00",
+        "price": "9.00",
+        "description": "New monthly subscribers pay $4 for the first 30 days, then $9 per month until canceled.",
         "priceCurrency": "USD",
         "category": "monthly subscription"
       },
@@ -207,7 +208,7 @@
         "@type": "Offer",
         "availability": "https://schema.org/OutOfStock",
         "name": "Pro yearly",
-        "price": "120.00",
+        "price": "90.00",
         "priceCurrency": "USD",
         "category": "yearly subscription"
       },
@@ -215,7 +216,7 @@
         "@type": "Offer",
         "availability": "https://schema.org/OutOfStock",
         "name": "Studio",
-        "price": "29.00",
+        "price": "19.00",
         "priceCurrency": "USD",
         "category": "monthly subscription"
       },
@@ -223,7 +224,7 @@
         "@type": "Offer",
         "availability": "https://schema.org/OutOfStock",
         "name": "Studio yearly",
-        "price": "290.00",
+        "price": "190.00",
         "priceCurrency": "USD",
         "category": "yearly subscription"
       }
