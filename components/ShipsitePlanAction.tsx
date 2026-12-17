@@ -4,6 +4,7 @@
 // now be hidden behind the default monthly switch. Reveal its existing
 // terms and button only. A return query is neither an order nor a price.
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { track } from "../lib/shipsite-events";
 
 const hints: Record<string, string> = {
   en: "To try again, review this plan and its price.",
@@ -44,6 +45,46 @@ function matches(link: HTMLAnchorElement, plan: string, offer: string | null): b
 export function ShipsitePlanAction({ children }: { children: ReactNode }) {
   const action = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState("");
+  // Opening the payment page is a funnel step of its own: every press of a buy
+  // link reports one checkout_open whose result says how it ended. Success
+  // lands on the provider's checkout address; a login requirement keeps the
+  // original navigation (the server shows its sign-in); any other failure
+  // returns to the pricing page's existing "Checkout unavailable" message.
+  useEffect(() => {
+    const go = (result: "opened" | "error" | "login_required", plan: string, target: string) => {
+      track("checkout_open", plan ? { result, plan } : { result });
+      window.location.assign(target);
+    };
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link) return;
+      let url: URL;
+      try { url = new URL(link.href); } catch { return; }
+      if (url.origin !== location.origin || !/^\/api\/pay\/checkout\/?$/.test(url.pathname)) return;
+      event.preventDefault();
+      const plan = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
+      fetch(url.pathname + url.search, { redirect: "manual", headers: { accept: "application/json" } })
+        .then(async (response) => {
+          if (response.type === "opaqueredirect" || response.status === 0) return go("opened", plan, url.pathname + url.search);
+          if (response.ok) {
+            let target: string | null = null;
+            if ((response.headers.get("content-type") ?? "").includes("application/json")) {
+              try {
+                const data = await response.json();
+                if (typeof data?.url === "string" && /^https:\/\//.test(data.url)) target = data.url;
+              } catch { /* keep the plain navigation */ }
+            }
+            return go("opened", plan, target ?? url.pathname + url.search);
+          }
+          if (response.status === 401 || response.status === 403) return go("login_required", plan, url.pathname + url.search);
+          return go("error", plan, "/pricing/?checkout=unavailable");
+        })
+        .catch(() => go("error", plan, "/pricing/?checkout=unavailable"));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     if (q.getAll("checkout").length !== 1 || !["canceled", "failed"].includes(q.get("checkout") ?? "")) return;
