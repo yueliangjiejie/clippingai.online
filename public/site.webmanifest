@@ -8,9 +8,19 @@
   "theme_color": "#1b3b5f",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/favicon.svg?v=20261217",
       "type": "image/svg+xml",
       "sizes": "any"
+    },
+    {
+      "src": "/favicon-192.png?v=20261217",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/favicon-512.png?v=20261217",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ]
 }
