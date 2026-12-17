@@ -57,7 +57,7 @@ export function ShipsitePlanAction({ children }: { children: ReactNode }) {
     };
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element | null)?.closest?.("a[href]");
+      const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!link) return;
       let url: URL;
       try { url = new URL(link.href); } catch { return; }
