@@ -30,6 +30,12 @@ export default function FreeNoWatermarkPage({ route, content, config }: PageProp
             </h1>
           </div>
 
+          {(content as unknown as { toolIntro?: string }).toolIntro ? (
+            <p className="hero-lede free-tool-intro">
+              <InlineText text={(content as unknown as { toolIntro?: string }).toolIntro} />
+            </p>
+          ) : null}
+
           <div className="home-tool" id="free-bench">
             <StudioBench strings={strings} />
           </div>
@@ -47,7 +53,7 @@ export default function FreeNoWatermarkPage({ route, content, config }: PageProp
                 {ctas.map((cta, i) => {
                   // The tool is on this page: the primary goes to it here,
                   // not to the home page copy of it.
-                  const href = cta.primary ? "#free-bench" : (cta.href ?? "/pricing/");
+                  const href = cta.primary ? "#free-bench" : (cta.href ?? "/");
                   return (
                     <Link
                       key={`${cta.href}-${i}`}
