@@ -1,8 +1,8 @@
 {
   "title": "AI Video Clipper Pricing — ClippingAI",
-  "description": "Compare free local clip exports and planned cloud source minutes. Cloud checkout is closed.",
+  "description": "Compare free local video editing and cloud rendering plans. See current availability before signing up.",
   "h1": "ClippingAI pricing",
-  "heroText": "Free local editing is available now. Download without signing in. Cloud plans are previews only. Cloud processing and checkout are not available.",
+  "heroText": "Edit and download locally for free. Cloud rendering creates one vertical MP4 with English captions per source video. Check availability below.",
   "ctas": [
     {
       "label": "Start clipping free",
@@ -14,15 +14,15 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Planned cloud usage counts input minutes, rounded up for each source. A 30-minute video would use 30 minutes whether you make one clip or ten. Local editing never uses cloud minutes.",
+      "body": "Each successful cloud render uses the source length rounded up to whole minutes. Failed renders and local edits use no minutes.",
       "items": [
         {
           "title": "Free — $0",
           "body": "Local MP4 up to 1080p, SRT and ZIP downloads. No brand watermark. An AI-generated label appears for the first two seconds."
         },
         {
-          "title": "Pro — $6 for your first month, then $12 a month",
-          "body": "For creators clipping a few long videos a week in the cloud. 300 source minutes a month, no waiting on your own hardware. New customers only on the intro month."
+          "title": "Pro — $12 a month",
+          "body": "300 source minutes each month for English talks and interviews."
         },
         {
           "title": "Pro yearly — $10 a month equivalent",
@@ -35,10 +35,6 @@
         {
           "title": "Studio yearly — $24.17 a month equivalent",
           "body": "One renewal a year instead of twelve, with the rate locked for that year. Cancelling keeps Studio until the end of the year you paid for; the 1000 minutes still reset monthly."
-        },
-        {
-          "title": "300-Minute Pack — $15 once",
-          "body": "One project, one season, or a client batch: 300 source minutes you buy once and spend whenever you like. They never expire, and there is no subscription."
         }
       ],
       "table": {
@@ -100,16 +96,6 @@
               "End of each month"
             ],
             "status": "working"
-          },
-          {
-            "cells": [
-              "300-Minute Pack",
-              "$15 once",
-              "300 in total",
-              "One-time purchase",
-              "Never"
-            ],
-            "status": "working"
           }
         ]
       }
@@ -119,12 +105,12 @@
       "title": "Which plan fits",
       "body": "The rows below are everything that differs between the plans.",
       "table": {
-        "caption": "Free, Pro, Studio and the pack, compared",
+        "caption": "Compare local and cloud processing",
         "columns": [
+          "Feature",
           "Free",
           "Pro",
-          "Studio",
-          "300-Minute Pack"
+          "Studio"
         ],
         "rows": [
           {
@@ -165,15 +151,6 @@
           },
           {
             "cells": [
-              "First-month offer",
-              "Not applicable",
-              "$6, new customers only",
-              "Not applicable"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
               "Unused minutes",
               "Not applicable",
               "Reset monthly",
@@ -193,15 +170,11 @@
   "faq": [
     {
       "question": "How does billing work if I subscribe?",
-      "answer": "Pro and Studio renew automatically each month or year until you cancel. Pro has a first-month price of $6 for new customers, then $12 a month. Yearly plans are billed once: $120 for Pro, $290 for Studio."
+      "answer": "Pro and Studio renew monthly or yearly until canceled. Annual billing is $120 for Pro or $290 for Studio."
     },
     {
       "question": "Can I cancel, and what happens to my minutes?",
       "answer": "Yes, cancel anytime. Your plan and its minutes stay active to the end of the period you have paid for, and it does not renew after that. Full terms are on the [refund and cancellation page](/refund/)."
-    },
-    {
-      "question": "What if I only need cloud minutes once?",
-      "answer": "The proposed one-time pack would include 300 source minutes for $15. Sales are closed."
     },
     {
       "question": "Do I have to pay to try the clipper?",
@@ -209,7 +182,7 @@
     },
     {
       "question": "What happens when my monthly minutes run out?",
-      "answer": "Local editing stays free. Cloud jobs are currently unavailable, so no allowance can be spent. If a recording is longer than your planned allowance, choose local processing."
+      "answer": "Use local processing for free, or wait for the monthly reset at 00:00 UTC on the first day of the month."
     }
   ],
   "schema": {
@@ -220,7 +193,7 @@
       "@type": "Brand",
       "name": "ClippingAI"
     },
-    "description": "Free local editing and downloads. Cloud plans are not on sale.",
+    "description": "Compare free local video editing and cloud rendering plans. See current availability before signing up.",
     "offers": [
       {
         "@type": "Offer",
@@ -253,14 +226,6 @@
         "price": "290.00",
         "priceCurrency": "USD",
         "category": "yearly subscription"
-      },
-      {
-        "@type": "Offer",
-        "availability": "https://schema.org/OutOfStock",
-        "name": "300-Minute Pack",
-        "price": "15.00",
-        "priceCurrency": "USD",
-        "category": "one-time pack"
       }
     ]
   }

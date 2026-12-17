@@ -45,12 +45,40 @@ before an approved release. Verify both hosts and the Worker with
 `node checks/verify-domain.mjs <deployed-worker-version-uuid>`.
 Manage the domain through this Shipsite project only.
 
-The browser workflow runs on-device. The optional upload path requires a
-signed-in eligible account, D1, a private R2 bucket matching MEDIA_BUCKET_NAME,
-R2 credentials, CLOUD_ENGINE_TOKEN and a separately hosted
-`python cloud_engine.py --loop` process with SHIPSITE_CLOUD_BASE and the same
-token. A Worker release does not start Python. Keep this path disabled until
-storage, processing, recovery and download have passed a live end-to-end test.
+## Cloud delivery
+
+The browser workflow stays on-device. Run migration 0006 after 0005 on
+each separate D1 database. Bind a private MEDIA bucket and set seven-day
+expiration for outputs/ and sources/. Signed-in uploads use 16 MiB parts.
+An optional full set of S3 bindings selects direct transfers instead.
+
+For a Linux renderer, install the engine and its Python 3.11 virtualenv under
+`/opt/clippingai/engine`, FFmpeg with libass, ffprobe and fonts. Install the
+local model files listed in `clippingai-render.service` read-only outside
+the repository. Check disk, traffic allowance and existing workloads first.
+Store only CLOUD_ENGINE_TOKEN in a root-owned 0600 file at
+`/etc/clippingai/render.env`. Bind the same random secret to the matching
+Worker through the secret manager. Use the service unit with systemd.
+It polls outbound over HTTPS. No public Python port is required. Use a
+separate test token and origin for preview. Verify the last heartbeat,
+run an authorized sample and check the download and minute ledger.
+
+## Waffo
+
+Run `node checks/entitlement.mjs`, then verify a provider sandbox order
+against the preview database. Test and live keys, stores, callback URLs
+and entitlements must match their own environment. Set NEXT_PUBLIC_SITE_URL
+to the canonical origin and register its /api/pay/webhook in raw HTTP mode.
+Subscribe to the events in requiredEvents in backend/api.mjs. Bind
+WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY and WAFFO_STORE_ID. After store
+approval and delivery verification, bind WAFFO_PRICE_MAP as a JSON object
+mapping supported tier IDs to that environment's subscription product IDs.
+For example, use `{"pro-monthly":"PROD_replace_with_verified_id"}`.
+Omitting the map disables new sales. The API also checks Waffo's catalog,
+callback coverage, billing period, USD amount and live engine presence.
+Verify each enabled tier at /api/pay/plan. A success redirect never grants
+minutes. The signed subscription event does. Confirm cancellation and full
+refund behavior before enabling live sales.
 
 ## Clips without dialogue
 

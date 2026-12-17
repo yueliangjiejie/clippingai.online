@@ -1,0 +1,34 @@
+[Unit]
+Description=ClippingAI private render worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/clippingai/engine
+EnvironmentFile=/etc/clippingai/render.env
+Environment=SHIPSITE_CLOUD_BASE=https://clippingai.online
+Environment=AI_CUT_ASR_MODEL=/opt/clippingai/models/faster-whisper-base
+Environment=AI_CUT_FACE_MODEL=/opt/clippingai/models/face_detection_yunet_2023mar.onnx
+Environment=HF_HUB_OFFLINE=1 CLOUD_ENGINE_AUTO_PACKAGING=0 CLOUD_ENGINE_POLL_SECONDS=30
+Environment=HOME=/tmp
+UnsetEnvironment=DEEPSEEK_API_KEY OPENAI_API_KEY
+ExecStartPre=/usr/bin/test -s /opt/clippingai/models/faster-whisper-base/model.bin
+ExecStartPre=/usr/bin/test -s /opt/clippingai/models/face_detection_yunet_2023mar.onnx
+ExecStartPre=/usr/bin/ffmpeg -version
+ExecStartPre=/usr/bin/ffprobe -version
+ExecStart=/opt/clippingai/engine/.venv/bin/python cloud_engine.py --loop
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictSUIDSGID=yes
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

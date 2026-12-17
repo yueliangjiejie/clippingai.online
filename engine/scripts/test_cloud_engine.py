@@ -110,7 +110,8 @@ def main() -> int:
         base = f"http://127.0.0.1:{server.server_port}"
         try:
             # Patch the heavy processing step: the HTTP contract is what this test covers.
-            def fake_process(source, workdir, language, target):
+            def fake_process(source, workdir, language, target, reserved_seconds):
+                assert reserved_seconds == 12.6
                 result = work / "clip-01-9x16.mp4"
                 subprocess.run([
                     os.environ.get("FFMPEG_PATH") or "ffmpeg", "-y", "-v", "error",

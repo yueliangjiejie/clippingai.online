@@ -55,8 +55,12 @@ export function framePlan(samples: Sample[], aspect: number, words: {start:numbe
         if (speaking && !wide && window.length>=4 && window.every(p=>p && p.every((f,k)=>Math.abs(f.center-pair[k].center)<.09))) {
           const motion=[0,1].map(k=>window.reduce((sum,p)=>sum+(p?.[k].mouth ?? 0),0)/window.length);
           const k=motion[0]>motion[1] ? 0 : 1;
-          const active=window.filter(p=>(p?.[k].mouth ?? 0)>5).length;
-          if (active>=3 && motion[k]>5 && motion[k]>2*motion[1-k]) frame.speaker=clamp(pair[k].center);
+          // Require sustained independent motion, including at the current turn.
+          // A loud participant must not hide a second moving mouth in the average.
+          const nearby=pairs.slice(Math.max(0,i-1),i+2);
+          const overlap=nearby.some(p=>(p?.[1-k].mouth ?? 0)>5);
+          const active=window.some((_,j)=>j>=2 && window.slice(j-2,j+1).every(p=>(p?.[k].mouth ?? 0)>5));
+          if (active && !overlap && (pair[k].mouth ?? 0)>5 && motion[k]>5 && motion[k]>2*motion[1-k]) frame.speaker=clamp(pair[k].center);
         }
       }
       plan.push(frame);

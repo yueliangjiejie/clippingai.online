@@ -3,7 +3,7 @@
 //
 // What it answers:
 //   GET  /api/pay/plan           the tiers and what each one includes (free and paid)
-//   GET  /api/pay/checkout       no sale is open on this site yet: a page, not raw JSON
+//   GET  /api/pay/checkout       verified recurring products only
 //   POST /api/_site/contact      the contact form's message, kept in the site's D1
 //   POST /api/_site/events       the site's own event route (analytics the owner connected)
 //   POST /api/cloud/transcribe   the paid cloud video lane; 503 until the keys exist
@@ -13,7 +13,7 @@
 // Anything else under /api answers 404 as JSON, never as a page's HTML.
 
 /** The tiers the pricing page sells, with the allowances its copy states. */
-import { cloudApiResponse } from "./cloud.mjs";
+import { cloudApiResponse, engineOnline } from "./cloud.mjs";
 import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
 
 export const PLANS = [
@@ -218,37 +218,42 @@ async function transcribe(request, env) {
 // signed; the SDK's own verification helper checks the raw body against the
 // environment's webhook public key. Nothing unsigned is ever processed.
 
-/** Event types that carry a successful payment for a plan (or its renewal). */
-const GRANTING_EVENT_TYPES = new Set([
-  "order.completed",
-  "order.succeeded",
-  "payment.succeeded",
-  "subscription.activated",
-  "subscription.payment_succeeded",
-  "subscription.renewed",
-  "subscription.recovered",
-  "subscription.plan_changed",
-]);
+const subscriptionEvents = ["subscription.activated","subscription.renewed","subscription.recovered","subscription.plan_changed"];
+const requiredEvents = [...subscriptionEvents, "subscription.canceled", "refund.succeeded"];
 
-/** The customer/account id an event names: the buyer identity, else the buyer email. */
-function customerIdOf(data) {
-  const identity = data?.merchantProvidedBuyerIdentity;
-  if (typeof identity === "string" && identity.trim()) return identity.trim();
-  const id = identity && typeof identity === "object"
-    ? identity.id ?? identity.buyerIdentityId ?? identity.customerId
-    : undefined;
-  if (typeof id === "string" && id.trim()) return id.trim();
-  const email = String(data?.buyerEmail ?? data?.customerEmail ?? "").trim();
-  return email || null;
+function merchant(env) {
+  return new WaffoPancake({merchantId:env.WAFFO_MERCHANT_ID, privateKey:env.WAFFO_PRIVATE_KEY,
+    environment:env.SHIPSITE_ENVIRONMENT==="production" ? "prod" : "test"});
 }
 
-/** The tier id the purchase tagged: orderMetadata.shipsite_tier_id, else a scan of the payload. */
-function tierIdOf(event, raw) {
-  const meta = event?.data?.orderMetadata ?? event?.data?.metadata;
-  const direct = typeof meta?.shipsite_tier_id === "string" ? meta.shipsite_tier_id.trim() : "";
-  if (direct) return direct;
-  const match = raw.match(/"shipsite_tier_id"\s*:\s*"([^"]+)"/);
-  return match ? match[1] : null;
+// Never advertise a SKU until the store, exact recurring price, notices and renderer agree.
+export async function offers(env, client) {
+  if (!env.WAFFO_PRICE_MAP || !env.WAFFO_STORE_ID || !env.WAFFO_MERCHANT_ID || !env.WAFFO_PRIVATE_KEY ||
+      !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.NEXT_PUBLIC_SITE_URL) return {};
+  try {
+    if (!await engineOnline(env)) return {};
+    const ids=JSON.parse(env.WAFFO_PRICE_MAP);
+    const live=env.SHIPSITE_ENVIRONMENT==="production";
+    const {data,errors}=await (client ?? merchant(env)).graphql.query({
+      query:`query ($id:String!) {
+        store(id:$id) { id prodEnabled storeWebhooks { channel url testMode events } }
+        subscriptionProducts(storeId:$id) { id billingPeriod status hasProdVersion prices { currency priceInfo { amount } } }
+      }`, variables:{id:env.WAFFO_STORE_ID}
+    });
+    const store=data?.store;
+    if (errors?.length || store?.id!==env.WAFFO_STORE_ID || (live && !store.prodEnabled)) return {};
+    const notices=store.storeWebhooks.filter(h=>h.channel==="http" && h.testMode===!live &&
+      h.url===env.NEXT_PUBLIC_SITE_URL+"/api/pay/webhook");
+    if (!requiredEvents.every(event=>notices.some(h=>h.events.includes(event)))) return {};
+    const result={};
+    for (const plan of PLANS.filter(p=>p.price_usd>0)) {
+      const product=data.subscriptionProducts.find(p=>p.id===ids[plan.id]);
+      if (product?.status==="active" && (!live || product.hasProdVersion) && product.billingPeriod===plan.billing &&
+          product.prices.some(p=>p.currency==="USD" && Number(p.priceInfo.amount)===plan.price_usd))
+        result[plan.id]=product.id;
+    }
+    return result;
+  } catch { return {}; }
 }
 
 async function payWebhook(request, env) {
@@ -279,10 +284,20 @@ async function payWebhook(request, env) {
     return json({ok:false,error:"invalid_event"},400);
   }
   const occurredAt = new Date(ms).toISOString();
-  const customerId = customerIdOf(event.data);
-  const tier = tierIdOf(event,raw);
-  const order = String(event.data?.orderId ?? "");
-  const grant = GRANTING_EVENT_TYPES.has(eventType) && PLANS.some(p=>p.id===tier && p.entitlements.cloud_transcribe_minutes);
+  if (!env.WAFFO_STORE_ID || event.storeId!==env.WAFFO_STORE_ID || event.mode!==environment)
+    return json({ok:false,error:"wrong_store_or_mode"},400);
+  const data=event.data;
+  const customerId=data?.merchantProvidedBuyerIdentity;
+  const tier=data?.orderMetadata?.shipsite_tier_id;
+  const order=String(data?.orderId ?? "");
+  const plan=PLANS.find(p=>p.id===tier && p.price_usd>0);
+  const grant=subscriptionEvents.includes(eventType) && !!plan;
+  const end=Date.parse(data?.currentPeriodEnd);
+  if (grant && (!order || typeof customerId!=="string" || !customerId.trim() || !Number.isFinite(end) ||
+      data.currency!=="USD" || data.billingPeriod!==plan.billing))
+    return json({ok:false,error:"invalid_subscription"},400);
+  const refunded=eventType==="refund.succeeded" && Number(data?.originalChargedAmount)>0 &&
+    Number(data.refundedAmount)>=Number(data.originalChargedAmount);
   // A payment and a cancellation can share the same entity ID. Keep the
   // receipt and the entitlement in one transaction, including on retries.
   const statements = [env.DB.prepare(
@@ -290,17 +305,24 @@ async function payWebhook(request, env) {
   ).bind(eventType+":"+eventId,eventType,raw,occurredAt)];
   if (customerId && order && grant) {
     statements.push(env.DB.prepare(
-      `INSERT INTO shipsite_entitlements (customer_id,tier,status,order_id,updated_at)
-       SELECT ?,?,'active',?,? WHERE changes()=1
+      `INSERT INTO shipsite_entitlements (customer_id,tier,status,order_id,updated_at,expires_at)
+       SELECT ?,?,'active',?,?,? WHERE changes()=1 AND NOT EXISTS (
+         SELECT 1 FROM shipsite_payment_events WHERE occurred_at>=?
+           AND event_type IN ('subscription.canceled','refund.succeeded')
+           AND json_extract(payload,'$.data.orderId')=?
+           AND (event_type='subscription.canceled' OR (
+             CAST(json_extract(payload,'$.data.originalChargedAmount') AS REAL)>0 AND
+             CAST(json_extract(payload,'$.data.refundedAmount') AS REAL)>=CAST(json_extract(payload,'$.data.originalChargedAmount') AS REAL)))
+       )
        ON CONFLICT(customer_id) DO UPDATE SET tier=excluded.tier,status='active',
-         order_id=excluded.order_id,updated_at=excluded.updated_at
+         order_id=excluded.order_id,updated_at=excluded.updated_at,expires_at=excluded.expires_at
        WHERE excluded.updated_at > shipsite_entitlements.updated_at`
-    ).bind(customerId,tier,order,occurredAt));
-  } else if (order && eventType==="subscription.canceled") {
+    ).bind(customerId,tier,order,occurredAt,new Date(end).toISOString(),occurredAt,order));
+  } else if (order && (refunded || eventType==="subscription.canceled")) {
     statements.push(env.DB.prepare(
-      `UPDATE shipsite_entitlements SET status='canceled',updated_at=?
+      `UPDATE shipsite_entitlements SET status=?,updated_at=?
        WHERE order_id=? AND updated_at<=? AND changes()=1`
-    ).bind(occurredAt,order,occurredAt));
+    ).bind(refunded?"refunded":"canceled",occurredAt,order,occurredAt));
   }
   try {
     const [receipt,effect] = await env.DB.batch(statements);
@@ -380,15 +402,9 @@ async function sessionEmailOf(value, env) {
   return null;
 }
 
-/** The signed-in subscriber's identity: bearer token or the signed session cookie. */
 async function subscriberIdentity(request, env) {
-  const auth = request.headers.get("authorization") ?? "";
-  if (auth.toLowerCase().startsWith("bearer ")) {
-    const token = auth.slice(7).trim();
-    if (token) return token;
-  }
   const match = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)shipsite_session=([^;]+)/);
-  return match ? sessionEmailOf(decodeURIComponent(match[1]), env) : null;
+  return match ? sessionEmailOf(match[1], env) : null;
 }
 
 /** A browser opening a link (navigation), as opposed to the page's own fetch. */
@@ -401,7 +417,7 @@ function isBrowserNavigation(request) {
 
 /** A same-origin path a redirect may return to; anything else lands on "/". */
 function sameOriginPath(value) {
-  const path = typeof value === "string" ? value : "";
+  const path = typeof value === "string" && !value.includes("\\") ? value : "";
   return path.startsWith("/") && !path.startsWith("//") ? path.slice(0, 300) : "/";
 }
 
@@ -468,7 +484,7 @@ async function googleCallback(request, env, url) {
     if (!answer.ok) return back();
     const grant = await answer.json();
     const claims = b64urlParse(String(grant.id_token ?? "").split(".")[1] ?? "");
-    email = typeof claims?.email === "string" ? claims.email : null;
+    email = claims?.email_verified === true && typeof claims.email === "string" ? claims.email : null;
   } catch {
     return back();
   }
@@ -500,7 +516,7 @@ async function payPortal(request, env) {
   let row = null;
   try {
     row = await env.DB.prepare(
-      "SELECT customer_id, tier, status FROM shipsite_entitlements WHERE customer_id = ?1 AND status = 'active'",
+      "SELECT customer_id, tier, status FROM shipsite_entitlements WHERE customer_id = ?1 AND status = 'active' AND datetime(expires_at)>datetime('now')",
     ).bind(identity).first();
   } catch (error) {
     return json({ ok: false, error: "storage_unavailable", message: String(error?.message ?? error).slice(0, 200) }, 503);
@@ -508,7 +524,7 @@ async function payPortal(request, env) {
   if (!row) return browser ? toPricingPage() : json({ ok: false, error: "no_active_subscription" }, 403);
   let portalUrl;
   try {
-    const client = new WaffoPancake({ merchantId, privateKey });
+    const client = merchant(env);
     const link = await client.auth.createCustomerPortalLink({ storeId, buyerIdentity: row.customer_id });
     portalUrl = link?.portalUrl ?? link?.url;
   } catch (error) {
@@ -532,7 +548,7 @@ export async function apiResponse(request, env, url) {
     const email = await sessionEmailOf(cookie[1], env);
     if (!email) return null;
     const row = await env.DB.prepare(
-      "SELECT tier FROM shipsite_entitlements WHERE customer_id = ? AND status = 'active'"
+      "SELECT tier FROM shipsite_entitlements WHERE customer_id = ? AND status = 'active' AND datetime(expires_at)>datetime('now')"
     ).bind(email).first();
     const plan = PLANS.find(p => p.id === row?.tier);
     return plan?.entitlements.cloud_transcribe_minutes ? { email, tier: plan.id, minutes: plan.entitlements.cloud_transcribe_minutes } : null;
@@ -544,38 +560,50 @@ export async function apiResponse(request, env, url) {
   // a guessed value).
   if (path === "/api/pay/status") {
     if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
-    const liveKey = env.PAYMENT_PRIVATE_KEY || "";
+    const liveKey = env.WAFFO_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY || "";
     const testKey = env.PAYMENT_TEST_PRIVATE_KEY || "";
-    const live = Boolean(liveKey) && !/test/i.test(liveKey);
-    return json({ ok: true, keysBound: live ? Boolean(liveKey) : Boolean(testKey), mode: live ? "live" : "test" });
+    const live = Boolean(liveKey) && env.SHIPSITE_ENVIRONMENT==="production";
+    return json({ ok: true, keysBound: Boolean(liveKey || testKey), mode: live ? "live" : "test" });
   }
 
   if (path === "/api/pay/plan") {
     if (method !== "GET" && method !== "HEAD") return json({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET, HEAD" });
-    return json({
-      ok: true,
-      currency: "USD",
-      sales_open: false,
-      sales_note: "云端转写的结账尚未接通；本机流程免费，不需要账户。",
-      plans: PLANS,
-    });
+    const tiers=Object.keys(await offers(env));
+    return json({ok:true,currency:"USD",sales_open:tiers.length>0,available_tiers:tiers,plans:PLANS});
   }
 
   if (path === "/api/pay/checkout") {
-    // A signed-out visitor who presses buy first signs in, with this same
-    // plan's checkout as the address to come back to, so the purchase they
-    // started is not lost after the account step. Without sign-in on this
-    // Worker (or for a non-browser caller) it answers as before.
-    const identity = await subscriberIdentity(request, env);
-    if (!identity && isBrowserNavigation(request) && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
-      const back = `${path}${url.search || ""}`;
-      return redirectWithCookies(`/api/auth/google/start?returnTo=${encodeURIComponent(back)}`);
-    }
-    // No sale is open. A visitor who opens this address gets a page explaining
-    // the tiers and how to use the free lane, never raw JSON.
-    return new Response(null, { status: 303, headers: { Location: "/pricing/#plans", "Cache-Control": "no-store" } });
+    if (method!=="GET") return json({error:"method_not_allowed"},405);
+    const tier=url.searchParams.get("tier");
+    const plan=PLANS.find(p=>p.id===tier && p.price_usd>0);
+    const back=()=>redirectWithCookies("/pricing/?checkout=unavailable#plans");
+    if (!plan || !env.WAFFO_PRICE_MAP) return back();
+    const identity=await subscriberIdentity(request,env);
+    if (!identity) return redirectWithCookies("/api/auth/google/start?returnTo="+encodeURIComponent(path+"?tier="+tier));
+    const productId=(await offers(env))[tier];
+    if (!productId) return back();
+    const active=await env.DB.prepare("SELECT 1 FROM shipsite_entitlements WHERE customer_id=? AND status='active' AND datetime(expires_at)>datetime('now')").bind(identity).first();
+    if (active) return redirectWithCookies("/api/pay/portal");
+    try {
+      const {checkoutUrl}=await merchant(env).checkout.authenticated.create({
+        productId, currency:"USD", buyerIdentity:identity, buyerEmail:identity, lockBuyerEmail:true,
+        withTrial:false, metadata:{shipsite_tier_id:tier}, successUrl:env.NEXT_PUBLIC_SITE_URL+"/?checkout=return",
+      });
+      if (new URL(checkoutUrl).protocol!=="https:") return back();
+      return redirectWithCookies(checkoutUrl);
+    } catch { return back(); }
   }
 
+  if (path === "/api/auth/me" && method==="GET") {
+    const email=await subscriberIdentity(request,env);
+    if (!email) return json({signedIn:false});
+    const row=await env.DB.prepare("SELECT tier FROM shipsite_entitlements WHERE customer_id=? AND status='active' AND datetime(expires_at)>datetime('now')").bind(email).first();
+    return json({signedIn:true,user:{email},plan:row?.tier ?? "free",subscription:!!row});
+  }
+  if (path === "/api/auth/logout" && method==="POST") {
+    if (request.headers.get("origin")!==url.origin) return json({error:"origin_mismatch"},403);
+    return json({ok:true},200,{"Set-Cookie":cookieHeader("shipsite_session","",0)});
+  }
   if (path === "/api/auth/config") {
     // The header's sign-in control reads this: whether Google sign-in is set up
     // on this Worker (its client id and secret bound as vars/secrets).

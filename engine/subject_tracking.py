@@ -39,6 +39,26 @@ YUNET_MODEL = Path(
 YUNET_SCORE = 0.6
 
 
+def speaker_turn(history, speaking):
+    """Hold the full view until the same mouth leads for several detections."""
+    recent = history[-5:]
+    if not speaking or len(recent) < 5:
+        return None
+    for k in (0, 1):
+        if (all(pair[k] > 5 and pair[1-k] <= 5 for pair in recent)
+                and sum(pair[k] for pair in recent) > 2 * sum(pair[1-k] for pair in recent)):
+            return k
+    return None
+
+
+def face_patch(frame, face):
+    x, y, w, h = map(int, face[:4])
+    roi = frame[max(0, y):y+h, max(0, x):x+w]
+    if min(roi.shape[:2]) < 28:
+        return None
+    return cv2.cvtColor(cv2.resize(roi, (40, 40)), cv2.COLOR_BGR2GRAY)
+
+
 class SubjectTracker:
     """Finds the dominant face and smooths its horizontal centre over time.
 
@@ -52,6 +72,13 @@ class SubjectTracker:
         self.center_x: float | None = None
         self.frame_index = 0
         self.detections = 0
+        self.previous = None
+        self.motion = []
+        self.group = False
+        self.solo = False
+        self.hold_group = 0
+        self.group_frames = 0
+        self.speaker_frames = 0
         self.detector = None
         self.backend = "none"
         if YUNET_MODEL.exists():
@@ -70,14 +97,48 @@ class SubjectTracker:
             self.backend = "haar"
         self._input_size = (320, 320)
 
-    def _detect(self, frame: np.ndarray) -> tuple[float, float] | None:
+    def _pair(self, frame, faces, speaking):
+        self.group = True
+        if len(faces) != 2:
+            self.previous = None
+            self.motion.clear()
+            return None
+        ordered = sorted(faces, key=lambda f: f[0]+f[2]/2)
+        centers = [float(f[0]+f[2]/2) for f in ordered]
+        patches = [face_patch(frame, f) for f in ordered]
+        old, self.previous = self.previous, (centers, patches)
+        if (old is None or any(p is None for p in patches + old[1])
+                or any(abs(x-y) > frame.shape[1]*.06 for x,y in zip(centers,old[0]))):
+            self.motion.clear()
+            return None
+        motion = []
+        for patch, prev in zip(patches, old[1]):
+            diff = cv2.absdiff(patch, prev)
+            mouth = diff[25:36, 9:31].mean()
+            cheeks = diff[16:25, 4:36].mean()
+            motion.append(max(0., mouth-cheeks))
+        self.motion = (self.motion + [motion])[-5:]
+        k = speaker_turn(self.motion, speaking)
+        if k is None:
+            return None
+        self.solo = True
+        return centers[k], float(ordered[k][2])
+
+    def _detect(self, frame: np.ndarray, speaking: bool) -> tuple[float, float] | None:
         """Return (center_x, face_width) in source pixels, or None."""
+        self.group = self.solo = False
         height, width = frame.shape[:2]
         if self.backend == "yunet":
             if self._input_size != (width, height):
                 self.detector.setInputSize((width, height))
                 self._input_size = (width, height)
             _, faces = self.detector.detect(frame)
+            if faces is not None and len(faces) > 1:
+                strong = [f for f in faces if f[-1] >= .83]
+                if len(strong) >= 2:
+                    return self._pair(frame, strong, speaking)
+            self.previous = None
+            self.motion.clear()
             if faces is None or len(faces) == 0:
                 return None
             x, _y, w, _h = max(faces, key=lambda f: f[2] * f[3])[:4]
@@ -87,20 +148,31 @@ class SubjectTracker:
         if scale < 1.0:
             gray = cv2.resize(gray, None, fx=scale, fy=scale)
         faces = self.detector.detectMultiScale(gray, 1.1, 5, minSize=(30, 30))
+        if len(faces) > 1:
+            self.group = True
+            return None
         if not len(faces):
             return None
         x, _y, w, _h = max(faces, key=lambda box: box[2] * box[3]).astype(float) / scale
         return float(x + w / 2.0), float(w)
 
-    def update(self, frame: np.ndarray) -> float | None:
+    def update(self, frame: np.ndarray, speaking: bool = False) -> float | None:
         """Return the smoothed horizontal centre (px) of the subject, if known."""
         self.frame_index += 1
-        if self.frame_index % self.detect_every == 0 or self.center_x is None:
-            found = self._detect(frame)
+        if self.frame_index % self.detect_every == 0 or self.frame_index == 1:
+            found = self._detect(frame, speaking)
+            if self.group:
+                self.hold_group = 4
+            elif self.hold_group:
+                self.hold_group -= 1
+                self.group = True
+                found = None
+            if self.group and not self.solo:
+                self.center_x = None
             if found is not None:
                 center, _width = found
                 self.detections += 1
-                if self.center_x is None:
+                if self.center_x is None or self.solo:
                     self.center_x = center
                 else:
                     # Exponential smoothing keeps the window from jittering
@@ -121,7 +193,7 @@ def _crop_x(center_x: float | None, frame_w: int, crop_w: int) -> int:
 
 def render_tracked(source: Path, output: Path, subtitle: Path | None,
                    start: float, end: float, *, width: int = OUT_W, height: int = OUT_H,
-                   fps: int = 24, on_progress=None, fade: float = 0.0) -> dict:
+                   fps: int = 24, on_progress=None, fade: float = 0.0, speech=()) -> dict:
     """Re-encode [start,end] as a vertical clip whose crop follows the subject.
 
     Frames are sampled by FFmpeg at the requested timestamps, cropped to 9:16 around the tracked subject and
@@ -153,6 +225,7 @@ def render_tracked(source: Path, output: Path, subtitle: Path | None,
 
     duration = max(0.001, end - start)
     written = 0
+    word = 0
     frames_needed = max(1, round(duration * fps))
     # Sampling by PTS keeps variable-rate and high-rate sources on the audio clock.
     decode = [FFMPEG, "-v", "error", "-nostdin", "-ss", f"{start:.6f}", "-i", str(source),
@@ -166,9 +239,25 @@ def render_tracked(source: Path, output: Path, subtitle: Path | None,
                 if len(raw) != frame_size:
                     break
                 frame = np.frombuffer(raw, dtype=np.uint8).reshape(frame_h, frame_w, 3)
-                center = tracker.update(frame)
-                left = _crop_x(center, frame_w, crop_w)
-                cropped = frame[top:top + crop_h, left:left + crop_w]
+                now = start + index / fps
+                while word < len(speech) and speech[word][1] < now:
+                    word += 1
+                speaking = word < len(speech) and speech[word][0] <= now
+                center = tracker.update(frame, speaking)
+                if tracker.group and not (tracker.solo and speaking) and frame_w > crop_w:
+                    tracker.group_frames += 1
+                    fitted_h = max(1, round(width * frame_h / frame_w))
+                    pad = (height - fitted_h) // 2
+                    # Fill the portrait canvas with a soft, dark extension of the shot.
+                    x = (frame_w - crop_w) // 2
+                    bg = cv2.resize(frame[:, x:x+crop_w], (36, 64), interpolation=cv2.INTER_AREA)
+                    bg = cv2.convertScaleAbs(cv2.GaussianBlur(bg, (0, 0), 4), alpha=.55)
+                    cropped = cv2.resize(bg, (width, height))
+                    cropped[pad:pad+fitted_h] = cv2.resize(frame, (width, fitted_h))
+                else:
+                    tracker.speaker_frames += int(tracker.solo)
+                    left = _crop_x(center, frame_w, crop_w)
+                    cropped = frame[top:top + crop_h, left:left + crop_w]
                 if cropped.size == 0:
                     break
                 writer.write(cv2.resize(cropped, (width, height), interpolation=cv2.INTER_AREA))
@@ -228,6 +317,8 @@ def render_tracked(source: Path, output: Path, subtitle: Path | None,
         "frames": written,
         "subject_tracked": tracker.tracked,
         "face_detections": tracker.detections,
+        "group_frames": tracker.group_frames,
+        "speaker_frames": tracker.speaker_frames,
         "face_detector": tracker.backend,
         "framing": "subject_tracking" if tracker.tracked else "center_crop_fallback",
         "transition": {"fade_seconds": round(applied_fade, 3)},

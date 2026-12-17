@@ -54,12 +54,7 @@ binding = "DB"
 database_name = "clippingai-preview"
 database_id = "e325d395-6566-4c9d-ad8c-0eec965a2755"
 
-# The paid cloud video lane: the visitor's whole video is uploaded directly to
-# R2 by presigned PUT, so no request ever passes through this Worker's ~100 MB
-# body limit. The S3 credentials that presign those URLs are owner-added
-# secrets (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY); until they
-# are on the Worker the lane answers 503 cloud_lane_not_connected and the
-# pricing page keeps the tier as 未上架 (P42: never fake a working integration).
+# Private multipart uploads use MEDIA. The optional S3 keys enable direct PUTs.
 [[env.preview.r2_buckets]]
 binding = "MEDIA"
 bucket_name = "clippingai-media-preview"

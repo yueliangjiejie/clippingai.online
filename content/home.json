@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Compare local and planned cloud options",
+      "label": "Compare local and cloud options",
       "href": "/pricing/",
       "primary": false
     }
@@ -100,7 +100,7 @@
   "faq": [
     {
       "question": "Is it really free, and is there a watermark?",
-      "answer": "Local processing and downloads are free without an account. Cloud plans are not on sale. Planned usage is measured in source minutes, so a 30-minute recording counts as 30 minutes regardless of the number of clips."
+      "answer": "Local processing and downloads are free without an account. Check pricing for cloud availability. A successful render of a 30-minute recording uses 30 source minutes."
     },
     {
       "question": "What videos can I clip, and what do I get back?",
@@ -159,7 +159,7 @@
             "name": "Is it really free, and is there a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Local processing and downloads are free without an account. Cloud plans are not on sale. Planned usage is measured in source minutes, so a 30-minute recording counts as 30 minutes regardless of the number of clips."
+              "text": "Local processing and downloads are free without an account. Check pricing for cloud availability. A successful render of a 30-minute recording uses 30 source minutes."
             }
           },
           {

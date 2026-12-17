@@ -12,7 +12,7 @@ export const PRICING_COPY = {
   freeCta: "Start clipping free",
   comingSoon: "Coming soon",
   terms:
-    "Cloud minutes reset each calendar month: unused minutes do not roll over, and the allowance restores on the first of the next month. On-device processing never uses your allowance. You can cancel a subscription at any time and keep using the rest of the current period; refunds are settled per the refund policy (/refund/).",
+    "Cloud minutes reset on the first day of each month at 00:00 UTC. Unused minutes do not roll over. On-device processing never uses your allowance. You can cancel a subscription at any time and keep using the rest of the current period. Refunds are settled per the refund policy (/refund/).",
   trustLabel: "The last 7 days, measured on this site",
   trustVisits: "visits",
   trustRuns: "clipping runs finished",
@@ -24,7 +24,7 @@ export const PRICING_COPY = {
   endCta: "Clip your first long video",
 };
 
-/** Preview prices only. No active cloud offers. */
+/** The API confirms availability for each displayed billing period. */
 export type PlanPeriod = {
   amount: string;
   was?: string;
@@ -51,9 +51,8 @@ export const PRICING_PLANS: PlanCard[] = [
   {
     id: "pro",
     name: "Pro",
-    badge: "Planned",
     figure: {
-      month: { amount: "$6", was: "$12", per: "first month", note: "Then $12/month." },
+      month: { amount: "$12", per: "/mo" },
       year: { amount: "$10", per: "/mo", note: "Billed $120/year" },
     },
   },
@@ -63,14 +62,6 @@ export const PRICING_PLANS: PlanCard[] = [
     figure: {
       month: { amount: "$29", per: "/mo" },
       year: { amount: "$24.17", per: "/mo", note: "Billed $290/year" },
-    },
-  },
-  {
-    id: "credits-300",
-    name: "300-Minute Pack",
-    pack: true,
-    figure: {
-      month: { amount: "$15", per: "once", note: "Never expires." },
     },
   },
 ];

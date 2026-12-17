@@ -34,7 +34,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Local processing stays on your device. Choosing cloud rendering uploads your video to private storage. We delete the source after rendering and provide a download for seven days. The queue records your account email, file name, duration, job status and usage so you can recover a job and check your allowance."
     }
   ],
   "schema": {

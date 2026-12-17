@@ -243,9 +243,9 @@ async function simplePages(page) {
     if (p === "/pricing/") {
       const sales=await (await page.request.get(new URL("/api/pay/plan",page.url()).href)).json();
       const links=await page.locator('a[href*="/api/pay/checkout"]').count();
-      if (sales.sales_open!==false || links || !await page.getByText("Cloud sales closed").count())
+      if (sales.sales_open!==!!sales.available_tiers?.length || links!==sales.available_tiers.filter(id=>id.endsWith("-monthly")).length)
         fail("pricing", "Cloud sales and public CTAs disagree");
-      else pass("pricing", "Free downloads open, cloud sales closed");
+      else pass("pricing", "Checkout availability matches API");
     }
   }
 }
