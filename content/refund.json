@@ -14,12 +14,12 @@
     {
       "id": "cancelling",
       "title": "Cancelling a plan",
-      "body": "Cancel whenever you like from your account or by writing through the contact form on the contact page. Cancelling stops the next charge; you keep access until the end of the period you have already paid for, with no partial-period refunds for the remainder."
+      "body": "Cancel whenever you like from your account or by writing through the contact form on the contact page. If you cancel, renewals stop and you keep access until the end of your paid period. We do not refund the unused part of that period unless required by law. If we suspend or terminate access for a violation, the [Terms of Service](/terms/#term-termination) explain what happens to your access and unused minutes."
     },
     {
       "id": "asking-for-a-refund",
       "title": "Asking for a refund",
-      "body": "If a charge went through in error, or a paid feature does not work as described, write through the contact form. Include the email you bought under, the date of the charge, and what went wrong. The owner reviews each request against what happened and refunds charges that were taken by mistake or not delivered, made through Stripe back to your original payment method."
+      "body": "If a charge went through in error, or a paid feature does not work as described, write through the contact form. Include the email you bought under, the date of the charge, and what went wrong. We review each request and refund billing errors and charges for services we did not deliver. Waffo returns approved refunds to your original payment method."
     }
   ],
   "schema": {
