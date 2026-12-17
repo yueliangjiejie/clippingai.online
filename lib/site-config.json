@@ -1096,6 +1096,7 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
+  "sales_open": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
