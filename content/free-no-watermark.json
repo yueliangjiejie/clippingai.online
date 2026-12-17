@@ -1,41 +1,33 @@
 {
   "title": "Free AI Video Clipper with No Watermark | ClippingAI",
-  "description": "Use the ClippingAI video clipper free, with no watermark and no sign-up. It runs in your browser: your file is never uploaded. See where free ends honestly.",
+  "description": "Free no watermark video clipping in your browser: no signup video clipper, nothing uploaded, watermark-free MP4 and SRT exports. See exactly what free includes.",
   "h1": "Free AI video clipper, no watermark",
-  "heroText": "Yes: ClippingAI is an [ai video clipper](/) that is free to use, leaves no watermark on your exports and asks for no sign-up. Open the [video clipper on our home page](/), drop in a long video, and cut it into ready-to-post vertical clips without paying or creating an account.",
+  "heroText": "Yes: ClippingAI is an [ai video clipper](/) that does free no watermark video clipping in your browser — a no signup video clipper that never uploads your file. Drop a long video into the workbench below and cut it into ready-to-post vertical clips without paying or creating an account.",
+  "toolIntro": "The workbench below is the free clipper itself: it transcribes locally, picks candidate segments, reframes them to 9:16 and exports watermark-free MP4 and SRT files. Nothing is uploaded at any step.",
   "ctas": [
     {
       "label": "Clip a video now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See cloud minute plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "why-free",
-      "title": "Why this clipper is actually free",
-      "body": "Most AI clippers pay for servers every time you clip, so they give you a taste and then a watermark or a bill. ClippingAI works differently: the free path runs the whole job on your own computer.",
+      "title": "Why the free no watermark video clipping stays free",
+      "body": "This is the one place we answer whether the clipper is really free and really watermark-free: yes on both, and here is the mechanism, not a marketing line.",
       "items": [
         {
-          "title": "No server, no bill, no watermark",
-          "body": "Transcribing, finding highlights, reframing to 9:16 and burning captions all happen in your browser. Nothing is uploaded, so there is no per-use cost to pass on to you, and no reason to stamp your video."
+          "title": "Free because the work runs on your machine",
+          "body": "Transcribing, finding highlights, reframing to 9:16 and encoding the MP4 all happen in your browser. There is no per-clip server cost to recover, so there is no watermark and no account gate between you and your exports. Watermark-free means no brand stamp anywhere in the finished file; the one honest exception is below."
         },
         {
-          "title": "Your footage stays yours",
-          "body": "When you clip locally, footage privacy is absolute: your file never leaves your device, so an interview with a client, an unreleased lecture or a private stream stays on your machine; the [architecture page](/architecture/) explains exactly how the local path works."
+          "title": "The one label every export carries",
+          "body": "Every exported MP4 carries a small 'AI-generated' label, burned into the picture for the first 2 seconds of the clip and written into the file's metadata. That label is intentional disclosure, not a watermark: it appears once at the start and never covers the rest of your video. There are no other stamps, overlays or logos."
         },
         {
-          "title": "Browser-based clipping, no install",
-          "body": "ClippingAI is browser-based: no app to download, no account to make. It works in a recent Chrome or Edge on a laptop or desktop, and the finished MP4 lands in your downloads folder."
-        },
-        {
-          "title": "Ranked highlights, strongest first",
-          "body": "The tool does not just cut at fixed intervals. It transcribes your video, finds the moments that stand alone, and ranks them by a viral score, so the strongest candidates sit at the top of the list. Turn a full podcast into shorts in one pass, then export the ones you like."
+          "title": "No signup video clipper, in the literal sense",
+          "body": "You never enter an email, never create a password and never see a login screen here. Open the page, choose a file, export — the whole loop closes inside one browser tab in a recent desktop Chrome or Edge."
         }
       ],
       "image": {
@@ -46,60 +38,23 @@
       }
     },
     {
-      "id": "limits",
-      "title": "Where the free promise honestly ends",
-      "body": "The free path is a real tool, not a trial. It has one clear boundary, and it is worth knowing before you start.",
+      "id": "on-your-device",
+      "title": "Your footage and your tab: how local clipping behaves",
+      "body": "Free here means local, and local has practical edges worth knowing before you start a long export.",
       "items": [
         {
-          "title": "Free means on your device",
-          "body": "Free clipping on your own device carries no stated cap: there is no sign-up and no counter. What costs money is cloud processing, which runs on ClippingAI servers; its source minutes are sold on the [pricing page](/pricing/) and are never given away as a trial or credit."
+          "title": "Footage privacy is absolute",
+          "body": "When you clip locally, your file never leaves your device: an interview with a client, an unreleased lecture or a private stream stays on your machine. The [architecture page](/architecture/) explains exactly how the local path works."
         },
         {
-          "title": "A capable browser helps",
-          "body": "Transcription and reframing are real work, and your computer does all of it. An hour-long recording takes longer to process on an older laptop than in the cloud would; the payoff is that nothing is uploaded."
+          "title": "Your computer does the real work",
+          "body": "Transcription and reframing are genuine compute, and your device performs all of it, so an hour-long recording takes longer on an older laptop. Keep the tab open until your clips are exported; a very large video ties the tab up while it processes."
         },
         {
-          "title": "Large files need patience",
-          "body": "Because the file stays local, a very large video ties up the browser tab while it processes. Keep the tab open until your clips are exported."
+          "title": "Ranked highlights, strongest first",
+          "body": "The tool transcribes your video, finds the moments that stand alone and ranks them by a viral score, so the strongest candidates sit at the top of the list. Turn a full podcast into shorts in one pass, then export the ones you like."
         }
-      ],
-      "table": {
-        "caption": "Free path and cloud minutes at a glance",
-        "columns": [
-          "Free (this page)",
-          "Cloud source minutes"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Where it runs",
-              "Your browser, nothing uploaded"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Sign-up",
-              "None"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Watermark on exports",
-              "None"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Cost",
-              "Free"
-            ],
-            "status": "working"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "faq",
@@ -109,24 +64,24 @@
   ],
   "faq": [
     {
-      "question": "Is the AI video clipper really free with no watermark?",
-      "answer": "Yes. The clipper runs on your own device, so there is no server cost to recover: exports are watermark-free MP4 files and you never create an account. The only paid part is optional cloud processing, sold as source minutes on the pricing page. If you are comparing tools first, the [Opus Clip alternatives page](/opus-clip-alternatives/) shows what other clippers charge for the same job."
+      "question": "Is my video uploaded anywhere when I clip for free?",
+      "answer": "No. The file is read and processed entirely in your browser and never uploaded, which is what makes footage privacy here absolute and keeps the clipper free to use."
     },
     {
-      "question": "Do I need to sign up or install anything?",
-      "answer": "No sign-up and no install. Open the clipper in a recent Chrome or Edge browser on a laptop or desktop, drop in your video, and export. Everything from upload to MP4 happens in that one tab."
+      "question": "Which browser and files work with the free clipper?",
+      "answer": "A recent desktop Chrome or Edge on a laptop or desktop. Bring MP4, MOV, MP3 or WAV files you have the rights to; for unsupported video, H.264 MP4 with AAC audio plays most reliably."
     },
     {
-      "question": "What are the free limits?",
-      "answer": "Clipping on your device is free, with no stated cap. Cloud processing is never free: those source minutes are sold as plans or a one-time pack, starting at $15 for 300 minutes that never expire."
-    },
-    {
-      "question": "Is my video uploaded anywhere?",
-      "answer": "Not when you clip on your device: the file is read and processed entirely in your browser and never uploaded, which is what makes footage privacy here absolute. Cloud source minutes are different: those jobs send your input to ClippingAI servers."
+      "question": "What exactly comes out of a free export?",
+      "answer": "A finished vertical MP4 with burned-in captions plus a matching SRT subtitle file, downloaded straight to your machine. Exports carry no brand watermark and never expire; the only marker is the two-second AI-generated label described above."
     },
     {
       "question": "How long does a clip take to make?",
-      "answer": "It depends on your video length and your computer. Transcription and reframing run locally, so an hour-long talk takes longer than a ten-minute recording. The result is a finished vertical MP4 with burned-in captions, ready to post."
+      "answer": "It depends on your video length and your computer, because transcription and reframing run locally. An hour-long talk takes longer than a ten-minute recording, and the first run downloads the speech model files to your browser."
+    },
+    {
+      "question": "How does this free clipper compare with other tools?",
+      "answer": "Other clippers commonly stamp free exports or expire your downloads. Here the full pipeline — transcription, highlight picks, 9:16 reframing, MP4 and SRT export — runs without a watermark or an account. The [Opus Clip alternatives page](/opus-clip-alternatives/) lines the tools up side by side."
     }
   ],
   "schema": {
