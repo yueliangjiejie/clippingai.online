@@ -139,6 +139,25 @@
       }
     },
     {
+      "id": "free-three-steps",
+      "title": "Try the free plan on your machine in three steps",
+      "body": "The whole comparison ends in a local trial you can run today, and the [free, no-watermark page](/free-no-watermark/) explains the on-device mechanism behind each step in depth.",
+      "steps": [
+        {
+          "title": "1. Open and clip",
+          "body": "Open the [ai video clipper](/) in a recent desktop Chrome or Edge, drop in a long recording and keep the tab open while transcription and highlight ranking run on your device. No account, no upload."
+        },
+        {
+          "title": "2. Export watermark-free MP4",
+          "body": "Pick the ranked candidates you like, keep the original frame or choose 9:16, and download a watermark-free MP4 with its matching SRT captions straight to your machine. Nothing is stored on our side."
+        },
+        {
+          "title": "3. Check it against the pricing table",
+          "body": "Compare what your trial produced with what each paid alternative charges for the same output. Our own cloud plan prices come from the plan cards on the [pricing page](/pricing/), so what you read there is the checkout price."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Questions before you switch",
       "body": "Quick answers to what people ask when they compare Opus Clip with a free browser alternative. The [how the tool works](/) page explains the on-device pipeline in detail, and [pricing](/pricing/) lists every cloud plan."
@@ -146,16 +165,20 @@
   ],
   "faq": [
     {
-      "question": "Is ClippingAI really free with no watermark?",
-      "answer": "Yes. The tool runs on your own device: it finds the highlights, reframes to 9:16, burns in the auto captions and exports a clean MP4. There is no watermark, no sign-in and no daily count on that path."
+      "question": "How should I compare usage billing when I switch tools?",
+      "answer": "Ask what each tool meters. The paid alternatives here sell credits tied to uploaded source minutes or clips generated, so cost tracks how much footage you feed them. ClippingAI's on-device tool meters nothing at all, and its paid cloud minutes are shown as plan cards on the [pricing page](/pricing/) rather than printed here."
     },
     {
-      "question": "Do I have to upload my video to try it?",
-      "answer": "No. On the free path your file never leaves your device — the transcription, highlight picking and export all happen in your browser. Uploads only happen if you buy a cloud plan."
+      "question": "What happens to exports and storage when I switch tools?",
+      "answer": "Cloud clippers keep your finished clips on their servers and can expire or delete them after a few days. ClippingAI never stores anything: the job runs on your device, and the MP4 and SRT land in your own downloads folder with no expiry. What you export here is an ordinary local file — nothing to lose if a plan lapses and nothing to rescue before a deadline."
+    },
+    {
+      "question": "How do I bring old footage from another clipper?",
+      "answer": "There is nothing to migrate, because no account or cloud library is involved: keep your original long recordings, open one in the on-device tool, and cut fresh clips from it. Anything another service exported stays yours as a plain file, and nothing you make here is stored on our servers to move later."
     },
     {
       "question": "What do the paid cloud plans add?",
-      "answer": "Cloud rendering produces one vertical highlight per source. Pro includes 300 source minutes for $12 per month. Check the pricing page for availability."
+      "answer": "Cloud rendering produces one vertical highlight per source; the current minutes, billing periods and checkout prices are rendered by the plan cards on the [pricing page](/pricing/)."
     },
     {
       "question": "Which paid alternative is cheapest without a watermark?",
@@ -188,18 +211,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is ClippingAI really free with no watermark?",
+            "name": "How should I compare usage billing when I switch tools?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool runs on your own device: it finds the highlights, reframes to 9:16, burns in the auto captions and exports a clean MP4. There is no watermark, no sign-in and no daily count on that path."
+              "text": "Ask what each tool meters. The paid alternatives here sell credits tied to uploaded source minutes or clips generated, so cost tracks how much footage you feed them. ClippingAI's on-device tool meters nothing at all, and its paid cloud minutes are shown as plan cards on the pricing page rather than printed here."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I have to upload my video to try it?",
+            "name": "What happens to exports and storage when I switch tools?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. On the free path your file never leaves your device — the transcription, highlight picking and export all happen in your browser. Uploads only happen if you buy a cloud plan."
+              "text": "Cloud clippers keep your finished clips on their servers and can expire or delete them after a few days. ClippingAI never stores anything: the job runs on your device, and the MP4 and SRT land in your own downloads folder with no expiry. What you export here is an ordinary local file — nothing to lose if a plan lapses and nothing to rescue before a deadline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I bring old footage from another clipper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is nothing to migrate, because no account or cloud library is involved: keep your original long recordings, open one in the on-device tool, and cut fresh clips from it. Anything another service exported stays yours as a plain file, and nothing you make here is stored on our servers to move later."
             }
           },
           {
@@ -207,7 +238,7 @@
             "name": "What do the paid cloud plans add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cloud rendering produces one vertical highlight per source. Pro includes 300 source minutes for $12 per month. Check the pricing page for availability."
+              "text": "Cloud rendering produces one vertical highlight per source; the current minutes, billing periods and checkout prices are rendered by the plan cards on the [pricing page](/pricing/)."
             }
           },
           {
