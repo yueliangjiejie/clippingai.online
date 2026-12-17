@@ -24,7 +24,7 @@
     {
       "id": "account-data",
       "title": "Account and payment data",
-      "body": "If you buy a plan, checkout is handled by Stripe and ClippingAI receives the account details needed to recognize your allowance. Payment card details never reach ClippingAI's own systems."
+      "body": "If you buy a plan, checkout is handled by Waffo and ClippingAI receives the account details needed to recognize your allowance. Payment card details never reach ClippingAI's own systems."
     },
     {
       "id": "cookies-and-contact",

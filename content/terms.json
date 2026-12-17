@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service - ClippingAI",
-  "description": "The terms for using ClippingAI: what the service does, your content and your rights, paid plans, acceptable use, and how to reach the owner.",
+  "description": "The terms for using ClippingAI: what the service does, your content and your rights, paid plans, acceptable use, the consequences of violations, and how to request a review.",
   "h1": "ClippingAI terms of service",
   "heroText": "These terms cover your use of ClippingAI, an independent site run by its owner that cuts long videos into short clips in your browser. By using the site you agree to them.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "using-the-service",
       "title": "Using the service",
-      "body": "ClippingAI lets you process videos you have the right to use. The free tool runs on your own device; paid cloud processing minutes are sold on the plans described on the pricing page. You keep all rights in your footage and in the clips made from it."
+      "body": "ClippingAI lets you process videos you have the right to use. The free tool runs on your device. See the [pricing page](/pricing/) for cloud plan availability. You keep all rights in your footage and in the clips made from it."
     },
     {
       "id": "acceptable-use",
@@ -22,9 +22,28 @@
       "body": "Only submit footage you own or have permission to use. Do not use the service to process material that is unlawful, or to infringe anyone's rights. ClippingAI is independent and not affiliated with any platform or tool it may mention."
     },
     {
+      "id": "term-termination",
+      "title": "Violations, suspension and termination",
+      "body": "These terms apply while you use ClippingAI. You are responsible for the videos you submit and how you use the service. You violate these terms if you submit footage without the necessary rights or use ClippingAI for unlawful purposes or to infringe someone else’s rights.",
+      "items": [
+        {
+          "title": "Suspension and content removal",
+          "body": "If we reasonably suspect a violation, we may pause processing or suspend your access while we review it. We may remove or delete violating uploads and clips from our servers. We cannot delete files stored only on your device."
+        },
+        {
+          "title": "Termination and paid minutes",
+          "body": "For a serious or repeated violation, we may terminate your account or access to the service and stop future renewals. If we terminate your access for that reason, we may cancel unused paid cloud minutes to the extent permitted by applicable law. Our [refund policy](/refund/) applies, and you keep any refund rights the law guarantees."
+        },
+        {
+          "title": "Requesting a review",
+          "body": "If you believe we made a mistake, [contact us](/contact/) with your account email, the affected job or clip, and any information that supports your request."
+        }
+      ]
+    },
+    {
       "id": "billing-and-cancel",
       "title": "Billing, cancelling and the tool itself",
-      "body": "Paid plans are billed through Stripe under the prices shown at checkout; cancelling stops future charges. Refunds are handled under the refund policy. The service is provided as is, without warranty of any particular result, and the owner's liability is limited to what you paid in the current billing period."
+      "body": "When you subscribe, Waffo handles payment at the price shown at checkout. Cancelling your subscription stops future renewals. See our [refund policy](/refund/) for details. The service is provided as is, without warranty of any particular result, and the owner's liability is limited to what you paid in the current billing period."
     }
   ],
   "schema": {
