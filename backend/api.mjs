@@ -576,10 +576,16 @@ export async function apiResponse(request, env, url) {
     if (method!=="GET") return json({error:"method_not_allowed"},405);
     const tier=url.searchParams.get("tier");
     const plan=PLANS.find(p=>p.id===tier && p.price_usd>0);
-    const back=()=>redirectWithCookies("/pricing/?checkout=unavailable#plans");
+    // A browser opening the link keeps the existing redirect flow; the page's
+    // own fetch gets a distinguishable JSON answer instead of a redirect.
+    const browser=isBrowserNavigation(request);
+    const back=()=>browser ? redirectWithCookies("/pricing/?checkout=unavailable#plans") : json({ok:false,error:"error",reason:"invalid_plan"},400);
     if (!plan || !env.WAFFO_PRICE_MAP) return back();
     const identity=await subscriberIdentity(request,env);
-    if (!identity) return redirectWithCookies("/api/auth/google/start?returnTo="+encodeURIComponent(path+"?tier="+tier));
+    if (!identity) {
+      if (browser) return redirectWithCookies("/api/auth/google/start?returnTo="+encodeURIComponent(path+"?tier="+tier));
+      return json({ok:false,error:"login_required"},401);
+    }
     const productId=(await offers(env))[tier];
     if (!productId) return back();
     const active=await env.DB.prepare("SELECT 1 FROM shipsite_entitlements WHERE customer_id=? AND status='active' AND datetime(expires_at)>datetime('now')").bind(identity).first();
@@ -591,7 +597,9 @@ export async function apiResponse(request, env, url) {
       });
       if (new URL(checkoutUrl).protocol!=="https:") return back();
       return redirectWithCookies(checkoutUrl);
-    } catch { return back(); }
+    } catch {
+      return browser ? redirectWithCookies("/pricing/?checkout=unavailable#plans") : json({ok:false,error:"error",reason:"timeout_or_network"},502);
+    }
   }
 
   if (path === "/api/auth/me" && method==="GET") {
