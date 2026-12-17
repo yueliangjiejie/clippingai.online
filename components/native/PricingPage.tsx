@@ -3,6 +3,7 @@ import { InlineText, PageSections } from "./PageBlocks";
 import { PRICING_COPY, PRICING_PLANS } from "../../lib/pricing-copy";
 import Link from "next/link";
 import PlanCards from "./PlanCards";
+import { ShipsitePlanAction } from "../ShipsitePlanAction";
 import type { PageProps } from "./page-props";
 
 /**
@@ -50,6 +51,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       </p>
                     ) : null}
                   </div>
+                  <ShipsitePlanAction>
                   <PlanCards
                     plans={PRICING_PLANS}
                     bodies={Object.fromEntries(
@@ -66,6 +68,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       })
                     )}
                   />
+                  </ShipsitePlanAction>
                 </section>
               ) : section.id === "faq" ? (
                 <section key={section.id} id="faq" className="pg-section">
