@@ -382,9 +382,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261217" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217" />
+        <link rel="icon" href="/favicon.svg?v=20261217" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261217" />
+        <link rel="manifest" href="/site.webmanifest?v=20261217" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
