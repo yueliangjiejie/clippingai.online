@@ -52,16 +52,16 @@ export const PRICING_PLANS: PlanCard[] = [
     id: "pro",
     name: "Pro",
     figure: {
-      month: { amount: "$4", per: "first 30 days", note: "New subscribers pay $4 today, then $9/month until canceled." },
-      year: { amount: "$90", per: "/year", note: "Equivalent to $7.50/month. Renews yearly." },
+      month: { amount: "$6", per: "first 30 days", note: "New subscribers pay $6 today, then $12/month until canceled." },
+      year: { amount: "$120", per: "/year", note: "Equivalent to $10/month. Renews yearly." },
     },
   },
   {
     id: "studio",
     name: "Studio",
     figure: {
-      month: { amount: "$19", per: "/mo" },
-      year: { amount: "$190", per: "/year", note: "Equivalent to $15.83/month. Renews yearly." },
+      month: { amount: "$29", per: "/mo" },
+      year: { amount: "$290", per: "/year", note: "Equivalent to $24.17/month. Renews yearly." },
     },
   },
 ];
