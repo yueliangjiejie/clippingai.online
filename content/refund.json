@@ -20,11 +20,6 @@
       "id": "asking-for-a-refund",
       "title": "Asking for a refund",
       "body": "If a charge went through in error, or a paid feature does not work as described, write through the contact form. Include the email you bought under, the date of the charge, and what went wrong. The owner reviews each request against what happened and refunds charges that were taken by mistake or not delivered, made through Stripe back to your original payment method."
-    },
-    {
-      "id": "packs",
-      "title": "The one-time pack",
-      "body": "The 300-Minute Pack is a one-time purchase whose minutes never expire, so there is no period to cancel. If you bought a pack by mistake and have not spent any of its minutes, ask for a refund through the contact form."
     }
   ],
   "schema": {

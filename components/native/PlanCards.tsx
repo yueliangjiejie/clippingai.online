@@ -21,7 +21,7 @@ function Figure({ period, periodKey }: { period: PlanPeriod; periodKey?: "month"
   );
 }
 
-function Card({ plan, body }: { plan: PlanCard; body?: string }) {
+function Card({ plan, body, tier }: { tier?:string; plan: PlanCard; body?: string }) {
   return (
     <li className={`plan-card${plan.id === "pro" ? " plan-card-lead" : ""}`} data-plan={plan.id}>
       <div className="plan-top">
@@ -34,6 +34,7 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
       <div className="plan-buys">
         {plan.id==="free"
           ? <a className="btn btn-primary plan-cta" href="/">{PRICING_COPY.freeCta}</a>
+          : tier ? <a className="btn btn-primary plan-cta" href={"/api/pay/checkout?tier="+tier}>Subscribe {tier.endsWith("yearly")?"yearly":"monthly"}</a>
           : <span className="plan-note">Cloud sales closed</span>}
       </div>
     </li>
@@ -41,6 +42,12 @@ function Card({ plan, body }: { plan: PlanCard; body?: string }) {
 }
 
 export default function PlanCards({ plans, bodies }: { plans: PlanCard[]; bodies: Record<string, string | undefined> }) {
+  const [tiers,setTiers]=useState<string[]>([]);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    setFailed(new URLSearchParams(location.search).get("checkout")==="unavailable");
+    fetch("/api/pay/plan").then(r=>r.json()).then(d=>setTiers(d.available_tiers || [])).catch(()=>{});
+  },[]);
   const [billing, setBilling] = useState<"month" | "year">("month");
   return (
     <div className="plan-buy" data-billing={billing}>
@@ -53,9 +60,10 @@ export default function PlanCards({ plans, bodies }: { plans: PlanCard[]; bodies
         </button>
         <span className="plan-toggle-note">{PRICING_COPY.yearlySaving}</span>
       </div>
+      {failed && <p role="alert">Checkout unavailable. No payment was taken. Try again later.</p>}
       <ul className="plan-cards">
         {plans.map((plan) => (
-          <Card key={plan.id} plan={plan} body={bodies[plan.id]} />
+          <Card key={plan.id} plan={plan} tier={tiers.find(t=>t===plan.id+"-"+billing+"ly")} body={bodies[plan.id]} />
         ))}
       </ul>
       <p className="plan-terms">{PRICING_COPY.terms}</p>

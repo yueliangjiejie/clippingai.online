@@ -32,6 +32,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -273,7 +274,9 @@ def process(source: Path, workdir: Path, language: str, target: int, reserved_se
                                     width=OUT_W, height=OUT_H,
                                     title=packaging["title"], cta=packaging["cta"])
     output = workdir / "clip-01-9x16.mp4"
-    report = render_tracked(source, output, ass, start, end,
+    speech = sorted((float(w["start"]), float(w["end"])) for segment in transcript["segments"]
+                    for w in (segment.get("words") or [segment]) if w["end"] >= start and w["start"] <= end)
+    report = render_tracked(source, output, ass, start, end, speech=speech,
                             width=OUT_W, height=OUT_H, fade=TRANSITION_SECONDS)
     report["captions"] = caption_report
     report["selection"] = {"start": round(start, 3), "end": round(end, 3),
@@ -302,6 +305,16 @@ def run_one(base: str, token: str) -> bool:
         return False
     job_id = str(job["id"])
     workdir = Path(tempfile.mkdtemp(prefix="clippingai-engine-"))
+    stop = threading.Event()
+
+    def heartbeat():
+        while not stop.wait(40):
+            try:
+                _api(base, token, "/api/cloud/engine/heartbeat", {"jobId": job_id})
+            except (OSError, EngineError):
+                print("[engine] heartbeat failed", flush=True)
+
+    threading.Thread(target=heartbeat, daemon=True).start()
     try:
         source = workdir / "source.mp4"
         download(job["source"]["url"], source)
@@ -309,12 +322,14 @@ def run_one(base: str, token: str) -> bool:
         size = upload(job["output"]["put_url"], result)
         complete(base, token, job_id, ok=True, output_size_bytes=size)
         print(f"[engine] job {job_id} done: {size} bytes "
-              f"{report['width']}x{report['height']} {report['framing']}", flush=True)
+              f"{report['width']}x{report['height']} {report['framing']} "
+              f"group={report.get('group_frames',0)} solo={report.get('speaker_frames',0)}", flush=True)
     except Exception as exc:  # noqa: BLE001 - the queue needs a terminal report
-        message = f"{type(exc).__name__}: {exc}"
+        message = type(exc).__name__
         complete(base, token, job_id, ok=False, error=message)
         print(f"[engine] job {job_id} failed: {message}", flush=True)
     finally:
+        stop.set()
         shutil.rmtree(workdir, ignore_errors=True)
     return True
 

@@ -1,27 +1,15 @@
-// The paid cloud video lane (owner decision 2026-12, supersedes the old
-// "audio-only upload" contract): the visitor's whole video goes to R2 by a
-// presigned direct PUT (bypassing the ~100 MB Worker body limit — a 90-minute
-// source is 5-8 GB), a cloud engine (WorkBuddy) claims the job, pulls the
-// source from R2, runs the ffmpeg pipeline (decode, ASR-based segment
-// selection, 9:16 reframe with face/subject tracking, burned-in subtitles,
-// real H.264 MP4 encode), stores the finished clip back to R2, and the job
-// hands the visitor a presigned download link. Cloud minutes are metered
-// server-side as ceil(input duration / 60) — a 45-minute source costs 45
-// minutes, same allowance as /api/pay/plan publishes.
+// Cloud uploads use private R2 multipart or optional direct S3 PUTs.
+// Only active subscribers can reserve minutes. A successful MP4 consumes
+// the verified source duration rounded up to whole minutes.
 //
 // Routes (all under /api/cloud):
-//   POST /api/cloud/jobs                    create a job; returns presigned upload URL
+//   POST /api/cloud/jobs                    create a job; returns upload instructions
 //   POST /api/cloud/jobs/:id/ready          confirm the upload finished; queue it
 //   GET  /api/cloud/jobs/:id                status; when done, download link
 //   POST /api/cloud/engine/claim            engine: next queued job + presigned GET/PUT
 //   POST /api/cloud/engine/complete         engine: report result; minutes metered
 //   GET  /api/cloud/engine/ping             engine: credential check
 //
-// Until sign-in and checkout are connected this lane never sells and never
-// runs for a visitor: job creation requires an authenticated paid account and
-// answers 401 sign_in_required. The engine routes are the only way a job
-// moves, and they are guarded by the CLOUD_ENGINE_TOKEN secret.
-
 const MAX_INPUT_MINUTES = 90; // 站主决策: 每条视频 ≤ 90 分钟
 const MAX_INPUT_BYTES = 8 * 1024 * 1024 * 1024; // a 90-minute source is 5-8 GB
 const UPLOAD_URL_TTL = 60 * 60 * 24; // 24 h to finish a multi-GB direct upload
@@ -45,7 +33,7 @@ async function readJson(request) {
 
 export function cloudLaneConfigured(env) {
   return Boolean(
-    env.DB && env.MEDIA && env.MEDIA_BUCKET_NAME && env.CLOUD_ENGINE_TOKEN && env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY
+    env.DB && env.MEDIA && env.CLOUD_ENGINE_TOKEN
   );
 }
 
@@ -133,13 +121,67 @@ async function presignUrl(method, r2Key, expires, env, now = new Date()) {
 // Job handlers
 // ---------------------------------------------------------------------------
 
+const PART_BYTES = 16 * 1024 * 1024;
+function direct(env) {
+  return env.MEDIA_BUCKET_NAME && env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY;
+}
+
+export async function engineOnline(env) {
+  return cloudLaneConfigured(env) && !!await env.DB.prepare(
+    "SELECT 1 FROM cloud_engine_status WHERE id=1 AND last_seen > datetime('now','-2 minutes')"
+  ).first();
+}
+
+// Without separate S3 keys, transfer through the private bucket binding.
+// Source uploads use the owner's session. Only the engine gets signed output PUTs.
+async function mediaUrl(request, env, method, key, ttl) {
+  if (direct(env)) return presignUrl(method,key,ttl,env);
+  const url = new URL("/api/cloud/media",request.url);
+  const exp = String(Math.floor(Date.now()/1000)+ttl);
+  const sig = hex(await hmac(env.CLOUD_ENGINE_TOKEN,JSON.stringify([method,key,exp])));
+  url.search = new URLSearchParams({key,exp,sig});
+  return url.href;
+}
+
+async function media(request,env,method) {
+  const params = new URL(request.url).searchParams;
+  const key = params.get("key"), exp = params.get("exp");
+  if (!cloudLaneConfigured(env) || !key || !(Number(exp)>Date.now()/1000) ||
+      params.get("sig")!==hex(await hmac(env.CLOUD_ENGINE_TOKEN,JSON.stringify([method,key,exp])))) {
+    return json({error:"invalid_media_link"},403);
+  }
+  if (method==="PUT" && key.startsWith("outputs/")) {
+    if (!request.body || !(Number(request.headers.get("content-length"))>0)) return json({error:"missing_output"},400);
+    await env.MEDIA.put(key,request.body,{httpMetadata:{contentType:"video/mp4"}});
+    return json({ok:true});
+  }
+  if (method!=="GET") return json({error:"method_not_allowed"},405);
+  const file=await env.MEDIA.get(key);
+  if (!file) return json({error:"not_found"},404);
+  return new Response(file.body,{headers:{"Content-Type":"application/octet-stream",
+    "Content-Disposition":'attachment; filename="clip.mp4"', "Content-Length":String(file.size),
+    "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
+}
+
+async function uploadPart(request,env,id,account) {
+  const row=await env.DB.prepare(`SELECT source_key,upload_id,size_bytes FROM cloud_video_jobs
+    WHERE id=? AND owner_email=? AND status='awaiting_upload' AND created_at>datetime('now','-24 hours')`).bind(id,account.email).first();
+  if (!row?.upload_id) return json({error:"not_found"},404);
+  const n=Number(new URL(request.url).searchParams.get("part"));
+  const size=Math.min(PART_BYTES,row.size_bytes-(n-1)*PART_BYTES);
+  if (!Number.isInteger(n) || n<1 || size<=0 || !request.body || Number(request.headers.get("content-length"))!==size)
+    return json({error:"invalid_part"},400);
+  const upload=env.MEDIA.resumeMultipartUpload(row.source_key,row.upload_id);
+  return json(await upload.uploadPart(n,request.body));
+}
+
 function laneNotConnected() {
   return json(
     {
       ok: false,
       error: "cloud_lane_not_connected",
       message:
-        "The cloud lane is not connected yet: uploading a long video needs a paid account. The on-device lane is free and works now.",
+        "Cloud rendering is offline. You can still edit on this device for free.",
     },
     503
   );
@@ -166,7 +208,19 @@ function outputKeyFor(id) {
   return `outputs/${id}/clip-01-9x16.mp4`;
 }
 
+function minuteBalance(account) {
+  const balance = `SELECT ?
+    - COALESCE((SELECT SUM(minutes) FROM cloud_minutes_ledger
+      WHERE owner_email = ? AND created_at >= datetime('now','start of month')),0)
+    - COALESCE((SELECT SUM(CAST(duration_seconds/60 AS INTEGER) + (duration_seconds > CAST(duration_seconds/60 AS INTEGER)*60))
+      FROM cloud_video_jobs WHERE owner_email = ? AND (status IN ('queued','processing')
+        OR (status='awaiting_upload' AND created_at > datetime('now','-24 hours')))),0) AS remaining`;
+  const args = [account.minutes, account.email, account.email];
+  return {balance,args};
+}
+
 async function createJob(request, env, account) {
+  if (!await engineOnline(env)) return json({error:"engine_offline",message:"Cloud rendering is temporarily offline. No minutes charged."},503);
   const body = await readJson(request);
   if (!body || !body.filename || !Number.isFinite(+body.sizeBytes) || !Number.isFinite(+body.durationSeconds)) {
     return json({ ok: false, error: "invalid_request", message: "filename, sizeBytes and durationSeconds are required" }, 400);
@@ -186,23 +240,17 @@ async function createJob(request, env, account) {
       422
     );
   }
-  if (sizeBytes <= 0 || sizeBytes > MAX_INPUT_BYTES) {
+  if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0 || sizeBytes > MAX_INPUT_BYTES) {
     return json({ ok: false, error: "file_too_large", message: "The file is over the 8 GB limit." }, 422);
   }
   const id = crypto.randomUUID();
   const sourceKey = sourceKeyFor(id, body.filename);
   const outputKey = outputKeyFor(id);
-  const uploadUrl = await presignUrl("PUT", sourceKey, UPLOAD_URL_TTL, env);
+  const uploadUrl = direct(env) ? await presignUrl("PUT", sourceKey, UPLOAD_URL_TTL, env) : null;
   const required = Math.ceil(durationSeconds / 60);
   // Count settled minutes for the UTC month and reserve every pending job.
   // Test and reserve in a single statement so parallel uploads cannot overspend.
-  const balance = `SELECT ?
-    - COALESCE((SELECT SUM(minutes) FROM cloud_minutes_ledger
-      WHERE owner_email = ? AND created_at >= datetime('now','start of month')),0)
-    - COALESCE((SELECT SUM(CAST(duration_seconds/60 AS INTEGER) + (duration_seconds > CAST(duration_seconds/60 AS INTEGER)*60))
-      FROM cloud_video_jobs WHERE owner_email = ? AND (status IN ('queued','processing')
-        OR (status='awaiting_upload' AND created_at > datetime('now','-24 hours')))),0) AS remaining`;
-  const args = [account.minutes, account.email, account.email];
+  const {balance,args}=minuteBalance(account);
   const inserted = await env.DB.prepare(
     `INSERT INTO cloud_video_jobs (id, status, owner_email, tier_id, filename, size_bytes, duration_seconds, language, source_key, output_key)
      SELECT ?, 'awaiting_upload', ?, ?, ?, ?, ?, ?, ?, ? FROM (${balance}) WHERE remaining >= ? RETURNING id`
@@ -213,6 +261,15 @@ async function createJob(request, env, account) {
     return json({ok:false, error:"insufficient_minutes", required, remaining, shortfall:Math.max(0,required-remaining),
       message:`This video needs ${required} minutes. You have ${remaining} available. No charge. Try a shorter video or process locally.`},409);
   }
+  if (!uploadUrl) {
+    try {
+      const upload=await env.MEDIA.createMultipartUpload(sourceKey);
+      await env.DB.prepare("UPDATE cloud_video_jobs SET upload_id=? WHERE id=?").bind(upload.uploadId,id).run();
+    } catch {
+      await env.DB.prepare("UPDATE cloud_video_jobs SET status='failed' WHERE id=?").bind(id).run();
+      return json({error:"storage_unavailable"},503);
+    }
+  }
   return json({
     ok: true,
     job: {
@@ -220,17 +277,24 @@ async function createJob(request, env, account) {
       status: "awaiting_upload",
       max_input_minutes_per_video: MAX_INPUT_MINUTES,
       spec: jobSpec(language),
-      upload: { method: "PUT", url: uploadUrl, expires_in: UPLOAD_URL_TTL, bytes: Math.round(sizeBytes) },
+      upload: { method: "PUT", url: uploadUrl || `/api/cloud/jobs/${id}/upload`, part_bytes: uploadUrl ? undefined : PART_BYTES, expires_in: UPLOAD_URL_TTL, bytes: Math.round(sizeBytes) },
       ready_url: `/api/cloud/jobs/${id}/ready`,
     },
   });
 }
 
 async function markReady(request, env, id, account) {
-  const row = await env.DB.prepare(`SELECT id, status, source_key, size_bytes, created_at <= datetime('now','-24 hours') AS expired FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
+  const row = await env.DB.prepare(`SELECT id, status, source_key, upload_id, size_bytes, created_at <= datetime('now','-24 hours') AS expired FROM cloud_video_jobs WHERE id = ? AND owner_email = ?`).bind(id, account.email).first();
   if (!row) return json({ ok: false, error: "not_found" }, 404);
   if (row.status !== "awaiting_upload") return json({ ok: false, error: "invalid_state", status: row.status }, 409);
   if (row.expired) return json({ok:false,error:"upload_expired"},410);
+  if (row.upload_id && !(await env.MEDIA.head(row.source_key))) {
+    const parts=(await readJson(request))?.parts;
+    if (!Array.isArray(parts) || parts.length!==Math.ceil(row.size_bytes/PART_BYTES) ||
+        parts.some((p,i)=>p?.partNumber!==i+1 || typeof p.etag!=="string")) return json({error:"invalid_parts"},400);
+    try { await env.MEDIA.resumeMultipartUpload(row.source_key,row.upload_id).complete(parts); }
+    catch { return json({error:"upload_incomplete"},409); }
+  }
   const object = await env.MEDIA.head(row.source_key);
   if (!object || object.size !== row.size_bytes) return json({ ok: false, error: "upload_incomplete" }, 409);
   const queued = await env.DB.prepare(`UPDATE cloud_video_jobs SET status = 'queued', updated_at = datetime('now')
@@ -255,10 +319,12 @@ async function getJob(request, env, id, account) {
     },
   };
   if (row.status === "done" && row.output_key) {
+    const ttl=Math.min(3600, Math.floor((Date.parse(row.updated_at.replace(" ","T")+"Z")-Date.now())/1000)+DOWNLOAD_URL_TTL);
+    if (ttl<=0) return json({...out,job:{...out.job,error:"expired"}});
     out.job.download = {
       filename: "clip-01-9x16.mp4",
-      url: await presignUrl("GET", row.output_key, DOWNLOAD_URL_TTL, env),
-      expires_in: DOWNLOAD_URL_TTL,
+      url: await mediaUrl(request,env,"GET",row.output_key,ttl),
+      expires_in: ttl,
       size_bytes: row.output_size_bytes,
       retention_days: 7,
     };
@@ -276,6 +342,10 @@ function engineAuthorized(request, env) {
 async function engineClaim(request, env) {
   if (!cloudLaneConfigured(env)) return laneNotConnected();
   if (!engineAuthorized(request, env)) return json({ ok: false, error: "unauthorized" }, 401);
+  await env.DB.prepare("INSERT OR REPLACE INTO cloud_engine_status(id,last_seen) VALUES (1,datetime('now'))").run();
+  // Release interrupted reservations without charging or duplicating a render.
+  await env.DB.prepare(`UPDATE cloud_video_jobs SET status='failed',error='engine_timeout'
+    WHERE status='processing' AND updated_at<datetime('now','-10 minutes')`).run();
   const row = await env.DB.prepare(
     `UPDATE cloud_video_jobs SET status = 'processing', updated_at = datetime('now')
      WHERE id = (SELECT id FROM cloud_video_jobs WHERE status = 'queued' ORDER BY created_at LIMIT 1)
@@ -290,8 +360,8 @@ async function engineClaim(request, env) {
       language: row.language,
       duration_seconds: row.duration_seconds,
       spec: jobSpec(row.language),
-      source: { key: row.source_key, url: await presignUrl("GET", row.source_key, UPLOAD_URL_TTL, env) },
-      output: { key: row.output_key, put_url: await presignUrl("PUT", row.output_key, UPLOAD_URL_TTL, env) },
+      source: { key: row.source_key, url: await mediaUrl(request,env,"GET",row.source_key,3600) },
+      output: { key: row.output_key, put_url: await mediaUrl(request,env,"PUT",row.output_key,UPLOAD_URL_TTL) },
     },
   });
 }
@@ -322,31 +392,44 @@ async function engineComplete(request, env) {
         `INSERT INTO cloud_minutes_ledger (job_id, owner_email, tier_id, minutes) SELECT ?, ?, ?, ? WHERE changes() = 1`
       ).bind(row.id, row.owner_email, row.tier_id, billedMinutes),
     ]);
+    await env.MEDIA.delete(row.source_key);
     return json({ ok: true, id: row.id, status: "done", billed_minutes: billedMinutes });
   }
 
   await env.DB.prepare(
     `UPDATE cloud_video_jobs SET status = 'failed', error = ?, updated_at = datetime('now') WHERE id = ? AND status = 'processing'`
   ).bind(String(body.error || "engine_failed").slice(0, 500), row.id).run();
+  await env.MEDIA.delete(row.source_key);
   return json({ ok: true, id: row.id, status: "failed", billed_minutes: 0 });
 }
 
 export async function cloudApiResponse(request, env, path, method, identify) {
   if (!path.startsWith("/api/cloud/")) return null;
 
+  if (path==="/api/cloud/media") return media(request,env,method);
   let account;
   if (path === "/api/cloud/jobs" || path.startsWith("/api/cloud/jobs/") || path === "/api/cloud/available") {
     if (cloudLaneConfigured(env)) account = await identify?.();
-    if (path === "/api/cloud/available") return json({ available: !!account });
+    if (path === "/api/cloud/available") {
+      if (!account) return json({available:false});
+      const {balance,args}=minuteBalance(account);
+      const {remaining}=await env.DB.prepare(balance).bind(...args).first();
+      const recent=await env.DB.prepare(`SELECT id FROM cloud_video_jobs WHERE owner_email=? AND
+        (status IN ('queued','processing') OR (status='done' AND updated_at>datetime('now','-7 days')))
+        ORDER BY created_at DESC LIMIT 1`).bind(account.email).first();
+      return json({available:true,online:await engineOnline(env),remaining:Math.max(0,remaining),latest:recent?.id});
+    }
     if (!cloudLaneConfigured(env)) return laneNotConnected();
     if (!account) return json({ ok: false, error: "active_account_required" }, 401);
     const origin = request.headers.get("origin");
-    if (method === "POST" && origin && origin !== new URL(request.url).origin) {
+    if (method !== "GET" && origin && origin !== new URL(request.url).origin) {
       return json({ ok: false, error: "origin_mismatch" }, 403);
     }
   }
   if (path === "/api/cloud/jobs" && method === "POST") return createJob(request, env, account);
 
+  const uploadMatch = path.match(/^\/api\/cloud\/jobs\/([^/]+)\/upload$/);
+  if (uploadMatch && method==="PUT") return uploadPart(request,env,uploadMatch[1],account);
   const readyMatch = path.match(/^\/api\/cloud\/jobs\/([^/]+)\/ready$/);
   if (readyMatch && method === "POST") return markReady(request, env, readyMatch[1], account);
 
@@ -357,6 +440,16 @@ export async function cloudApiResponse(request, env, path, method, identify) {
     if (!cloudLaneConfigured(env)) return laneNotConnected();
     if (!engineAuthorized(request, env)) return json({ ok: false, error: "unauthorized" }, 401);
     return json({ ok: true, engine: "cloud-video", max_input_minutes_per_video: MAX_INPUT_MINUTES, spec: jobSpec("en") });
+  }
+  if (path === "/api/cloud/engine/heartbeat" && method==="POST") {
+    if (!engineAuthorized(request,env)) return json({error:"unauthorized"},401);
+    const id=(await readJson(request))?.jobId;
+    if (!id) return json({error:"invalid_request"},400);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE cloud_engine_status SET last_seen=datetime('now') WHERE id=?").bind(1),
+      env.DB.prepare("UPDATE cloud_video_jobs SET updated_at=datetime('now') WHERE id=? AND status='processing'").bind(id),
+    ]);
+    return json({ok:true});
   }
   if (path === "/api/cloud/engine/claim" && method === "POST") return engineClaim(request, env);
   if (path === "/api/cloud/engine/complete" && method === "POST") return engineComplete(request, env);

@@ -155,7 +155,7 @@
     },
     {
       "question": "What do the paid cloud plans add?",
-      "answer": "They run the same clip maker on ClippingAI's server: Pro is $12 a month for 300 source minutes, and a 300-Minute Pack is $15 once with minutes that never expire. Sign-in comes with buying."
+      "answer": "Cloud rendering produces one vertical highlight per source. Pro includes 300 source minutes for $12 per month. Check the pricing page for availability."
     },
     {
       "question": "Which paid alternative is cheapest without a watermark?",
@@ -207,7 +207,7 @@
             "name": "What do the paid cloud plans add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "They run the same clip maker on ClippingAI's server: Pro is $12 a month for 300 source minutes, and a 300-Minute Pack is $15 once with minutes that never expire. Sign-in comes with buying."
+              "text": "Cloud rendering produces one vertical highlight per source. Pro includes 300 source minutes for $12 per month. Check the pricing page for availability."
             }
           },
           {

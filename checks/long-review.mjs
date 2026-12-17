@@ -169,8 +169,11 @@ try {
     console.log(name,v.width,v.height,v.duration,a.duration);
   }
   await page.goto(new URL("/pricing/",res.url()).href);
-  assert.equal(await page.locator('a[href*="/api/pay/checkout"]').count(),0);
-  assert.ok(await page.getByText("Cloud sales closed").count());
+  const sales=await (await page.request.get(new URL("/api/pay/plan",res.url()).href)).json();
+  const monthly=(sales.available_tiers || []).filter(id=>id.endsWith("-monthly"));
+  for (const id of monthly) await page.locator('a[href="/api/pay/checkout?tier='+id+'"]').waitFor();
+  assert.equal(await page.locator('a[href*="/api/pay/checkout"]').count(),monthly.length);
+  assert.equal(sales.sales_open,sales.available_tiers.length>0);
   assert.deepEqual(errors,[]);
   console.log("PASS");
 } finally { await browser.close(); }
