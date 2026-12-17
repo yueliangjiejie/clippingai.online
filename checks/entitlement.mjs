@@ -1,6 +1,8 @@
 // Ephemeral local key and SQLite. No provider calls or checkout.
 import assert from "node:assert/strict";
-import {generateKeyPairSync,sign} from "node:crypto";
+import {mock} from "node:test";
+import {WaffoPancake} from "@waffo/pancake-ts";
+import {createHmac,generateKeyPairSync,sign} from "node:crypto";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {apiResponse} from "../backend/api.mjs";
@@ -76,13 +78,14 @@ const service={...env,SHIPSITE_ENVIRONMENT:"production",WAFFO_PRICE_MAP:'{"pro-m
 const notices={channel:"http",url:"https://example.invalid/api/pay/webhook",testMode:false,
   events:["subscription.activated","subscription.renewed","subscription.plan_changed","subscription.recovered","subscription.canceled","refund.succeeded"]};
 const store={id:"store",prodEnabled:true,storeWebhooks:[notices]};
-const product={id:"prod1",status:"active",billingPeriod:"monthly",hasProdVersion:true,prices:[{currency:"USD",priceInfo:{amount:"12.00"}}]};
+const product={metadata:{trialDays:30},id:"prod1",status:"active",billingPeriod:"monthly",hasProdVersion:true,prices:[{currency:"USD",priceInfo:{amount:"9.00",trialAmount:"4.00"}}]};
 const client={graphql:{query:async()=>({data:{store,subscriptionProducts:[product]}})}};
 assert.deepEqual(await offers(service,client),{});
 db.exec("INSERT INTO cloud_engine_status VALUES(1,datetime('now'))");
 assert.deepEqual(await offers(service,client),{"pro-monthly":"prod1"});
 for (const [obj,key,invalid] of [[notices,"testMode",true],[store,"prodEnabled",false],[store,"id","other"],
-  [notices,"events",[]],[product,"hasProdVersion",false],[product,"billingPeriod","yearly"],[product.prices[0].priceInfo,"amount","6"]]) {
+  [notices,"events",[]],[product,"hasProdVersion",false],[product,"billingPeriod","yearly"],[product.prices[0].priceInfo,"amount","6"],
+  [product.prices[0].priceInfo,"trialAmount","0"],[product.metadata,"trialDays",7]]) {
   const saved=obj[key];obj[key]=invalid;
   assert.deepEqual(await offers(service,client),{});
   obj[key]=saved;
@@ -96,3 +99,43 @@ const second={orderId:"next",merchantProvidedBuyerIdentity:"other@example.invali
 await deliver("subscription.canceled",12,200,second);
 assert.equal((await deliver("subscription.activated",11,200,second)).granted,false);
 console.log("PASS cancellation received before activation");
+
+// A manual-redirect fetch cannot read Location. It must receive the checkout
+// URL as JSON, otherwise the browser repeats the session-creating request.
+const pem=privateKey.export({type:"pkcs8",format:"pem"});
+const merchantId="MER_1234567890123456789012";
+const sdk=new WaffoPancake({merchantId,privateKey:pem,environment:"prod"});
+const checkoutEnv={...service,WAFFO_MERCHANT_ID:merchantId,WAFFO_PRIVATE_KEY:pem};
+const checkout=new URL("/api/pay/checkout?tier=pro-monthly",url);
+const payload=Buffer.from(JSON.stringify({email:"new@example.invalid",exp:Date.now()+60000})).toString("base64url");
+const cookie="shipsite_session="+payload+"."+createHmac("sha256","local|dev").update(payload).digest("base64url");
+const checkoutUrl="https://checkout.example.invalid/session#test";
+mock.method(Object.getPrototypeOf(sdk.graphql),"query",client.graphql.query);
+const create=mock.method(Object.getPrototypeOf(sdk.checkout.authenticated),"create",async()=>({checkoutUrl}));
+try {
+  const open=accept=>apiResponse(new Request(checkout,{headers:{accept,cookie}}),checkoutEnv,checkout);
+  const result=await open("application/json");
+  assert.equal(result.status,200);
+  assert.equal(result.headers.get("cache-control"),"no-store");
+  assert.equal((await result.json()).url,checkoutUrl);
+  assert.equal(create.mock.callCount(),1);
+  assert.equal(create.mock.calls[0].arguments[0].withTrial,true);
+  const direct=await open("text/html");
+  assert.equal(direct.status,302);
+  assert.equal(direct.headers.get("location"),checkoutUrl);
+  assert.equal(create.mock.callCount(),2);
+  for (const [tier,period,amount] of [["pro-yearly","yearly","90"],["studio-monthly","monthly","19"],["studio-yearly","yearly","190"]]) {
+    checkout.searchParams.set("tier",tier);
+    checkoutEnv.WAFFO_PRICE_MAP=JSON.stringify({[tier]:tier});
+    Object.assign(product,{id:tier,billingPeriod:period,metadata:{},prices:[{currency:"USD",priceInfo:{amount}}]});
+    assert.equal((await open("application/json")).status,200);
+    const params=create.mock.calls.at(-1).arguments[0];
+    assert.equal(params.productId,tier);
+    assert.equal(params.withTrial,false);
+  }
+  db.exec("DELETE FROM cloud_engine_status");
+  assert.equal((await open("application/json")).status,400);
+  assert.equal((await open("text/html")).headers.get("location"),"/pricing/?checkout=unavailable#plans");
+  assert.equal(create.mock.callCount(),5);
+  console.log("PASS one checkout session per JSON or direct browser request");
+} finally { mock.restoreAll(); }

@@ -70,12 +70,14 @@ against the preview database. Test and live keys, stores, callback URLs
 and entitlements must match their own environment. Set NEXT_PUBLIC_SITE_URL
 to the canonical origin and register its /api/pay/webhook in raw HTTP mode.
 Subscribe to the events in requiredEvents in backend/api.mjs. Bind
-WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY and WAFFO_STORE_ID. After store
-approval and delivery verification, bind WAFFO_PRICE_MAP as a JSON object
-mapping supported tier IDs to that environment's subscription product IDs.
+WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY and WAFFO_STORE_ID. The production
+WAFFO_PRICE_MAP in wrangler.toml maps tiers to the live subscription IDs.
+Use a separate test map in preview. Check delivery there before starting the
+production renderer. Its heartbeat can enable sales for matching products.
 For example, use `{"pro-monthly":"PROD_replace_with_verified_id"}`.
 Omitting the map disables new sales. The API also checks Waffo's catalog,
 callback coverage, billing period, USD amount and live engine presence.
+Pro monthly requires a USD 4 paid trial for 30 days and USD 9 monthly renewal.
 Verify each enabled tier at /api/pay/plan. A success redirect never grants
 minutes. The signed subscription event does. Confirm cancellation and full
 refund behavior before enabling live sales.

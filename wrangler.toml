@@ -81,6 +81,8 @@ NEXT_PUBLIC_SITE_URL = "https://clippingai.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8769103f-79c"
 WAFFO_STORE_ID = "STO_6JXr4ipcYKGRcc7jYULWYl"
+# Live product IDs only. The checkout still requires a healthy rendering engine.
+WAFFO_PRICE_MAP = '{"pro-monthly":"PROD_4gm0mkfEUOXzRQbDo9AYyN","pro-yearly":"PROD_22Zx8xmvkYPx003CsHRZxb","studio-monthly":"PROD_3sD4asBMTpshImcznVghc6","studio-yearly":"PROD_78yKOLuGKjBOT4FVnxYQ78"}'
 
 [[env.production.d1_databases]]
 binding = "DB"

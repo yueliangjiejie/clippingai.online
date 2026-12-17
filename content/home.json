@@ -260,10 +260,10 @@
           },
           {
             "@type": "Offer",
-            "price": "12",
+            "price": "9",
             "availability": "https://schema.org/OutOfStock",
             "priceCurrency": "USD",
-            "description": "Pro plan, 300 source minutes a month"
+            "description": "Pro includes 300 source minutes per month. New subscribers pay $4 for the first 30 days, then $9 per month until canceled."
           }
         ]
       },

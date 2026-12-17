@@ -37,7 +37,9 @@ export const PLANS = [
   {
     id: "pro-monthly",
     name: "Pro (monthly)",
-    price_usd: 12,
+    price_usd: 9,
+    intro_usd: 4,
+    intro_days: 30,
     period: "month",
     billing: "monthly",
     entitlements: {
@@ -54,9 +56,9 @@ export const PLANS = [
   {
     id: "pro-yearly",
     name: "Pro (yearly)",
-    price_usd: 120,
+    price_usd: 90,
     period: "year",
-    monthly_usd: 10,
+    monthly_usd: 7.5,
     billing: "yearly",
     entitlements: {
       local_pipeline: "unlimited",
@@ -72,7 +74,7 @@ export const PLANS = [
   {
     id: "studio-monthly",
     name: "Studio (monthly)",
-    price_usd: 29,
+    price_usd: 19,
     period: "month",
     billing: "monthly",
     entitlements: {
@@ -89,9 +91,9 @@ export const PLANS = [
   {
     id: "studio-yearly",
     name: "Studio (yearly)",
-    price_usd: 290,
+    price_usd: 190,
     period: "year",
-    monthly_usd: 24.17,
+    monthly_usd: 15.83,
     billing: "yearly",
     entitlements: {
       local_pipeline: "unlimited",
@@ -237,7 +239,7 @@ export async function offers(env, client) {
     const {data,errors}=await (client ?? merchant(env)).graphql.query({
       query:`query ($id:String!) {
         store(id:$id) { id prodEnabled storeWebhooks { channel url testMode events } }
-        subscriptionProducts(storeId:$id) { id billingPeriod status hasProdVersion prices { currency priceInfo { amount } } }
+        subscriptionProducts(storeId:$id) { id billingPeriod status hasProdVersion metadata prices { currency priceInfo { amount trialAmount } } }
       }`, variables:{id:env.WAFFO_STORE_ID}
     });
     const store=data?.store;
@@ -248,8 +250,10 @@ export async function offers(env, client) {
     const result={};
     for (const plan of PLANS.filter(p=>p.price_usd>0)) {
       const product=data.subscriptionProducts.find(p=>p.id===ids[plan.id]);
+      const price=product?.prices?.find(p=>p.currency==="USD")?.priceInfo;
       if (product?.status==="active" && (!live || product.hasProdVersion) && product.billingPeriod===plan.billing &&
-          product.prices.some(p=>p.currency==="USD" && Number(p.priceInfo.amount)===plan.price_usd))
+          Number(price?.amount)===plan.price_usd && (!plan.intro_days ||
+          (Number(price.trialAmount)===plan.intro_usd && Number(product.metadata?.trialDays)===plan.intro_days)))
         result[plan.id]=product.id;
     }
     return result;
@@ -581,22 +585,23 @@ export async function apiResponse(request, env, url) {
     const browser=isBrowserNavigation(request);
     const back=()=>browser ? redirectWithCookies("/pricing/?checkout=unavailable#plans") : json({ok:false,error:"error",reason:"invalid_plan"},400);
     if (!plan || !env.WAFFO_PRICE_MAP) return back();
+    const productId=(await offers(env))[tier];
+    if (!productId) return back();
     const identity=await subscriberIdentity(request,env);
     if (!identity) {
       if (browser) return redirectWithCookies("/api/auth/google/start?returnTo="+encodeURIComponent(path+"?tier="+tier));
       return json({ok:false,error:"login_required"},401);
     }
-    const productId=(await offers(env))[tier];
-    if (!productId) return back();
     const active=await env.DB.prepare("SELECT 1 FROM shipsite_entitlements WHERE customer_id=? AND status='active' AND datetime(expires_at)>datetime('now')").bind(identity).first();
-    if (active) return redirectWithCookies("/api/pay/portal");
+    if (active) return browser ? redirectWithCookies("/api/pay/portal")
+      : json({ok:true,url:new URL("/api/pay/portal",url).href});
     try {
       const {checkoutUrl}=await merchant(env).checkout.authenticated.create({
         productId, currency:"USD", buyerIdentity:identity, buyerEmail:identity, lockBuyerEmail:true,
-        withTrial:false, metadata:{shipsite_tier_id:tier}, successUrl:env.NEXT_PUBLIC_SITE_URL+"/?checkout=return",
+        withTrial:!!plan.intro_days, metadata:{shipsite_tier_id:tier}, successUrl:env.NEXT_PUBLIC_SITE_URL+"/?checkout=return",
       });
       if (new URL(checkoutUrl).protocol!=="https:") return back();
-      return redirectWithCookies(checkoutUrl);
+      return browser ? redirectWithCookies(checkoutUrl) : json({ok:true,url:checkoutUrl});
     } catch {
       return browser ? redirectWithCookies("/pricing/?checkout=unavailable#plans") : json({ok:false,error:"error",reason:"timeout_or_network"},502);
     }
