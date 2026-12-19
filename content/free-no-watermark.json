@@ -57,6 +57,11 @@
       ]
     },
     {
+      "id": "related-reading",
+      "title": "Related reading",
+      "body": "For a tool-by-tool rundown see [opus clip alternatives](/opus-clip-alternatives), and for how the whole pipeline stays on your device see [local video clipping](/architecture)."
+    },
+    {
       "id": "faq",
       "title": "Questions about the free clipper",
       "body": "Short answers to what the sections above leave open. Each stands on its own."
