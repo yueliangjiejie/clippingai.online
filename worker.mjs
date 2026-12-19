@@ -117,6 +117,13 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    // The old /architect address is retired with a 301 to /architecture/ so
+    // crawlers and visitors follow the canonical page (query string kept).
+    if (url.pathname === "/architect" || url.pathname === "/architect/") {
+      const target = new URL("/architecture/", url);
+      target.search = url.search;
+      return new Response(null, { status: 301, headers: { Location: target.toString() } });
+    }
     // The site's own API answers before the assets layer, which knows nothing
     // of it: the contact form, the plan limits and the event route live here.
     // The two redirects also run before it: a page asked without its trailing
