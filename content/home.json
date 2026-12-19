@@ -92,6 +92,11 @@
       ]
     },
     {
+      "id": "related-reading",
+      "title": "Related reading",
+      "body": "For a tool-by-tool rundown see [opus clip alternatives](/opus-clip-alternatives), and for how the whole pipeline stays on your device see [local video clipping](/architecture)."
+    },
+    {
       "id": "faq",
       "title": "Frequently asked questions",
       "body": "Six answers people want before their first export, from cost and watermark to where the footage goes."
