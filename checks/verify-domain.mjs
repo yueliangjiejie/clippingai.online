@@ -5,11 +5,13 @@ const hosts = ["clippingai.online", "www.clippingai.online",
   "shipsite-site-prj-8769103f-79c-ai.yueliangjiejie520.workers.dev"];
 let version = process.argv[2];
 for (const host of hosts) {
-  const response = await fetch("https://" + host + "/?clip_check=" + Date.now(), {
+  const path = "/?clip_check=" + Date.now();
+  const response = await fetch("https://" + host + path, {
     redirect: "manual", signal: AbortSignal.timeout(20000), headers: { "Cache-Control": "no-cache" }
   });
-  if (host.endsWith(".workers.dev") && response.status === 301) {
-    assert.equal(new URL(response.headers.get("location")).hostname, hosts[0]);
+  if (host !== hosts[0]) {
+    assert.equal(response.status, 301, host);
+    assert.equal(response.headers.get("location"), "https://" + hosts[0] + path);
     const ping = await fetch("https://" + host + "/api/cloud/available");
     assert.equal(ping.headers.get("x-shipsite-worker-version"), version);
     continue;
@@ -18,6 +20,8 @@ for (const host of hosts) {
   const html = await response.text();
   assert.match(html, /<title>[^<]*AI Video Clipper/i);
   assert.match(html, /rel="canonical" href="https:\/\/clippingai\.online\/"/);
+  assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/i);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/i);
   assert.ok(html.includes('id="bench-media"'), "clipper missing on " + host);
   const actual = response.headers.get("x-shipsite-worker-version");
   assert.ok(actual, "Worker version missing on " + host);

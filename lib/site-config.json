@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
-      "description": "A free AI video clipper that turns long videos into landscape or vertical shorts with face tracking, group framing and captions. Nothing uploaded.",
+      "title": "AI Video Clipper – Turn Long Videos into Shorts | ClippingAI",
+      "description": "Find highlights in podcasts, interviews and classes. Trim each clip, keep landscape or switch to 9:16, then download captioned MP4s in a ZIP. No upload needed.",
       "index": true,
       "canonical": "/",
       "navLabel": "Clip a video",
@@ -42,13 +42,13 @@
       "copyContractRef": "copy:29b0aeb8fd2b4fa1fd889d4466417e9132fa3034da53034774dc18017726bc76",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/free-no-watermark/",
       "contentKey": "free-no-watermark",
-      "title": "Free AI Video Clipper with No Watermark | ClippingAI",
-      "description": "Use the ClippingAI video clipper free, with no watermark and no sign-up. It runs in your browser: your file is never uploaded. See where free ends honestly.",
+      "title": "Free Video Clipper With No Watermark | MP4 & SRT | ClippingAI",
+      "description": "Cut video in your browser without signing up. Download an MP4 with burned-in captions and a separate SRT. No brand watermark. A two-second AI label appears.",
       "index": true,
       "canonical": "/free-no-watermark/",
       "navLabel": "Free, no watermark",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:833ae7aee3d686a4f06ebbbafb3c9119d7891d914cd85f45144c39db79c6ccb7",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/opus-clip-alternatives/",
