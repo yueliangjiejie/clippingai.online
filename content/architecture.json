@@ -1,6 +1,6 @@
 {
-  "title": "How ClippingAI Keeps Your Footage Local - Architecture",
-  "description": "ClippingAI's free clip export runs entirely in your browser: your video is transcribed, ranked, reframed and exported on your own device, never uploaded.",
+  "title": "Your Footage Never Leaves Your Device | ClippingAI",
+  "description": "The free clipper transcribes, ranks, reframes and exports your video in your browser. Nothing is uploaded — no account, and exports stay watermark-free.",
   "h1": "How ClippingAI keeps your footage local: the architecture",
   "heroText": "ClippingAI was built so that the free tool never needs a server. Your long video is read, understood and cut on your own device, and the finished MP4 is written back to your disk from the browser. This page explains what happens at each stage, where it happens, and what the paid cloud minutes change.",
   "ctas": [
