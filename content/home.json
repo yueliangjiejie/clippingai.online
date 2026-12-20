@@ -1,12 +1,12 @@
 {
-  "title": "AI Video Clipper — Free, No Watermark, In Your Browser",
-  "description": "A free AI video clipper that turns long videos into landscape or vertical shorts in your browser: highlight scoring, captions, watermark-free MP4. Nothing uploaded.",
-  "h1": "AI Video Clipper",
-  "heroText": "Turn an interview, podcast or class into captioned clips. Review the picks, trim each one and export a ZIP in your browser. No upload or sign-up for local downloads.",
+  "title": "AI Video Clipper – Turn Long Videos into Shorts | ClippingAI",
+  "description": "Find highlights in podcasts, interviews and classes. Trim each clip, keep landscape or switch to 9:16, then download captioned MP4s in a ZIP. No upload needed.",
+  "h1": "AI Video Clipper – Long Videos to Shorts",
+  "heroText": "Turn a long video into captioned shorts. Review the suggested moments, trim each one and download your picks together. [See the MP4 and SRT export example](/free-no-watermark/#export-files).",
   "ctas": [
     {
       "label": "Clip a video now",
-      "href": "/",
+      "href": "/#workbench",
       "primary": true
     },
     {
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Highlight detection",
-          "body": "Each candidate moment is scored on how well it stands alone: a complete thought, a hook in the first seconds, a payoff at the end. You see the score before you commit."
+          "body": "For speech, compare the opening hook, information density, completeness and emotional tone. For footage without dialogue, review motion and music cues."
         },
         {
           "title": "Keep the full frame",
@@ -37,17 +37,7 @@
           "title": "Watermark-free MP4 export",
           "body": "Download MP4 and SRT without signing in. There is no brand watermark. A small AI-generated label appears for the first two seconds."
         }
-      ],
-      "table": {
-        "columns": ["What every clip carries", "What that means for you"],
-        "rows": [
-          ["Highlight score", "Each moment is scored on hook, completeness and payoff — you see the score before you commit"],
-          ["Original or 9:16", "Keep the source aspect ratio or follow faces in portrait mode"],
-          ["Burned-in captions", "Review word highlights, fix names across the recording and export captions as SRT alongside your MP4."],
-          ["Watermark-free MP4", "A finished file, no watermark, no expiry, no sign-up to download"]
-        ],
-        "caption": "One long video in, four guarantees on every clip out."
-      }
+      ]
     },
     {
       "id": "how-it-works",
@@ -94,135 +84,23 @@
     {
       "id": "related-reading",
       "title": "Related reading",
-      "body": "For a tool-by-tool rundown see [opus clip alternatives](/opus-clip-alternatives), and for how the whole pipeline stays on your device see [local video clipping](/architecture)."
-    },
-    {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Six answers people want before their first export, from cost and watermark to where the footage goes."
-    },
-    {
-      "id": "what-is-ai-video-clipper",
-      "title": "什么是 AI video clipper：一段直接回答",
-      "body": "AI video clipper 是一种把长视频自动剪成短视频的工具：它读取你的长录像（访谈、播客、课程、直播回放），转写语音，找出能独立成立的片段并打分排序，再重构成横版或 9:16 竖版、烧入字幕，导出 MP4 与 SRT。ClippingAI 的 AI video clipper 全程在这台设备的浏览器里运行：不需要注册，不上传素材，导出无水印。你现在就可以在本页上方的剪辑工具里试：上传一段长视频，或直接粘贴转写文本，工具会评分精选、加字幕，然后导出无水印的 MP4 + SRT。"
+      "body": "Compare [Opus Clip alternatives](/opus-clip-alternatives/) or learn [how local video clipping works](/architecture/)."
     },
     {
       "id": "sintel-example",
-      "title": "真实示例：Sintel 样例转写从整段到成片竖版剪辑的对照",
-      "body": "下面用开源电影 Sintel（Blender 基金会以 CC BY 授权发布，转写文本可公开获取）的一段独白做对照：左边是整段转写的样子，右边是同一段话经评分精选后剪出的 9:16 竖版成片。Sintel 的素材开放可查，你可以自己核对每一步的输入与输出。",
-      "table": {
-        "columns": ["整段 Sintel 样例转写", "成片：竖版剪辑（9:16）"],
-        "rows": [
-          ["完整独白按句转写，每行带 0:12.0 这样的时间码，长短句混排，冷开场与收尾混在一起", "只保留一句完整有钩子的陈述作开场，掐掉铺垫句，首秒即入题"],
-          ["说话人在画面中的位置随构图漂移，横版全幅在手机上人像很小", "9:16 重构跟随主体居中裁切，人脸在竖屏里占满前景"],
-          ["原文没有字幕，嘈杂环境下难以看完", "逐句字幕烧入画面，同时导出 SRT 文件便于平台识别"],
-          ["一段十几分钟的素材需要人工找时间点、剪、加字幕、导出", "评分列表直接给出候选片段与总分，勾选后一键导出无水印 MP4 + SRT"]
-        ],
-        "caption": "同一份 Sintel 转写：整段原文与工具产出的竖版剪辑对照。"
-      }
+      "title": "Try a short transcript before choosing a video",
+      "body": "Choose “Try a sample transcript” in the [clipper](/#workbench) and run the analysis. The four sentences begin with “In the far north, a lone messenger crosses the frozen ice.” The clipper keeps the story together as one suggested clip of about 18.5 seconds. Timing is estimated from text. Add your own video to preview a 9:16 crop or export an MP4."
     },
     {
       "id": "how-scoring-works",
-      "title": "评分如何工作：一条剪辑的完整评分依据可核验",
-      "body": "每条候选剪辑都会给出一个总分和四个分项分，你能在导出前看到全部依据，也可以逐项核对：",
-      "items": [
-        {
-          "title": "开场钩子（Opening hook）",
-          "body": "前几秒是否抛出问题、冲突或结论。评分依据是剪辑首句在转写中的实际文字，你可以在转写面板里找到原句核对。"
-        },
-        {
-          "title": "信息密度（Information density）",
-          "body": "单位时长承载了多少实质内容，而不是寒暄与停顿。依据是这一片段的句数与句子长度，全部来自你屏幕上可见的转写。"
-        },
-        {
-          "title": "完整思考（Complete thought）",
-          "body": "片段是否独立成立：有起句、有收尾，不依赖上下文。依据是首句与末句的转写内容，预览播放即可验证。"
-        },
-        {
-          "title": "情绪峰值（Emotional peak）",
-          "body": "语气是否有起伏、强调或转折。依据同样写在转写里，评分只是把这四项加权成总分——不满意的候选直接不勾选即可，无任何隐性加工。"
-        }
-      ]
-    },
-    {
-      "id": "browser-facts",
-      "title": "浏览器内完成与免水印导出的可验证事实",
-      "body": "这些事实你可以在一次使用里逐一验证，不需要相信任何承诺：",
-      "items": [
-        {
-          "title": "转写与渲染都在本页标签页内发生",
-          "body": "上传文件后，语音模型在你设备上运行（首次使用会下载模型文件）；打开开发者工具的 Network 面板可以看到视频文件没有任何上传请求。"
-        },
-        {
-          "title": "导出前没有账号门槛",
-          "body": "从上传到下载，任何一步都不出现登录、注册或邮箱输入框；下载的 MP4 不带品牌水印，只在开头两秒有 AI 生成标识，且写进元数据——播放导出文件即可核对。"
-        },
-        {
-          "title": "字幕与成片同步交付",
-          "body": "每次导出同时给出 MP4 与 SRT 两个文件；打开 SRT 可以看到与烧入字幕逐句对应的时间码。"
-        },
-        {
-          "title": "文件不过期、不被回收",
-          "body": "导出文件直接落在本机下载目录，没有云端有效期，也不依赖任何服务器保存。"
-        }
-      ]
-    },
-    {
-      "id": "differences",
-      "title": "与其他方案的差异事实（无需登录、素材不出本机）",
-      "body": "与其他剪辑方案相比，差别是可以核验的事实，而不是口号：想逐项对照另一款流行工具，请看 [Opus Clip alternatives: best ai video clipper](/opus-clip-alternatives/)。",
-      "items": [
-        {
-          "title": "无需登录",
-          "body": "云端剪辑工具通常要求注册账号、绑定邮箱后才能导出。这里从上传长视频（或粘贴转写）到导出无水印 MP4 + SRT，全程没有任何登录步骤——这是你在页面上可以直接验证的流程差异。"
-        },
-        {
-          "title": "素材不出本机",
-          "body": "云端方案需要把原始录像上传到服务器再返回结果，等待上传、受上传时长限制，素材也离开你的设备。这里转写、评分、重构与渲染全部发生在这台设备的浏览器里，原始文件永不上传。"
-        },
-        {
-          "title": "评分透明而不是黑盒",
-          "body": "候选剪辑的四个分项与依据都展示在界面上，可对照转写核对；而不是只给一个排序结果让你猜测原因。"
-        },
-        {
-          "title": "导出即完成",
-          "body": "导出的 MP4 无水印、不过期，SRT 与字幕逐句对应；不用等待云端排队或到期前抢救下载。"
-        }
-      ]
-    },
-    {
-      "id": "faq-entry",
-      "title": "FAQ：去重后保留的入口",
-      "body": "关于免费与水印、可处理的视频类型、竖版重构、素材去向、与其他工具的对比、是否需要安装或注册这六个问题，答案统一放在页面底部的[常见问题](/#faq)里，同一问题只回答一次，不再在各章节重复。"
-    },
-    {
-      "id": "back-to-tool",
-      "title": "回到工具：把长视频剪成短视频",
-      "body": "读到这里，最直接的下一步就是用本页的剪辑工具把长视频剪成短视频：[上传一段长视频，或直接粘贴转写](/#workbench)，工具会评分精选出能独立成立的片段，逐条预览、加字幕，然后导出无水印的 MP4 + SRT。全程在浏览器内完成，素材不出本机，无需登录。",
-      "steps": [
-        {
-          "title": "上传长视频或粘贴转写",
-          "body": "把访谈、播客、课程或直播回放拖进本页上方的剪辑工具；没有视频文件时，也可以直接粘贴逐句转写文本继续。"
-        },
-        {
-          "title": "评分精选",
-          "body": "工具按开场钩子、信息密度、完整思考与情绪峰值打分排序，你勾选保留的候选。"
-        },
-        {
-          "title": "加字幕",
-          "body": "逐句校对字幕、统一人名，选择保留原画幅或重构为 9:16 竖版。"
-        },
-        {
-          "title": "导出无水印 MP4 + SRT",
-          "body": "在本机直接下载成片与字幕文件，无水印、不过期、无需登录。"
-        }
-      ]
+      "title": "How to read a highlight score",
+      "body": "The sample scores 60 out of 100. It tells a complete story but opens with a description. For an interview, play the first few seconds on their own. If the speaker starts with “that’s why”, move the start back to include the question. The score helps you choose what to review first. It cannot predict views."
     }
   ],
   "faq": [
     {
       "question": "Is it really free, and is there a watermark?",
-      "answer": "Local processing and downloads are free without an account. Check pricing for cloud availability. A successful render of a 30-minute recording uses 30 source minutes."
+      "answer": "You can clip and download locally without paying or signing in. MP4s carry no ClippingAI logo. A small AI-generated label appears for the first two seconds."
     },
     {
       "question": "What videos can I clip, and what do I get back?",
@@ -238,7 +116,7 @@
     },
     {
       "question": "How does this compare with Opus Clip?",
-      "answer": "Opus Clip is a cloud tool: its free tier adds a watermark and downloads expire after 3 days, and paid plans start around $15 a month (as of 6 Dec 2026, from [Opus Clip's pricing page](https://www.opus.pro/pricing)). ClippingAI's free tier runs locally with no watermark and no expiry, while its paid plans sell speed and batch volume. The [full comparison page](/opus-clip-alternatives/) lines up watermark, upload and price side by side."
+      "answer": "ClippingAI processes the file in your browser. If you need a cloud workflow, compare upload requirements, export restrictions and pricing on the [Opus Clip alternatives page](/opus-clip-alternatives/)."
     },
     {
       "question": "Do I need to install anything or create an account?",
@@ -274,14 +152,14 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://clippingai.online/#faq",
+        "@id": "https://clippingai.online/#faq-h",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "Is it really free, and is there a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Local processing and downloads are free without an account. Check pricing for cloud availability. A successful render of a 30-minute recording uses 30 source minutes."
+              "text": "You can clip and download locally without paying or signing in. MP4s carry no ClippingAI logo. A small AI-generated label appears for the first two seconds."
             }
           },
           {
@@ -313,7 +191,7 @@
             "name": "How does this compare with Opus Clip?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Opus Clip is a cloud tool: its free tier adds a watermark and downloads expire after 3 days, and paid plans start around $15 a month. ClippingAI's free tier runs locally with no watermark and no expiry, while its paid plans sell speed and batch volume."
+              "text": "ClippingAI processes the file in your browser. If you need a cloud workflow, compare upload requirements, export restrictions and pricing on the Opus Clip alternatives page."
             }
           },
           {

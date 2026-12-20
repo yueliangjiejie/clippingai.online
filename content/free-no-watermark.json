@@ -1,41 +1,31 @@
 {
-  "title": "Free AI Video Clipper with No Watermark | ClippingAI",
-  "description": "Free no watermark video clipping in your browser: no signup video clipper, nothing uploaded, watermark-free MP4 and SRT exports. See exactly what free includes.",
+  "title": "Free Video Clipper With No Watermark | MP4 & SRT | ClippingAI",
+  "description": "Cut video in your browser without signing up. Download an MP4 with burned-in captions and a separate SRT. No brand watermark. A two-second AI label appears.",
   "h1": "Free AI video clipper, no watermark",
-  "heroText": "Yes: ClippingAI is an [ai video clipper](/) that does free no watermark video clipping in your browser — a no signup video clipper that never uploads your file. Drop a long video into the workbench below and cut it into ready-to-post vertical clips without paying or creating an account.",
-  "toolIntro": "The workbench below is the free clipper itself: it transcribes locally, picks candidate segments, reframes them to 9:16 and exports watermark-free MP4 and SRT files. Nothing is uploaded at any step.",
+  "heroText": "Keep the original frame for slides or choose 9:16 for a speaker. Check names and timing in the preview before downloading.",
+  "toolIntro": "Download a captioned MP4 and a separate SRT for spoken clips. No sign-up or brand watermark. An AI-generated label appears for the first two seconds.",
   "ctas": [
     {
       "label": "Clip a video now",
-      "href": "/",
+      "href": "/free-no-watermark/#free-bench",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "why-free",
-      "title": "Why the free no watermark video clipping stays free",
-      "body": "This is the one place we answer whether the clipper is really free and really watermark-free: yes on both, and here is the mechanism, not a marketing line.",
+      "id": "export-files",
+      "title": "What’s in a free clip download?",
+      "body": "Select two spoken clips and download the batch. Open clippingai.zip to find clip-01.mp4 and clip-01.srt, then the same pair for clip-02. A motion-only clip has no transcript and comes without an SRT.",
       "items": [
         {
-          "title": "Free because the work runs on your machine",
-          "body": "Transcribing, finding highlights, reframing to 9:16 and encoding the MP4 all happen in your browser. There is no per-clip server cost to recover, so there is no watermark and no account gate between you and your exports. Watermark-free means no brand stamp anywhere in the finished file; the one honest exception is below."
+          "title": "Use the MP4 to post directly",
+          "body": "Caption text and highlights are part of the picture. Check spelling before export. Editing the SRT later won’t change the words in the video."
         },
         {
-          "title": "The one label every export carries",
-          "body": "Every exported MP4 carries a small 'AI-generated' label, burned into the picture for the first 2 seconds of the clip and written into the file's metadata. That label is intentional disclosure, not a watermark: it appears once at the start and never covers the rest of your video. There are no other stamps, overlays or logos."
-        },
-        {
-          "title": "No signup video clipper, in the literal sense",
-          "body": "You never enter an email, never create a password and never see a login screen here. Open the page, choose a file, export — the whole loop closes inside one browser tab in a recent desktop Chrome or Edge."
+          "title": "Use the SRT to edit subtitles",
+          "body": "Open clip-01.srt in a text editor to see numbered lines and timings relative to the start of that clip. The file contains plain text without colors or animation. Adding it over an already captioned MP4 can show the subtitles twice."
         }
-      ],
-      "image": {
-        "src": "/images/portrait-preview-phone.png",
-        "alt": "A vertical video preview on a phone, the 9:16 format the clipper exports",
-        "credit": "GURYAN via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/traveling-by-train-with-scenic-phone-display-38274163/"
-      }
+      ]
     },
     {
       "id": "on-your-device",
@@ -43,7 +33,7 @@
       "body": "Free here means local, and local has practical edges worth knowing before you start a long export.",
       "items": [
         {
-          "title": "Footage privacy is absolute",
+          "title": "Local video processing",
           "body": "When you clip locally, your file never leaves your device: an interview with a client, an unreleased lecture or a private stream stays on your machine. The [architecture page](/architecture/) explains exactly how the local path works."
         },
         {
@@ -52,25 +42,20 @@
         },
         {
           "title": "Ranked highlights, strongest first",
-          "body": "The tool transcribes your video, finds the moments that stand alone and ranks them by a viral score, so the strongest candidates sit at the top of the list. Turn a full podcast into shorts in one pass, then export the ones you like."
+          "body": "Use the [AI video clipper](/) to compare highlights from a longer recording. Check that each answer makes sense without the preceding question."
         }
       ]
     },
     {
       "id": "related-reading",
       "title": "Related reading",
-      "body": "For a tool-by-tool rundown see [opus clip alternatives](/opus-clip-alternatives), and for how the whole pipeline stays on your device see [local video clipping](/architecture)."
-    },
-    {
-      "id": "faq",
-      "title": "Questions about the free clipper",
-      "body": "Short answers to what the sections above leave open. Each stands on its own."
+      "body": "Compare [Opus Clip alternatives](/opus-clip-alternatives/) for other export and storage options."
     }
   ],
   "faq": [
     {
       "question": "Is my video uploaded anywhere when I clip for free?",
-      "answer": "No. The file is read and processed entirely in your browser and never uploaded, which is what makes footage privacy here absolute and keeps the clipper free to use."
+      "answer": "No. In local mode the browser reads your video and generates the clips on your device."
     },
     {
       "question": "Which browser and files work with the free clipper?",
@@ -78,7 +63,7 @@
     },
     {
       "question": "What exactly comes out of a free export?",
-      "answer": "A finished vertical MP4 with burned-in captions plus a matching SRT subtitle file, downloaded straight to your machine. Exports carry no brand watermark and never expire; the only marker is the two-second AI-generated label described above."
+      "answer": "Choose the original aspect ratio or a vertical MP4. Spoken clips also include a separate subtitle file. The video shows an AI-generated label for two seconds and contains no brand logo."
     },
     {
       "question": "How long does a clip take to make?",
