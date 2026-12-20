@@ -691,7 +691,7 @@ export async function apiResponse(request, env, url) {
 }
 
 /**
- * In production, the Worker's own workers.dev host answers 301 to the site's
+ * In production, www and the Worker's own workers.dev host answer 301 to the site's
  * public address, so connecting a domain later moves the visitors and the
  * ranking with it. A preview host never redirects.
  */
@@ -706,13 +706,16 @@ export function farHostRedirect(request, env, url) {
     return null;
   }
   if (targetUrl.hostname.endsWith(".shipsite-preview.dev")) return null;
-  if (!url.hostname.endsWith(".workers.dev")) return null;
+  const isWww = url.hostname === `www.${targetUrl.hostname}`;
+  if (!url.hostname.endsWith(".workers.dev") && !isWww) return null;
+  if (isWww && request.method !== "GET" && request.method !== "HEAD") return null;
   if (targetUrl.hostname === url.hostname) return null;
-  if (url.pathname.startsWith("/api/")) return null;
+  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return null;
+  const path = slashRedirectFor(request, url)?.headers.get("Location") ?? url.pathname + url.search;
   return new Response(null, {
     status: 301,
     headers: {
-      Location: `${targetUrl.origin}${url.pathname}${url.search}`,
+      Location: targetUrl.origin + path,
       "Cache-Control": "public, max-age=600",
     },
   });
