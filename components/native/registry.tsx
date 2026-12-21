@@ -9,6 +9,7 @@ import GuidePage from "./GuidePage";
 import ContactPage from "./ContactPage";
 import { DocPage } from "./DocPage";
 import FreeNoWatermarkPage from "./FreeNoWatermarkPage";
+import PodcastToShortsPage from "./PodcastToShortsPage";
 import PricingPage from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": DocPage,
   "/free-no-watermark/": FreeNoWatermarkPage,
   "/opus-clip-alternatives/": GuidePage,
+  "/podcast-to-shorts/": PodcastToShortsPage,
   "/pricing/": PricingPage,
   "/privacy/": DocPage,
   "/refund/": DocPage,
