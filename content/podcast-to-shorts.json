@@ -1,0 +1,179 @@
+{
+  "title": "Podcast to Shorts — Turn Episodes into Captioned Clips | ClippingAI",
+  "description": "Turn a podcast episode into short captioned clips in your browser. Load an MP3 or M4A or paste a transcript, then export watermark-free MP4 and SRT files. No upload, no sign-up.",
+  "h1": "Turn your podcast into short clips",
+  "heroText": "Drop an MP3 or M4A below, or paste a transcript, and pick the moments worth posting. Everything runs on your device: nothing uploads, and the MP4 and SRT you download carry no watermark.",
+  "ctas": [
+    {
+      "label": "Clip your episode now",
+      "href": "/#workbench",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-entry",
+      "title": "Start here: audio in, shorts out",
+      "body": "Load a single episode as MP3 or M4A and the workbench transcribes it locally, or paste your own timecoded transcript to skip transcription. Review the ranked highlights, check each cut, then export.",
+      "items": [
+        {
+          "title": "Local audio processing",
+          "body": "Your MP3 or M4A is read in the browser and never leaves your device — an unreleased episode stays private. Open the [ai video clipper](/) to start.",
+        },
+        {
+          "title": "Paste a transcript instead",
+          "body": "Already have a transcript from your host or a human editor? Paste it and the clipper scores highlights from text alone, with timing estimated from the timecodes."
+        },
+        {
+          "title": "Free export, no watermark",
+          "body": "Download captioned MP4 clips in 9:16 with a matching SRT, free, with no sign-up and no brand watermark. The [free, no-watermark clipper page](/free-no-watermark/) shows exactly what an export contains."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "From episode to shorts in four steps",
+      "body": "The whole pipeline runs in your browser, in one session.",
+      "steps": [
+        {
+          "title": "1. Add your audio or transcript",
+          "body": "Drop in the MP3 or M4A of your episode, or paste a transcript with timecodes. Nothing uploads at this step or any other."
+        },
+        {
+          "title": "2. Transcribe on your device",
+          "body": "Keep the tab open while the in-browser speech model runs. The first run downloads the model files; processing time depends on your machine."
+        },
+        {
+          "title": "3. Review ranked highlights",
+          "body": "Scored candidate clips appear strongest first, each with hook, density, completeness and emotion ratings. Preview and trim before you commit."
+        },
+        {
+          "title": "4. Export MP4 and SRT",
+          "body": "Choose 9:16 and download the captioned MP4 with its SRT. Files land in your downloads folder and never expire."
+        }
+      ]
+    },
+    {
+      "id": "differences",
+      "title": "Why use this for audio podcasts",
+      "body": "Most AI clipper tools are built for video first, and audio-only podcasters hit a wall with them. This page is the audio-first path.",
+      "items": [
+        {
+          "title": "Audio-only episodes are first-class here",
+          "body": "CrayoClips and Vizard are built around uploaded video: Vizard's workflow starts from a video file on its upload page, and CrayoClips targets video clips with paid tiers for longer exports. Neither handles a bare MP3 or M4A episode the way this tool does."
+        },
+        {
+          "title": "No upload, no account",
+          "body": "Cloud clippers require you to upload the episode and wait in a queue on a metered plan. Here the episode stays on your machine, there is no credits system, and the free tier is the whole on-device tool."
+        },
+        {
+          "title": "Watermark-free MP4 plus SRT",
+          "body": "Free plans elsewhere watermark captions or expire downloads. Every export here is a clean MP4 with burned-in captions and a separate SRT, yours permanently. The [alternatives comparison](/opus-clip-alternatives/) lines up the prices."
+        }
+      ]
+    },
+    {
+      "id": "related-reading",
+      "title": "Related reading",
+      "body": "Start from the [home page](/) for the full clipper, see [what a free, no-watermark export contains](/free-no-watermark/), or compare tools on the [Opus Clip alternatives page](/opus-clip-alternatives/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I turn a podcast into shorts?",
+      "answer": "Load the episode's MP3 or M4A into the clipper below and let it transcribe locally, or paste a transcript. It ranks the strongest moments, and you export captioned vertical MP4 clips with SRT subtitles, free and without a watermark."
+    },
+    {
+      "question": "Is my podcast episode uploaded anywhere?",
+      "answer": "No. The browser reads your audio and runs transcription, highlight scoring and export entirely on your device. Nothing is stored on our side, and no account is needed."
+    },
+    {
+      "question": "Which audio formats work?",
+      "answer": "MP3 and M4A are supported, along with MP4, MOV and WAV if you also have a video version. A recent desktop Chrome or Edge gives the most reliable decoding and MP4 export."
+    },
+    {
+      "question": "Can I skip transcription and use my own transcript?",
+      "answer": "Yes. Paste a sentence-per-line transcript with timecodes like 0:12.0 and the clipper scores highlights from the text alone. Timing is estimated from your timecodes, and you can preview each candidate clip before export."
+    },
+    {
+      "question": "What does a free export contain, and is there a watermark?",
+      "answer": "Each exported clip is a 9:16 or original-ratio MP4 with burned-in captions plus a matching SRT file. There is no brand watermark and no sign-up. An AI-generated label appears for the first two seconds of the video."
+    },
+    {
+      "question": "How does this compare with CrayoClips or Vizard for audio podcasts?",
+      "answer": "Both are video-upload tools: Vizard meters uploaded minutes with credits and gates watermark removal behind a paid plan, and CrayoClips targets video clip generation with paid tiers. Neither takes a bare audio episode, and both require uploading your file. Here the episode never uploads, audio is a first-class input, and MP4 plus SRT exports are free and watermark-free."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Turn your podcast into short clips",
+        "author": {
+          "@type": "Organization",
+          "name": "ClippingAI"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ClippingAI",
+          "url": "https://clippingai.online/"
+        },
+        "datePublished": "2026-12-21"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I turn a podcast into shorts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Load the episode's MP3 or M4A into the clipper and let it transcribe locally, or paste a transcript. It ranks the strongest moments, and you export captioned vertical MP4 clips with SRT subtitles, free and without a watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my podcast episode uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The browser reads your audio and runs transcription, highlight scoring and export entirely on your device. Nothing is stored on our side, and no account is needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which audio formats work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP3 and M4A are supported, along with MP4, MOV and WAV if you also have a video version. A recent desktop Chrome or Edge gives the most reliable decoding and MP4 export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I skip transcription and use my own transcript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste a sentence-per-line transcript with timecodes like 0:12.0 and the clipper scores highlights from the text alone. Timing is estimated from your timecodes, and you can preview each candidate clip before export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a free export contain, and is there a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each exported clip is a 9:16 or original-ratio MP4 with burned-in captions plus a matching SRT file. There is no brand watermark and no sign-up. An AI-generated label appears for the first two seconds of the video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this compare with CrayoClips or Vizard for audio podcasts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both are video-upload tools: Vizard meters uploaded minutes with credits and gates watermark removal behind a paid plan, and CrayoClips targets video clip generation with paid tiers. Neither takes a bare audio episode, and both require uploading your file. Here the episode never uploads, audio is a first-class input, and MP4 plus SRT exports are free and watermark-free."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
