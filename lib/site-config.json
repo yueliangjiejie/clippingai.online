@@ -101,7 +101,35 @@
       "lastModified": "2026-12-13"
     },
     {
-      "path": "/pricing/",
+      "path": "/podcast-to-shorts/",
+      "contentKey": "podcast-to-shorts",
+      "title": "Podcast to Shorts — Turn Episodes into Captioned Clips | ClippingAI",
+      "description": "Turn a podcast episode into short captioned clips in your browser. Load an MP3 or M4A or paste a transcript, then export watermark-free MP4 and SRT files. No upload, no sign-up.",
+      "index": true,
+      "canonical": "/podcast-to-shorts/",
+      "navLabel": "Podcast to shorts",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/podcast-to-shorts/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/","
       "contentKey": "pricing",
       "title": "Pricing — ClippingAI",
       "description": "Clip free on your device. Pro starts at $4 for 30 days, then $9/month for 300 cloud minutes. Studio is $19/month for 1,000 minutes. Check availability.",
