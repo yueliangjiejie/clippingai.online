@@ -803,7 +803,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
       a.href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
       partial.current.clear();
       a.download = "clippingai.zip";
+      a.dataset.shipsiteExport = "zip";
+      document.body.appendChild(a);
       a.click();
+      a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
     } catch {
       setEncodeNote(C.exportFailed);
