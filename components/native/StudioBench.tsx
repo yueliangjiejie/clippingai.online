@@ -102,6 +102,23 @@ function fitToMedia(list: Sentence[], totalSeconds: number): Sentence[] {
   return list.map((s) => ({ ...s, start: s.start * k, end: s.end * k }));
 }
 
+/** One committed paint (two rAFs: the first may land in the same frame as the state set). */
+async function yieldFrame(): Promise<void> {
+  await new Promise<void>((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (!settled) {
+        settled = true;
+        resolve();
+      }
+    };
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : null;
+    if (raf) raf(() => raf(done));
+    else setTimeout(done, 30);
+    setTimeout(done, 100);
+  });
+}
+
 function fileSizeText(bytes: number): string {
   if (!bytes) return "";
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -431,6 +448,10 @@ export default function StudioBench({ strings }: { strings?: unknown }) {
     setExportedId("");
     setProgress(0.02);
     setStageText(C.workingProbe);
+    // Text-only runs finish synchronously; without this frame React 18
+    // batches working and done into one render, so data-state never shows
+    // working and the measurement kit misses task_start and task_complete.
+    await yieldFrame();
 
     try {
       let seconds = duration;
