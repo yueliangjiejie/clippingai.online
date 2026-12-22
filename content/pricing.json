@@ -187,11 +187,12 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
     "name": "ClippingAI",
-    "brand": {
-      "@type": "Brand",
-      "name": "ClippingAI"
+    "provider": {
+      "@type": "Organization",
+      "name": "ClippingAI",
+      "url": "https://clippingai.online"
     },
     "description": "Compare free local video editing and cloud rendering plans. See current availability before signing up.",
     "offers": [
