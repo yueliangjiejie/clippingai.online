@@ -73,6 +73,31 @@
       "lastModified": "2026-12-20"
     },
     {
+      "path": "/podcast-to-shorts/",
+      "contentKey": "podcast-to-shorts",
+      "title": "Podcast to Shorts — Turn Episodes into Vertical Clips | ClippingAI",
+      "description": "Turn a podcast episode into captioned vertical shorts in your browser. Highlights are ranked for you, each clip stands alone, and MP4 exports carry no watermark. No upload needed.",
+      "index": true,
+      "canonical": "/podcast-to-shorts/",
+      "navLabel": "Podcast to shorts",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/podcast-to-shorts/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true
+    },
+    {
       "path": "/opus-clip-alternatives/",
       "contentKey": "opus-clip-alternatives",
       "title": "Opus Clip Alternatives — Free, No Watermark Options",
