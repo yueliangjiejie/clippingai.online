@@ -10,6 +10,8 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import GuidePage from "./native/GuidePage";
+import { DocPage } from "./native/DocPage";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -265,9 +267,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
-  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
-  if (route.coverageMode !== "redirect" && !NativeInterior) {
-    throw new Error(`native_route_missing:${route.path}`);
+  const normalizedPath = normalizeRoutePath(route.path);
+  let NativeInterior = nativeRoutes[normalizedPath] ?? nativeRoutes[route.path];
+  // A route the native authoring pass never registered still renders, from the
+  // deterministic template its archetype names (the registry's own contract:
+  // an unregistered route renders the deterministic composition). Throwing
+  // here broke prerendering of /podcast-to-shorts (2026-12-30).
+  if (!NativeInterior && route.coverageMode !== "redirect") {
+    NativeInterior = route.routeArchetype === "legal" ? DocPage : GuidePage;
   }
   // No platform "Sources" strip under the page. It listed every link in the
   // copy under every page (Beat Maker: Soundation and Soundtrap under each
