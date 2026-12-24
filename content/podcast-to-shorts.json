@@ -1,0 +1,99 @@
+{
+  "title": "Podcast to Shorts — Turn Episodes into Vertical Clips | ClippingAI",
+  "description": "Turn a podcast episode into captioned vertical shorts in your browser. Highlights are ranked for you, each clip stands alone, and MP4 exports carry no watermark. No upload needed.",
+  "h1": "Podcast to shorts, cut in your browser",
+  "heroText": "Drop in an episode, review the ranked highlight moments, and export captioned 9:16 clips that each stand alone. Nothing leaves your device.",
+  "toolIntro": "The same clipper that processes long recordings handles podcast episodes: local transcription, ranked highlights, 9:16 reframing and watermark-free MP4 and SRT export.",
+  "ctas": [
+    {
+      "label": "Clip an episode now",
+      "href": "/#workbench",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-shorts",
+      "title": "Why turn a podcast into shorts?",
+      "body": "One episode feeds a week of posts. Each short has to make sense without the surrounding conversation, so the opening seconds carry the weight — that is what the highlight score is for.",
+      "items": [
+        {
+          "title": "Vertical clips that stand alone",
+          "body": "Choose 9:16 to follow a single speaker, or stack two people when the moment is an exchange. Check each crop in the preview before you export."
+        },
+        {
+          "title": "Captions viewers can read",
+          "body": "Most shorts are watched on mute. Burned-in captions are part of the picture, and a separate SRT lets you fix a name later without re-exporting."
+        },
+        {
+          "title": "Your episode stays yours",
+          "body": "Transcription, highlight picks, reframing and export all run in your browser on your machine, so an unreleased episode never leaves your device."
+        }
+      ]
+    },
+    {
+      "id": "how-to-cut",
+      "title": "From episode to shorts in four steps",
+      "body": "The whole pipeline runs in one browser session on your own computer.",
+      "steps": [
+        {
+          "title": "1. Add the episode",
+          "body": "Drop in your MP4, MOV, MP3 or WAV recording. Nothing uploads at this step or any other."
+        },
+        {
+          "title": "2. Wait for the transcript",
+          "body": "The speech model runs on your device; the first run downloads its files. Longer episodes take longer."
+        },
+        {
+          "title": "3. Pick the moments",
+          "body": "Review the ranked candidate clips, play each on a loop, and keep the ones that work without the preceding question."
+        },
+        {
+          "title": "4. Reframe and export",
+          "body": "Switch to 9:16 or keep the original frame, then download captioned MP4s — individually or as a ZIP of your picks."
+        }
+      ]
+    },
+    {
+      "id": "reading-a-score",
+      "title": "How to read a highlight score",
+      "body": "The score helps you choose what to review first; it cannot predict views. If a clip opens with “that’s why”, move the start back to include the question. A clip that tells a complete story scores higher than a mid-thought fragment."
+    },
+    {
+      "id": "related-reading",
+      "title": "Related reading",
+      "body": "See what comes out of the [free AI video clipper, no watermark](/free-no-watermark/), compare [Opus Clip alternatives](/opus-clip-alternatives/), or learn [how local video clipping works](/architecture/). Write to us on the [contact page](/contact/) if a result looks wrong, and read the [cookie policy](/cookies/) to see what this site counts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my podcast episode uploaded anywhere?",
+      "answer": "No. Local mode keeps the episode, transcript and clips on your device; the browser downloads the speech model on first use."
+    },
+    {
+      "question": "How many shorts does one episode give me?",
+      "answer": "As many as you keep. The clipper proposes ranked candidate moments; you preview each, trim the edges, and export only the clips that stand on their own."
+    },
+    {
+      "question": "Do the shorts have a watermark?",
+      "answer": "No brand watermark. MP4s carry burned-in captions, and a small AI-generated label appears for the first two seconds."
+    },
+    {
+      "question": "Do I need an account to cut shorts?",
+      "answer": "No sign-in is needed. Use a current desktop Chrome or Edge browser and bring a recording you have the rights to."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Podcast to shorts, cut in your browser",
+    "author": {
+      "@type": "Organization",
+      "name": "ClippingAI"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ClippingAI",
+      "url": "https://clippingai.online/"
+    }
+  }\}
