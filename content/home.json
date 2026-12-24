@@ -13,6 +13,11 @@
       "label": "Compare local and cloud options",
       "href": "/pricing/",
       "primary": false
+    },
+    {
+      "label": "Turn a podcast episode into shorts",
+      "href": "/podcast-to-shorts/",
+      "primary": false
     }
   ],
   "sections": [
@@ -84,7 +89,7 @@
     {
       "id": "related-reading",
       "title": "Related reading",
-      "body": "Compare [Opus Clip alternatives](/opus-clip-alternatives/), see what comes out of the [free AI video clipper, no watermark](/free-no-watermark/), or learn [how local video clipping works](/architecture/)."
+      "body": "Compare [Opus Clip alternatives](/opus-clip-alternatives/), see what comes out of the [free AI video clipper, no watermark](/free-no-watermark/), or learn [how local video clipping works](/architecture/). Cutting a podcast specifically? Read [podcast to shorts](/podcast-to-shorts/). Write to us on the [contact page](/contact/) if a result looks wrong, and read the [cookie policy](/cookies/) to see what this site counts."
     },
     {
       "id": "sintel-example",
