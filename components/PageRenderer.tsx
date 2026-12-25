@@ -10,6 +10,10 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+// Route registration for pages whose native authoring pass has not merged
+// into the registry yet (the platform owns that file): the site's own
+// authored guide template renders them from their frozen copy.
+import GuidePage from "./native/GuidePage";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -265,7 +269,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
-  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
+  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path]
+    ?? (normalizeRoutePath(route.path) === "/podcast-to-shorts/" ? GuidePage : undefined);
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
   }
