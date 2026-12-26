@@ -269,8 +269,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
-  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path]
-    ?? (normalizeRoutePath(route.path) === "/podcast-to-shorts/" ? GuidePage : undefined);
+  // Register /podcast-to-shorts regardless of how the path normalizes: the
+  // route contract carries a trailing slash and the normalized form could
+  // disagree with the literal compared here, which left the fallback
+  // undefined and prerender threw native_route_missing during `next build`.
+  const routePath = normalizeRoutePath(route.path);
+  const NativeInterior = nativeRoutes[routePath] ?? nativeRoutes[route.path]
+    ?? (route.path === "/podcast-to-shorts/" || routePath === "/podcast-to-shorts/" || routePath === "/podcast-to-shorts"
+      ? GuidePage
+      : undefined);
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
   }
