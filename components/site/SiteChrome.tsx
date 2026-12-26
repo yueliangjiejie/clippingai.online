@@ -42,6 +42,7 @@ export type SiteChromeConfig = {
 };
 
 const POLICY_LINKS: ChromeLink[] = [
+  { label: "Contact", href: "/contact/" },
   { label: "Privacy policy", href: "/privacy/" },
   { label: "Terms of service", href: "/terms/" },
   { label: "Cookies", href: "/cookies/" },
